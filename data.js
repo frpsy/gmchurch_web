@@ -267,7 +267,7 @@ const CHURCH_DATA = {
             sameTime: "감사성찬례와 같은 시간"
         },
         visit: {
-            title: "예배당은 광명시 아방리 2길 10에 있습니다",
+            title: "찾아오시는 길",
             phoneLabel: "전화하기",
             more: "오시는 길"
         }
@@ -882,8 +882,8 @@ const CHURCH_DATA = {
         baseline: 0
     },
 
-    // 페이지 끝 「다음 걸음」 영역(NextStepRenderer). 같은 목적지는 늘 같은 이름·아이콘으로 보인다.
-    // 문구 기준: 합니다체, 제목은 짧게, 설명은 휴대폰에서 두 줄 이내, 버튼은 1~3개(첫 버튼이 주 버튼).
+    // 페이지 끝 「다음 걸음」 영역(NextStepRenderer). 제목 없이 머리말 「다음 걸음」과 버튼만 둔다(2026-11-29).
+    // 같은 목적지는 늘 같은 이름·아이콘으로 보인다. 버튼은 1~3개, 첫 버튼이 주 버튼이고 이 페이지에서 가장 자연스럽게 이어지는 곳이다.
     nextStep: {
         eyebrow: "다음 걸음",
         links: {
@@ -902,23 +902,23 @@ const CHURCH_DATA = {
             smallgroup:  { label: "소그룹 모임",     icon: "footsteps",   href: "smallgroup.html" }
         },
         pages: {
-            bulletin:    { title: "예배는 교회력과 기도서 순서를 따릅니다",             actions: ["news", "eucharist", "calendar"] },
-            clergy:      { title: "주일 오전 11시에 감사성찬례를 드립니다",          actions: ["worship", "newcomer", "visit"] },
-            community:   { title: "소그룹은 함께 기도하고 삶을 나눕니다",              actions: ["worship", "smallgroup", "greenchurch"] },
-            emmaus:      { title: "엠마우스 코스는 소그룹으로 운영합니다",       actions: ["community", "newcomer", "worship"] },
-            faq:         { title: "궁금한 내용은 교회로 문의해 주세요",           actions: ["contact", "about"] },
-            gallery:     { title: "주일 예배는 약 1시간 소요됩니다",         actions: ["newcomer", "worship", "visit"] },
-            giving:      { title: "헌금은 예배와 이웃을 돌보는 데 쓰입니다", actions: ["worship", "community"] },
-            greenchurch: { title: "작은 실천으로 창조세계를 돌봅니다", actions: ["worship", "contact"] },
-            links:       { title: "2023년 녹색교회로 선정되었습니다",      actions: ["greenchurch", "worship"] },
-            media:       { title: "주일 예배를 마치면 애찬을 함께합니다",     actions: ["newcomer", "community", "worship"] },
-            news:        { title: "예배 순서는 주일 주보에 있습니다",             actions: ["bulletin", "community", "worship"] },
-            newcomer:    { title: "예배당은 광명시 아방리에 있습니다",               actions: ["worship", "visit"] },
-            smallgroup:  { title: "소그룹 참여는 교회로 문의해 주세요",               actions: ["contact", "community"] },
-            sundays:     { title: "교회력을 따라 함께 예배합니다",     actions: ["worship", "newcomer", "visit"] },
-            videos:      { title: "주일 애찬에는 비건 음식도 마련합니다", actions: ["newcomer", "community", "worship"] },
-            visit:       { title: "응답은 기도서를 펴고 함께 읽습니다",      actions: ["newcomer", "worship"] },
-            worship:     { title: "교회 근처에 무료로 주차할 수 있습니다",              actions: ["visit", "newcomer"] }
+            bulletin:    { actions: ["news", "eucharist", "calendar"] },
+            clergy:      { actions: ["worship", "newcomer", "visit"] },
+            community:   { actions: ["smallgroup", "greenchurch", "worship"] },
+            emmaus:      { actions: ["smallgroup", "community", "contact"] },
+            faq:         { actions: ["contact", "newcomer", "visit"] },
+            gallery:     { actions: ["newcomer", "worship", "visit"] },
+            giving:      { actions: ["community", "worship", "contact"] },
+            greenchurch: { actions: ["community", "worship", "contact"] },
+            links:       { actions: ["about", "greenchurch", "news"] },
+            media:       { actions: ["newcomer", "community", "worship"] },
+            news:        { actions: ["bulletin", "calendar", "worship"] },
+            newcomer:    { actions: ["visit", "worship", "community"] },
+            smallgroup:  { actions: ["contact", "community"] },
+            sundays:     { actions: ["bulletin", "worship", "newcomer"] },
+            videos:      { actions: ["newcomer", "community", "worship"] },
+            visit:       { actions: ["newcomer", "worship"] },
+            worship:     { actions: ["bulletin", "visit", "newcomer"] }
         }
     },
     sns: {

@@ -1563,9 +1563,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-decoration-color: currentColor;
 }
 
+/* 홈 첫 화면도 다른 페이지처럼 가운데 정렬한다(2026-11-29) */
 .home .hero {
     background: var(--white);
-    text-align: left;
+    text-align: center;
 }
 .home .hero-content {
     display: grid;
@@ -1578,7 +1579,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-hero-copy { grid-area: copy; }
 .home .hero h1 {
     max-width: 8em;
-    margin: 0 0 0.55rem;
+    margin: 0 auto 0.55rem;
     font-size: clamp(2rem, 8.5vw, 3rem);
     line-height: 1.15;
     text-wrap: balance;
@@ -1592,9 +1593,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     grid-area: visit;
     display: flex;
     flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
+    justify-content: center;
+    gap: 0.75rem;
 }
 .home-hero-service {
     margin: 0;
@@ -1614,6 +1616,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-hero-image {
     grid-area: image;
     display: block;
+    justify-self: center;
 }
 .hero-illustration {
     width: 100%;
@@ -1623,16 +1626,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border-radius: var(--radius-xl);
 }
 @media (min-width: 800px) {
-    .home .hero-content {
-        grid-template-areas: "copy image" "visit image";
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        grid-template-rows: auto auto;
-        column-gap: clamp(2rem, 5vw, 4rem);
-        max-width: 66rem;
-    }
-    .home-hero-copy { align-self: end; }
-    .home-hero-image { align-self: center; }
-    .home-hero-visit { align-self: start; justify-content: flex-start; }
+    .home .hero-content { max-width: 44rem; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 
@@ -2510,7 +2504,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 /* Newcomer CTA (page closing) */
 /* ── Next Step CTA ────────────────────────────────────────── */
 .next-step-cta {
-    padding: var(--section-pad) 0;
+    padding: calc(var(--section-pad) * 0.75) 0;
     background: var(--white);
     border-top: 1px solid var(--border);
 }
@@ -2520,31 +2514,15 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     align-items: center;
     text-align: center;
 }
-/* 작은 머리말은 사이트 공통 section-eyebrow와 같은 색·자간을 쓴다 */
+/* 제목 없이 머리말 「다음 걸음」만 둔다. h2지만 사이트 공통 section-eyebrow와 같은 크기·색·자간을 쓴다 */
 .next-step-cta-eyebrow {
     font-size: var(--fs-label);
     font-weight: 600;
+    line-height: 1.4;
     letter-spacing: var(--ls-eyebrow);
     text-transform: uppercase;
     color: var(--md-primary);
-    margin-bottom: 0.85rem;
-}
-.next-step-cta-title {
-    font-size: var(--md-headline-m);
-    font-weight: 800;
-    color: var(--heading);
-    margin-bottom: 0.9rem;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    word-break: keep-all;
-}
-.next-step-cta-desc {
-    font-size: var(--fs-body);
-    color: var(--text-muted);
-    max-width: 480px;
-    margin: 0 0 var(--space-5);
-    line-height: 1.75;
-    word-break: keep-all;
+    margin: 0 0 1.25rem;
 }
 .next-step-cta-actions {
     display: flex;
@@ -2576,8 +2554,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
 
+/* 휴대폰: 주 버튼은 한 줄을 다 쓰고, 나머지는 두 칸씩 나란히. 홀로 남는 버튼은 한 줄을 채운다 */
 @media (max-width: 560px) {
-    .next-step-cta-actions { flex-direction: column; width: 100%; align-items: center; }
+    .next-step-cta .next-step-cta-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; width: 100%; max-width: 360px; }
+    .next-step-cta .btn-next { width: 100%; max-width: none; min-width: 0; min-height: 44px; padding: 0.6rem 0.75rem; }
+    .next-step-cta .btn-next--primary,
+    .next-step-cta .btn-next:last-child:nth-child(even) { grid-column: 1 / -1; }
     .btn-next { width: 100%; max-width: 320px; justify-content: center; }
 }
 
@@ -5344,8 +5326,7 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .placeholder-wrap { margin: 2.5rem auto; }
 
     /* 마무리 안내 띠 */
-    .next-step-cta { padding: 3rem 0; }
-    .next-step-cta-desc { margin-bottom: 1.5rem; }
+    .next-step-cta { padding: 2.5rem 0; }
 
     /* 푸터 */
     footer { padding: 2.5rem 0 2rem; }
