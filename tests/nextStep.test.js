@@ -41,12 +41,15 @@ describe('다음 걸음 영역', () => {
         }
     });
 
-    it('제목이 페이지마다 다르다', () => {
-        const pages = Object.entries(nextStep.pages);
-        for (const [k, p] of pages) {
-            expect(p.title.length, k).toBeLessThanOrEqual(22);
-        }
-        const titles = pages.map(([, p]) => p.title);
-        expect(new Set(titles).size).toBe(titles.length);
+    it('제목 없이 머리말 「다음 걸음」과 버튼만 쓴다(2026-11-29)', () => {
+        expect(nextStep.eyebrow).toBe('다음 걸음');
+        for (const [k, p] of Object.entries(nextStep.pages)) expect(Object.keys(p), k).toEqual(['actions']);
+        const app = readFileSync(join(root, 'app.js'), 'utf-8');
+        expect(app).not.toMatch(/next-step-cta-title/);
+    });
+
+    it('자기 페이지로 돌아가는 버튼이 없다', () => {
+        for (const [k, p] of Object.entries(nextStep.pages))
+            for (const a of p.actions) expect(nextStep.links[a].href.split('#')[0], `${k}:${a}`).not.toBe(`${k}.html`);
     });
 });

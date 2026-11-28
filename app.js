@@ -953,7 +953,6 @@ const NewcomerRenderer = {
 
                 <div class="newcomer-cta" id="contact">
                     <h3>예배 문의</h3>
-                    <p>예배와 교회 생활이 궁금하시면 아래로 연락해 주세요.</p>
                     <div class="newcomer-cta-actions">
                         ${primary.contact ? `<a href="mailto:${primary.contact}" class="newcomer-cta-link">${icon('mail')} ${primary.name} 사제에게 이메일</a>` : ''}
                         <a href="tel:${info.phone}" class="newcomer-cta-link">${icon('phone')} 교회 사무실 ${info.phone}</a>
@@ -3039,8 +3038,7 @@ const NextStepRenderer = {
             }).join('');
             el.innerHTML = `
                 <div class="container">
-                    <p class="next-step-cta-eyebrow">${p.eyebrow || d.eyebrow}</p>
-                    <h2 class="next-step-cta-title" id="next-step-title">${p.title}</h2>
+                    <h2 class="next-step-cta-eyebrow" id="next-step-title">${d.eyebrow}</h2>
                     <div class="next-step-cta-actions">${actions}</div>
                 </div>`;
         });
