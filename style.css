@@ -1575,7 +1575,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     max-width: 39rem;
     padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
-/* 표어 두 줄만 가운데 정렬한다. 그림·예배 시간 줄은 그대로 둔다(2026-11-29) */
+/* 표어 두 줄과 그 아래 예배 시간 줄을 같은 가운데 축에 둔다. 예배 시간 줄은 글과 버튼을 한 줄로 유지한다(2026-11-29) */
 .home-hero-copy { grid-area: copy; text-align: center; }
 .home .hero h1 {
     max-width: 8em;
@@ -1594,8 +1594,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
 }
 .home-hero-service {
     margin: 0;
@@ -1612,6 +1612,15 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-hero-visit .btn-hero-primary { min-height: 44px; padding-inline: 1rem; }
 /* 홈 첫 화면 버튼은 그림자를 옅게 해서 떠 보이지 않게 한다 */
 .home-hero-visit .btn-hero-primary { box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent); }
+/* 첫 화면 등장: 표어 → 그림 → 예배 시간 줄이 차례로 스르륵 올라온다(2026-11-29).
+   그림은 투명도를 0에서 시작하지 않아 LCP 측정이 늦어지지 않는다. */
+@media (prefers-reduced-motion: no-preference) {
+    .home-hero-copy, .home-hero-visit { animation: home-rise 0.8s var(--md-ease-emphasized-decel) both; }
+    .home-hero-image { animation: home-rise-soft 0.9s var(--md-ease-emphasized-decel) 0.12s both; }
+    .home-hero-visit { animation-delay: 0.24s; }
+}
+@keyframes home-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes home-rise-soft { from { opacity: 0.35; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
 .home-hero-image {
     grid-area: image;
     display: block;
@@ -1633,7 +1642,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     }
     .home-hero-copy { align-self: end; }
     .home-hero-image { align-self: center; }
-    .home-hero-visit { align-self: start; justify-content: flex-start; }
+    .home-hero-visit { align-self: start; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 
@@ -2521,15 +2530,15 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     align-items: center;
     text-align: center;
 }
-/* 제목 없이 머리말 「다음 걸음」만 둔다. h2지만 사이트 공통 section-eyebrow와 같은 크기·색·자간을 쓴다 */
+/* 제목 없이 「다음 걸음」만 둔다. 영역의 유일한 글이라 작은 머리말 대신
+   문의 상자 제목(.newcomer-cta h3)과 같은 크기·굵기로 쓴다(2026-11-29) */
 .next-step-cta-eyebrow {
-    font-size: var(--fs-label);
-    font-weight: 600;
+    font-size: var(--fs-lead);
+    font-weight: 700;
     line-height: 1.4;
-    letter-spacing: var(--ls-eyebrow);
-    text-transform: uppercase;
-    color: var(--md-primary);
-    margin: 0 0 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    margin: 0 0 1.1rem;
 }
 .next-step-cta-actions {
     display: flex;
