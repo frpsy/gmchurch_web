@@ -912,7 +912,7 @@ const CHURCH_DATA = {
             greenchurch: { title: "작은 실천으로 창조세계를 돌봅니다", actions: ["worship", "contact"] },
             links:       { title: "2023년 녹색교회로 선정되었습니다",      actions: ["greenchurch", "worship"] },
             media:       { title: "주일 예배를 마치면 애찬을 함께합니다",     actions: ["newcomer", "community", "worship"] },
-            news:        { title: "예배 순서는 주일 주보에 있습니다",             actions: ["bulletin"] },
+            news:        { title: "예배 순서는 주일 주보에 있습니다",             actions: ["bulletin", "community", "worship"] },
             newcomer:    { title: "예배당은 광명시 아방리에 있습니다",               actions: ["worship", "visit"] },
             smallgroup:  { title: "소그룹 참여는 교회로 문의해 주세요",               actions: ["contact", "community"] },
             sundays:     { title: "교회력을 따라 함께 예배합니다",     actions: ["worship", "newcomer", "visit"] },
