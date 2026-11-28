@@ -1563,10 +1563,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-decoration-color: currentColor;
 }
 
-/* 홈 첫 화면도 다른 페이지처럼 가운데 정렬한다(2026-11-29) */
 .home .hero {
     background: var(--white);
-    text-align: center;
+    text-align: left;
 }
 .home .hero-content {
     display: grid;
@@ -1576,7 +1575,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     max-width: 39rem;
     padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
-.home-hero-copy { grid-area: copy; }
+/* 표어 두 줄만 가운데 정렬한다. 그림·예배 시간 줄은 그대로 둔다(2026-11-29) */
+.home-hero-copy { grid-area: copy; text-align: center; }
 .home .hero h1 {
     max-width: 8em;
     margin: 0 auto 0.55rem;
@@ -1593,10 +1593,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     grid-area: visit;
     display: flex;
     flex-wrap: wrap;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
 }
 .home-hero-service {
     margin: 0;
@@ -1616,7 +1615,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-hero-image {
     grid-area: image;
     display: block;
-    justify-self: center;
 }
 .hero-illustration {
     width: 100%;
@@ -1626,7 +1624,16 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border-radius: var(--radius-xl);
 }
 @media (min-width: 800px) {
-    .home .hero-content { max-width: 44rem; }
+    .home .hero-content {
+        grid-template-areas: "copy image" "visit image";
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-rows: auto auto;
+        column-gap: clamp(2rem, 5vw, 4rem);
+        max-width: 66rem;
+    }
+    .home-hero-copy { align-self: end; }
+    .home-hero-image { align-self: center; }
+    .home-hero-visit { align-self: start; justify-content: flex-start; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 
