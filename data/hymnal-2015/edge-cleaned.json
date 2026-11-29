@@ -1,0 +1,12 @@
+{
+  "files": {
+    "images/page-0094.jpg": 2,
+    "images/page-0095.jpg": 2,
+    "images/page-0096.jpg": 10,
+    "images/page-0131.jpg": 1,
+    "images/page-0242.jpg": 1,
+    "images/page-0283.jpg": 1,
+    "images/page-0537.jpg": 1
+  },
+  "note": "scripts/clean-hymn-edges.py로 가장자리 검은 자국을 지운 악보. 다시 돌려도 안전하다."
+}
