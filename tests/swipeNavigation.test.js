@@ -182,6 +182,29 @@ it('returns to the homepage when swiping right on the first main menu', () => {
     expect(links[1].click).not.toHaveBeenCalled();
 });
 
+it('wraps from the homepage to the last main menu when swiping right', () => {
+    const { links, touch, frame } = setup({ home: true });
+    touch('touchstart', 150);
+    touch('touchmove', 240);
+    frame();
+    touch('touchend', 240);
+    expect(links[1].click).toHaveBeenCalledOnce();
+    expect(links[0].click).not.toHaveBeenCalled();
+});
+
+it('wraps from the last main menu to the homepage when swiping left', () => {
+    const { links, touch, frame, context } = setup({ currentIndex: 1 });
+    const page = runInContext('PageSwitch', context);
+    page.go = vi.fn().mockResolvedValue(undefined);
+    page.preload = vi.fn();
+    touch('touchstart', 240);
+    touch('touchmove', 150);
+    frame();
+    touch('touchend', 150);
+    expect(page.go).toHaveBeenCalledWith('index.html', true);
+    expect(links[0].click).not.toHaveBeenCalled();
+});
+
 it('keeps tab strips from jumping to the homepage', () => {
     const { homeLink, touch, frame, context } = setup({ onTabs: true, currentIndex: 0 });
     const page = runInContext('PageSwitch', context);

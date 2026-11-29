@@ -657,13 +657,14 @@ main:has(.page-hero) {
 
 /* ── Scroll Reveal ───────────────────────────────────────── */
 /* 카드가 아래에서 스르륵 떠오른다. M3 emphasized-decel 곡선은 첫 0.15초에 거의 다 움직여
-   툭 나타나 보이므로, 끝까지 고르게 감속하는 곡선과 조금 긴 거리·시간을 쓴다(2026-11-29 사용자 요청). */
+   툭 나타나 보이므로 끝까지 고르게 감속하는 곡선을 쓴다(2026-11-29 사용자 요청).
+   0.9초는 스크롤을 따라가지 못해 끊겨 보여서 0.55초·24px로 줄였다. */
 .reveal {
     --reveal-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
     opacity: 0;
-    transform: translateY(36px);
-    transition: opacity 0.9s var(--reveal-ease),
-                transform 0.9s var(--reveal-ease);
+    transform: translateY(24px);
+    transition: opacity 0.55s var(--reveal-ease),
+                transform 0.55s var(--reveal-ease);
 }
 .reveal.visible {
     opacity: 1;
@@ -1672,12 +1673,25 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 }
 
 
+/* 홈 섹션은 연한 바탕 위의 흰 카드 하나씩으로 묶어 서로 또렷이 나눈다(2026-11-29 사용자 요청).
+   바탕은 페이지 회색에 녹색을 살짝 섞고, 카드는 아주 옅은 테두리만 둔다. */
+.home main {
+    padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
+    background: color-mix(in srgb, var(--md-primary) 5%, var(--cream));
+}
 .home main > .section {
-    padding-block: clamp(1.65rem, 4vw, 3.25rem);
-    background: var(--white);
+    padding: clamp(0.5rem, 1.4vw, 0.875rem) clamp(0.75rem, 3vw, 1.5rem);
+    background: transparent;
     scroll-margin-top: var(--nav-h);
 }
-.home main > .section > .container { max-width: 52rem; }
+.home main > .hero + .section { padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
+.home main > .section > .container {
+    max-width: 52rem;
+    padding: clamp(1.6rem, 5vw, 2.5rem) clamp(1.15rem, 4.5vw, 2.25rem);
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--md-primary) 10%, var(--border));
+    border-radius: 24px;
+}
 #main-footer > .container { max-width: 66rem; }
 .home main > .section .section-header {
     margin-bottom: clamp(0.9rem, 2.2vw, 1.35rem);
@@ -1739,13 +1753,12 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 @media (hover: hover) {
     .home-detail-link:hover { background: color-mix(in srgb, var(--md-primary) 16%, var(--white)); }
 }
+/* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
-    padding: 0 clamp(1rem, 3vw, 1.5rem);
+    padding: 0;
     margin: 0;
     list-style: none;
     border: 0;
-    border-radius: var(--radius-xl);
-    background: color-mix(in srgb, var(--md-primary) 7%, var(--white));   /* 세이지 타일 */
 }
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 .home-worship-list a {
@@ -5527,7 +5540,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     -webkit-tap-highlight-color: transparent;
     /* opacity·transform은 스크롤 등장(.reveal)용 — 이 선언이 .reveal의 transition을 덮으므로 함께 둔다 */
     transition: box-shadow var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard),
-                opacity 0.9s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+                opacity 0.55s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 @media (hover: hover) {
     .newcomer-cta-link:hover, .resource-card:hover, .map-btn:hover, .links-card:hover,
