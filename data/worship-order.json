@@ -2039,7 +2039,7 @@
         {
           "type": "dialog",
           "label": "축복기도",
-          "dialog": "blessing",
+          "dialog": "blessing-advent",
           "by": "집전자",
           "stand": true,
           "stage": "파송"
