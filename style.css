@@ -6173,10 +6173,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     background: var(--white);
     padding: calc(var(--nav-h) + clamp(1rem, 2vw, 2rem)) clamp(1rem, 4vw, 2rem) clamp(3rem, 8vw, 7rem);
 }
-.nav-header:empty:has(+ .sermon-reading) { display: none; }
-.nav-header:empty + .sermon-reading {
-    padding-block-start: clamp(1rem, 2vw, 2rem);
-}
+/* 메뉴 막대 자리는 app.js가 채우기 전부터 비워 둔다. 빈 막대를 숨기고 여백을 뺐다가 채울 때 되돌리면
+   본문 전체가 68px 밀려 내려갔다(느린 망 CLS 0.073, 2026-11-29). */
 .sermon-reading article { max-inline-size: var(--sermon-measure); margin-inline: auto; }
 .sermon-reading-header { border-block-end: 1px solid var(--border); padding-block-end: 1.15rem; }
 .sermon-archive-link {
