@@ -70,8 +70,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t)
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--brand);cursor:pointer}
 .iconbtn:active{background:var(--surface-2)}
 .iconbtn .txt{font-weight:800;font-size:.95rem;letter-spacing:-.03em}
-.sizebtn{width:auto;gap:4px;padding:0 12px;border:1px solid var(--line);background:var(--surface);font-size:.88rem;font-weight:600;color:var(--ink-2)}
-.sizebtn b{color:var(--brand);font-weight:800}
+/* 글자 크기 버튼: 가 세 개(작은·보통·큰)를 나란히 보여 주고 현재 단계만 채운다. 높이·모양은 주변 탭·공유 버튼과 맞춘다 */
+.sizebtn{display:inline-flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 6px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.sizebtn:active{background:var(--surface-2)}
+.sizebtn .sz{display:inline-flex;align-items:center;gap:2px}
+.sizebtn .sz i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:30px;padding:0 2px;border-radius:999px;color:var(--ink-3);line-height:1}
+.sizebtn .sz i.on{background:var(--brand);color:var(--brand-ink)}
+.sizebtn .g1{font-size:.78rem}.sizebtn .g2{font-size:.98rem}.sizebtn .g3{font-size:1.2rem}
+.sizebtn b{color:var(--brand);font-weight:800;font-size:.84rem}
 .tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
 .tabs .wrap::-webkit-scrollbar{display:none}
@@ -215,7 +221,7 @@ details[open] .chev{transform:rotate(180deg)}
   <header class="appbar">
     <div class="wrap">
       <a class="brand" href="../bulletin.html"><b>광명교회 주보</b><span id="sub">대한성공회 광명교회</span></a>
-      <button class="iconbtn sizebtn" id="sizeBtn" type="button">글자 <b id="sizeLbl">보통</b></button>
+      <button class="sizebtn" id="sizeBtn" type="button"><span class="sz" aria-hidden="true"><i class="g1">가</i><i class="g2">가</i><i class="g3">가</i></span><b id="sizeLbl">보통</b></button>
       <button class="iconbtn" id="shareBtn" type="button" aria-label="주보 링크 공유">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
       </button>
@@ -503,6 +509,7 @@ details[open] .chev{transform:rotate(180deg)}
     const names = ['보통', '크게', '아주 크게'];
     const lbl = document.getElementById('sizeLbl');
     if (lbl) lbl.textContent = names[size];
+    document.querySelectorAll('#sizeBtn .sz i').forEach((el, i) => el.classList.toggle('on', i === size));
     // 접근성 이름에 현재 단계와 다음 동작을 함께 넣는다(보이는 글자와 맞춘다)
     const btn = document.getElementById('sizeBtn');
     if (btn) btn.setAttribute('aria-label', `글자 크기 ${names[size]}, 누르면 ${names[(size + 1) % 3]}`);
