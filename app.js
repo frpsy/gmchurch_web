@@ -2363,6 +2363,9 @@ const PageSwitch = {
             history.pushState({}, '', file + hash);
         }
         this._currentFile = file;
+        // 첫 화면 등장 효과는 사이트에 처음 들어올 때만 보인다. 화면을 오가며 본문을 바꿔 끼울 때
+        // 다시 돌면 옆으로 밀려 들어오는 전환과 겹쳐 버벅이므로 끈다(한 번 붙으면 떼지 않는다).
+        document.documentElement.classList.add('page-swapped');
         document.body.classList.toggle('home', doc.body.classList.contains('home'));
         oldMain.replaceWith(document.importNode(newMain, true));
         document.title = doc.title;

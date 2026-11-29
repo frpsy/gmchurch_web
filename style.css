@@ -1633,8 +1633,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home-hero-image { animation: home-rise-soft 0.9s var(--md-ease-emphasized-decel) 0.12s both; }
     .home-hero-visit { animation-delay: 0.24s; }
 }
-/* 스와이프로 홈에 도착하면 화면이 옆에서 밀려 들어오므로 첫 화면 등장 효과는 건너뛴다 */
-html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { animation: none; }
+/* 스와이프로 홈에 도착하거나(swipe-arrive) 화면을 오가며 본문만 바꿔 끼우면(page-swapped)
+   화면이 옆에서 밀려 들어오므로 첫 화면 등장 효과는 건너뛴다 */
+html:is(.swipe-arrive, .page-swapped) :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { animation: none; }
 @keyframes home-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes home-rise-soft { from { opacity: 0.35; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
 .home-hero-image {
