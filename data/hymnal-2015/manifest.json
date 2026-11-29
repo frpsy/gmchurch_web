@@ -18,7 +18,7 @@
     99,
     100
   ],
-  "imageBytes": 30676460,
+  "imageBytes": 30732037,
   "extraction": "embedded-original-image-without-recompression",
   "pages": [
     {
@@ -784,10 +784,10 @@
     {
       "page": 96,
       "file": "images/page-0096.jpg",
-      "width": 610,
-      "height": 939,
-      "bytes": 62203,
-      "sha256": "13a7f3f45f91a4091a08a6a73e8126f747a30ebda32854cebceb51c408c8ea1e"
+      "width": 606,
+      "height": 850,
+      "bytes": 117780,
+      "sha256": "e6c12d7145cfb79f0bf20de48d9d0beb4ef13abbd9b311d9d31ffb8fc3f746f3"
     },
     {
       "page": 97,
