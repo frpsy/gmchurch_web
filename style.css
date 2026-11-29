@@ -1773,10 +1773,9 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 }
 .home-worship-row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
 }
 .home-worship-row strong {
     font-weight: 700;
