@@ -1,0 +1,15 @@
+{
+  "note": "scripts/trim-hymn-scores.py로 여백을 줄인 악보. 다시 자르지 않는다.",
+  "files": [
+    "images/page-0094.jpg",
+    "images/page-0095.jpg",
+    "images/page-0131.jpg",
+    "images/page-0136.jpg",
+    "images/page-0242.jpg",
+    "images/page-0283.jpg",
+    "images/page-0537.jpg",
+    "unison-images/page-0111.png",
+    "unison-images/page-0112.png",
+    "unison-images/page-0135.png"
+  ]
+}
