@@ -97,7 +97,9 @@ describe('교회 소식', () => {
             for (const post of item.news || []) {
                 for (const m of post.body.matchAll(explicit)) {
                     const month = m[1] ? Number(m[1]) : (Number(m[2]) < bd ? bm + 1 : bm);
-                    const expected = NewsRenderer._weekday(by + (month > 12 ? 1 : 0), ((month - 1) % 12) + 1, Number(m[2]));
+                    // 연도 규칙은 NewsRenderer._withWeekdays와 같다(6개월 넘게 앞선 달은 다음 해, 2026-11-29 주보의 1월 24일)
+                    const nextYear = month > 12 || (m[1] && month < bm - 6);
+                    const expected = NewsRenderer._weekday(by + (nextYear ? 1 : 0), ((month - 1) % 12) + 1, Number(m[2]));
                     const printed = m[3] === '일' ? '주일' : m[3];
                     expect(printed, `${item.date} ${post.title}: ${m[0]}`).toBe(expected);
                 }

@@ -95,8 +95,6 @@ exclude:
   - data/hymnal-2015/images/page-0091.jpg
   - data/hymnal-2015/images/page-0092.jpg
   - data/hymnal-2015/images/page-0093.jpg
-  - data/hymnal-2015/images/page-0094.jpg
-  - data/hymnal-2015/images/page-0095.jpg
   - data/hymnal-2015/images/page-0096.jpg
   - data/hymnal-2015/images/page-0097.jpg
   - data/hymnal-2015/images/page-0098.jpg
@@ -132,12 +130,10 @@ exclude:
   - data/hymnal-2015/images/page-0128.jpg
   - data/hymnal-2015/images/page-0129.jpg
   - data/hymnal-2015/images/page-0130.jpg
-  - data/hymnal-2015/images/page-0131.jpg
   - data/hymnal-2015/images/page-0132.jpg
   - data/hymnal-2015/images/page-0133.jpg
   - data/hymnal-2015/images/page-0134.jpg
   - data/hymnal-2015/images/page-0135.jpg
-  - data/hymnal-2015/images/page-0136.jpg
   - data/hymnal-2015/images/page-0137.jpg
   - data/hymnal-2015/images/page-0138.jpg
   - data/hymnal-2015/images/page-0139.jpg
@@ -241,7 +237,6 @@ exclude:
   - data/hymnal-2015/images/page-0239.jpg
   - data/hymnal-2015/images/page-0240.jpg
   - data/hymnal-2015/images/page-0241.jpg
-  - data/hymnal-2015/images/page-0242.jpg
   - data/hymnal-2015/images/page-0243.jpg
   - data/hymnal-2015/images/page-0244.jpg
   - data/hymnal-2015/images/page-0245.jpg
@@ -281,7 +276,6 @@ exclude:
   - data/hymnal-2015/images/page-0280.jpg
   - data/hymnal-2015/images/page-0281.jpg
   - data/hymnal-2015/images/page-0282.jpg
-  - data/hymnal-2015/images/page-0283.jpg
   - data/hymnal-2015/images/page-0284.jpg
   - data/hymnal-2015/images/page-0285.jpg
   - data/hymnal-2015/images/page-0286.jpg
@@ -529,7 +523,6 @@ exclude:
   - data/hymnal-2015/images/page-0534.jpg
   - data/hymnal-2015/images/page-0535.jpg
   - data/hymnal-2015/images/page-0536.jpg
-  - data/hymnal-2015/images/page-0537.jpg
   - data/hymnal-2015/images/page-0538.jpg
   - data/hymnal-2015/images/page-0539.jpg
   - data/hymnal-2015/images/page-0540.jpg
