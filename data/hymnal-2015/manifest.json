@@ -18,7 +18,7 @@
     99,
     100
   ],
-  "imageBytes": 30574788,
+  "imageBytes": 30676460,
   "extraction": "embedded-original-image-without-recompression",
   "pages": [
     {
@@ -1864,18 +1864,18 @@
     {
       "page": 231,
       "file": "images/page-0231.jpg",
-      "width": 590,
-      "height": 920,
-      "bytes": 37309,
-      "sha256": "678e67ce5b9a8c2aec188d5645e89c11ad676acf7632afe1f61b69dd562d1c06"
+      "width": 584,
+      "height": 550,
+      "bytes": 66264,
+      "sha256": "ee932026b73a80c191770c0fdc73f98fc8f145030796bff11f30fd983c3a60b4"
     },
     {
       "page": 232,
       "file": "images/page-0232.jpg",
-      "width": 607,
-      "height": 941,
-      "bytes": 81334,
-      "sha256": "8b34d263562f9ac70c84aecba6aa528c6b29c5c22546aef378266e1a4ac7de5b"
+      "width": 597,
+      "height": 542,
+      "bytes": 72366,
+      "sha256": "759e3f161af685c4842919337cb37a843dc29e7d5f0bca08ced656e69cb2031e"
     },
     {
       "page": 233,
@@ -2088,10 +2088,10 @@
     {
       "page": 259,
       "file": "images/page-0259.jpg",
-      "width": 609,
-      "height": 939,
-      "bytes": 64135,
-      "sha256": "46d7d5fd0f48f597cfaab2171585a5570d3313a29c79caad437cb5736abca71f"
+      "width": 601,
+      "height": 392,
+      "bytes": 60026,
+      "sha256": "2093ffaa94690089fdc4fb986cdbc6ee57790bed2d2808bd8af35ca7da5bf47a"
     },
     {
       "page": 260,
@@ -2632,10 +2632,10 @@
     {
       "page": 327,
       "file": "images/page-0327.jpg",
-      "width": 612,
-      "height": 938,
-      "bytes": 39397,
-      "sha256": "00a6fff217e600db7ee49120b4f55dc702cfaacc2ac30858e3c4b6c277bd7f03"
+      "width": 598,
+      "height": 564,
+      "bytes": 70906,
+      "sha256": "ed7289525525e2663e476d08358e730213e775b0b8b98ee3b62ef94d43fbfbc4"
     },
     {
       "page": 328,
@@ -2672,10 +2672,10 @@
     {
       "page": 332,
       "file": "images/page-0332.jpg",
-      "width": 607,
-      "height": 929,
-      "bytes": 112583,
-      "sha256": "c009d3ae2402d517afb97acb13fe62b46634135ea143f28433664a7d65d1c77c"
+      "width": 597,
+      "height": 780,
+      "bytes": 123967,
+      "sha256": "d60f1886d7768db7270f4c40da59cbf6a89ee80b17232f94bff412a63c22c65e"
     },
     {
       "page": 333,
@@ -2712,10 +2712,10 @@
     {
       "page": 337,
       "file": "images/page-0337.jpg",
-      "width": 609,
-      "height": 939,
-      "bytes": 42764,
-      "sha256": "1ff31117277012a58aee9ffdc6b2be3331ef353bc58690aa02e880a01dec8d50"
+      "width": 595,
+      "height": 558,
+      "bytes": 79795,
+      "sha256": "c7931a9352a4f5c94d37c8524f9507ef37537f47133444d7e10ce9fb1eae214b"
     },
     {
       "page": 338,
@@ -2784,10 +2784,10 @@
     {
       "page": 346,
       "file": "images/page-0346.jpg",
-      "width": 608,
-      "height": 929,
-      "bytes": 80881,
-      "sha256": "e9bba25173a1a12d26418485c20bd40d3133e010e0a8413f761290c67aa8d29f"
+      "width": 597,
+      "height": 548,
+      "bytes": 82912,
+      "sha256": "9087c029697fffdc9efc0fcb65e7e07ac84c50ac40104265f53547867b992e53"
     },
     {
       "page": 347,
@@ -2992,10 +2992,10 @@
     {
       "page": 372,
       "file": "images/page-0372.jpg",
-      "width": 608,
-      "height": 928,
-      "bytes": 66579,
-      "sha256": "85e32ce9f39b8c6732779fa29ba7c63aefbd417729550fdf1c460c35d103be1c"
+      "width": 599,
+      "height": 463,
+      "bytes": 65536,
+      "sha256": "aeff59706f4bc4e81e7f46c6c79426a56c0b0fef39fe2c5724937a6195d0b1ef"
     },
     {
       "page": 373,
@@ -3920,10 +3920,10 @@
     {
       "page": 488,
       "file": "images/page-0488.jpg",
-      "width": 608,
-      "height": 929,
-      "bytes": 88662,
-      "sha256": "f237df1472554978aa81a27c070c1130c996d25048bc522d5b2f551b9ae3aced"
+      "width": 595,
+      "height": 650,
+      "bytes": 93544,
+      "sha256": "a8fb4b85509a2352aacd35ce1185ccc7469e824431b539867a5a82b03344d9d7"
     },
     {
       "page": 489,
