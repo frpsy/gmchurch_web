@@ -531,11 +531,15 @@ const IndexRenderer = {
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 오른쪽 칸에는 예배 시각을 보인다. data.js에 duration이 있으면 설명 줄 끝에 붙인다(2026-11-29 사용자 지시로 감사성찬례·어린이 예배는 제거).
+        // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다(2026-11-29 홈 다듬기).
+        // data.js에 duration이 있으면 설명 줄 끝에 붙인다(2026-11-29 사용자 지시로 감사성찬례·어린이 예배는 제거).
+        const times = [...new Set(main.map(w => w.time).filter(Boolean))];
+        const sharedTime = times.length === 1 ? times[0] : '';
         el.innerHTML = `
+            ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
             <ul class="home-worship-list">
                 ${main.map(w => {
-                    const detail = w.time;
+                    const detail = sharedTime ? '' : w.time;
                     const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」(duration이 있을 때만)
                     return `
                         <li><a href="worship.html#${w.id}">
@@ -548,6 +552,7 @@ const IndexRenderer = {
                     `;
                 }).join('')}
             </ul>
+            ${home.more ? `<div class="home-about-more"><a href="worship.html" class="home-detail-link">${home.more}</a></div>` : ''}
         `;
         const guide = document.getElementById('worship-guide');
         if (guide) {
