@@ -87,6 +87,10 @@ if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
   exit 1
 fi
 npm ci --silent
+# 성가 웹 공개 목록(_config.yml exclude)은 생성 파일이다. 공식 쪽 목록과 줄 단위로 합쳐지면 옛 값이 남으므로
+# 머지 뒤 생성기로 다시 만든다(2026-11-29, 순서지 성가를 단성판으로 바꾼 뒤 webExposure 검사가 실패한 사례)
+node scripts/hymnal-web-exclude.js
+git add _config.yml scripts/hymnal-web-exclude.txt
 npm test
 
 git commit --quiet -m "chore: 개발 저장소 main($DEV_SHA) 공식 반영
