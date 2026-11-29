@@ -1590,11 +1590,13 @@ const AboutNavRenderer = {
     },
 
     // 현재 보고 있는 섹션을 내비에서 강조 (greenchurch 섹션 내비와 동일 방식)
-    bindSpy(links, section, signal) {
+    // onChange(활성 링크 또는 null): 강조할 섹션이 바뀔 때만 부른다(설교 목차가 그 항목을 목록 안에 보이게 할 때 쓴다)
+    bindSpy(links, section, signal, onChange) {
         if (!links.length) return;
         const ids = Array.from(links, link => link.dataset[section]);
         const els = ids.map(id => document.getElementById(id));
         const pads = els.map(el => el ? parseFloat(getComputedStyle(el).paddingTop) || 0 : 0);
+        let lastId;
         const update = () => {
             const threshold = window.innerHeight * 0.40;
             let activeId = null;
@@ -1602,6 +1604,10 @@ const AboutNavRenderer = {
                 if (el && el.getBoundingClientRect().top + pads[i] <= threshold) activeId = ids[i];
             });
             links.forEach(l => l.classList.toggle('is-active', l.dataset[section] === activeId));
+            if (onChange && activeId !== lastId) {
+                lastId = activeId;
+                onChange(Array.from(links).find(l => l.dataset[section] === activeId) || null);
+            }
         };
         // 스크롤 이벤트마다 바로 레이아웃을 읽으면 빠른 스크롤에서 진행 막대가 끊긴다.
         // 한 프레임에 한 번만 계산하도록 묶는다.
@@ -4208,7 +4214,19 @@ const SermonReading = {
         wide.addEventListener('change', sync, { signal });
         const links = [...toc.querySelectorAll('a[href^="#"]')];
         links.forEach(link => { link.dataset.sermonSection = link.hash.slice(1); });
-        AboutNavRenderer.bindSpy(links, 'sermonSection', signal);
+        // 목차가 길면(강연 등) 읽는 절이 목차 목록 아래로 사라져 목차가 멈춘 것처럼 보였다(2026-11-29).
+        // 강조 항목이 바뀌면 목록 안에서만 스크롤해 그 항목을 보이게 한다. 페이지 스크롤은 건드리지 않는다.
+        const list = toc.querySelector('ol');
+        const reveal = link => {
+            if (!list || !toc.open || list.scrollHeight <= list.clientHeight) return;
+            const item = link?.closest('li');
+            if (!item) { list.scrollTo({ top: 0, behavior: scrollBehavior() }); return; }
+            const top = item.offsetTop - list.offsetTop;   // 목록 맨 위에서 항목까지 거리
+            const view = list.clientHeight;
+            if (top >= list.scrollTop && top + item.offsetHeight <= list.scrollTop + view) return;   // 이미 보이면 그대로
+            list.scrollTo({ top: Math.max(0, top - view / 3), behavior: scrollBehavior() });
+        };
+        AboutNavRenderer.bindSpy(links, 'sermonSection', signal, reveal);
     }
 };
 
