@@ -1999,15 +1999,22 @@ const ScrollReveal = {
     _targets(main) {
         const found = [];
         const tall = window.innerHeight;   // 화면보다 긴 블록은 안으로 들어가 아래쪽 자식만 띄운다
-        const visit = (el, depth) => {
+        // card: 묶음 속 카드 한 장. 카드 안 내용을 따로 띄우면 빈 카드가 먼저 보이므로 통째로 움직인다.
+        const visit = (el, depth, card = false) => {
             if (el.matches(this._skip) || el.matches('script, style, template, link, [hidden], .sr-only')) return;
             const kids = Array.from(el.children);
             // 접힌 「더 보기」·닫힌 details 안은 펼칠 때 바로 보여야 하므로 건드리지 않는다
             if (el.matches('.more-body[hidden]') || (el.matches('details') && !el.open)) return;
-            const descend = depth < 6 && kids.length > 0 && (
+            const hasSkip = Boolean(el.querySelector(this._skip));
+            const descend = kids.length > 0 && (hasSkip || !card && (
                 el.matches(this._wrappers) || el.matches(this._groups) ||
-                el.querySelector(this._skip) || el.getBoundingClientRect().height > tall && kids.length > 1);
-            if (descend) { kids.forEach(kid => visit(kid, depth + 1)); return; }
+                el.getBoundingClientRect().height > tall && kids.length > 1));
+            if (descend) {
+                if (depth >= 6) return;   // 더 못 들어가면 sticky를 품은 조상을 통째로 움직이지 않는다
+                const group = el.matches(this._groups);
+                kids.forEach(kid => visit(kid, depth + 1, group));
+                return;
+            }
             if (getComputedStyle(el).display.startsWith('inline') && el.parentElement !== main) return;
             found.push(el);
         };
@@ -2025,6 +2032,11 @@ const ScrollReveal = {
     init(signal) {
         this._observer?.disconnect();
         this._observer = null;
+        // 다시 고를 때 이전에 숨겨 둔 요소가 투명하게 남지 않게 먼저 푼다
+        document.querySelectorAll('.reveal').forEach(el => {
+            el.classList.remove('reveal', 'visible');
+            if (el.dataset.revealDelay !== undefined) { el.style.transitionDelay = el.dataset.revealDelay; delete el.dataset.revealDelay; }
+        });
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!window.IntersectionObserver) return;
         const main = document.querySelector('main');
@@ -2032,7 +2044,8 @@ const ScrollReveal = {
 
         const done = el => {
             el.classList.remove('reveal', 'visible');
-            el.style.transitionDelay = '';
+            el.style.transitionDelay = el.dataset.revealDelay || '';   // 본래 지연 값을 되돌린다
+            delete el.dataset.revealDelay;
         };
         const observer = new IntersectionObserver(entries => {
             const shown = entries.filter(entry => entry.isIntersecting)
@@ -2040,6 +2053,7 @@ const ScrollReveal = {
             shown.forEach((entry, i) => {
                 const el = entry.target;
                 observer.unobserve(el);
+                el.dataset.revealDelay = el.style.transitionDelay;
                 el.style.transitionDelay = `${Math.min(i, 5) * 70}ms`;
                 el.classList.add('visible');
                 const finish = event => {
