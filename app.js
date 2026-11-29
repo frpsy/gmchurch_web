@@ -170,7 +170,7 @@ const NavRenderer = {
                         <span class="nav-logo-sub">${CHURCH_DATA.info.tagline}</span>
                     </span>
                 </a>
-                <ul class="nav-menu" id="nav-menu"><li class="nav-sheet-grab" role="presentation" aria-hidden="true"></li>${items}</ul>
+                <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
                     <button class="nav-menu-trigger" id="nav-menu-trigger" aria-label="전체 메뉴 보기 및 검색" aria-haspopup="dialog">
                         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
@@ -192,16 +192,8 @@ const NavRenderer = {
         if (!toggle || !menu) return;
         const firstLink = menu.querySelector('.nav-link');
 
-        // 시트가 열린 동안 뒤 문서는 스크롤도, Tab·화면 낭독기 탐색도 되지 않게 한다
-        const setBackground = locked => {
-            document.documentElement.classList.toggle('nav-sheet-lock', locked);
-            document.querySelectorAll('body > main, #main-footer').forEach(el => { el.inert = locked; });
-        };
         const closeMenu = () => {
-            if (menu.classList.contains('open')) setBackground(false);
-            header?.classList.remove('sheet-open');
-            menu.classList.remove('open', 'is-dragging');
-            menu.style.transform = '';
+            menu.classList.remove('open');
             toggle.setAttribute('aria-expanded', false);
             toggle.setAttribute('aria-label', '메뉴 열기');
             menu.querySelectorAll('.nav-item.mobile-open').forEach(item => {
@@ -226,12 +218,9 @@ const NavRenderer = {
                 closeMenu();
             } else {
                 menu.classList.add('open');
-                header?.classList.add('sheet-open');
-                if (window.matchMedia('(max-width: 768px)').matches) setBackground(true);
-                menu.scrollTop = 0;
                 toggle.setAttribute('aria-expanded', true);
                 toggle.setAttribute('aria-label', '메뉴 닫기');
-                firstLink?.focus({ preventScroll: true });
+                firstLink?.focus();
             }
         });
 
@@ -291,88 +280,12 @@ const NavRenderer = {
 
         document.addEventListener('click', (e) => {
             if (!menu.contains(e.target) && !toggle.contains(e.target)) {
-                const wasOpen = menu.classList.contains('open');
                 closeMenu();
-                // 숨은 메뉴 안에 포커스가 남지 않게 ☰ 버튼으로 돌려놓는다. 배경막을 누르는 순간
-                // WebKit이 포커스를 body로 옮기므로 열려 있었는지만 본다.
-                if (wasOpen) toggle.focus({ preventScroll: true });
             }
         });
 
-        this._bindSheet(header, menu, closeMenu);
-
         // hashchange(브라우저 뒤로/앞으로)에서도 active 갱신
         window.addEventListener('hashchange', () => NavRenderer._updateActive());
-    },
-
-    // 모바일 ☰ 메뉴는 바텀 시트다. 뒤 화면을 어둡게 덮고, 손잡이나 맨 위에서 아래로 끌어내리면 닫힌다.
-    _bindSheet(header, menu, closeMenu) {
-        if (!header) return;
-        const backdrop = document.createElement('div');
-        backdrop.className = 'nav-sheet-backdrop';
-        backdrop.setAttribute('aria-hidden', 'true');
-        header.appendChild(backdrop);   // 배경막을 누르면 문서 클릭 처리기가 메뉴를 닫는다
-        // 열린 동안 배경막 위의 손짓이 뒤 페이지를 스크롤하지 않게 한다
-        backdrop.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-
-        const mobile = window.matchMedia('(max-width: 768px)');
-        let drag = null;
-        menu.addEventListener('touchstart', e => {
-            if (!mobile.matches || !menu.classList.contains('open') || e.touches.length !== 1) return;
-            const onGrab = Boolean(e.target.closest('.nav-sheet-grab'));
-            // 목록을 스크롤한 상태에서는 위로 되감기는 손짓이므로 끌지 않는다
-            if (!onGrab && menu.scrollTop > 0) return;
-            drag = { y: e.touches[0].clientY, t: e.timeStamp, dy: 0, onGrab, active: false, samples: [] };
-        }, { passive: true });
-        menu.addEventListener('touchmove', e => {
-            if (!drag) return;
-            if (drag.pinned) { if (e.cancelable) e.preventDefault(); return; }
-            const y = e.touches[0].clientY;
-            const dy = y - drag.y;
-            if (!drag.active) {
-                if (dy < -6) {
-                    // 위로 밀면 목록 스크롤에 맡긴다. 목록이 짧아 스크롤할 곳이 없으면 이 손짓 내내
-                    // 뒤 페이지가 밀리지 않게 막는다(iOS는 스크롤 없는 시트에서 뒤 문서로 넘긴다)
-                    if (menu.scrollHeight <= menu.clientHeight) {
-                        drag.pinned = true;
-                        if (e.cancelable) e.preventDefault();
-                    } else {
-                        drag = null;
-                    }
-                    return;
-                }
-                if (dy < 6) return;
-                drag.active = true;
-                menu.classList.add('is-dragging');
-            }
-            if (e.cancelable) e.preventDefault();
-            drag.dy = Math.max(0, dy);
-            drag.samples.push({ y, t: e.timeStamp });
-            if (drag.samples.length > 5) drag.samples.shift();
-            menu.style.transform = `translate3d(0, ${drag.dy}px, 0)`;
-            backdrop.style.opacity = String(Math.max(0, 1 - drag.dy / menu.offsetHeight));
-        }, { passive: false });
-        const end = e => {
-            if (!drag) return;
-            const lift = e?.changedTouches?.[0];
-            if (drag.active && lift) drag.samples.push({ y: lift.clientY, t: e.timeStamp });
-            const { active, dy, samples } = drag;
-            drag = null;
-            if (!active) return;
-            const first = samples[0], last = samples[samples.length - 1];
-            const velocity = first && last && last.t > first.t ? (last.y - first.y) / (last.t - first.t) : 0;
-            menu.classList.remove('is-dragging');
-            backdrop.style.opacity = '';
-            // 시트 높이의 1/4 넘게 내렸거나 아래로 빠르게 튕기면 닫는다. 아니면 제자리로 돌아간다.
-            if (dy > menu.offsetHeight / 4 || velocity > 0.5) {
-                closeMenu();
-                document.getElementById('nav-toggle')?.focus({ preventScroll: true });
-            } else {
-                menu.style.transform = '';
-            }
-        };
-        menu.addEventListener('touchend', end);
-        menu.addEventListener('touchcancel', end);
     },
 
     // active href 결정: top-level 완전 일치 > 하위 메뉴 hash 일치 > page-only fallback > 하위 페이지 일치

@@ -262,6 +262,11 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 /* ── Navigation ──────────────────────────────────────────── */
+@keyframes mobile-menu-open {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 .nav-header {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -312,7 +317,6 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 .nav-menu { display: flex; list-style: none; height: 100%; align-items: center; margin-left: auto; }
-.nav-sheet-backdrop, .nav-sheet-grab { display: none; }
 
 /* 우측 액션 (전체 메뉴·검색 트리거 + 햄버거) */
 .nav-actions { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
@@ -1528,7 +1532,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         background: var(--white);
         border-color: var(--border);
     }
-    #main-nav .nav-sheet-grab::after { background: var(--border); }
     #main-nav :is(.nav-chevron, .dropdown a) { color: var(--text-muted); }
     #main-nav :is(.nav-link, .nav-chevron, .dropdown a):is(:hover, :active) {
         background: var(--cream);
@@ -3285,77 +3288,29 @@ footer {
     /* Nav */
     .nav-toggle { display: flex; }
     .btn-nav-live { display: none; }
-    /* ☰ 메뉴: 화면 아래에서 서랍처럼 올라오는 바텀 시트(2026-11-29).
-       손잡이나 맨 위에서 아래로 끌어내리면 닫힌다(app.js NavRenderer). 닫힌 동안은 visibility로 숨겨
-       Tab·화면 낭독기에서도 빠진다. 곡선은 iOS 시트와 같은 감속(0.32, 0.72, 0, 1). */
     .nav-menu {
-        display: flex;
+        display: none;
         position: fixed;
-        top: auto; bottom: 0; left: 0; right: 0;
-        z-index: 2;
+        top: var(--nav-h); left: 0; right: 0;
         background: var(--green-deep);
         gap: 2px;
-        padding: 0 0.75rem calc(1rem + env(safe-area-inset-bottom));
+        padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
         flex-direction: column;
         align-items: stretch;
         height: auto;
-        max-height: calc(100vh - var(--nav-h) - 0.75rem);
-        max-height: min(88dvh, calc(100dvh - var(--nav-h) - 0.75rem));
+        max-height: calc(100vh - var(--nav-h));
+        max-height: calc(100dvh - var(--nav-h));
         overflow-y: auto;
-        overscroll-behavior: contain;
+        overscroll-behavior-y: contain;
         -webkit-overflow-scrolling: touch;
-        border-radius: 28px 28px 0 0;
-        box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.2);
-        transform: translate3d(0, 100%, 0);
-        visibility: hidden;
-        transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.42s;
+        border-top: 1px solid rgba(255,255,255,0.1);
     }
     .nav-menu.open {
-        transform: none;
-        visibility: visible;
-        transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
-    }
-    .nav-menu.is-dragging { transition: none; }
-    /* 손잡이: 끌어내릴 수 있다는 표시. 스크롤해도 맨 위에 붙어 있다 */
-    .nav-sheet-grab {
-        display: block;
-        position: sticky;
-        top: 0;
-        z-index: 1;
-        flex: none;
-        height: 1.75rem;
-        margin: 0 -0.75rem 0.25rem;
-        background: inherit;
-        touch-action: none;
-    }
-    .nav-sheet-grab::after {
-        content: '';
-        position: absolute;
-        left: 50%; top: 0.7rem;
-        width: 36px; height: 5px;
-        margin-left: -18px;
-        border-radius: 3px;
-        background: rgba(255, 255, 255, 0.32);
-    }
-    .nav-sheet-backdrop {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        background: rgba(13, 33, 26, 0.45);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
-        touch-action: none;
-    }
-    html.nav-sheet-lock { overflow: hidden; }
-    .nav-header.sheet-open .nav-sheet-backdrop {
-        opacity: 1;
-        visibility: visible;
-        transition: opacity 0.3s ease, visibility 0s;
+        display: flex;
+        animation: mobile-menu-open 0.25s var(--md-ease-emphasized-decel) both;
     }
     @media (prefers-reduced-motion: reduce) {
-        .nav-menu, .nav-menu.open, .nav-sheet-backdrop, .nav-header.sheet-open .nav-sheet-backdrop { transition: none; }
+        .nav-menu.open { animation: none; }
     }
     .nav-item {
         height: auto;
