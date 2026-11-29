@@ -10,16 +10,16 @@ import { join } from 'node:path';
 const BOOKS = {
     '창세': '창세기', '출애굽': '출애굽기', '레위': '레위기', '민수': '민수기',
     '신명': '신명기', '신명기': '신명기', '여호수아': '여호수아', '판관기': '판관기', '판관': '판관기',
-    '룻기': '룻기', '이사야': '이사야', '예레미야': '예레미야', '에제키엘': '에제키엘',
+    '룻기': '룻기', '이사야': '이사야', '이사': '이사야', '예레미야': '예레미야', '에제키엘': '에제키엘',
     '호세아': '호세아', '아모스': '아모스', '요나': '요나', '미가': '미가',
     '스바니야': '스바니야', '즈가리야': '즈가리야', '욥기': '욥기', '잠언': '잠언',
     '아가': '아가', '애가': '애가', '에스델': '에스델', '다니엘': '다니엘',
     '사무엘상': '사무엘(상)', '사무엘하': '사무엘(하)',
     '열왕기상': '열왕기(상)', '열왕기하': '열왕기(하)',
-    '마태': '마태오의 복음서', '마르코': '마르코의 복음서', '루가': '루가의 복음서',
+    '마태': '마태오의 복음서', '마르코': '마르코의 복음서', '마르': '마르코의 복음서', '루가': '루가의 복음서',
     '요한': '요한의 복음서', '사도행전': '사도행전',
     '로마': '로마인들에게 보낸 편지',
-    '고린토전서': '고린토인들에게 보낸 첫째 편지', '고린토후서': '고린토인들에게 보낸 둘째 편지',
+    '고린토전서': '고린토인들에게 보낸 첫째 편지', '1고린': '고린토인들에게 보낸 첫째 편지', '고린토후서': '고린토인들에게 보낸 둘째 편지',
     '갈라디아': '갈라디아인들에게 보낸 편지', '에페소': '에페소인들에게 보낸 편지',
     '필립비': '필립비인들에게 보낸 편지', '골로사이': '골로사이인들에게 보낸 편지',
     '데살로니카전서': '데살로니카인들에게 보낸 첫째 편지', '1데살': '데살로니카인들에게 보낸 첫째 편지',
@@ -42,7 +42,17 @@ export function bibleText(pdfPath) {
 
 // "마태 22:34-46" → { book, chapter, from, to, segments, verses }. 한 장 안의 구절만 다룬다.
 // "야고 1:17-18,21-27"처럼 쉼표로 이은 구절도 읽는다(from·to는 전체 범위, segments는 실제 구절, verses는 표기).
+// "이사야 63:19하-64:8"처럼 장을 넘는 구절은 표기만 읽는다(crossChapter). 본문 자동 추출은 하지 않으므로
+// readings.json에는 PDF와 온라인 본문을 대조해 직접 넣는다(2026-11-29 대림 1주일).
 export function parseRef(ref) {
+    const x = /^(\S+) (\d+):(\d+)(상|하)?-(\d+):(\d+)(상|하)?$/.exec(ref.trim());
+    if (x) {
+        const book = BOOKS[x[1]];
+        if (!book) throw new Error(`책 이름을 모릅니다: ${x[1]} (scripts/lib/bible.js BOOKS에 추가)`);
+        if (Number(x[5]) <= Number(x[2])) throw new Error(`구절 범위가 올바르지 않습니다: ${ref}`);
+        const verses = `${x[3]}${x[4] || ''}-${x[5]}:${x[6]}${x[7] || ''}`;
+        return { book, chapter: Number(x[2]), from: Number(x[3]), to: Number(x[6]), segments: [], verses, crossChapter: true };
+    }
     const m = /^(\S+) (\d+):(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)$/.exec(ref.trim());
     if (!m) throw new Error(`성경 참조 형식이 아닙니다: ${ref}`);
     const book = BOOKS[m[1]];
@@ -185,7 +195,8 @@ export function respace(pdfText, onlineText) {
 
 // ref에 해당하는 절 목록 [{ v, text }]. 절이 이어지지 않으면 오류.
 export function extractPassage(text, ref) {
-    const { book, chapter, from, to, segments } = parseRef(ref);
+    const { book, chapter, from, to, segments, crossChapter } = parseRef(ref);
+    if (crossChapter) throw new Error(`장을 넘는 구절은 자동 추출하지 않습니다: ${ref} (장별로 뽑아 대조한 뒤 readings.json에 넣으세요)`);
     let lines = bookLines(text, book);
     // 쪽 머리말의 "책 제N장"은 그 쪽에서 시작하는 마지막 장이므로, 그 장 이상인 첫 쪽부터 읽는다
     if (chapter > 1) {

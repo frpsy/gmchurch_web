@@ -134,14 +134,15 @@ describe('슬라이드', () => {
             const reads = slides.filter(s => s.kind === 'reading');
             expect(reads.length).toBe(week.items.filter(i => i.type === 'reading').length);
             for (const s of reads) {
-                expect(s.ref).toMatch(/^.+ \d+:\d+(-\d+)?(,\d+(-\d+)?)*$/);
+                // 장을 넘는 구절(이사야 63:19하-64:8)도 허용한다(2026-11-29)
+                expect(s.ref).toMatch(/^.+ \d+:(\d+(-\d+)?(,\d+(-\d+)?)*|\d+[상하]?-\d+:\d+[상하]?)$/);
                 expect(s.lines.map(l => l.r)).toEqual(['l', 'a']);
             }
         });
 
         it(`${date}: 복음 소개 응답에 해당 복음서 성인 이름이 들어간다`, () => {
             const gospel = week.items.find(i => i.gospel);
-            const saint = { 마태: '성 마태오가', 마르코: '성 마르코가', 루가: '성 루가가', 요한: '성 요한이' }[gospel.ref.split(' ')[0]];
+            const saint = { 마태: '성 마태오가', 마르코: '성 마르코가', 마르: '성 마르코가', 루가: '성 루가가', 요한: '성 요한이' }[gospel.ref.split(' ')[0]];
             const intro = slides.find(s => s.label === gospel.label && s.kind === 'dialog');
             expect(text(intro)).toContain(`${saint} 전한 거룩한 복음입니다.`);
             expect(text(intro)).not.toContain('{');
@@ -229,9 +230,10 @@ describe('성가집 연결', () => {
 describe('성경 본문 readings.json (슬라이드에는 쓰지 않는 예비)', () => {
     it('절 번호가 참조 범위와 같고 본문에 숫자·줄바꿈이 없다', () => {
         for (const [ref, r] of Object.entries(readings)) {
-            const { segments } = parseRef(ref);
-            const expected = segments.flatMap(g => Array.from({ length: g.to - g.from + 1 }, (_, i) => g.from + i));
-            expect(r.verses.map(v => v.v)).toEqual(expected);
+            const { segments, crossChapter, from, to } = parseRef(ref);
+            // 장을 넘는 구절은 앞 장 첫 절로 시작해 뒷 장 끝 절로 끝난다(이사 63:19하-64:8 → 19, 1…8)
+            if (crossChapter) expect([r.verses[0].v, r.verses.at(-1).v]).toEqual([from, to]);
+            else expect(r.verses.map(v => v.v)).toEqual(segments.flatMap(g => Array.from({ length: g.to - g.from + 1 }, (_, i) => g.from + i)));
             for (const v of r.verses) {
                 expect(v.text, ref).not.toMatch(/\d/);
                 expect(v.text, ref).not.toContain('\n');
