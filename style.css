@@ -1756,7 +1756,8 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 /* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
     padding: 0;
-    margin: 0;
+    margin: 0 auto;
+    max-width: 544px;
     list-style: none;
     border: 0;
 }
@@ -1773,9 +1774,10 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 }
 .home-worship-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 0.75rem;
 }
 .home-worship-row strong {
     font-weight: 700;
