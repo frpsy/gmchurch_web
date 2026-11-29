@@ -3,6 +3,7 @@
  * 사이트 점검 도구 (성능·버그·리팩토링 작업의 안전망, docs/perf-refactor-plan.md 0단계)
  *
  *   node scripts/site-check.mjs smoke              모든 페이지: 콘솔 오류·404·요청 실패·가로 넘침(390·1280)·페이지 전환 리스너 누적
+ *                                                 + 순서지(jubo) 날짜별: 준비 중 문구·빈 본문·뜨지 않는 악보(2026-11-29)
  *   검사 범위는 루트 HTML과 jubo/index.html이다. presentation/(예배 화면)은 프로젝터용이라 넣지 않는다.
  *   node scripts/site-check.mjs shots <폴더>        모든 페이지 스크린샷(390·1280 × 라이트·다크, 전체 길이)
  *   node scripts/site-check.mjs compare <기준> <비교> [차이폴더]   픽셀 비교, 다르면 종료 코드 1
@@ -134,10 +135,61 @@ async function smoke(browser, base) {
         console.log(`${issues.length ? '✗' : '✓'} ${p}${issues.length ? '\n    ' + [...new Set(issues)].join('\n    ') : ''}`);
         await ctx.close();
     }
+    const jubo = await juboSmoke(browser, base);
+    problems.push(...jubo);
     const growth = await pageSwitchListeners(browser, base);
     console.log(`페이지 전환 리스너(document+window): ${growth.counts.join(' → ')}`);
     if (growth.issues.length) problems.push({ page: '페이지 전환', issues: growth.issues });
     for (const i of growth.issues) console.log('✗ ' + i);
+    return problems;
+}
+
+/* 순서지: 등록된 날짜마다 열어 빈 칸·준비 중 문구·깨진 악보를 본다(2026-11-29 렌더링 실수 재발 방지).
+ * 접힌 항목(성서 본문)은 본문 글자가 있는지만 보고, 펼친 항목의 악보는 실제로 뜬 것만 인정한다. */
+async function juboSmoke(browser, base) {
+    const dates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/jubo/index.json'), 'utf8')).dates;
+    const problems = [];
+    for (const d of dates) {
+        const ctx = await browser.newContext({ viewport: VIEWPORTS.m });
+        await blockExternal(ctx, base);
+        const page = await ctx.newPage();
+        const issues = [];
+        page.on('console', m => { if (m.type() === 'error' && !/ERR_BLOCKED_BY_CLIENT|net::ERR_FAILED/.test(m.text())) issues.push('console: ' + m.text().slice(0, 200)); });
+        page.on('pageerror', e => issues.push('pageerror: ' + e.message.slice(0, 200)));
+        page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) issues.push(`${r.status()}: ${r.url().slice(base.length)}`); });
+        page.on('requestfailed', r => { if (r.url().startsWith(base)) issues.push(`요청 실패(${r.failure()?.errorText}): ${r.url().slice(base.length)}`); });
+        await page.goto(`${base}jubo/index.html?date=${d}`, { waitUntil: 'networkidle' });
+        await settle(page);
+        // 악보는 지연 로딩이라 펼친 항목의 이미지를 바로 받게 한 뒤 기다린다
+        await page.evaluate(async () => {
+            const imgs = [...document.querySelectorAll('details[open] .score img')];
+            imgs.forEach(i => { i.loading = 'eager'; });
+            await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; })));
+        });
+        const found = await page.evaluate(() => {
+            const app = document.getElementById('app');
+            const text = app ? app.textContent : '';
+            const out = [];
+            const hint = /(준비 중입니다|불러오지 못했습니다)/.exec(text);
+            if (hint) out.push(`문구 "${hint[1]}"가 보입니다`);
+            const items = [...document.querySelectorAll('details.item, .item.static')];
+            if (!items.length) out.push('순서 항목이 하나도 없습니다');
+            document.querySelectorAll('details.item').forEach(el => {
+                const body = el.querySelector('.body');
+                const name = el.querySelector('.lbl b')?.textContent || '?';
+                if (!body || (!body.textContent.trim() && !body.querySelector('img'))) out.push(`본문이 비었습니다: ${name}`);
+            });
+            document.querySelectorAll('details[open] .score img').forEach(i => {
+                if (!(i.complete && i.naturalWidth > 0)) out.push(`악보가 뜨지 않습니다: ${(i.getAttribute('src') || '').slice(-40)}`);
+            });
+            return out;
+        });
+        issues.push(...found);
+        const label = `jubo/index.html?date=${d}`;
+        if (issues.length) problems.push({ page: label, issues: [...new Set(issues)] });
+        console.log(`${issues.length ? '✗' : '✓'} ${label}${issues.length ? '\n    ' + [...new Set(issues)].join('\n    ') : ''}`);
+        await ctx.close();
+    }
     return problems;
 }
 
