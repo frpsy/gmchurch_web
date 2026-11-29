@@ -50,15 +50,24 @@ export function renderSermon(item, { prev, next } = {}) {
         || entry.index < 0 || entry.index >= paragraphs.length || (i && entry.index <= headings[i - 1].index))) {
         throw new Error(`목차를 확인하세요: ${pageId}`);
     }
+    // 편집자 목차(item.toc)가 있으면 그 소제목을 본문에도 제목으로 넣는다(2026-11-29 사용자 지시).
+    // 원문의 절 번호 표지(「2.」)는 그 자리의 소제목으로 바꾸므로, 표지마다 목차 항목이 있어야 한다.
+    const editorHeadings = new Map((item.toc || []).map(entry => [entry.index, entry.label]));
+    if (item.toc && sections.some((entry, index) => entry && !editorHeadings.has(index))) {
+        throw new Error(`절 번호 표지 자리에 목차 항목이 없습니다: ${pageId}`);
+    }
 
     const body = paragraphs.map((paragraph, index) => {
         const entry = sections[index];
         const target = `id="${anchor(index)}" tabindex="-1"`;
+        const editorHeading = editorHeadings.has(index)
+            ? `<h2 class="sermon-section sermon-chapter sermon-editor-heading" ${target}>${escape(editorHeadings.get(index))}</h2>` : '';
+        if (editorHeading && entry) return editorHeading;
         if (entry) return `<h${entry.depth} class="${entry.className}" ${target}>${escape(entry.title)}</h${entry.depth}>`;
         const content = escape(paragraph)
             .replace(/\*\*(.+?)\*\*/g, '<strong class="sermon-em">$1</strong>')
             .replace(/\[\^(\d+)\]/g, (_, n) => `<sup class="sermon-fn-ref"><a id="fnref-${pageId}-${n}" href="#fn-${pageId}-${n}" aria-label="주석 ${n}">${n}</a></sup>`);
-        return `<p ${target}>${content}</p>`;
+        return editorHeading ? `${editorHeading}\n<p>${content}</p>` : `<p ${target}>${content}</p>`;
     }).join('\n');
 
     const notes = (item.footnotes || []).map((note, i) =>

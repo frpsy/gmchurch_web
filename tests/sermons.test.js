@@ -36,6 +36,17 @@ describe('설교 말씀 데이터', () => {
     }
   });
 
+  // 2026-11-29 사용자 지시: 목차가 없는 설교는 편집자가 목차를 만들고, 그 소제목을 본문에도 제목으로 넣는다
+  it('강연을 뺀 설교는 모두 편집자 목차를 갖고, 목차의 소제목이 본문 제목으로 보인다', () => {
+    const pages = sermonPages();
+    for (const s of sermons.items.filter(item => (item.kind || '설교') === '설교')) {
+      expect(s.toc?.length, s.pageId).toBeGreaterThanOrEqual(3);
+      const html = pages.get(`sermon-${s.pageId}.html`);
+      const headings = [...html.matchAll(/<h2 class="[^"]*sermon-editor-heading[^"]*"[^>]*>([^<]+)<\/h2>/g)].map(m => m[1]);
+      expect(headings, s.pageId).toEqual(s.toc.map(entry => entry.label.replaceAll("'", '&#39;')));
+    }
+  });
+
   it('각 설교는 날짜·제목·문단·설교자를 갖는다', () => {
     expect(sermons.items.length).toBeGreaterThan(0);
     for (const s of sermons.items) {
