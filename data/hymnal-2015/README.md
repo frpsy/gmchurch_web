@@ -32,7 +32,7 @@
 ## 매주 사용하는 방법
 
 1. 인쇄된 주보의 성가 번호를 확인한다.
-2. 늘 단성판 원본에서 뽑는다(2026-11-29 사용자 지시). 원본은 로컬 `~/Downloads/교회자료/성공회_성가2015_단성판.pdf`(한 파일본)를 먼저 쓰고, 없으면 저장소 [sources/unison/](sources/unison/README.md) 3분할본을 쓴다. 두 원본은 쪽마다 그림이 같다. `python3 scripts/hymnal-unison.py page <쪽>`으로 뽑아 번호·제목을 눈으로 대조하고, `add <곡 번호> <쪽…>`으로 `unison-images/`에 저장·`unison-verified.json`에 등록한다.
+2. 늘 단성판 원본에서 뽑는다(2026-11-29 사용자 지시). 원본은 로컬 `~/Downloads/교회자료/성공회_성가2015_단성판.pdf`(한 파일본)를 먼저 쓰고, 없으면 저장소 [sources/unison/](sources/unison/README.md) 3분할본을 쓴다. 두 원본은 쪽마다 그림이 같다. 그 주 성가는 모두 단성판으로 바꾼다. `python3 scripts/hymnal-unison.py guess <번호>`로 쪽 범위를 짐작하고 `heads <첫 쪽> <끝 쪽> --out <파일>`로 번호를 읽은 뒤, `add <곡 번호> <쪽…>`으로 `unison-images/`에 저장·`unison-verified.json`에 등록한다. 단성판에 없는 곡만 `missing`에 이유를 적는다.
 3. 단성판에 없는 곡만 전체판이나 기존 index.json의 images 배열을 쓴다. 단성판 전체 곡별 색인은 아직 없다(PDF에 글자층이 없어 번호 검색이 안 된다).
 4. book.json의 score/scores로 이미지 전체를 순서대로 연결한다. 한 페이지에 여러 곡이 있으면 번호를 대조한다.
 5. 모바일 주보 토글 안에서 이미지를 그대로 보여 준다. PDF 전체 열기·#page 링크로 대체하지 않는다. 투사용 슬라이드의 검수된 가사 원칙은 유지한다.

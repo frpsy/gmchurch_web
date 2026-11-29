@@ -12,6 +12,9 @@
   python3 scripts/hymnal-unison.py page 111 112 --out DIR 원본 쪽(782쪽 기준)을 PNG로 뽑아 눈으로 확인한다
   python3 scripts/hymnal-unison.py add 65 111 112         곡 번호와 쪽을 대조한 뒤 unison-images/에 저장하고
                                                           unison-verified.json에 등록한다(생성기가 이 그림을 쓴다)
+  python3 scripts/hymnal-unison.py guess 131 248          등록된 곡을 기준으로 쪽 범위를 짐작한다(번호 찾기 출발점)
+  python3 scripts/hymnal-unison.py heads 166 186 --out F  쪽마다 윗부분(곡 번호·제목 줄)만 모아 한 장으로 만든다
+                                                          (F.png, F-2.png …). 그림을 보고 곡 번호가 있는 쪽을 고른다
 
 쪽 번호는 PDF에 글자층이 없어 자동으로 찾지 못한다. `page`로 뽑아 곡 번호·제목을 눈으로 대조한 뒤 `add`한다.
 한 쪽에 다른 곡이 함께 있으면 `add` 뒤 그 곡 부분만 잘라 낸다(SKILL 「성가 악보 옆 찬송 제거」).
@@ -78,11 +81,54 @@ def extract(page, dest):
 
 
 def main(argv):
-    if not argv or argv[0] not in ('source', 'page', 'add'):
+    if not argv or argv[0] not in ('source', 'page', 'add', 'guess', 'heads'):
         sys.exit(__doc__)
     cmd, rest = argv[0], argv[1:]
     if cmd == 'source':
         print(resolve()[0])
+        return
+    if cmd == 'guess':
+        known = sorted((int(k), int(Path(v['images'][0]).stem[5:]))
+                       for k, v in json.loads(VERIFIED.read_text(encoding='utf-8'))['hymns'].items())
+        known += [(101, 149)]  # 101장이 149쪽에서 시작한다(분할 경계, sources/unison/README.md)
+        known.sort()
+        for n in (int(x) for x in rest):
+            hit = [pg for k, pg in known if k == n]
+            if hit:
+                print(f'{n}장: 등록됨 {hit[0]}쪽'); continue
+            lo = max([kp for kp in known if kp[0] < n], default=(1, 1))
+            hi = min([kp for kp in known if kp[0] > n], default=(800, 782))
+            est = lo[1] + (n - lo[0]) * (hi[1] - lo[1]) / (hi[0] - lo[0])
+            a, b = max(lo[1], int(est) - 6), min(hi[1], int(est) + 6)
+            print(f'{n}장: 약 {int(est)}쪽 — heads {a} {b} 로 확인 (기준 {lo[0]}장={lo[1]}쪽, {hi[0]}장={hi[1]}쪽)')
+        return
+    if cmd == 'heads':
+        from PIL import Image, ImageDraw, ImageFont
+        if '--out' not in rest:
+            sys.exit('사용: hymnal-unison.py heads <첫 쪽> <끝 쪽> --out <파일 이름(확장자 없이)>')
+        i = rest.index('--out'); base = Path(rest[i + 1]); first, last = int(rest[0]), int(rest[1])
+        try:
+            font = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf', 40)
+        except OSError:
+            font = ImageFont.load_default()
+        print('원본:', resolve()[0])
+        tiles = []
+        with tempfile.TemporaryDirectory() as tmp:
+            for pg in range(first, last + 1):
+                extract(pg, Path(tmp) / 'p.png')
+                im = Image.open(Path(tmp) / 'p.png'); w, h = im.size
+                top = im.crop((0, 0, w, int(h * .13))); top = top.resize((760, int(760 * top.height / w)))
+                tile = Image.new('L', (900, top.height), 255); tile.paste(top, (140, 0))
+                ImageDraw.Draw(tile).text((5, 20), str(pg), fill=0, font=font)
+                tiles.append(tile)
+        base.parent.mkdir(parents=True, exist_ok=True)
+        for k in range(0, len(tiles), 20):
+            grp = tiles[k:k + 20]
+            sheet = Image.new('L', (900, sum(t.height for t in grp)), 255); y = 0
+            for t in grp:
+                sheet.paste(t, (0, y)); y += t.height
+            out = Path(f'{base}.png' if k == 0 else f'{base}-{k // 20 + 1}.png')
+            sheet.save(out); print(out)
         return
     if cmd == 'page':
         out = None
