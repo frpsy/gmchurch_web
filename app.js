@@ -1675,9 +1675,6 @@ const PhotoGalleryRenderer = {
                     <button class="photo-item${isPending ? ' photo-item--pending' : ''}"
                             data-category="${p.category}"
                             data-src="${p.src}"
-                            data-title="${p.title}"
-                            data-desc="${p.desc}"
-                            data-date="${p.date}"
                             data-pending="${isPending}"
                             type="button"
                             aria-label="${isPending ? p.title + ' (사진 준비 중)' : p.alt + ' 크게 보기'}">
@@ -1689,8 +1686,6 @@ const PhotoGalleryRenderer = {
                             : `<img src="${p.thumb}" alt="${p.alt}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="320">
                                <div class="photo-overlay" aria-hidden="true">
                                    <span class="photo-cat-badge">${p.category}</span>
-                                   <p class="photo-caption">${p.title}</p>
-                                   ${p.date ? `<p class="photo-date">${p.date}</p>` : ''}
                                </div>`
                         }
                     </button>`;
@@ -1724,9 +1719,6 @@ const PhotoGalleryRenderer = {
         const lb      = document.getElementById('gallery-lightbox');
         if (!lb) return;
         const lbImg   = lb.querySelector('.gallery-lb-img');
-        const lbTitle = lb.querySelector('.gallery-lb-title');
-        const lbDesc  = lb.querySelector('.gallery-lb-desc');
-        const lbDate  = lb.querySelector('.gallery-lb-date');
         const lbClose = lb.querySelector('.gallery-lb-close');
 
         // 닫은 뒤 키보드 사용자가 보던 사진으로 돌아오도록 연 항목을 기억한다.
@@ -1735,9 +1727,6 @@ const PhotoGalleryRenderer = {
             opener = item;
             lbImg.src      = item.dataset.src;
             lbImg.alt      = item.querySelector('img').alt;
-            lbTitle.textContent = item.dataset.title;
-            lbDesc.textContent  = item.dataset.desc;
-            lbDate.textContent  = item.dataset.date || '';
             lb.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             lbClose.focus();
@@ -1755,7 +1744,7 @@ const PhotoGalleryRenderer = {
         lbClose.addEventListener('click', closeLb);
         // 사진·설명 글자·닫기 버튼이 아닌 곳(빈 배경, 안쪽 여백)을 누르면 닫는다
         lb.addEventListener('click', e => {
-            if (!e.target.closest('.gallery-lb-img, .gallery-lb-meta p, .gallery-lb-close')) closeLb();
+            if (!e.target.closest('.gallery-lb-img, .gallery-lb-close')) closeLb();
         });
         document.addEventListener('keydown', e => {
             if (!lb.classList.contains('is-open')) return;
