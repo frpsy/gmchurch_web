@@ -1983,78 +1983,105 @@ const MoreToggle = {
     }
 };
 
+/* 스크롤해 내려가면 아래쪽 블록이 스르륵 떠오른다(모든 페이지, 2026-11-29 전면 개편).
+   - 처음 열었을 때 화면에 이미 보이는 요소는 손대지 않는다. 보이던 것을 숨겼다가 다시 띄우면 번쩍인다.
+   - 같은 순간 들어온 블록끼리만 70ms씩 차례로 띄운다. 고정 지연을 두면 늦게 스크롤해도 굼뜨다.
+   - 다 떠오르면 등장용 클래스를 떼어 요소 본래의 transition·hover로 돌려 놓는다. */
 const ScrollReveal = {
-    init(signal) {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (!window.IntersectionObserver) return;
+    _observer: null,
+    // 여러 개가 나란한 묶음은 자식 하나하나를 차례로 띄운다
+    _groups: '.grid, .story-values, .anglican-pillars, .mission-marks, .liturgy-steps, .resource-grid',
+    // 고정·sticky 요소와 탭은 움직이지 않는다(조상에 transform이 걸리면 위치 기준이 바뀐다)
+    _skip: 'dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
+    // 안으로 들어가 자식을 대상으로 삼는 감싸개
+    _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text, .side-nav-layout, .side-nav-content',
 
-        // Single-block targets: section headers and feature blocks
-        [
-            '.section-header',
-            '.about-brief',
-            '.guide-banner',
-            '.story-lead',
-            '.newcomer-cta',
-            '.liturgy-inner-quote',
-            '.next-step-cta',
-            // 홈: 섹션 카드가 한 덩어리로 떠오른다. 안쪽 요소를 따로 움직이면 스크롤 중 끊겨 보인다(2026-11-29)
-            '.home main > .section > .container',
-        ].forEach(sel => {
-            document.querySelectorAll(sel).forEach(el => el.classList.add('reveal'));
-        });
-
-        // Staggered containers — each child animates in sequence
-        [
-            { sel: '.section .grid',  step: 0.07 },
-            { sel: '.story-values',   step: 0.06 },
-            { sel: '.anglican-pillars', step: 0.08 },
-            { sel: '.mission-marks',  step: 0.07 },
-            { sel: '.liturgy-steps',  step: 0.07 },
-            { sel: '.resource-grid',  step: 0.07 },
-        ].forEach(({ sel, step }) => {
-            document.querySelectorAll(sel).forEach(container => {
-                Array.from(container.children).forEach((child, i) => {
-                    child.classList.add('reveal');
-                    child.style.transitionDelay = `${i * step}s`;
-                });
-            });
-        });
-
-        // Standalone info-cards not inside a grid
-        document.querySelectorAll('.info-card').forEach(el => {
-            if (!el.closest('.grid')) el.classList.add('reveal');
-        });
-
-        // 등장 상자 안의 등장 요소는 겹쳐 움직이므로 바깥 하나만 남긴다
-        document.querySelectorAll('.reveal .reveal').forEach(el => {
-            el.classList.remove('reveal');
-            el.style.transitionDelay = '';
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-        signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
-
-        // 스와이프로 넘어오면 새 페이지가 옆에서 밀려 들어온다. 그동안 첫 화면 카드까지 위로 떠오르면
-        // 가로·세로 움직임이 겹쳐 버벅이므로, 첫 화면에 보이는 요소는 바로 보여 주고 아래쪽만 떠오르게 한다.
-        const instant = SwipePageTransition.arrived() ? [] : null;
-        document.querySelectorAll('.reveal').forEach(el => {
-            if (instant && el.getBoundingClientRect().top < window.innerHeight) {
-                el.classList.add('reveal-instant', 'visible');
-                instant.push(el);
+    _targets(main) {
+        const found = [];
+        const tall = window.innerHeight;   // 화면보다 긴 블록은 안으로 들어가 아래쪽 자식만 띄운다
+        // card: 묶음 속 카드 한 장. 카드 안 내용을 따로 띄우면 빈 카드가 먼저 보이므로 통째로 움직인다.
+        const visit = (el, depth, card = false) => {
+            if (el.matches(this._skip) || el.matches('script, style, template, link, [hidden], .sr-only')) return;
+            const kids = Array.from(el.children);
+            // 접힌 「더 보기」·닫힌 details 안은 펼칠 때 바로 보여야 하므로 건드리지 않는다
+            if (el.matches('.more-body[hidden]') || (el.matches('details') && !el.open)) return;
+            const hasSkip = Boolean(el.querySelector(this._skip));
+            const descend = kids.length > 0 && (hasSkip || !card && (
+                el.matches(this._wrappers) || el.matches(this._groups) ||
+                el.getBoundingClientRect().height > tall && kids.length > 1));
+            if (descend) {
+                if (depth >= 6) return;   // 더 못 들어가면 sticky를 품은 조상을 통째로 움직이지 않는다
+                const group = el.matches(this._groups);
+                kids.forEach(kid => visit(kid, depth + 1, group));
                 return;
             }
-            observer.observe(el);
-        });
-        if (instant?.length) {
-            setTimeout(() => instant.forEach(el => el.classList.remove('reveal-instant')), 400);
+            if (getComputedStyle(el).display.startsWith('inline') && el.parentElement !== main) return;
+            found.push(el);
+        };
+        if (document.body.classList.contains('home')) {
+            // 홈은 구역 카드 하나가 한 덩어리로 떠오른다. 카드 속 요소를 따로 움직이면 빈 카드가 먼저 보인다.
+            main.querySelectorAll(':scope > .section > .container').forEach(el => {
+                if (!el.querySelector(this._skip)) found.push(el);
+            });
+        } else {
+            Array.from(main.children).forEach(el => { if (!el.matches('.page-hero, .hero')) visit(el, 0); });
         }
+        return found;
+    },
+
+    init(signal) {
+        this._observer?.disconnect();
+        this._observer = null;
+        // 다시 고를 때 이전에 숨겨 둔 요소가 투명하게 남지 않게 먼저 푼다
+        document.querySelectorAll('.reveal').forEach(el => {
+            el.classList.remove('reveal', 'visible');
+            if (el.dataset.revealDelay !== undefined) { el.style.transitionDelay = el.dataset.revealDelay; delete el.dataset.revealDelay; }
+        });
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.IntersectionObserver) return;
+        const main = document.querySelector('main');
+        if (!main) return;
+
+        const done = el => {
+            el.classList.remove('reveal', 'visible');
+            el.style.transitionDelay = el.dataset.revealDelay || '';   // 본래 지연 값을 되돌린다
+            delete el.dataset.revealDelay;
+        };
+        const observer = new IntersectionObserver(entries => {
+            const shown = entries.filter(entry => entry.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+            shown.forEach((entry, i) => {
+                const el = entry.target;
+                observer.unobserve(el);
+                el.dataset.revealDelay = el.style.transitionDelay;
+                el.style.transitionDelay = `${Math.min(i, 5) * 70}ms`;
+                el.classList.add('visible');
+                const finish = event => {
+                    if (event && (event.target !== el || event.propertyName !== 'opacity')) return;
+                    el.removeEventListener('transitionend', finish);
+                    clearTimeout(timer);
+                    done(el);
+                };
+                const timer = setTimeout(finish, 1400);
+                el.addEventListener('transitionend', finish);
+                signal?.addEventListener('abort', () => clearTimeout(timer), { once: true });
+            });
+        }, { threshold: 0 });   // 바닥 여백을 깎으면 맨 아래 요소가 끝내 안 들어올 수 있다
+        this._observer = observer;
+        signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
+
+        // 다음 프레임에 위치를 한꺼번에 읽고 한꺼번에 숨긴다. 숨길 것은 모두 첫 화면 아래라 한 프레임 늦어도
+        // 보이지 않고, 본문을 막 바꿔 끼운 직후 레이아웃을 억지로 다시 계산하지 않아도 된다.
+        requestAnimationFrame(() => {
+            if (signal?.aborted || this._observer !== observer || !main.isConnected) return;
+            const fold = window.innerHeight;
+            const below = this._targets(main).filter(el => {
+                const r = el.getBoundingClientRect();
+                return r.height > 0 && r.top >= fold;
+            });
+            below.forEach(el => el.classList.add('reveal'));
+            below.forEach(el => observer.observe(el));
+        });
     }
 };
 
@@ -2363,9 +2390,6 @@ const PageSwitch = {
             history.pushState({}, '', file + hash);
         }
         this._currentFile = file;
-        // 첫 화면 등장 효과는 사이트에 처음 들어올 때만 보인다. 화면을 오가며 본문을 바꿔 끼울 때
-        // 다시 돌면 옆으로 밀려 들어오는 전환과 겹쳐 버벅이므로 끈다(한 번 붙으면 떼지 않는다).
-        document.documentElement.classList.add('page-swapped');
         document.body.classList.toggle('home', doc.body.classList.contains('home'));
         oldMain.replaceWith(document.importNode(newMain, true));
         document.title = doc.title;
@@ -2376,12 +2400,13 @@ const PageSwitch = {
         const newDescription = doc.querySelector('meta[name="description"]');
         if (description && newDescription) description.content = newDescription.content;
         NavRenderer._updateActive();
-        App.renderMain(false);
+        App.renderMain();
         if (tabWasFocused) document.querySelector('.page-switch [aria-current="page"]')?.focus({ preventScroll: true });
         else if (!hash) this._focusHeading();
         if (Number.isFinite(scrollTop)) window.scrollTo({ top: scrollTop, behavior: 'instant' });
         else if (hash) App._scrollToHash(hash, { focus: !tabWasFocused });
         else window.scrollTo({ top: 0, behavior: 'instant' });
+        ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
         SwipeNavigation.warm();
     },
 
@@ -3942,6 +3967,8 @@ const App = {
         this.renderMain();
         run('MoreToggle.init', () => MoreToggle.init());
         run('hashScroll', () => this._handleHashScroll());
+        // 등장 효과는 해시 이동으로 스크롤 위치가 정해진 뒤에 고른다(처음 보이는 요소는 건드리지 않는다)
+        run('ScrollReveal', () => ScrollReveal.init(this._page?.signal));
         run('ScrollProgress', () => ScrollProgress.init());
         run('PageSwitch', () => PageSwitch.init());
         run('SwipeNavigation', () => SwipeNavigation.init());
@@ -3966,7 +3993,7 @@ const App = {
         }
     },
 
-    renderMain(animateReveal = true) {
+    renderMain() {
         this._page?.abort();
         this._page = new AbortController();
         const { signal } = this._page;
@@ -3998,7 +4025,6 @@ const App = {
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());
-        if (animateReveal) run('ScrollReveal', () => ScrollReveal.init(signal));
         run('SermonReading', () => SermonReading.render(signal));
         run('ReadingTools', () => ReadingTools.render(signal));
     },
