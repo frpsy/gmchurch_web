@@ -90,6 +90,8 @@ h2.sec{margin:28px 0 4px;font-size:1.05rem;color:var(--accent);letter-spacing:.0
     else if (it.link) body += `<div class="noscore"><a href="${esc(it.link.url)}" target="_blank" rel="noopener">${esc(it.link.text)}</a></div>`;
     else if (/^성가 /.test(it.ref || '') && !it.lines.length) body += `<div class="noscore">${esc(it.ref)} — 성가집을 보세요</div>`;
     if (it.lines.length) body += `<div class="body">${isPsalm ? psalmHtml(it.lines) : it.lines.map(lineHtml).join('')}</div>`;
+    // 노래 뒤에 이어지는 기도(거룩하시다 뒤 성찬기도 등, 2026-11-29)
+    if (it.after?.length) body += `<div class="body">${it.after.map(lineHtml).join('')}</div>`;
     return `<section class="item"><div class="head"><span class="no">${it.no}</span><span class="stand" aria-label="${it.stand ? '일어섭니다' : ''}">${it.stand ? '†' : ''}</span><span class="label">${esc(it.label)}</span>${it.ref ? `<span class="ref">${esc(it.ref)}</span>` : ''}${it.by ? `<span class="by">${esc(it.by)}</span>` : ''}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}${body}</section>`;
   }
 

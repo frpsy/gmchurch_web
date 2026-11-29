@@ -183,15 +183,23 @@ export function buildBook(week, ctx) {
             else if (h.images?.length) out.scores = h.images;
             const pdfPage = h.pdfPage ?? h.startPage;
             if (pdfPage) out.link = { url: `${HYMNBOOK_URL}#page=${pdfPage}`, text: `성가집 악보 보기 (PDF ${pdfPage}쪽)` };
+            // 노래 뒤에 이어지는 기도(예: 거룩하시다 뒤 성찬기도)는 악보 아래에 싣는다
+            if (item.after) out.after = flat(need(ctx.dialogs, item.after, '응답 데이터').slides);
             break;
         }
         case 'bcp':
             out.ref = `기도서 ${item.page}쪽`;
-            out.lines = flat(need(ctx.bcp, item.page, '기도서 데이터').slides);
+            // 순서지·예식문에는 집전자 기도문까지 실은 book이 있으면 그것을 쓴다(슬라이드는 slides, 2026-11-29)
+            { const pg = need(ctx.bcp, item.page, '기도서 데이터'); out.lines = flat(pg.book || pg.slides); }
             break;
-        case 'dialog':
-            out.lines = flat(need(ctx.dialogs, item.dialog, '응답 데이터').slides);
+        case 'dialog': {
+            const d = need(ctx.dialogs, item.dialog, '응답 데이터');
+            // 거룩하시다 뒤에 성찬기도 전문(마침 영광송 포함)을 이어 실었으면 따로 실은 마침 영광송은 비운다
+            out.lines = item.dialog === 'doxology' && week.items.some(i => i.after === 'eucharist-form1-after')
+                ? [{ text: '(마침 영광송은 「거룩하시다」 아래 성찬기도에 실었습니다.)', note: true }]
+                : flat(d.book || d.slides);
             break;
+        }
         case 'reading': {
             const { book, chapter, verses } = parseRef(item.ref);
             out.ref = `${book} ${chapter}:${verses}`;
