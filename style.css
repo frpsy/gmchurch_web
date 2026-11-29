@@ -4222,17 +4222,6 @@ footer {
     letter-spacing: var(--ls-label);
     margin-bottom: 0.3rem;
 }
-.photo-caption {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: #fff;
-    line-height: var(--lh-heading);
-}
-.photo-date {
-    font-size: var(--fs-label);
-    color: rgba(255,255,255,0.85);
-    margin-top: 0.2rem;
-}
 .photo-count {
     text-align: right;
     font-size: var(--fs-sm);
@@ -4307,30 +4296,6 @@ footer {
     object-fit: contain;
     border-radius: var(--radius-md);
     background: var(--green-deep);
-}
-.gallery-lb-meta {
-    color: #fff;
-}
-/* 글자 칸만 눌림으로 잡히도록 폭을 글자에 맞춘다(빈 영역은 배경으로 닫힌다) */
-.gallery-lb-meta p {
-    width: fit-content;
-    max-width: 100%;
-}
-.gallery-lb-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #fff;
-}
-.gallery-lb-desc {
-    font-size: var(--fs-sm);
-    color: rgba(255,255,255,0.72);
-    margin-top: 0.25rem;
-    line-height: var(--lh-body);
-}
-.gallery-lb-date {
-    font-size: var(--fs-label);
-    color: rgba(255,255,255,0.45);
-    margin-top: 0.2rem;
 }
 .gallery-lb-close {
     position: absolute;
