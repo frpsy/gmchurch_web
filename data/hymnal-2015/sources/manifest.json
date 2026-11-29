@@ -312,5 +312,13 @@
       "gitBlobSha": "6b89e96600a94e7f7e0bd5ba2b71515a59902a9f",
       "path": "unison/hymnal-2015-unison-part-03.pdf"
     }
-  ]
+  ],
+  "unisonWhole": {
+    "note": "성가 단성판 한 파일본(2026-11-29 사용자 전달). 저장소의 unison/ 3분할본과 782쪽 모두 쪽마다 내장 그림이 바이트까지 같다. 저장소에는 분할본만 두고, 한 파일본은 로컬 디스크에 둔다(scripts/hymnal-unison.py가 로컬 먼저, 없으면 분할본을 쓴다).",
+    "localPath": "~/Downloads/교회자료/성공회_성가2015_단성판.pdf",
+    "bytes": 14913718,
+    "pages": 782,
+    "sha256": "2ca36e46447cbb00928c1ba86c94488c834baa6fe27e31b1ad24c979008740ad",
+    "verifiedAt": "2026-11-29"
+  }
 }
