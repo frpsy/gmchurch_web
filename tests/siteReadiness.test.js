@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 
 function loadRenderers(fetch = vi.fn()) {
@@ -154,11 +154,29 @@ describe('전례독서 로딩 실패', () => {
 });
 
 describe('글꼴 preload', () => {
-    it('Pretendard 글꼴 파일을 직접 preload하지 않는다', () => {
-        // dynamic-subset CSS가 조각 경로(packages/...)를 스스로 해석하므로 잘못된 주소는 404가 된다.
+    // 글꼴은 fonts/pretendard/에서 직접 제공한다. 첫 화면 조각(91·90·89)만 미리 받되(2026-11-29), 주소가 CSS의
+    // 조각과 한 글자라도 다르거나 자격 증명 모드가 다르면 404가 나거나 같은 파일을 두 번 받는다.
+    it('Pretendard를 쓰는 모든 페이지가 첫 화면 조각 3개를 CSS와 같은 주소로 미리 받는다', () => {
+        const css = readFileSync(new URL('../fonts/pretendard/pretendardvariable-dynamic-subset.css', import.meta.url), 'utf8');
         const pages = readdirSync(new URL('../', import.meta.url)).filter(f => f.endsWith('.html'));
-        const offenders = pages.filter(f =>
-            /rel="preload"[^>]*PretendardVariable[^>]*\.woff2/.test(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')));
-        expect(offenders).toEqual([]);
+        const bad = [];
+        for (const f of pages) {
+            const html = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+            const tags = [...html.matchAll(/<link rel="preload" href="([^"]*PretendardVariable[^"]*)"[^>]*>/g)];
+            if (html.includes('fonts/pretendard/pretendardvariable-dynamic-subset.css')) {
+                const ids = tags.map(([, href]) => href.match(/subset\.(\d+)\.woff2$/)?.[1]).sort();
+                if (ids.join() !== '89,90,91') bad.push(`${f}: 조각 ${ids.join() || '없음'}`);
+            }
+            for (const [tag, href] of tags) {
+                const file = href.replace(/^fonts\/pretendard\//, '');
+                const cors = tag.match(/crossorigin(?:="([^"]*)")?/);
+                if (!href.startsWith('fonts/pretendard/woff2/') || !css.includes(`url(./${file})`) ||
+                    !existsSync(new URL(`../${href}`, import.meta.url)) || !/as="font"/.test(tag) ||
+                    !cors || (cors[1] !== undefined && cors[1] !== 'anonymous')) {
+                    bad.push(`${f}: ${href}`);
+                }
+            }
+        }
+        expect(bad).toEqual([]);
     });
 });
