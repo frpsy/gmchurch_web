@@ -20,7 +20,8 @@ describe('순서지 성시·기도서 본문 누락 점검', () => {
                     const page = it.ref.match(/\d+/)[0];
                     const src = bcp[page];
                     expect(src, `bcp.json에 ${page}쪽이 없습니다`).toBeTruthy();
-                    const want = src.slides.flat().map(l => (typeof l === 'string' ? l : l.t)).join('');
+                    // 순서지·예식문용 전문(book)이 있으면 그것이 기준이다(2026-11-29)
+                    const want = (src.book || src.slides).flat().map(l => (typeof l === 'string' ? l : l.t)).join('');
                     expect(textOf(it).join(''), `${it.label}(기도서 ${page}쪽) 본문 누락`).toBe(want);
                 }
             });

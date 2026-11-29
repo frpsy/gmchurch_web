@@ -1973,7 +1973,8 @@
           "by": "다 함께",
           "stand": true,
           "stage": "응답",
-          "sub": "성찬기도"
+          "sub": "성찬기도",
+          "after": "eucharist-form1-after"
         },
         {
           "type": "dialog",

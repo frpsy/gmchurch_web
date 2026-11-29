@@ -128,6 +128,7 @@ details[open] .chev{transform:rotate(180deg)}
 .row.a .tx{font-weight:700;color:var(--resp)}
 .row.a .who{color:var(--accent);font-weight:800}
 .plain{margin:6px 0}
+.after{margin-top:14px}
 .gap{height:.15em}
 .prayer{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--surface-2);line-height:1.7}
 .prayer small{display:block;color:var(--ink-2);font-size:.78rem;font-weight:700;margin-bottom:4px}
@@ -286,6 +287,8 @@ details[open] .chev{transform:rotate(180deg)}
     // 모바일 주보는 홈페이지에서 연결하지 않고 교우에게만 주소를 알린다(2026-11-01 사용자 결정) — 성가 악보도 화면 안에서 본다
     const scores = it.score ? [it.score] : (it.scores || []);
     scores.forEach((s, i) => { h += scoreHtml(s, `${it.ref || it.label} 악보${scores.length > 1 ? ` ${i + 1}/${scores.length}` : ''}`); });
+    // 노래 뒤에 이어지는 기도(거룩하시다 뒤 성찬기도 등)는 악보 아래에 보인다(2026-11-29)
+    if (it.after?.length) h += `<div class="after">${it.after.map(lineHtml).join('')}</div>`;
     // 예배 자료 누락을 외부 화면 이동으로 대체하지 않는다.
     if (it.kind && !passage) h += '<p class="hint">말씀 본문을 준비 중입니다.</p>';
     if (isHymn && !scores.length) h += '<p class="hint">악보를 준비 중입니다.</p>';
