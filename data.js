@@ -102,7 +102,7 @@ const CHURCH_DATA = {
         slogan: "모든 생명을 환대하는 교회",
         vision: "하느님 나라를 살아가는 사랑의 공동체",
         diocese: "대한성공회 서울교구 서부교무구",
-        aboutLead: "성공회 기도서로 예배하는 녹색교회입니다.<br>주일 예배를 마친 뒤에는 <span class=\"about-brief-tail\">채식 위주의 식사를 함께 나눕니다.</span>",
+        aboutLead: "성공회 기도서로 예배하는 녹색교회입니다. 주일 예배를 마친 뒤에는 채식 위주의 식사를 함께 나눕니다.",
         award: { year: "2023", title: "녹색교회 선정", org: "기독교환경운동연대", href: "greenchurch.html#press", newsUrl: "https://www.newsis.com/view/NISX20230515_0002303502" },
         established: "1990년 2월 11일",
         address: "경기도 광명시 아방리 2길 10",
@@ -263,8 +263,7 @@ const CHURCH_DATA = {
             more: "교회 소개 보기"
         },
         worship: {
-            title: "예배 안내",
-            more: "예배 안내 보기"
+            title: "예배 안내"   // 항목을 누르면 예배 안내로 가므로 「보기」 버튼은 두지 않는다(2026-11-29)
         },
         visit: {
             title: "찾아오시는 길",

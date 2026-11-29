@@ -1426,8 +1426,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 0 auto;
     text-align: center;
 }
-/* 소개 문장 끝 덩어리를 한 줄로 묶어 「함께합니다.」가 혼자 남지 않게 한다 */
-.about-brief-lead .about-brief-tail { white-space: nowrap; }
 .about-brief-lead {
     font-size: clamp(1.15rem, 2.2vw, 1.4rem);
     font-weight: 700;
@@ -1721,15 +1719,14 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 }
 
 .home #about-brief .about-brief-lead {
-    width: fit-content;   /* 글 묶음은 카드 가운데, 줄은 왼쪽 정렬 */
-    max-width: 34rem;
+    max-width: 34rem;   /* 강제 줄바꿈 없이 자연스럽게 흐르고, 줄은 가운데 정렬 */
     margin: 0 auto;
     color: var(--text);
     font-size: var(--fs-body);
     font-weight: 400;
     letter-spacing: normal;
     line-height: 1.75;
-    text-align: left;
+    text-align: center;
     word-break: keep-all;
 }
 .home-actions {
@@ -1778,6 +1775,7 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
     .home :is(#about-brief-content, #worship-grid) > .home-about-more { margin-top: auto; padding-top: 1.5rem; }
     .home #about-brief .about-brief-lead { margin: auto; }   /* 짧은 소개 글은 제목과 버튼 사이 가운데에 */
     .home #about-brief-content > .home-about-more { margin-top: 0; }
+    .home #worship-grid { justify-content: center; }   /* 버튼 없는 예배 카드는 내용을 세로 가운데에 */
 }
 /* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다 */
 .home-worship-time {
@@ -1805,6 +1803,8 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
     border: 0;
 }
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
+/* 버튼 없이 목록으로 끝나므로 마지막 항목의 아래 여백은 카드 여백에 맡긴다 */
+.home-worship-list li:last-child a { padding-bottom: 0; }
 .home-worship-list a {
     display: grid;
     gap: 0.25rem;
