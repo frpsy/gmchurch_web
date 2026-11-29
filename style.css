@@ -1561,6 +1561,15 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border-color: var(--border);
 }
 #main-footer .footer-bottom { opacity: 1; }
+/* 꼬리말 링크가 작고 흐려 잘 안 보였다(12.5~13.6px 회색, 높이 35~39px) → 14.4px·본문색·터치 44px(2026-11-29) */
+#main-footer :is(.footer-ext-link, .footer-privacy-link, .footer-info-link) {
+    color: var(--text);
+    font-size: var(--fs-sm);
+}
+#main-footer .footer-col .footer-ext-link { min-height: 44px; padding-block: 0.4rem; }
+#main-footer .footer-privacy-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+#main-footer .footer-info-link { min-height: 44px; display: inline-flex; align-items: flex-start; padding-block: 0.1rem 0; }
+#main-footer :is(.footer-ext-link, .footer-privacy-link, .footer-info-link):hover { color: var(--md-primary); }
 #main-footer a:hover {
     color: var(--md-primary);
     text-decoration-color: currentColor;
@@ -1612,7 +1621,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--heading);
     margin-bottom: 0.15rem;
 }
-.home-hero-visit .btn-hero-primary { min-height: 44px; padding-inline: 1rem; }
+.home-hero-visit .btn-hero-primary { min-height: 44px; padding-inline: 1.1rem; font-size: var(--fs-body); }
 /* 홈 첫 화면 버튼은 그림자를 옅게 해서 떠 보이지 않게 한다 */
 .home-hero-visit .btn-hero-primary { box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent); }
 /* 첫 화면 등장: 표어 → 그림 → 예배 시간 줄이 차례로 스르륵 올라온다(2026-11-29).
@@ -1702,20 +1711,29 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     min-width: 0;
     min-height: var(--md-button-height);
     padding-inline: 0.9rem;
+    font-size: var(--fs-body);
     text-align: center;
     word-break: keep-all;
 }
 .home-actions .btn-next:not(.btn-next--primary) { background: var(--white); }
 .home-about-more { margin-top: 0.25rem; text-align: center; }
+/* 작은 밑줄 글은 잘 안 보여서 세이지 면의 둥근 버튼으로 바꾼다(2026-11-29) */
 .home-detail-link {
     display: inline-flex;
     align-items: center;
-    min-height: var(--md-button-height);
+    gap: 0.4em;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--md-primary) 10%, var(--white));
     color: var(--md-primary);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-body);
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
+    text-decoration: none;
+}
+.home-detail-link::after { content: "→" / ""; }
+@media (hover: hover) {
+    .home-detail-link:hover { background: color-mix(in srgb, var(--md-primary) 16%, var(--white)); }
 }
 .home-worship-list {
     padding: 0 clamp(1rem, 3vw, 1.5rem);
@@ -1785,7 +1803,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border: 1px solid transparent;
     border-radius: var(--radius-lg);
     color: var(--heading);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-body);
     font-weight: 600;
     line-height: 1.3;
     text-decoration: none;
