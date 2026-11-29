@@ -656,11 +656,14 @@ main:has(.page-hero) {
 }
 
 /* ── Scroll Reveal ───────────────────────────────────────── */
+/* 카드가 아래에서 스르륵 떠오른다. M3 emphasized-decel 곡선은 첫 0.15초에 거의 다 움직여
+   툭 나타나 보이므로, 끝까지 고르게 감속하는 곡선과 조금 긴 거리·시간을 쓴다(2026-11-29 사용자 요청). */
 .reveal {
+    --reveal-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.75s var(--md-ease-emphasized-decel),
-                transform 0.75s var(--md-ease-emphasized-decel);
+    transform: translateY(36px);
+    transition: opacity 0.9s var(--reveal-ease),
+                transform 0.9s var(--reveal-ease);
 }
 .reveal.visible {
     opacity: 1;
@@ -5502,7 +5505,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     -webkit-tap-highlight-color: transparent;
     /* opacity·transform은 스크롤 등장(.reveal)용 — 이 선언이 .reveal의 transition을 덮으므로 함께 둔다 */
     transition: box-shadow var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard),
-                opacity 0.6s ease, transform var(--dur-slow) var(--ease-out);
+                opacity 0.9s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 @media (hover: hover) {
     .newcomer-cta-link:hover, .resource-card:hover, .map-btn:hover, .links-card:hover,
