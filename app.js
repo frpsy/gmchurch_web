@@ -2042,7 +2042,20 @@ const ScrollReveal = {
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
         signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        // 스와이프로 넘어오면 새 페이지가 옆에서 밀려 들어온다. 그동안 첫 화면 카드까지 위로 떠오르면
+        // 가로·세로 움직임이 겹쳐 버벅이므로, 첫 화면에 보이는 요소는 바로 보여 주고 아래쪽만 떠오르게 한다.
+        const instant = SwipePageTransition.arrived() ? [] : null;
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (instant && el.getBoundingClientRect().top < window.innerHeight) {
+                el.classList.add('reveal-instant', 'visible');
+                instant.push(el);
+                return;
+            }
+            observer.observe(el);
+        });
+        if (instant?.length) {
+            setTimeout(() => instant.forEach(el => el.classList.remove('reveal-instant')), 400);
+        }
     }
 };
 
@@ -2131,6 +2144,13 @@ const SwipePageTransition = {
         }
     },
 
+    // 스와이프로 막 도착한 페이지인지. pagereveal 전에는 저장된 상태로, 뒤에는 기록한 값으로 판단한다.
+    arrived() {
+        if (this._arrived) return true;
+        if (!window.PageRevealEvent) return false;
+        return this._read()?.to === window.location.href;
+    },
+
     _activate(transition, travel) {
         const style = document.documentElement.style;
         style.setProperty('--menu-swipe-travel', travel + 'px');
@@ -2159,6 +2179,7 @@ const SwipePageTransition = {
             const state = this._read();
             try { sessionStorage.removeItem(this._key); } catch {}
             if (transition && state?.to === window.location.href) {
+                this._arrived = true;
                 transition.types.add(this._type);
                 this._activate(transition, state.travel);
             } else {

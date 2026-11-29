@@ -69,6 +69,7 @@
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
+                if (window.PageRevealEvent) document.documentElement.classList.add('swipe-arrive');
                 const ready = document.createElement('link');
                 ready.rel = 'expect';
                 ready.href = '#swipe-ready';
