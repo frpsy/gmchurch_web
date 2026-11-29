@@ -22,7 +22,7 @@ description: 광명교회 순서지(모바일 주보 jubo/) 제작 요청 시 �
 3. **순서지 데이터**: `data/jubo/YYYYMMDD.json`에 호수·날짜·표지 그림·예배 시간을 적는다. `data/jubo/index.json`의 `dates` 맨 앞에 새 날짜를 넣는다. 표지 그림은 1면 사진에서 잘라 `data/jubo/YYYYMMDD-cover.jpg`로 둔다.
 4. **독서 본문**: `node scripts/extract-bible.js "<구절>" --write`로 `data/worship-texts/readings.json`에 넣는다. 쉼표로 이은 구절은 `에제키엘 34:11-16,20-24`처럼 공백 없이 쓴다.
 5. **성시**: 비우지 않는다. `node scripts/extract-psalm.js <편> --write`로 본문을 뽑고, `lines`를 `worship-order.json`에 넣는다(1~6절 + 영광송). PDF 절 번호가 빠지면(예: 100편은 5절로 나온다) 인쇄된 주보의 절 번호를 따른다. 악보는 주보 3면에서 잘라 `data/worship/scores/YYYYMMDD-psalm.png`로 연결한다.
-6. **성가**: `data/hymnal-2015/` 악보를 단성판 우선으로 쓴다. 번호만 넣으면 악보가 연결된다. `worship-texts/hymns.json`에 없는 곡은 `title`과 `pdfPage`(악보 이미지 쪽 번호와 같음)를 추가한다. `book.json` 생성 뒤 `node scripts/hymnal-web-exclude.js`를 실행한다.
+6. **성가**: `data/hymnal-2015/` 악보를 단성판 우선으로 쓴다. 번호만 넣으면 악보가 연결된다. `worship-texts/hymns.json`에 없는 곡은 `title`과 `pdfPage`(악보 이미지 쪽 번호와 같음)를 추가한다. `book.json` 생성 뒤 `python3 scripts/trim-hymn-scores.py YYYYMMDD`(악보 여백 정리, 2026-11-29)와 `node scripts/hymnal-web-exclude.js`를 실행한다.
 7. **교회소식**: `data/bulletin-news.json`을 채운다. 핵심구절(`bulletin-verses.json`)은 2026-11-22부터 생략하고, 주일 주보 화면에 「이번 주 말씀」 카드를 두지 않는다. 교회소식은 인쇄된 글과 줄 단위로 대조해 빠진 줄이 없게 한다. 교회소식 마지막 항목은 「애찬」 칸의 그 주 이름이다(아래 상시 규칙).
 8. **주보 게시판**: 주보 이미지를 `bulletins/YYYYMMDD_N.jpg`(표지부터 순서대로)로 두고 `node scripts/sync-bulletins.js`를 실행한다. 최근 8개만 유지한다.
 9. **검증**: `npm test`가 통과해야 한다. 브랜치 → 커밋(한국어 메시지, `git add -A` 금지, 파일 지정) → PR → CI 확인 → squash 머지까지 묻지 않고 끝낸다.
@@ -61,6 +61,11 @@ description: 광명교회 순서지(모바일 주보 jubo/) 제작 요청 시 �
 - 확인: 각 성가 번호가 쓰는 `hymnal-2015/images` 쪽을 열어 본다. 쪽에 여러 곡이 있으면 잘라낸다. 쪽 하나에 한 곡만 있으면 그대로 둔다.
 - 잘라낸 뒤 `manifest.json`의 해당 쪽 해시·크기·`imageBytes`를 갱신한다. 원본은 git 이력에 있다.
 - 실제 사례(2026-11-22): 65장 쪽에 앞뒤 찬송(64장·66장)이 섞여 있었다.
+
+## 악보 여백 정리 (2026-11-29 사용자 승인)
+- **악보 여백 정리(2026-11-29 사용자 승인)**: `build-worship-slides.js` 뒤에 `python3 scripts/trim-hymn-scores.py YYYYMMDD`를 실행한다. 그 주 순서지 악보의 흰 여백과 긴 빈 띠를 줄여 악보가 크게 보이고 스크롤이 짧아진다. 가사·곡조 출처 표기는 남긴다. 처리한 파일은 `data/hymnal-2015/trimmed.json`에 적혀 다시 자르지 않는다. 옆 찬송이 섞인 쪽은 먼저 손으로 잘라 낸 뒤 실행한다.
+- 순서지 화면 개선(같은 날 승인): 구역 제목 초록 글씨·가는 줄, 악보 테두리 상자 없이 카드 폭 가득, 교회소식 https 주소는 링크. 상세 `docs/mobile-bulletin-rules.md` 3절.
+- 순서지 성경 책 이름 목록(`jubo/index.html` `BIBLE`)과 `scripts/lib/bible.js` `BOOKS`는 같은 이름을 함께 둔다(2026-11-29 「마르코」 누락).
 
 ## 성가 악보 검은 테두리 (2026-11-22 사용자 지시)
 - 순서지에 쓰는 악보 이미지(`hymnal-2015/images`, `unison-images`, `worship/scores`)는 가장자리의 검은 스캔 띠를 자른다. 가장자리 밝기 평균이 100 미만인 줄을 안쪽으로 잘라내고(한도 12, 남으면 60), 악보 내용은 건드리지 않는다. 처리 뒤 가장자리 밝기가 정상인지 확인한다.
