@@ -1753,7 +1753,10 @@ const PhotoGalleryRenderer = {
             if (item && item.dataset.pending !== 'true') openLb(item);
         });
         lbClose.addEventListener('click', closeLb);
-        lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+        // 사진·설명 글자·닫기 버튼이 아닌 곳(빈 배경, 안쪽 여백)을 누르면 닫는다
+        lb.addEventListener('click', e => {
+            if (!e.target.closest('.gallery-lb-img, .gallery-lb-meta p, .gallery-lb-close')) closeLb();
+        });
         document.addEventListener('keydown', e => {
             if (!lb.classList.contains('is-open')) return;
             if (e.key === 'Escape') closeLb();
