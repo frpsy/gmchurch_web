@@ -600,7 +600,7 @@ window DOMContentLoaded
 <div class="page-hero">
 <section>
   #newcomer-full                            ← NewcomerRenderer
-    #newcomer               처음 오신 분께 (환영 서두 + key facts)
+    #newcomer               환영합니다 (환영 서두 + key facts)
     #firsttime              참여 안내 (체크리스트)
     #liturgy                성공회 전례란?
     #worship-space          전례 공간 안내 (성수대·독서대·제대·성막·부활초)
