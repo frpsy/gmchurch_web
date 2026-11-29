@@ -1756,7 +1756,8 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 /* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
     padding: 0;
-    margin: 0;
+    margin: 0 auto;
+    max-width: 544px;
     list-style: none;
     border: 0;
 }
