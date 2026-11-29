@@ -248,12 +248,14 @@ details[open] .chev{transform:rotate(180deg)}
 #viewer::backdrop{background:#111}
 #viewer[open]{display:flex;flex-direction:column}
 .vbar{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--safe-t)) calc(12px + var(--safe-r)) 8px calc(16px + var(--safe-l));background:#111}
-.vbar b{flex:1;min-width:0;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtitle{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.vtitle b{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtitle small{font-size:.78rem;color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:transparent;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer}
 .vbtn:active{background:rgba(255,255,255,.14)}
 .vbtn.primary{background:#fff;color:#111;border-color:#fff}
 .vbtn[aria-pressed="true"]{background:rgba(255,255,255,.18)}
-.vbody{flex:1;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + var(--safe-b));background:#111}
+.vbody{flex:1;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + var(--safe-b));background:#111;cursor:zoom-out}
 .vbody img{display:block;flex:none;width:100%;height:auto;margin:auto 0;background:#fff}
 .vbody.z img{width:200%;max-width:none}
 
@@ -306,7 +308,7 @@ details[open] .chev{transform:rotate(180deg)}
   <!-- 악보 크게 보기: 악보를 누르면 화면 가득 연다. 두 손가락으로 더 키울 수 있다 -->
   <dialog id="viewer" aria-labelledby="viewerTitle">
     <div class="vbar">
-      <b id="viewerTitle"></b>
+      <span class="vtitle"><b id="viewerTitle"></b><small>악보나 빈 곳을 누르면 돌아갑니다</small></span>
       <button type="button" class="vbtn" id="viewerZoom" aria-pressed="false">더 크게</button>
       <button type="button" class="vbtn primary" id="viewerClose">닫기</button>
     </div>
@@ -555,16 +557,32 @@ details[open] .chev{transform:rotate(180deg)}
     // 악보 크게 보기
     const viewer = document.getElementById('viewer'), vImg = document.getElementById('viewerImg'), vBody = document.getElementById('viewerBody'), vZoom = document.getElementById('viewerZoom');
     const setZoom = on => { vBody.classList.toggle('z', on); vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
+    // 열 때 읽던 자리를 기억하고, 닫을 때 그 자리로 돌아간다(2026-11-29 사용자 요청).
+    // 악보나 빈 곳을 한 번 누르면 닫힌다. 확대한 악보를 끌어 옮길 때는 닫지 않는다(10px 넘게 움직이면 누름이 아니다)
+    let opener = null, savedY = 0, down = null;
     app.addEventListener('click', e => {
       const b = e.target.closest('.score');
       if (!b || !viewer.showModal) return;
+      opener = b; savedY = window.scrollY;
       vImg.src = b.dataset.src; vImg.alt = b.dataset.title;
       document.getElementById('viewerTitle').textContent = b.dataset.title.replace(/ 악보/, '');
       setZoom(false); vBody.scrollTo(0, 0); viewer.showModal();
     });
+    vBody.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, sx: vBody.scrollLeft, sy: vBody.scrollTop }; });
+    vBody.addEventListener('click', e => {
+      const moved = down && (Math.abs(e.clientX - down.x) > 10 || Math.abs(e.clientY - down.y) > 10
+        || Math.abs(vBody.scrollLeft - down.sx) > 10 || Math.abs(vBody.scrollTop - down.sy) > 10);
+      down = null;
+      if (!moved) viewer.close();
+    });
     vZoom.addEventListener('click', () => setZoom(!vBody.classList.contains('z')));
     document.getElementById('viewerClose').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('close', () => { vImg.removeAttribute('src'); });
+    viewer.addEventListener('close', () => {
+      vImg.removeAttribute('src');
+      // 브라우저가 단추로 초점을 돌리며 화면을 옮기지 않게 하고, 기억한 자리로 돌아간다
+      if (opener) opener.focus({ preventScroll: true });
+      window.scrollTo(0, savedY);
+    });
     keepAwake(jubo.date);
 
     // 모두 펼치기/접기
