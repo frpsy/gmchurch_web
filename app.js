@@ -531,20 +531,19 @@ const IndexRenderer = {
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 첫 섹션에 표기된 시간은 되풀이하지 않고 다른 시간만 안내한다.
-        const heroTime = main.find(service => service.id === 'main')?.time;
+        // 오른쪽 칸에는 예배 시각을 보인다. 소요 시간은 설명 줄 끝에 붙인다(2026-11-29 사용자 승인).
         el.innerHTML = `
             <ul class="home-worship-list">
                 ${main.map(w => {
-                    const time = w.id === 'main' ? '' : w.time === heroTime ? home.sameTime : w.time;
-                    const detail = [time, w.duration].filter(Boolean).join(' · ');
+                    const detail = w.time;
+                    const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」
                     return `
                         <li><a href="worship.html#${w.id}">
                             <span class="home-worship-row">
                                 <strong>${w.title}</strong>
                                 ${detail ? `<span class="home-worship-meta">${detail}</span>` : ''}
                             </span>
-                            ${w.summary ? `<span class="home-worship-summary">${w.summary}</span>` : ''}
+                            ${summary ? `<span class="home-worship-summary">${summary}</span>` : ''}
                         </a></li>
                     `;
                 }).join('')}
