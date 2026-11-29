@@ -2001,9 +2001,6 @@ const ScrollReveal = {
             '.newcomer-cta',
             '.liturgy-inner-quote',
             '.next-step-cta',
-            // 홈: 섹션 머리 다음 본문도 한 번 더 올라오게 해 토스 홈처럼 차례로 드러난다(2026-11-29)
-            '#about-brief-content',
-            '#location-card',
         ].forEach(sel => {
             document.querySelectorAll(sel).forEach(el => el.classList.add('reveal'));
         });
@@ -2016,13 +2013,16 @@ const ScrollReveal = {
             { sel: '.mission-marks',  step: 0.07 },
             { sel: '.liturgy-steps',  step: 0.07 },
             { sel: '.resource-grid',  step: 0.07 },
-            { sel: '.home-worship-list', step: 0.08 },
+            // 홈: 섹션 제목이 먼저 오르고 본문 문장·버튼·카드가 하나씩 뒤따른다(2026-11-29)
+            { sel: '#about-brief-content', step: 0.14, start: 1 },
+            { sel: '.home-worship-list', step: 0.1, start: 1 },
+            { sel: '#location-card', step: 0.14, start: 1 },
             { sel: '#home-end-links', step: 0.05 },
-        ].forEach(({ sel, step }) => {
+        ].forEach(({ sel, step, start = 0 }) => {
             document.querySelectorAll(sel).forEach(container => {
                 Array.from(container.children).forEach((child, i) => {
                     child.classList.add('reveal');
-                    child.style.transitionDelay = `${i * step}s`;
+                    child.style.transitionDelay = `${(i + start) * step}s`;
                 });
             });
         });
