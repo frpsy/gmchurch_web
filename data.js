@@ -263,8 +263,7 @@ const CHURCH_DATA = {
             more: "교회 소개 보기"
         },
         worship: {
-            title: "예배 안내",
-            sameTime: "감사성찬례와 같은 시간"
+            title: "예배 안내"
         },
         visit: {
             title: "찾아오시는 길",
