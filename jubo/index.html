@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, noimageindex">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#f2efeb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101513" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="대한성공회 광명교회 주일 주보 — 예배 순서, 성경·성가·기도서, 교회소식">
@@ -18,14 +18,24 @@
    데이터: data/jubo/YYYYMMDD.json(표지·본기도), data/worship/YYYYMMDD.book.json(예배 순서·응답·악보),
    data/worship-order.json(주보에 없는 순서 표시), data/bulletin-news.json, data/bulletin-verses.json, data.js(교회 정보) */
 :root{
-  --bg:#f6f5f0; --surface:#ffffff; --surface-2:#eef2ec; --ink:#161a17; --ink-2:#4a4f4b; --ink-3:#6b716c;
-  --line:#e2e5df; --brand:#173a2e; --brand-2:#285a47; --brand-ink:#ffffff; --accent:#2f6b52; --resp:#173a2e;
+  --bg:#f2efeb; --surface:#fcfbf8; --surface-2:#f3efeb; --ink:#292b29; --ink-2:#514b50; --ink-3:#625a62;
+  --line:#ddd7d2; --brand:#173a2e; --brand-2:#285a47; --brand-ink:#ffffff; --accent:#2f6b52; --resp:#173a2e;
   --chip:#e5ede6; --chip-ink:#1f4a3a; --shadow:0 1px 2px rgba(20,30,24,.06),0 4px 14px rgba(20,30,24,.05);
   --verse-bg:var(--brand); --verse-ink:var(--brand-ink); --score-bg:#ffffff;
-  --radius:16px; --gutter:14px; --bar:56px;
+  --radius:6px; --gutter:clamp(12px,4vw,24px); --bar:56px;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
   color-scheme:light;
+}
+/* 전례색은 해당 날짜의 주보 데이터에서 선택한다. */
+:root[data-liturgical-color="purple"]{
+  --brand:#4e4054; --brand-2:#665174; --accent:#664d72; --resp:#4e3659; --chip:#eee8ee; --chip-ink:#594260;
+}
+:root[data-liturgical-color="red"]{
+  --brand:#733636; --brand-2:#873e3e; --accent:#8a4141; --resp:#702e33; --chip:#f2e6e4; --chip-ink:#733636;
+}
+:root[data-liturgical-color="white"]{
+  --brand:#675323; --brand-2:#765e2b; --accent:#796330; --resp:#634e1d; --chip:#f2ebd8; --chip-ink:#675323;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -34,12 +44,21 @@
     --chip:#24312a; --chip-ink:#cfe6d2; --shadow:none; color-scheme:dark;
     --verse-bg:#1e3b2f; --verse-ink:#eef1ec;
   }
+  :root[data-liturgical-color="purple"]:not([data-theme="light"]){
+    --brand:#dec9e8; --brand-2:#cbb6d5; --accent:#d1b3de; --resp:#efdbf5; --chip:#35293b; --chip-ink:#e7d1f0;
+  }
+  :root[data-liturgical-color="red"]:not([data-theme="light"]){
+    --brand:#f1c0bb; --brand-2:#e8a5a2; --accent:#eba9a5; --resp:#ffdad5; --chip:#422a2c; --chip-ink:#f5c5bf;
+  }
+  :root[data-liturgical-color="white"]:not([data-theme="light"]){
+    --brand:#ebd7a6; --brand-2:#ddc490; --accent:#e1c993; --resp:#f5e4bc; --chip:#393221; --chip-ink:#efdcab;
+  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:100%;scroll-padding-top:calc(61px + 16px + var(--safe-t))}
 html[data-size="1"]{font-size:112.5%} html[data-size="2"]{font-size:125%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-  font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  font-size:1.0625rem;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
   padding-left:var(--safe-l);padding-right:var(--safe-r)}
 a{color:var(--accent)}
 button{font:inherit;color:inherit}
@@ -54,7 +73,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t)
 .appbar .wrap{display:flex;align-items:center;gap:8px;height:var(--bar)}
 .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1;text-decoration:none;color:var(--ink)}
 .brand b{font-size:1rem;letter-spacing:-.01em}
-.brand span{font-size:.78rem;color:var(--ink-3)}
+.brand span{font-size:.875rem;color:var(--ink-3)}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--brand);cursor:pointer}
 .iconbtn:active{background:var(--surface-2)}
 .iconbtn .txt{font-weight:800;font-size:.95rem;letter-spacing:-.03em}
@@ -63,9 +82,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t)
 .tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
 .tabs .wrap::-webkit-scrollbar{display:none}
-.tab{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
+.tab{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-bottom:2px solid transparent;
   color:var(--ink-2);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap}
-.tab[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tab[aria-current="true"]{border-color:var(--brand);color:var(--brand);font-weight:800}
 
 /* .wrap의 padding 줄임 표기에 덮이지 않게 main.wrap으로 쓴다. 사파리 하단 바에 마지막 줄이 가리지 않도록 넉넉히 둔다 */
 main.wrap{padding-bottom:calc(96px + var(--safe-b))}
@@ -75,18 +94,19 @@ h2.h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.12rem;l
 
 /* 표지 */
 .cover{margin-top:8px;overflow:hidden}
-.cover img{display:block;width:100%;height:auto;aspect-ratio:616/410;object-fit:cover;background:var(--surface-2)}
-.cover .in{padding:18px 18px 20px}
+.cover img{display:block;width:100%;height:auto;background:var(--surface-2)}
+.cover .in{padding:22px var(--gutter) 24px}
 .kicker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.pill{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--chip);color:var(--chip-ink);font-size:.78rem;font-weight:700}
-.cover h1{margin:0;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em}
+.pill{font-size:.875rem;color:var(--brand);font-weight:600}
+.pill+.pill::before{content:"·";margin-right:6px;color:var(--ink-3)}
+.cover h1{margin:0;color:var(--brand);font-family:"Nanum Myeongjo", "AppleMyungjo", "Batang", serif;font-size:1.8rem;font-weight:600;line-height:1.35;letter-spacing:-.03em}
 .cover .meta{margin:8px 0 0;color:var(--ink-2);font-size:.92rem}
 .times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
-.time{padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+.time{padding:8px 0;border-top:1px solid var(--line)}
 .time.wide{grid-column:1/-1}
 .time b{display:block;font-size:1.05rem;color:var(--brand)}
 .time span{font-size:.82rem;color:var(--ink-2)}
-.motto{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.84rem;color:var(--ink-3);line-height:1.6}
+.motto{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-3);line-height:1.6}
 .motto b{color:var(--ink-2);font-weight:600}
 
 /* 이번 주 말씀 */
@@ -96,6 +116,7 @@ h2.h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.12rem;l
 .verse a{display:inline-flex;align-items:center;gap:6px;color:inherit;font-size:.9rem;font-weight:700;text-underline-offset:3px}
 
 /* 예배 순서 */
+#h-order{padding-bottom:10px;border-bottom:2px solid var(--brand)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px;font-size:.84rem;color:var(--ink-2)}
 .legend .stand-mark{color:var(--accent);font-weight:800}
 .legend .who-a{color:var(--resp);font-weight:800}
@@ -105,9 +126,8 @@ h2.h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.12rem;l
 .part{display:flex;align-items:center;gap:10px;margin:28px 2px 10px;font-size:.98rem;font-weight:800;letter-spacing:.01em;color:var(--brand)}
 .part::after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
 .legend + .part{margin-top:14px}
-.items{display:flex;flex-direction:column;gap:8px}
-details.item,div.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-details.item[open]{box-shadow:var(--shadow)}
+.items{border-block:1px solid var(--line);background:var(--surface)}
+.item+.item{border-top:1px solid var(--line)}
 .item summary,.item .sum{list-style:none;display:grid;grid-template-columns:1.1rem 1fr auto;align-items:start;gap:2px 8px;min-height:50px;padding:14px 12px 14px 10px;cursor:pointer}
 .item summary::-webkit-details-marker{display:none}
 .item .sum{cursor:default}
@@ -115,23 +135,24 @@ details.item[open]{box-shadow:var(--shadow)}
 .mark{color:var(--accent);font-weight:800;text-align:center;font-size:1rem;line-height:1.35}
 .lbl{min-width:0}
 .lbl b{display:block;font-size:1.06rem;font-weight:700;line-height:1.35}
-.lbl small{display:block;font-size:.8rem;color:var(--ink-3);line-height:1.4;margin-top:2px}
-.ref{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:8px;background:var(--chip);color:var(--chip-ink);font-size:.8rem;font-weight:700}
+.lbl small{display:block;font-size:.9rem;color:var(--ink-3);line-height:1.5;margin-top:2px}
+.ref{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:8px;background:var(--chip);color:var(--chip-ink);font-size:.875rem;font-weight:700}
 .ref.hymn{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
 .side{display:flex;align-items:center;align-self:start;min-height:1.35rem;line-height:1.35;gap:6px;color:var(--ink-2);font-size:.86rem;text-align:right;max-width:9.5em}
 .chev{width:16px;height:16px;flex:none;transition:transform .2s}
 details[open] .chev{transform:rotate(180deg)}
-.body{padding:2px 14px 16px 16px;border-top:1px solid var(--line)}
+.body{padding:2px 14px 18px 16px}
 .body > *:first-child{margin-top:12px}
-.row{display:grid;grid-template-columns:2.9em 1fr;gap:8px;margin:6px 0;align-items:baseline}
-.who{font-size:.74rem;color:var(--ink-3);font-weight:600}
+.row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;margin:8px 0;align-items:baseline;padding-inline:8px;border-inline-start:2px solid transparent}
+.row.a{border-inline-start-color:var(--accent);background:var(--surface-2);padding-block:4px}
+.who{font-size:.875rem;color:var(--ink-3);font-weight:600}
 .row.a .tx{font-weight:700;color:var(--resp)}
 .row.a .who{color:var(--accent);font-weight:800}
 .plain{margin:6px 0}
 .after{margin-top:14px}
 .gap{height:.15em}
 .prayer{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--surface-2);line-height:1.7}
-.prayer small{display:block;color:var(--ink-2);font-size:.78rem;font-weight:700;margin-bottom:4px}
+.prayer small{display:block;color:var(--ink-2);font-size:.875rem;font-weight:700;margin-bottom:4px}
 .psalm .ln{display:grid;grid-template-columns:1.4em 1fr;gap:8px;margin:4px 0}
 .psalm .n{color:var(--ink-3);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
 .scap{margin:14px 0 0;font-size:.95rem;font-weight:800;color:var(--brand)}
@@ -139,10 +160,10 @@ details[open] .chev{transform:rotate(180deg)}
 .score{display:block;margin:12px 0 0;border-radius:8px;overflow:hidden;background:var(--score-bg)}
 .score img{display:block;width:100%;height:auto}
 .reading{margin:10px 0 12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);line-height:1.8}
-.reading .rt{margin:0 0 6px;font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.reading .rt{margin:0 0 6px;font-size:.875rem;font-weight:700;color:var(--ink-2)}
 .reading p{margin:0}
 .reading sup{font-size:.62em;color:var(--ink-2);margin-right:2px;font-variant-numeric:tabular-nums}
-.hint{margin:6px 0 0;font-size:.84rem;color:var(--ink-3)}
+.hint{margin:6px 0 0;font-size:.9rem;color:var(--ink-3)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--surface-2);color:var(--brand);
   font-size:.9rem;font-weight:700;text-decoration:none;border:1px solid var(--line)}
@@ -187,7 +208,7 @@ details[open] .chev{transform:rotate(180deg)}
 #msg{padding:48px 8px;text-align:center;color:var(--ink-3)}
 /* 휴대폰에서는 악보를 카드 가장자리 쪽으로 조금 넓혀 더 크게 보이게 한다(2026-11-22 사용자 요청) */
 /* 2026-11-29: 테두리·안쪽 여백을 빼고 카드 가장자리 가까이까지 넓혔다(악보 글자가 약 8% 커진다) */
-@media (max-width:599px){.score{margin-left:-12px;margin-right:-10px}}
+@media (max-width:599px){.score{margin-inline:-12px -10px}}
 @media (min-width:600px){.cover h1{font-size:1.85rem}}
 @media print{
   /* 인쇄는 다크모드 기기에서도 밝은 종이 색으로 나온다. :root:root로 다크 규칙보다 우선한다(2026-11-22 승인) */
@@ -364,6 +385,9 @@ details[open] .chev{transform:rotate(180deg)}
     const extra = new Set(orderItems.map((o, i) => o.extra ? i + 1 : 0).filter(Boolean));
     const sections = book.sections.map(s => ({ ...s, items: s.items.filter(it => !extra.has(it.no)) })).filter(s => s.items.length);
     const ctx = { jubo, readings };
+    if (['green', 'purple', 'red', 'white'].includes(jubo.liturgicalColor)) {
+      document.documentElement.dataset.liturgicalColor = jubo.liturgicalColor;
+    }
     const title = jubo.title.replace(/^\((.+?)\)\s*/, '');
     const year = /^\((.+?)\)/.exec(jubo.title)?.[1];
     const date = kDate(jubo.date);
