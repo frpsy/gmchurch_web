@@ -127,6 +127,7 @@ details[open] .chev{transform:rotate(180deg)}
 .who{font-size:.74rem;color:var(--ink-3);font-weight:600}
 .row.a .tx{font-weight:700;color:var(--resp)}
 .row.a .who{color:var(--accent);font-weight:800}
+.row.cont{margin-top:2px}
 .plain{margin:6px 0}
 .after{margin-top:14px}
 .gap{height:.15em}
@@ -256,12 +257,21 @@ details[open] .chev{transform:rotate(180deg)}
     const name = typeof CHURCH_DATA !== 'undefined' ? CHURCH_DATA.bishop?.name : '';
     return name ? String(text || '').replace(/우리 주교\s*\(\s*\)/g, () => '우리 주교 ' + name) : String(text || '');
   }
-  const lineHtml = l => {
+  // 같은 화자가 문단을 이어 말하면 화자 이름은 첫 문단에만 보인다(낭독기에는 그대로 읽힌다, 2026-11-29)
+  const lineHtml = (l, prev) => {
     if (l.gap) return '<div class="gap"></div>';
     if (l.img) return scoreHtml(l.img, l.alt || '악보');
     if (l.note) return `<p class="hint">${esc(churchPrayerText(l.text))}</p>`;
-    if (l.r) return `<div class="row ${l.r}"><span class="who">${WHO[l.r]}</span><span class="tx">${esc(churchPrayerText(l.text))}</span></div>`;
+    if (l.r) {
+      const cont = prev && prev.r === l.r && !prev.note && !prev.img;
+      const who = cont ? `<span class="sr">${WHO[l.r]}</span>` : WHO[l.r];
+      return `<div class="row ${l.r}${cont ? ' cont' : ''}"><span class="who">${who}</span><span class="tx">${esc(churchPrayerText(l.text))}</span></div>`;
+    }
     return `<p class="plain">${esc(churchPrayerText(l.text))}</p>`;
+  };
+  const linesHtml = lines => {
+    let prev = null;
+    return lines.map(l => { const h = lineHtml(l, prev); if (!l.gap) prev = l; return h; }).join('');
   };
   const psalmHtml = lines => `<div class="psalm">${lines.map(l => `<div class="ln"><span class="n">${l.n || ''}</span><span class="t">${esc(churchPrayerText(l.text))}</span></div>`).join('')}</div>`;
   // 독서 본문(공동번역, data/worship-texts/readings.json — PDF 글자 대조본)
@@ -278,17 +288,17 @@ details[open] .chev{transform:rotate(180deg)}
       const gap = it.lines.findIndex(l => l.gap);
       const before = gap >= 0 ? it.lines.slice(0, gap) : [];
       const after = gap >= 0 ? it.lines.slice(gap + 1) : it.lines;
-      h += before.map(lineHtml).join('') + readingHtml(it, passage) + after.map(lineHtml).join('');
+      h += linesHtml(before) + readingHtml(it, passage) + linesHtml(after);
     } else if (it.label === '성시') h += psalmHtml(it.lines);
     // 성가는 악보 이미지가 있으면 가사 글자를 싣지 않는다(2026-11-08)
-    else if (it.lines.length && !(isHymn && (it.score || (it.scores || []).length))) h += it.lines.map(lineHtml).join('');
+    else if (it.lines.length && !(isHymn && (it.score || (it.scores || []).length))) h += linesHtml(it.lines);
     // 사제·회중 응답("기도합시다") 다음에 본기도 본문이 온다
     if (it.label === '본기도' && ctx.jubo.collect) h += `<div class="prayer"><small>오늘의 본기도</small>${esc(ctx.jubo.collect)}</div>`;
     // 모바일 주보는 홈페이지에서 연결하지 않고 교우에게만 주소를 알린다(2026-11-01 사용자 결정) — 성가 악보도 화면 안에서 본다
     const scores = it.score ? [it.score] : (it.scores || []);
     scores.forEach((s, i) => { h += scoreHtml(s, `${it.ref || it.label} 악보${scores.length > 1 ? ` ${i + 1}/${scores.length}` : ''}`); });
     // 노래 뒤에 이어지는 기도(거룩하시다 뒤 성찬기도 등)는 악보 아래에 보인다(2026-11-29)
-    if (it.after?.length) h += `<div class="after">${it.after.map(lineHtml).join('')}</div>`;
+    if (it.after?.length) h += `<div class="after">${linesHtml(it.after)}</div>`;
     // 예배 자료 누락을 외부 화면 이동으로 대체하지 않는다.
     if (it.kind && !passage) h += '<p class="hint">말씀 본문을 준비 중입니다.</p>';
     if (isHymn && !scores.length) h += '<p class="hint">악보를 준비 중입니다.</p>';
