@@ -1729,6 +1729,7 @@ html:is(.swipe-arrive, .page-swapped) :is(.home-hero-copy, .home-hero-image, .ho
     line-height: 1.75;
     text-align: center;
     word-break: keep-all;
+    text-wrap: pretty;   /* 마지막 줄에 한 낱말만 남지 않게(2026-11-29) */
 }
 .home-actions {
     display: flex;
