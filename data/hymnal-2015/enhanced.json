@@ -1,0 +1,45 @@
+{
+  "files": {
+    "images/page-0094.jpg": {
+      "ink": 42,
+      "paper": 254
+    },
+    "images/page-0095.jpg": {
+      "ink": 61,
+      "paper": 254
+    },
+    "images/page-0096.jpg": {
+      "ink": 43,
+      "paper": 254
+    },
+    "images/page-0131.jpg": {
+      "ink": 52,
+      "paper": 254
+    },
+    "images/page-0136.jpg": {
+      "ink": 39,
+      "paper": 254
+    },
+    "images/page-0242.jpg": {
+      "ink": 43,
+      "paper": 254
+    },
+    "images/page-0283.jpg": {
+      "ink": 53,
+      "paper": 254
+    },
+    "images/page-0537.jpg": {
+      "ink": 64,
+      "paper": 254
+    },
+    "unison-images/page-0111.png": {
+      "ink": 0,
+      "paper": 255
+    },
+    "unison-images/page-0112.png": {
+      "ink": 0,
+      "paper": 255
+    }
+  },
+  "note": "scripts/enhance-hymn-scans.py로 글자·음표를 선명하게 한 악보. 다시 돌리지 않는다."
+}
