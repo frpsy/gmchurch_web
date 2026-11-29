@@ -1426,6 +1426,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 0 auto;
     text-align: center;
 }
+/* 소개 문장 끝 덩어리를 한 줄로 묶어 「함께합니다.」가 혼자 남지 않게 한다 */
+.about-brief-lead .about-brief-tail { white-space: nowrap; }
 .about-brief-lead {
     font-size: clamp(1.15rem, 2.2vw, 1.4rem);
     font-weight: 700;
