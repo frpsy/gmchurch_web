@@ -257,7 +257,7 @@ const CHURCH_DATA = {
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
             { label: "미디어·자료", href: "media.html", icon: "film" }
         ],
-        newcomerLabel: "처음 오셨나요?",
+        newcomerLabel: "함께 예배하기",
         about: {
             title: "광명교회",
             more: "교회 소개 보기"
