@@ -1715,7 +1715,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     word-break: keep-all;
 }
 .home-actions .btn-next:not(.btn-next--primary) { background: var(--white); }
-.home-about-more { margin-top: 0.25rem; text-align: center; }
+/* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
+.home-about-more { margin-top: 1.5rem; text-align: center; }
 /* 작은 밑줄 글은 잘 안 보여서 세이지 면의 둥근 버튼으로 바꾼다(2026-11-29) */
 .home-detail-link {
     display: inline-flex;
@@ -1773,7 +1774,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 
 .home-visit-address {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1.25rem;
     color: var(--heading);
     font-size: var(--fs-body);
     text-align: center;
