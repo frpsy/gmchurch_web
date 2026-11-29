@@ -29,3 +29,20 @@ describe('성가 단성판 원본', () => {
         expect(py.indexOf('local.is_file()')).toBeLessThan(py.indexOf("f['path'].startswith('unison/')"));
     });
 });
+
+// 2026-11-29부터 순서지 성가 악보는 모두 단성판(unison-images)이어야 한다.
+// 단성판에 없는 곡은 unison-verified.json의 missing에 { "번호": "이유" }로 적어야 옛 그림을 쓸 수 있다.
+describe('순서지 성가는 단성판이 기본', () => {
+    const verified = JSON.parse(readFileSync(new URL('data/hymnal-2015/unison-verified.json', root), 'utf8'));
+    const dates = JSON.parse(readFileSync(new URL('data/jubo/index.json', root), 'utf8')).dates.filter(d => d >= '20261129');
+    it.each(dates)('%s 주 성가 악보', key => {
+        const book = JSON.parse(readFileSync(new URL(`data/worship/${key}.book.json`, root), 'utf8'));
+        book.sections.flatMap(s => s.items).filter(i => /^성가 \d+/.test(i.ref || '')).forEach(i => {
+            const no = /^성가 (\d+)/.exec(i.ref)[1];
+            if (verified.missing?.[no]) return;
+            const scores = [i.score, ...(i.scores || [])].filter(Boolean);
+            expect(scores.length, `${i.ref} 악보`).toBeGreaterThan(0);
+            scores.forEach(s => expect(s, `${i.label} ${i.ref}: 단성판으로 바꾸거나 missing에 이유를 적는다`).toMatch(/^data\/hymnal-2015\/unison-images\//));
+        });
+    });
+});

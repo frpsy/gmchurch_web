@@ -92,5 +92,6 @@ scripts/merge-when-green.sh <PR번호> lmkhkm/GMSKH_Homepage
 
 - **개발 주소(frpsy.github.io)**: `robots.txt`가 `Disallow: /`로 검색을 막는다. 공식 주소용 원본은 `scripts/robots.official.txt`이고 `release-official.sh`가 공식 반영 때만 바꿔 넣는다. 개발 `robots.txt`를 공식에 그대로 올리지 않는다.
 - **성가 스캔(`data/hymnal-2015/`)**: 저장소에는 전부 보관하지만 웹(두 사이트)에는 순서지(`jubo/`)가 쓰는 쪽(`data/worship/*.book.json`이 가리키는 이미지)만 올린다. 원본 PDF `sources/`와 쓰지 않는 쪽은 개발은 `_config.yml`의 자동 생성 구간으로, 공식은 `scripts/hymnal-web-exclude.txt`를 `deploy/publish.sh`가 읽어 막는다.
+- **공식 반영 때(2026-11-29)**: `release-official.sh`가 개발 main을 합친 뒤 `hymnal-web-exclude.js`로 공개 목록을 다시 만든다. 공식 `_config.yml`과 줄 단위로 합쳐지면 옛 값이 남아 `webExposure` 검사가 실패하기 때문이다(#1012).
 - **주보제작 때**: `book.json`을 만든 뒤 `node scripts/hymnal-web-exclude.js`를 실행한다. 안 하면 `npm test`가 실패한다(새로 쓰는 악보가 비공개 목록에 있으면 순서지에서 깨지기 때문).
 - 저장소 자체가 공개라 GitHub에서는 여전히 내려받을 수 있다. 이 조치는 두 홈페이지 주소에서의 노출만 줄인다.
