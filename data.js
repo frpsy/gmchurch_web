@@ -611,7 +611,7 @@ const CHURCH_DATA = {
             {
                 id: "children",
                 href: "children.html",
-                summary: "교육관에서 함께 놀고 기도하며 하느님의 사랑을 배웁니다.",
+                summary: "감사성찬례와 같은 시간에 교육관에서 드리는 어린이 예배입니다.",
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
                 time: "일요일 오전 11:00",
