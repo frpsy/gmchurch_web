@@ -5855,8 +5855,11 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .sermon-meta { padding: 0.9rem 0; }
 }
 /* 교회 소식: 한 주의 소식을 카드 그리드로. 짧은 글 둘은 나란히, 긴 글은 한 줄 전체(_gridHtml) */
-.news-grid { display: grid; gap: 0.75rem; }
+/* 한 열 그리드는 가장 넓은 카드(긴 줌 주소 등)의 최소 폭에 맞춰 늘어나므로 열 폭을 0부터 잡는다 */
+.news-grid { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
 .news-grid .news-post {
+    min-width: 0;
+    overflow-wrap: anywhere;
     max-width: none;
     margin: 0;
     padding: 1rem 1.15rem 1.1rem;
