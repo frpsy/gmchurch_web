@@ -766,7 +766,6 @@ main:has(.page-hero) {
     color: var(--heading);
     margin-bottom: var(--space-5);
     padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--border);
     letter-spacing: -0.01em;
 }
 .info-row {
