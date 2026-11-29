@@ -1780,9 +1780,6 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 }
 .home-worship-row strong {
     font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: var(--md-outline);
-    text-underline-offset: 0.22em;
 }
 .home-worship-meta,
 .home-worship-summary {
