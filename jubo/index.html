@@ -55,7 +55,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Vari
   padding-left:var(--safe-l);padding-right:var(--safe-r)}
 a{color:var(--accent)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+/* 포커스 링은 요소 모양을 따른다(알약형 버튼이 포커스 때 사각형으로 바뀌지 않게 border-radius를 바꾸지 않는다) */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 .wrap{max-width:560px;margin:0 auto;padding:0 var(--gutter)}
 
@@ -63,12 +64,14 @@ button{font:inherit;color:inherit}
 /* 제목 줄은 스크롤과 함께 올라가고, 탭 줄만 상단에 고정한다(고정 영역 113px → 61px) */
 .appbar{padding-top:var(--safe-t);background:var(--bg)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--safe-t);background:var(--bg);z-index:30}
-.appbar .wrap{display:flex;align-items:center;gap:8px;height:var(--bar)}
+/* 글자 크기가 커지면 제목 줄이 자라도 겹치지 않도록 높이는 최소값만 둔다 */
+.appbar .wrap{display:flex;align-items:center;gap:8px;min-height:var(--bar);padding-top:6px;padding-bottom:6px}
 .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1;text-decoration:none;color:var(--ink)}
 .brand b{font-size:1rem;letter-spacing:-.01em}
 .brand span{font-size:.78rem;color:var(--ink-3)}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--brand);cursor:pointer}
-.iconbtn:active{background:var(--surface-2)}
+/* 상단 아이콘 버튼: 글자 크기 버튼과 같은 44px 알약형·테두리로 맞춘다 */
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand);cursor:pointer}
+.iconbtn:active,.sizebtn:active,.tab:active,.ghost:active,.btn:active{background:var(--surface-2)}
 .iconbtn .txt{font-weight:800;font-size:.95rem;letter-spacing:-.03em}
 /* 글자 크기 버튼: 가 세 개(작은·보통·큰)를 나란히 보여 주고 현재 단계만 채운다. 높이·모양은 주변 탭·공유 버튼과 맞춘다 */
 .sizebtn{display:inline-flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 6px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);cursor:pointer;white-space:nowrap}
@@ -120,7 +123,7 @@ h2.h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.12rem;l
 .legend .stand-mark{color:var(--accent);font-weight:800}
 .legend .who-a{color:var(--resp);font-weight:800}
 .legend .sp{flex:1}
-.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.84rem;font-weight:600;color:var(--brand);cursor:pointer}
+.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.9rem;font-weight:700;color:var(--brand);cursor:pointer;white-space:nowrap}
 /* 구역 제목(Ⅰ 개회예식 등): 예배 중 지금 어느 부분인지 찾기 쉽게 초록 글씨와 가는 줄로 나눈다(2026-11-29) */
 .part{display:flex;align-items:center;gap:10px;margin:36px 2px 12px;font-size:1.06rem;font-weight:800;letter-spacing:.01em;color:var(--brand)}
 .part::after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
@@ -139,7 +142,8 @@ details.item[open]{box-shadow:var(--shadow)}
 .ref{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:8px;background:var(--chip);color:var(--chip-ink);font-size:.88rem;font-weight:700}
 .ref.hymn{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
 .side{display:flex;align-items:center;align-self:start;min-height:1.35rem;line-height:1.35;gap:6px;color:var(--ink-2);font-size:.92rem;text-align:right;max-width:9.5em}
-.chev{width:16px;height:16px;flex:none;transition:transform .2s}
+/* 펼침 표시(화살표)는 작은 원 안에 둬서 누를 수 있는 곳으로 보이게 한다 */
+.chev{width:28px;height:28px;padding:7px;box-sizing:border-box;flex:none;border-radius:999px;background:var(--surface-2);color:var(--brand);transition:transform .2s}
 details[open] .chev{transform:rotate(180deg)}
 .body{padding:2px 14px 16px 16px;border-top:1px solid var(--line)}
 .body > *:first-child{margin-top:12px}
