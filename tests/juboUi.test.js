@@ -27,6 +27,13 @@ describe('순서지 화면 규칙', () => {
         expect(html).toMatch(/if \(today !== iso\) return;/);
     });
 
+    it('상단에는 글자 크기 단추 하나만 둔다', () => {
+        const header = /<header class="appbar">[\s\S]*?<\/header>/.exec(html)[0];
+        expect(header.match(/<button/g)).toHaveLength(1);
+        expect(header).toContain('id="viewBtn"');
+        expect(html).toContain('<dialog id="sheet"');
+    });
+
     it('떠 있는 맨 위로 버튼과 복사 버튼은 두지 않는다', () => {
         expect(html).not.toMatch(/맨 위로|totop|복사<\/button>/);
     });
