@@ -6,7 +6,14 @@
     "images/page-0131.jpg": 1,
     "images/page-0242.jpg": 1,
     "images/page-0283.jpg": 1,
-    "images/page-0537.jpg": 1
+    "images/page-0537.jpg": 1,
+    "unison-images/page-0132.png": 36,
+    "unison-images/page-0133.png": 6,
+    "unison-images/page-0134.png": 33,
+    "unison-images/page-0176.png": 33,
+    "unison-images/page-0282.png": 28,
+    "unison-images/page-0323.png": 4,
+    "unison-images/page-0577.png": 6
   },
   "note": "scripts/clean-hymn-edges.py로 가장자리 검은 자국을 지운 악보. 다시 돌려도 안전하다."
 }
