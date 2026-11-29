@@ -23,14 +23,44 @@
         "data/hymnal-2015/unison-images/page-0129.png"
       ]
     },
+    "86": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0132.png"
+      ]
+    },
+    "87": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0133.png"
+      ]
+    },
+    "88": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0134.png"
+      ]
+    },
     "89": {
       "images": [
         "data/hymnal-2015/unison-images/page-0135.png"
       ]
     },
+    "131": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0171.png"
+      ]
+    },
+    "137": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0176.png"
+      ]
+    },
     "208": {
       "images": [
         "data/hymnal-2015/unison-images/page-0243.png"
+      ]
+    },
+    "248": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0282.png"
       ]
     },
     "258": {
@@ -41,6 +71,11 @@
     "272": {
       "images": [
         "data/hymnal-2015/unison-images/page-0306.png"
+      ]
+    },
+    "289": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0323.png"
       ]
     },
     "330": {
@@ -71,6 +106,11 @@
     "530": {
       "images": [
         "data/hymnal-2015/unison-images/page-0552.png"
+      ]
+    },
+    "558": {
+      "images": [
+        "data/hymnal-2015/unison-images/page-0577.png"
       ]
     },
     "588": {
