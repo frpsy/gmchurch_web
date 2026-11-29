@@ -44,4 +44,17 @@ describe('순서지 화면 규칙', () => {
     it('떠 있는 맨 위로 버튼과 복사 버튼은 두지 않는다', () => {
         expect(html).not.toMatch(/맨 위로|totop|복사<\/button>/);
     });
+
+    // 주보에서 자동으로 들어오는 교회소식의 줄바꿈 깨짐 재발 방지(2026-11-30, 홈페이지 #1027과 같은 규칙)
+    it('교회소식의 괄호·주소·전화번호를 끊기지 않게 그린다', () => {
+        const src = /const esc = [^\n]+\n/.exec(html)[0]
+            + /  const linkLabel = [\s\S]*?\n  const linkify = [\s\S]*?join\(''\);\n/.exec(html)[0];
+        const linkify = new Function(`${src}; return linkify;`)();
+        expect(linkify('같습니다. (월~토/밴드 참조)')).toBe('같습니다. <span class="nowrap">(월~토/밴드 참조)</span>');
+        expect(linkify('https://us06web.zoom.us/j/89527059012?pwd=a&b=1.1'))
+            .toBe('<a href="https://us06web.zoom.us/j/89527059012?pwd=a&amp;b=1.1" target="_blank" rel="noopener">us06web.zoom.us/j/89527059012</a>');
+        expect(linkify('문의 010-1234-5678')).toBe('문의 <a href="tel:01012345678">010-1234-5678</a>');
+        expect(linkify('<b> A&B(1층)')).toBe('&lt;b&gt; <span class="nowrap">A&amp;B(1층)</span>');
+        expect(html).not.toContain('word-break:break-all');
+    });
 });
