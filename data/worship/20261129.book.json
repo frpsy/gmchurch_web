@@ -44,18 +44,18 @@
         },
         {
           "no": 3,
-          "label": "거룩하신 하느님",
+          "label": "우리에게 오시어",
           "stand": true,
           "by": "다 함께",
           "lines": [],
-          "ref": "성가 89장",
-          "title": "거룩하신 하느님",
+          "ref": "성가 88장",
+          "title": "주여, 우리에게 오시어",
           "scores": [
-            "data/hymnal-2015/unison-images/page-0135.png"
+            "data/hymnal-2015/images/page-0096.jpg"
           ],
           "link": {
-            "url": "https://dulkuka12.github.io/khymn/hymnbook.pdf#page=97",
-            "text": "성가집 악보 보기 (PDF 97쪽)"
+            "url": "https://dulkuka12.github.io/khymn/hymnbook.pdf#page=96",
+            "text": "성가집 악보 보기 (PDF 96쪽)"
           }
         }
       ]

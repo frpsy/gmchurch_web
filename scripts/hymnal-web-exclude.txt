@@ -94,7 +94,6 @@
 /data/hymnal-2015/images/page-0091.jpg
 /data/hymnal-2015/images/page-0092.jpg
 /data/hymnal-2015/images/page-0093.jpg
-/data/hymnal-2015/images/page-0096.jpg
 /data/hymnal-2015/images/page-0097.jpg
 /data/hymnal-2015/images/page-0098.jpg
 /data/hymnal-2015/images/page-0099.jpg
