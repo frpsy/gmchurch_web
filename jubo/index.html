@@ -35,6 +35,18 @@
     --verse-bg:#1e3b2f; --verse-ink:#eef1ec;
   }
 }
+/* 절기 테마색(2026-11-29 사용자 요청): 주보 날짜의 전례색(data.js LiturgicalCalendar.compute의 dayColorName)을
+   html[data-lit]로 받아 강조색만 바꾼다. 녹색(연중 시기)은 위 기본값 그대로다. 인쇄는 아래 print 규칙이 이긴다(screen 한정) */
+@media screen{
+  html[data-lit="violet"]{--surface-2:#f1edf6;--brand:#46306a;--brand-2:#5a4282;--accent:#654a8c;--resp:#46306a;--chip:#ece6f4;--chip-ink:#46306a}
+  html[data-lit="white"]{--surface-2:#f6f1e2;--brand:#5f4708;--brand-2:#74580b;--accent:#7a5c0c;--resp:#5f4708;--chip:#f3ead0;--chip-ink:#5f4708}
+  html[data-lit="red"]{--surface-2:#f7eeeb;--brand:#82220f;--brand-2:#9c2c15;--accent:#a3311a;--resp:#82220f;--chip:#f6e4de;--chip-ink:#7a200e}
+}
+@media screen and (prefers-color-scheme:dark){
+  html[data-lit="violet"]:not([data-theme="light"]){--surface-2:#221e29;--brand:#d4c6ea;--brand-2:#c0afe0;--accent:#c6b4e6;--resp:#e7def5;--chip:#2e2739;--chip-ink:#ddd1f0;--verse-bg:#342a4a}
+  html[data-lit="white"]:not([data-theme="light"]){--surface-2:#25211a;--brand:#e8d393;--brand-2:#dcc47a;--accent:#e2c77c;--resp:#f4e8c2;--chip:#332c1b;--chip-ink:#ecdeae;--verse-bg:#3d3318}
+  html[data-lit="red"]:not([data-theme="light"]){--surface-2:#2a1f1c;--brand:#f1bcab;--brand-2:#e9a792;--accent:#eeab97;--resp:#f8dbd1;--chip:#3a2521;--chip-ink:#f3d0c5;--verse-bg:#4a2219}
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:100%;scroll-padding-top:calc(61px + 16px + var(--safe-t))}
 html[data-size="1"]{font-size:112.5%} html[data-size="2"]{font-size:125%}
@@ -79,6 +91,8 @@ h2.h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.12rem;l
 .cover .in{padding:18px 18px 20px}
 .kicker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .pill{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--chip);color:var(--chip-ink);font-size:.78rem;font-weight:700}
+.pill.lit{gap:6px}
+.pill.lit i{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .cover h1{margin:0;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em}
 .cover .meta{margin:8px 0 0;color:var(--ink-2);font-size:.92rem}
 .times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
@@ -365,7 +379,22 @@ details[open] .chev{transform:rotate(180deg)}
     ? `<div class="time wide"><b>${esc(list[0].time)}</b><span>${list.map(s => esc(s.name)).join(' · ')}</span></div>`
     : list.map(s => `<div class="time"><b>${esc(s.time)}</b><span>${esc(s.name)}</span></div>`).join('');
 
+  // 주보 날짜의 절기·전례색. data.js의 LiturgicalCalendar(홈페이지 달력과 같은 기준)를 쓴다.
+  // 주보 JSON에 "liturgicalColor"(violet|white|red|green)를 적으면 그 값이 우선한다(특별 주일용)
+  const LIT = { '자색': 'violet', '백색': 'white', '홍색': 'red', '녹색': 'green' };
+  const LIT_NAME = { violet: '자색', white: '백색', red: '홍색', green: '녹색' };
+  function season(jubo) {
+    try {
+      const [y, m, d] = jubo.date.split('-').map(Number);
+      const s = LiturgicalCalendar.compute(new Date(y, m - 1, d));
+      const lit = LIT_NAME[jubo.liturgicalColor] ? jubo.liturgicalColor : LIT[s.dayColorName] || 'green';
+      return { lit };
+    } catch { return { lit: LIT_NAME[jubo.liturgicalColor] ? jubo.liturgicalColor : 'green' }; }
+  }
+
   function render({ jubo, book, order, news, verse, readings }) {
+    const lit = season(jubo);
+    document.documentElement.dataset.lit = lit.lit;
     const info = (typeof CHURCH_DATA !== 'undefined' && CHURCH_DATA.info) || {};
     const giving = (typeof CHURCH_DATA !== 'undefined' && CHURCH_DATA.giving) || {};
     const vision = info.vision || '';
@@ -386,7 +415,7 @@ details[open] .chev{transform:rotate(180deg)}
       <article class="card cover">
         ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="616" height="410" fetchpriority="high">` : ''}
         <div class="in">
-          <p class="kicker"><span class="pill">${esc(date)}</span>${year ? `<span class="pill">${esc(year)}</span>` : ''}<span class="pill">제${esc(jubo.issue)}호</span></p>
+          <p class="kicker"><span class="pill">${esc(date)}</span>${year ? `<span class="pill">${esc(year)}</span>` : ''}<span class="pill">제${esc(jubo.issue)}호</span><span class="pill lit"><i aria-hidden="true"></i>전례색 ${LIT_NAME[lit.lit]}</span></p>
           <h1>${esc(title)}</h1>
           <p class="meta">${esc(clergy.join(' · '))}${book.form ? ` · ${esc(book.form)}` : ''}</p>
           <div class="times">${timesHtml(jubo.services || [])}</div>
