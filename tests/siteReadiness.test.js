@@ -116,6 +116,21 @@ describe('교회 소식', () => {
         expect(html.match(/<dl /g)).toHaveLength(1);
     });
 
+    // 주보에서 자동으로 들어오는 본문의 줄바꿈 깨짐 재발 방지(2026-11-30 줌 주소 소식)
+    it('주보 본문의 괄호·주소·글머리 줄을 끊기지 않게 그린다', () => {
+        const { NewsRenderer } = loadRenderers();
+        const html = NewsRenderer._postHtml({
+            title: '예배 <안내>',
+            body: '줌 주소는 아래와 같습니다. (월~토/밴드 참조)\n- https://us06web.zoom.us/j/89527059012?pwd=abc&x=1.1\n- 일시 : 12월 3일~5일(목~토)\n<b>굵게</b> A&B(1층)'
+        });
+        expect(html).toContain('<span class="nowrap">(월~토/밴드 참조)</span>');
+        expect(html).toContain('<ul class="news-post-list"><li><a href="https://us06web.zoom.us/j/89527059012?pwd=abc&amp;x=1.1" target="_blank" rel="noopener">us06web.zoom.us/j/89527059012</a></li></ul>');
+        expect(html).toContain('<dt>일시</dt><dd>12월 <span class="nowrap">3일~5일(목~토)</span></dd>');
+        expect(html).toContain('<h2 class="news-post-title">예배 &lt;안내&gt;</h2>');
+        expect(html).toContain('&lt;b&gt;굵게&lt;/b&gt; <span class="nowrap">A&amp;B(1층)</span>');
+        expect(html).not.toMatch(/<p>-\s/);
+    });
+
     it('짧은 소식 둘은 나란히, 긴 소식은 한 줄 전체로 두고 인쇄 순서를 지킨다', () => {
         const { NewsRenderer } = loadRenderers();
         const long = '가'.repeat(200);

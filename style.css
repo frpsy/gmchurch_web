@@ -5859,7 +5859,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .news-grid { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
 .news-grid .news-post {
     min-width: 0;
-    overflow-wrap: anywhere;
     max-width: none;
     margin: 0;
     padding: 1rem 1.15rem 1.1rem;
@@ -5877,6 +5876,11 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .news-grid .news-post--wide { grid-column: 1 / -1; }
 }
+/* 주보에서 온 "- 내용" 줄과 주소 링크(NewsRenderer._postHtml). 링크만 필요할 때 아무 데서나 끊는다 */
+.news-post-list { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.news-post-list li { line-height: 1.8; color: var(--text); }
+.news-post-list li::marker { color: var(--text-muted); }
+.news-post a { color: var(--theme); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
 .news-post-meta { margin: 0.5rem 0 0; display: grid; gap: 0.3rem; }
 .news-post-meta div { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; line-height: 1.7; }
 .news-post-meta dt { font-weight: 600; color: var(--text-muted); }
