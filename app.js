@@ -531,12 +531,12 @@ const IndexRenderer = {
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 오른쪽 칸에는 예배 시각을 보인다. 소요 시간은 설명 줄 끝에 붙인다(2026-11-29 사용자 승인).
+        // 오른쪽 칸에는 예배 시각을 보인다. data.js에 duration이 있으면 설명 줄 끝에 붙인다(2026-11-29 사용자 지시로 감사성찬례·어린이 예배는 제거).
         el.innerHTML = `
             <ul class="home-worship-list">
                 ${main.map(w => {
                     const detail = w.time;
-                    const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」
+                    const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」(duration이 있을 때만)
                     return `
                         <li><a href="worship.html#${w.id}">
                             <span class="home-worship-row">
