@@ -257,7 +257,7 @@ const CHURCH_DATA = {
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
             { label: "미디어·자료", href: "media.html", icon: "film" }
         ],
-        newcomerLabel: "처음 오셨나요?",
+        newcomerLabel: "함께 예배하기",
         about: {
             title: "광명교회",
             more: "교회 소개 보기"
@@ -891,7 +891,7 @@ const CHURCH_DATA = {
             news:        { label: "교회 소식",       icon: "book",        href: "news.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
-            newcomer:    { label: "처음 오신 분",    icon: "dove",        href: "newcomer.html" },
+            newcomer:    { label: "함께하기",        icon: "dove",        href: "newcomer.html" },
             visit:       { label: "오시는 길",       icon: "map",         href: "visit.html" },
             community:   { label: "공동체 소개",     icon: "people",      href: "community.html" },
             greenchurch: { label: "녹색교회",        icon: "leaf",        href: "greenchurch.html" },
@@ -1330,7 +1330,7 @@ const CHURCH_DATA = {
                 items: [
                     {
                         q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>처음 오신 분</a> 페이지를 참고해 주세요.",
+                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>함께하기</a> 페이지를 참고해 주세요.",
                         refs: []
                     },
                     {
@@ -1917,7 +1917,7 @@ const CHURCH_DATA = {
             ]
         },
         {
-            label: "처음 오신 분",
+            label: "함께하기",
             href: "newcomer.html",
             items: [
                 { label: "인사말",         href: "newcomer.html#newcomer" },
