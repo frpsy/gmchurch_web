@@ -3189,24 +3189,64 @@ const NewsRenderer = {
         return `<div class="news-grid">${posts.map((post, i) => this._postHtml(post, bulletinDate, widths[i])).join('')}</div>`;
     },
 
+    _escape(s) {
+        return String(s).replace(/[&<>"']/g, c => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+    },
+
+    // 주보에서 자동으로 들어오는 본문이라 손으로 줄을 다듬을 수 없다. 그래서 그릴 때 줄바꿈을 정한다.
+    // - 짧은 괄호 묶음은 붙은 낱말과 함께 한 덩어리로 둔다. 브라우저마다 `(`, `~`, `/` 옆에서
+    //   제멋대로 끊어 `(`만 줄 끝에 남거나 `(월~` / `토/밴드 참조)`로 갈라졌다(2026-11-30).
+    // - 주소는 글자 그대로 두면 아무 데서나 잘리므로 짧은 이름(주소+경로, 쿼리 제외)을 단 링크로 바꾼다.
+    _URL: /https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]]/g,
+
+    _linkLabel(url) {
+        return url.replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, '');
+    },
+
+    _inlineHtml(text) {
+        let html = '';
+        let last = 0;
+        // 이스케이프 전에 묶음을 찾아야 `&amp;` 같은 문자 참조를 가르지 않는다
+        const plain = t => t.split(/(\S{0,8}\([^()\s][^()]{0,11}\)\S{0,4})/)
+            .map((part, i) => (i % 2 ? `<span class="nowrap">${this._escape(part)}</span>` : this._escape(part))).join('');
+        for (const m of text.matchAll(this._URL)) {
+            html += plain(text.slice(last, m.index));
+            html += `<a href="${this._escape(m[0])}" target="_blank" rel="noopener">${this._escape(this._linkLabel(m[0]))}</a>`;
+            last = m.index + m[0].length;
+        }
+        return html + plain(text.slice(last));
+    },
+
     _postHtml(post, bulletinDate, width) {
         const blocks = [];
         let meta = [];
+        let items = [];
         const flush = () => {
             if (meta.length) blocks.push(`<dl class="news-post-meta">${meta.join('')}</dl>`);
+            if (items.length) blocks.push(`<ul class="news-post-list">${items.join('')}</ul>`);
             meta = [];
+            items = [];
         };
-        this._withWeekdays(post.body, bulletinDate).split('\n').forEach(line => {
+        this._withWeekdays(post.body, bulletinDate).split('\n').forEach(raw => {
+            // "- 내용" 줄은 목록으로 그린다. 글머리표만 한 줄에 남지 않게 한다.
+            const bullet = raw.match(/^\s*[-·•]\s+(.+)$/);
+            const line = bullet ? bullet[1] : raw;
             const m = line.match(this._META_LINE);
             if (m) {
-                meta.push(`<div><dt>${m[1]}</dt><dd>${m[2]}</dd></div>`);
+                if (items.length) flush();
+                meta.push(`<div><dt>${this._escape(m[1])}</dt><dd>${this._inlineHtml(m[2])}</dd></div>`);
+            } else if (bullet) {
+                if (meta.length) flush();
+                items.push(`<li>${this._inlineHtml(line)}</li>`);
             } else {
                 flush();
-                blocks.push(`<p>${line}</p>`);
+                blocks.push(`<p>${this._inlineHtml(line)}</p>`);
             }
         });
         flush();
-        return `<article class="news-post${width ? ` news-post--${width}` : ''}"><h2 class="news-post-title">${post.title}</h2>${blocks.join('')}</article>`;
+        return `<article class="news-post${width ? ` news-post--${width}` : ''}"><h2 class="news-post-title">${this._escape(post.title)}</h2>${blocks.join('')}</article>`;
     },
 
     _weeks() {
