@@ -371,7 +371,7 @@ const FooterRenderer = {
                         ${services.map(s => `
                         <div class="footer-service-row">
                             <span class="footer-service-label">${s.title}</span>
-                            <span class="footer-service-time">${s.time.replace('매주 일요일 ', '')}</span>
+                            <span class="footer-service-time">${s.time.replace('일요일 ', '')}</span>
                         </div>`).join('')}
                         <div class="footer-info-row footer-info-row--first">
                             <span class="footer-info-label">주소</span>
@@ -866,7 +866,7 @@ const NewcomerRenderer = {
                     <div class="newcomer-key-facts">
                         <div class="newcomer-key-row">
                             <span class="newcomer-key-label">예배</span>
-                            <span class="newcomer-key-value"><strong>주일 감사성찬례</strong><br>매주 일요일 오전 11:00</span>
+                            <span class="newcomer-key-value"><strong>주일 감사성찬례</strong><br>일요일 오전 11:00</span>
                         </div>
                         <div class="newcomer-key-row">
                             <span class="newcomer-key-label">장소</span>
