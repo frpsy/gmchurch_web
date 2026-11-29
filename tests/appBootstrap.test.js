@@ -22,9 +22,15 @@ describe('App 부트스트랩 오류 격리', () => {
         });
     }
 
-    it('renderMain은 렌더러를 30개 이상 run()으로 부른다', () => {
+    it('renderMain은 렌더러를 29개 이상 run()으로 부른다', () => {
         const calls = body('renderMain').match(/run\('/g) || [];
-        expect(calls.length).toBeGreaterThanOrEqual(30);
+        expect(calls.length).toBeGreaterThanOrEqual(29);
+    });
+
+    // 스크롤 등장은 해시 이동으로 스크롤 위치가 정해진 뒤 _init에서 고른다(2026-11-29)
+    it('_init은 해시 이동 뒤에 ScrollReveal을 run()으로 부른다', () => {
+        const init = body('_init');
+        expect(init.indexOf("run('ScrollReveal'")).toBeGreaterThan(init.indexOf("run('hashScroll'"));
     });
 
     it('_run은 오류를 삼키고 콘솔에 남긴다', () => {

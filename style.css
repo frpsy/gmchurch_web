@@ -656,22 +656,18 @@ main:has(.page-hero) {
 }
 
 /* ── Scroll Reveal ───────────────────────────────────────── */
-/* 카드가 아래에서 스르륵 떠오른다. M3 emphasized-decel 곡선은 첫 0.15초에 거의 다 움직여
-   툭 나타나 보이므로 끝까지 고르게 감속하는 곡선을 쓴다(2026-11-29 사용자 요청).
-   0.9초는 스크롤을 따라가지 못해 끊겨 보여서 0.55초·24px로 줄였다. */
+/* 스크롤 등장: 첫 화면 아래 블록이 화면에 들어올 때 스르륵 떠오른다(app.js ScrollReveal).
+   끝까지 부드럽게 감속하는 곡선(easeOutQuint 근사)으로 0.7초·20px. 다 떠오르면 클래스를 뗀다. */
 .reveal {
-    --reveal-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.55s var(--reveal-ease),
-                transform 0.55s var(--reveal-ease);
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;   /* translateY(0)를 남기면 고정 위치 자식의 기준이 바뀐다 */
 }
-/* 스와이프로 도착한 첫 화면: 밀려 들어오는 동안 따로 움직이지 않는다 */
-.reveal.reveal-instant { transition: none !important; }
 
 /* ── Sections ────────────────────────────────────────────── */
 .section { padding: var(--section-pad) 0; }
@@ -1626,18 +1622,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-hero-visit .btn-hero-primary { min-height: 44px; padding-inline: 1.1rem; font-size: var(--fs-body); }
 /* 홈 첫 화면 버튼은 그림자를 옅게 해서 떠 보이지 않게 한다 */
 .home-hero-visit .btn-hero-primary { box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent); }
-/* 첫 화면 등장: 표어 → 그림 → 예배 시간 줄이 차례로 스르륵 올라온다(2026-11-29).
-   그림은 투명도를 0에서 시작하지 않아 LCP 측정이 늦어지지 않는다. */
-@media (prefers-reduced-motion: no-preference) {
-    .home-hero-copy, .home-hero-visit { animation: home-rise 0.8s var(--md-ease-emphasized-decel) both; }
-    .home-hero-image { animation: home-rise-soft 0.9s var(--md-ease-emphasized-decel) 0.12s both; }
-    .home-hero-visit { animation-delay: 0.24s; }
-}
-/* 스와이프로 홈에 도착하거나(swipe-arrive) 화면을 오가며 본문만 바꿔 끼우면(page-swapped)
-   화면이 옆에서 밀려 들어오므로 첫 화면 등장 효과는 건너뛴다 */
-html:is(.swipe-arrive, .page-swapped) :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { animation: none; }
-@keyframes home-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes home-rise-soft { from { opacity: 0.35; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+/* 첫 화면은 등장 효과 없이 바로 보인다. 투명에서 떠오르게 하면 열 때마다 번쩍이고,
+   스와이프 전환과 겹쳐 버벅였다(2026-11-29 전면 개편). 움직임은 스크롤 등장(.reveal)만 쓴다. */
 .home-hero-image {
     grid-area: image;
     display: block;
@@ -5554,7 +5540,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     -webkit-tap-highlight-color: transparent;
     /* opacity·transform은 스크롤 등장(.reveal)용 — 이 선언이 .reveal의 transition을 덮으므로 함께 둔다 */
     transition: box-shadow var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard),
-                opacity 0.55s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+                opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
     .newcomer-cta-link:hover, .resource-card:hover, .map-btn:hover, .links-card:hover,
