@@ -23,6 +23,13 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('<dialog id="viewer"');
     });
 
+    it('크게 본 악보는 누르면 닫히고 읽던 자리로 돌아간다', () => {
+        expect(html).toContain("vBody.addEventListener('click'");
+        expect(html).toMatch(/savedY = window\.scrollY/);
+        expect(html).toMatch(/window\.scrollTo\(0, savedY\)/);
+        expect(html).toContain('preventScroll: true');
+    });
+
     it('화면 켜짐은 예배 당일에만 건다', () => {
         expect(html).toMatch(/if \(today !== iso\) return;/);
     });
