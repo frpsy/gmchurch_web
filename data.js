@@ -1665,7 +1665,7 @@ const CHURCH_DATA = {
             {
                 id: "p17",
                 title: "하늘과 들판 위의 교회",
-                desc: "어린이 예배 아이들이 벽에 그린 교회 그림.",
+                desc: "",
                 category: "공동체",
                 date: "",
                 src: "images/gallery/community/children-mural-church.webp",
@@ -1675,7 +1675,7 @@ const CHURCH_DATA = {
             {
                 id: "p18",
                 title: "천사와 교회를 그린 벽화",
-                desc: "아이들이 직접 색을 골라 붓으로 벽에 그렸습니다.",
+                desc: "",
                 category: "공동체",
                 date: "",
                 src: "images/gallery/community/children-mural-angel.webp",
@@ -1684,8 +1684,8 @@ const CHURCH_DATA = {
             },
             {
                 id: "p19",
-                title: "벽에 색을 칠하는 아이",
-                desc: "어린이 예배 아이들이 함께 벽화를 그립니다.",
+                title: "",
+                desc: "",
                 category: "공동체",
                 date: "",
                 src: "images/gallery/community/children-painting-together.webp",
@@ -1704,7 +1704,7 @@ const CHURCH_DATA = {
             },
             {
                 "id": "children-painting-joy",
-                "title": "붓을 들고 웃는 아이",
+                "title": "",
                 "desc": "",
                 "category": "공동체",
                 "date": "",
@@ -1714,7 +1714,7 @@ const CHURCH_DATA = {
             },
             {
                 "id": "children-card-presenting",
-                "title": "사제님께 카드를 전하는 아이들",
+                "title": "",
                 "desc": "",
                 "category": "공동체",
                 "date": "",
@@ -1724,7 +1724,7 @@ const CHURCH_DATA = {
             },
             {
                 "id": "children-card-note",
-                "title": "아이들이 쓰고 그린 카드",
+                "title": "",
                 "desc": "",
                 "category": "공동체",
                 "date": "",
