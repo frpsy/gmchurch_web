@@ -911,9 +911,6 @@ const CHURCH_DATA = {
             media:       { actions: ["newcomer", "community", "worship"] },
             news:        { actions: ["bulletin", "calendar", "worship"] },
             newcomer:    { actions: ["visit", "worship", "community"] },
-            liturgy:     { actions: ["eucharist", "newcomer", "contact"] },
-            "worship-space": { actions: ["worship", "newcomer", "visit"] },
-            communion:   { actions: ["contact", "eucharist", "worship"] },
             smallgroup:  { actions: ["contact", "community"] },
             sundays:     { actions: ["bulletin", "worship", "newcomer"] },
             videos:      { actions: ["newcomer", "community", "worship"] },
@@ -1335,7 +1332,7 @@ const CHURCH_DATA = {
                     },
                     {
                         q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
-                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship-space.html'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
+                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='newcomer.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
                         refs: []
                     }
                 ]
@@ -1929,9 +1926,9 @@ const CHURCH_DATA = {
             items: [
                 { label: "인사말",         href: "newcomer.html#newcomer" },
                 { label: "참여 안내",      href: "newcomer.html#firsttime" },
-                { label: "성공회 전례",   href: "liturgy.html" },
-                { label: "전례 공간 안내", href: "worship-space.html" },
-                { label: "영성체 안내",    href: "communion.html" },
+                { label: "성공회 전례",   href: "newcomer.html#liturgy" },
+                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
+                { label: "영성체 안내",    href: "newcomer.html#communion" },
                 { label: "자주 묻는 질문", href: "faq.html" },
                 { label: "문의하기",       href: "newcomer.html#contact" }
             ]
