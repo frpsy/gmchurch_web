@@ -4105,8 +4105,11 @@ const App = {
         }
         const navH = parseInt(getComputedStyle(document.documentElement)
             .getPropertyValue('--nav-h')) || 64;
+        // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 가로 목차가 아닌 사이드 목차는 그대로 둔다.
+        const subNav = document.querySelector('.gc-page-nav');
+        const subH = subNav && getComputedStyle(subNav).position === 'sticky' ? subNav.getBoundingClientRect().height : 0;
         window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY - navH - 16,
+            top: el.getBoundingClientRect().top + window.scrollY - navH - subH - 16,
             behavior: scrollBehavior()
         });
     },
