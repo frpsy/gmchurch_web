@@ -352,8 +352,6 @@ const FooterRenderer = {
         if (!footer) return;
         const { info, clergy, sns, worship, navigation } = CHURCH_DATA;
         const resources = worship.resources || [];
-        // 푸터 제목은 짧은 「예배」로 쓴다. 상단 메뉴 이름(예배와 기도)과 따로 둔다.
-        const worshipNavLabel = '예배';
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">
@@ -371,7 +369,6 @@ const FooterRenderer = {
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
                     <div class="footer-col footer-practical">
-                        <h2>${worshipNavLabel}</h2>
                         <div class="footer-info-row footer-info-row--first">
                             <span class="footer-info-label">주소</span>
                             <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
