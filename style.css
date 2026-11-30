@@ -1756,7 +1756,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-variant-numeric: tabular-nums;
 }
 .home-worship-time .ico { width: 1.05em; height: 1.05em; }
-/* 예배 목록 아래는 줄 하나를 두고 버튼을 잇는다. 「함께 예배하기」는 한 줄을 다 쓴다 */
+/* 예배 목록 아래는 줄 하나를 두고 버튼을 잇는다 */
 .home-worship-list + .home-actions {
     width: 100%;
     max-width: 34rem;
@@ -1764,7 +1764,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-top: 1.1rem;
     border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
 }
-.home-actions .home-actions-main { flex-basis: 100%; }
 /* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
     width: 100%;
@@ -1775,7 +1774,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border: 0;
 }
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
-/* 목록 아래는 줄 하나를 두고 오시는 길·전화 버튼을 잇는다 */
 .home-worship-list a {
     display: grid;
     gap: 0.25rem;
@@ -1803,18 +1801,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-size: var(--fs-sm);
 }
 .home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
-
-.home-visit-address {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.45em;
-    margin: 0 0 0.5rem;
-    color: var(--heading);
-    font-size: var(--fs-body);
-    word-break: keep-all;
-}
-.home-visit-address .ico { flex: none; width: 1.05em; height: 1.05em; color: var(--md-primary); }
 
 .home-end-links ul {
     display: grid;
