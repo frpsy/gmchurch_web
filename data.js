@@ -263,12 +263,9 @@ const CHURCH_DATA = {
             more: "교회 소개 보기"
         },
         worship: {
-            title: "예배 안내"   // 항목을 누르면 예배 안내로 가므로 「보기」 버튼은 두지 않는다(2026-11-29)
-        },
-        visit: {
-            title: "오시는 길",
-            phoneLabel: "전화하기",
-            more: "오시는 길"
+            title: "예배 안내",
+            visitLabel: "오시는 길",
+            phoneLabel: "전화하기"
         }
     },
 
