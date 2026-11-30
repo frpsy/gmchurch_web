@@ -472,7 +472,6 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
-        this._visit();
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
         if (links) links.innerHTML = CHURCH_DATA.home.endLinks.map(link => `
@@ -528,52 +527,40 @@ const IndexRenderer = {
     _worship() {
         const el = document.getElementById('worship-grid');
         if (!el) return;
+        const { address, phone } = CHURCH_DATA.info;
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다(2026-11-29 홈 다듬기).
-        // data.js에 duration이 있으면 설명 줄 끝에 붙인다(2026-11-29 사용자 지시로 감사성찬례·어린이 예배는 제거).
+        // 언제(시각)·어디(주소)를 먼저 보이고 예배 목록과 오시는 길·전화 버튼을 한 카드에 둔다(2026-11-30 두 카드 통합).
+        // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다.
         const times = [...new Set(main.map(w => w.time).filter(Boolean))];
         const sharedTime = times.length === 1 ? times[0] : '';
         el.innerHTML = `
             ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
+            <p class="home-visit-address">${address}</p>
             <ul class="home-worship-list">
                 ${main.map(w => {
-                    const detail = sharedTime ? '' : w.time;
-                    const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」(duration이 있을 때만)
+                    const detail = [sharedTime ? '' : w.time, w.homeNote].filter(Boolean).join(' · ');
                     return `
                         <li><a href="worship.html#${w.id}">
                             <span class="home-worship-row">
                                 <strong>${w.title}</strong>
                                 ${detail ? `<span class="home-worship-meta">${detail}</span>` : ''}
                             </span>
-                            ${summary ? `<span class="home-worship-summary">${summary}</span>` : ''}
                         </a></li>
                     `;
                 }).join('')}
             </ul>
-            ${home.more ? `<div class="home-about-more"><a href="worship.html" class="home-detail-link">${home.more}</a></div>` : ''}
+            <div class="home-actions">
+                <a class="btn-next btn-next--primary" href="visit.html">${home.visitLabel}</a>
+                <a class="btn-next" href="tel:${phone}">${home.phoneLabel}</a>
+            </div>
         `;
         const guide = document.getElementById('worship-guide');
         if (guide) {
             guide.hidden = !guideText;
             if (guideText) guide.innerHTML = `<p>${guideText}</p>`;
         }
-    },
-
-    _visit() {
-        const locationEl = document.getElementById('location-card');
-        if (!locationEl) return;
-        const { address, phone } = CHURCH_DATA.info;
-        const v = CHURCH_DATA.home.visit;
-        this._header('visit-header', v);
-        locationEl.innerHTML = `
-            <p class="home-visit-address">${address}</p>
-            <div class="home-actions">
-                <a class="btn-next btn-next--primary" href="visit.html">${v.more}</a>
-                <a class="btn-next" href="tel:${phone}">${v.phoneLabel}</a>
-            </div>
-        `;
     }
 };
 
