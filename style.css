@@ -1855,10 +1855,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 @media (max-width: 460px) {
     #main-footer .footer-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem 1.25rem;
+        column-gap: 1.25rem;
     }
     #main-footer .footer-col:nth-child(-n+2) { grid-column: 1 / -1; }
-    .home #main-footer .footer-inner { margin-bottom: 1.5rem; }
 }
 
 
@@ -5365,8 +5364,18 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .next-step-cta { padding: 2.5rem 0; }
 
     /* 푸터 */
-    footer { padding: 2.5rem 0 2rem; }
-    .footer-inner { margin-bottom: 2rem; gap: 2rem; }
+    footer { padding: 1.5rem 0 1.25rem; }
+    .footer-inner { margin-bottom: 1rem; gap: 1rem 1.25rem; }
+    .footer-brand { margin-bottom: 0.55rem; }
+    .footer-col .footer-brand-slogan { margin-bottom: 0.35rem; }
+    .footer-col .footer-brand-meta { line-height: 1.6; }
+    .footer-col h2 { margin-bottom: 0.4rem; }
+    .footer-service-row { padding-block: 0.35rem; }
+    .footer-info-row--first { margin-top: 0.25rem; }
+    .footer-info-row { align-items: center; padding-block: 0; }
+    .footer-info-label { padding-top: 0; }
+    #main-footer .footer-info-link { align-items: center; padding-block: 0; }
+    .footer-bottom { padding-top: 0.75rem; }
 }
 
 /* 홈 '처음 오셨나요?' 카드 — 선 아이콘, 모바일은 2×2 타일(설명 생략)로 세로 길이를 줄인다 */
