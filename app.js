@@ -518,17 +518,14 @@ const IndexRenderer = {
     _worship() {
         const el = document.getElementById('worship-grid');
         if (!el) return;
-        const { address, phone } = CHURCH_DATA.info;
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 언제·어디·무엇·함께하기를 한 카드에 모은다(2026-11-30). 히어로에는 표어와 그림만 둔다.
         // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다.
         const times = [...new Set(main.map(w => w.time).filter(Boolean))];
         const sharedTime = times.length === 1 ? times[0] : '';
         el.innerHTML = `
             ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
-            <p class="home-visit-address">${icon('map')}<span>${address}</span></p>
             <ul class="home-worship-list">
                 ${main.map(w => `
                         <li><a href="worship.html#${w.id}">
@@ -541,9 +538,8 @@ const IndexRenderer = {
                     `).join('')}
             </ul>
             <div class="home-actions">
-                <a class="btn-next btn-next--primary home-actions-main" href="newcomer.html">${CHURCH_DATA.home.newcomerLabel}</a>
+                <a class="btn-next btn-next--primary" href="newcomer.html">${CHURCH_DATA.home.newcomerLabel}</a>
                 <a class="btn-next" href="visit.html">${home.visitLabel}</a>
-                <a class="btn-next" href="tel:${phone}">${home.phoneLabel}</a>
             </div>
         `;
         const guide = document.getElementById('worship-guide');
