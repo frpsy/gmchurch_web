@@ -4080,6 +4080,7 @@ const App = {
         run('NewsRenderer', () => NewsRenderer.render());
         run('SermonsRenderer', () => SermonsRenderer.render(signal));
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
+        run('NewcomerSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-newcomer-section]'), 'newcomerSection', signal));
         run('WorshipSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-worship-section]'), 'worshipSection', signal));
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());
