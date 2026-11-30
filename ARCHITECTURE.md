@@ -371,7 +371,7 @@ window DOMContentLoaded
       ├── IndexRenderer.render()      → index.html 전용
       │     _hero()    → #hero-title, #hero-sub (이름 + 슬로건)
       │     _about()   → #about-brief-content (lead = info.vision)
-      │     _worship() → #worship-grid, #worship-guide (시각·주소·예배 목록·오시는 길/전화)
+      │     _worship() → #worship-grid, #worship-guide (예배 소개·주소·오시는 길/전화)
       │
       ├── WorshipRenderer.render()    → #worship-full (worship.html)
       │     예배 카드 그리드(id="main"·"children") + guide-banner

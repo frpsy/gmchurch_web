@@ -1765,23 +1765,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home #about-brief-content > .home-about-more { margin-top: 0; }
     .home #worship-grid { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
 }
-/* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다 */
-.home-worship-time {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    gap: 0.45em;
-    margin: calc(-1 * clamp(0.25rem, 0.8vw, 0.5rem)) auto 0.75rem;
-    padding: 0.35rem 0.95rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--md-primary) 8%, var(--white));
-    color: var(--md-primary);
-    font-size: var(--fs-body);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-.home-worship-time .ico { width: 1.05em; height: 1.05em; }
 /* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
     width: 100%;
@@ -1793,7 +1776,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 /* 목록 아래는 줄 하나를 두고 오시는 길·전화 버튼을 잇는다 */
-.home-worship-list + .home-actions { margin-top: 0.5rem; width: 100%; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); max-width: 34rem; }
 .home-worship-list a {
     display: grid;
     gap: 0.25rem;
@@ -1822,13 +1804,25 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
+/* 예배 소개와 장소는 줄 하나로 나눈다 */
+.home-visit {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0.9rem auto 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
+}
 .home-visit-address {
-    margin: 0 0 0.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0 0 0.9rem;
     color: var(--heading);
     font-size: var(--fs-body);
-    text-align: center;
     word-break: keep-all;
 }
+.home-visit-address .ico { flex: none; width: 1.05em; height: 1.05em; color: var(--md-primary); }
 
 .home-end-links ul {
     display: grid;

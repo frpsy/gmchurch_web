@@ -531,29 +531,27 @@ const IndexRenderer = {
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 언제(시각)·어디(주소)를 먼저 보이고 예배 목록과 오시는 길·전화 버튼을 한 카드에 둔다(2026-11-30 두 카드 통합).
-        // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다.
-        const times = [...new Set(main.map(w => w.time).filter(Boolean))];
-        const sharedTime = times.length === 1 ? times[0] : '';
+        // 예배 시각은 바로 위 히어로가 보여 주므로 카드에서는 되풀이하지 않는다(2026-11-30 첫 화면 전체 검토).
+        // 시각이 서로 다르면 줄마다 오른쪽에 보인다. 예배 소개 아래에 주소와 오시는 길·전화 버튼을 잇는다.
+        const mixedTimes = new Set(main.map(w => w.time).filter(Boolean)).size > 1;
         el.innerHTML = `
-            ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
-            <p class="home-visit-address">${address}</p>
             <ul class="home-worship-list">
-                ${main.map(w => {
-                    const detail = [sharedTime ? '' : w.time, w.homeNote].filter(Boolean).join(' · ');
-                    return `
+                ${main.map(w => `
                         <li><a href="worship.html#${w.id}">
                             <span class="home-worship-row">
                                 <strong>${w.title}</strong>
-                                ${detail ? `<span class="home-worship-meta">${detail}</span>` : ''}
+                                ${mixedTimes ? `<span class="home-worship-meta">${w.time}</span>` : ''}
                             </span>
+                            ${w.summary ? `<span class="home-worship-summary">${w.summary}</span>` : ''}
                         </a></li>
-                    `;
-                }).join('')}
+                    `).join('')}
             </ul>
-            <div class="home-actions">
-                <a class="btn-next btn-next--primary" href="visit.html">${home.visitLabel}</a>
-                <a class="btn-next" href="tel:${phone}">${home.phoneLabel}</a>
+            <div class="home-visit">
+                <p class="home-visit-address">${icon('map')}<span>${address}</span></p>
+                <div class="home-actions">
+                    <a class="btn-next btn-next--primary" href="visit.html">${home.visitLabel}</a>
+                    <a class="btn-next" href="tel:${phone}">${home.phoneLabel}</a>
+                </div>
             </div>
         `;
         const guide = document.getElementById('worship-guide');
