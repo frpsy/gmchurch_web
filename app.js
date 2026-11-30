@@ -151,7 +151,7 @@ const NavRenderer = {
                     <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <ul class="dropdown" id="nav-submenu-${index}">
-                    ${item.items.map(sub =>
+                    ${item.items.filter(sub => !sub.inPage).map(sub =>
                         `<li><a href="${sub.href}">${sub.label}${sub.badge ? ` <span class="nav-badge">${sub.badge}</span>` : ''}</a></li>`
                     ).join('')}
                 </ul>
@@ -4076,6 +4076,7 @@ const App = {
         run('NewsRenderer', () => NewsRenderer.render());
         run('SermonsRenderer', () => SermonsRenderer.render(signal));
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
+        run('WorshipSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-worship-section]'), 'worshipSection', signal));
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());
         run('SermonReading', () => SermonReading.render(signal));
