@@ -353,7 +353,8 @@ const FooterRenderer = {
         const { info, clergy, sns, worship, navigation } = CHURCH_DATA;
         const services = worship.main;
         const resources = worship.resources || [];
-        const worshipNavLabel = (navigation.find(n => n.href === 'worship.html') || {}).label || '예배와 기도';
+        // 푸터 제목은 짧은 「예배」로 쓴다. 상단 메뉴 이름(예배와 기도)과 따로 둔다.
+        const worshipNavLabel = '예배';
         const commonServiceTime = services.length > 1 && services.every(s => s.time === services[0].time) ? services[0].time : null;
         footer.innerHTML = `
             <div class="container">
