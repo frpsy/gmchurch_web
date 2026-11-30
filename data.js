@@ -1899,10 +1899,10 @@ const CHURCH_DATA = {
                 { label: "주일 감사성찬례",  href: "worship.html#main" },
                 { label: "설교와 강연",    href: "sermons.html" },
                 { label: "어린이 예배",     href: "children.html" },
-                { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
-                { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
-                { label: "예배 자료",       href: "worship.html#resources" },
-                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" }
+                { label: "감사성찬례 순서",  href: "worship.html#eucharist-order", inPage: true },
+                { label: "성무일과(매일기도)", href: "worship.html#daily-office", inPage: true },
+                { label: "예배 자료",       href: "worship.html#resources", inPage: true },
+                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal", inPage: true }
             ]
         },
         {
@@ -1929,7 +1929,7 @@ const CHURCH_DATA = {
             items: [
                 { label: "인사말",         href: "newcomer.html#newcomer" },
                 { label: "참여 안내",      href: "newcomer.html#firsttime" },
-                { label: "성공회 전례란?", href: "newcomer.html#liturgy" },
+                { label: "성공회 전례",   href: "newcomer.html#liturgy" },
                 { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
                 { label: "영성체 안내",    href: "newcomer.html#communion" },
                 { label: "자주 묻는 질문", href: "faq.html" },
