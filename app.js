@@ -144,14 +144,18 @@ const NavRenderer = {
 
         const items = CHURCH_DATA.navigation.map((item, index) => {
             const isActive = item.href === activeHref;
+            // 페이지 안 항목(inPage)은 드롭다운에서 뺀다. 남는 항목이 없으면 화살표도 두지 않는다.
+            const subs = (item.items || []).filter(sub => !sub.inPage);
+            const link = `<a href="${item.href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${item.label}</a>`;
+            if (!subs.length) return `<li class="nav-item">${link}</li>`;
             return `
             <li class="nav-item has-dropdown">
-                <a href="${item.href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${item.label}</a>
+                ${link}
                 <button class="nav-chevron" aria-label="${item.label} 하위 메뉴" aria-expanded="false" aria-controls="nav-submenu-${index}">
                     <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <ul class="dropdown" id="nav-submenu-${index}">
-                    ${item.items.filter(sub => !sub.inPage).map(sub =>
+                    ${subs.map(sub =>
                         `<li><a href="${sub.href}">${sub.label}${sub.badge ? ` <span class="nav-badge">${sub.badge}</span>` : ''}</a></li>`
                     ).join('')}
                 </ul>
@@ -4523,7 +4527,7 @@ const MenuOverlay = {
             <div class="menu-sitemap-group">
                 <a class="menu-sitemap-title" href="${top.href}">${top.label}</a>
                 <ul class="menu-sitemap-list">
-                    ${(top.items || []).map(sub =>
+                    ${(top.items || []).filter(sub => !sub.inPage).map(sub =>
                         `<li><a href="${sub.href}">${sub.label}${this._badgeHtml(sub.badge)}</a></li>`
                     ).join('')}
                 </ul>

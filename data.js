@@ -1881,11 +1881,11 @@ const CHURCH_DATA = {
             label: "교회 소개",
             href: "clergy.html",
             items: [
-                { label: "성공회란?",   short: "성공회", href: "clergy.html#what-is-anglican" },
-                { label: "대한성공회",  href: "clergy.html#ack" },
-                { label: "섬기는 이들", href: "clergy.html#priest-section" },
-                { label: "교회 이야기", href: "clergy.html#philosophy" },
-                { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
+                { label: "성공회란?",   short: "성공회", href: "clergy.html#what-is-anglican", inPage: true },
+                { label: "대한성공회",  href: "clergy.html#ack", inPage: true },
+                { label: "섬기는 이들", href: "clergy.html#priest-section", inPage: true },
+                { label: "교회 이야기", href: "clergy.html#philosophy", inPage: true },
+                { label: "교회 연혁",   short: "연혁", href: "clergy.html#history", inPage: true },
                 { label: "녹색교회",   href: "greenchurch.html" }
             ]
         },
@@ -1914,10 +1914,10 @@ const CHURCH_DATA = {
             label: "교회력",
             href: "sundays.html",
             items: [
-                { label: "이달의 교회력",  href: "sundays.html#monthly" },
-                { label: "전례독서",       href: "sundays.html#lectionary" },
-                { label: "절기 안내",      href: "sundays.html#seasons" },
-                { label: "특별 주일",      href: "sundays.html#special" }
+                { label: "이달의 교회력",  href: "sundays.html#monthly", inPage: true },
+                { label: "전례독서",       href: "sundays.html#lectionary", inPage: true },
+                { label: "절기 안내",      href: "sundays.html#seasons", inPage: true },
+                { label: "특별 주일",      href: "sundays.html#special", inPage: true }
             ]
         },
         {
