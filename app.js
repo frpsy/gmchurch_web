@@ -350,6 +350,7 @@ const FooterRenderer = {
         const services = worship.main;
         const resources = worship.resources || [];
         const worshipNavLabel = (navigation.find(n => n.href === 'worship.html') || {}).label || '예배와 기도';
+        const commonServiceTime = services.length > 1 && services.every(s => s.time === services[0].time) ? services[0].time : null;
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">
@@ -363,15 +364,19 @@ const FooterRenderer = {
                                 <span class="footer-brand-sub">${info.tagline}</span>
                             </div>
                         </div>
-                        <p class="footer-brand-slogan">"${info.slogan}"</p>
+                        <p class="footer-brand-slogan">${info.slogan}</p>
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
                     <div class="footer-col footer-practical">
                         <h2>${worshipNavLabel}</h2>
-                        ${services.map(s => `
+                        ${commonServiceTime ? `
+                        <div class="footer-service-summary">
+                            <strong class="footer-service-time">${commonServiceTime.replace('일요일 ', '주일 ')}</strong>
+                            <span class="footer-service-label">${services.map(s => s.title.replace(/^주일 /, '')).join(' · ')}</span>
+                        </div>` : services.map(s => `
                         <div class="footer-service-row">
                             <span class="footer-service-label">${s.title}</span>
-                            <span class="footer-service-time">${s.time.replace('일요일 ', '')}</span>
+                            <span class="footer-service-time">${s.time}</span>
                         </div>`).join('')}
                         <div class="footer-info-row footer-info-row--first">
                             <span class="footer-info-label">주소</span>
@@ -388,7 +393,7 @@ const FooterRenderer = {
                     </div>
                     <div class="footer-col">
                         <h2>채널</h2>
-                        <a href="${sns.youtube}"           target="_blank" rel="noopener" class="footer-ext-link">유튜브 채널</a>
+                        <a href="${sns.youtube}"           target="_blank" rel="noopener" class="footer-ext-link">유튜브</a>
                         <a href="${sns.instagram}"         target="_blank" rel="noopener" class="footer-ext-link">인스타그램</a>
                         <a href="${sns['naver blog']}"     target="_blank" rel="noopener" class="footer-ext-link">네이버 블로그</a>
                     </div>
