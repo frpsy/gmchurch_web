@@ -538,8 +538,8 @@ const IndexRenderer = {
                     `).join('')}
             </ul>
             <div class="home-actions">
-                <a class="btn-next btn-next--primary" href="newcomer.html">${CHURCH_DATA.home.newcomerLabel}</a>
                 <a class="btn-next" href="visit.html">${home.visitLabel}</a>
+                <a class="btn-next btn-next--primary" href="newcomer.html">${CHURCH_DATA.home.newcomerLabel}</a>
             </div>
         `;
         const guide = document.getElementById('worship-guide');
