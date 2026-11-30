@@ -43,14 +43,6 @@
             }
         } catch {}
     </script>
-    <script>
-        // 예전 주소(newcomer.html#liturgy 등)는 하위 페이지로 보낸다
-        (function () {
-            var map = { liturgy: 'liturgy.html', 'worship-space': 'worship-space.html', communion: 'communion.html' };
-            var target = map[location.hash.slice(1)];
-            if (target) location.replace(target + (location.search || ''));
-        })();
-    </script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">본문으로 바로가기</a>
