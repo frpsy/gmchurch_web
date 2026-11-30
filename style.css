@@ -1664,8 +1664,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 26rem) minmax(0, 26rem) minmax(1.5rem, 1fr);
     }
     .home main > * { grid-column: 1 / -1; }
-    .home main > #worship { grid-column: 2; padding-left: 0; padding-right: 0.5rem; }
-    .home main > #about-brief { grid-column: 3; grid-row: 2; padding-left: 0.5rem; padding-right: 0; padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
+    .home main > #about-brief { grid-column: 2; grid-row: 2; padding-left: 0; padding-right: 0.5rem; }
+    .home main > #worship { grid-column: 3; grid-row: 2; padding-left: 0.5rem; padding-right: 0; padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
 }
