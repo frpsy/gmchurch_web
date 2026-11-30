@@ -5376,6 +5376,21 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .footer-info-label { padding-top: 0; }
     #main-footer .footer-info-link { align-items: center; padding-block: 0; }
     .footer-bottom { padding-top: 0.75rem; }
+    /* 모바일 푸터: 정보 위계와 시각적 리듬을 정리한다. */
+    #main-footer .footer-inner { row-gap: 1rem; }
+    #main-footer .footer-col h2 { font-size: var(--fs-sm); letter-spacing: 0; margin-bottom: 0.35rem; }
+    #main-footer .footer-brand-slogan { font-style: normal; line-height: 1.55; }
+    #main-footer .footer-service-row { border-bottom: 0; gap: 0.5rem; }
+    #main-footer .footer-col .footer-ext-link { border-bottom: 0; padding-block: 0.25rem; min-height: 36px; }
+    #main-footer .footer-info-label { letter-spacing: 0; }
+    #main-footer .footer-info-link { min-width: 0; min-height: 36px; overflow-wrap: anywhere; }
+    #main-footer .footer-bottom { gap: 0.25rem; }
+    #main-footer .footer-bottom-links { column-gap: 0.85rem; }
+    #main-footer .footer-privacy-link { min-height: 36px; }
+}
+#main-footer a:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
 }
 
 /* 홈 '처음 오셨나요?' 카드 — 선 아이콘, 모바일은 2×2 타일(설명 생략)로 세로 길이를 줄인다 */
