@@ -144,8 +144,8 @@ const NavRenderer = {
 
         const items = CHURCH_DATA.navigation.map((item, index) => {
             const isActive = item.href === activeHref;
-            // 페이지 안 항목(inPage)은 드롭다운에서 뺀다. 남는 항목이 없으면 화살표도 두지 않는다.
-            const subs = (item.items || []).filter(sub => !sub.inPage);
+            // 하위 메뉴는 모두 드롭다운에 보인다. 하위 메뉴가 없으면 화살표도 두지 않는다.
+            const subs = item.items || [];
             const link = `<a href="${item.href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${item.label}</a>`;
             if (!subs.length) return `<li class="nav-item">${link}</li>`;
             return `
@@ -4528,7 +4528,7 @@ const MenuOverlay = {
             <div class="menu-sitemap-group">
                 <a class="menu-sitemap-title" href="${top.href}">${top.label}</a>
                 <ul class="menu-sitemap-list">
-                    ${(top.items || []).filter(sub => !sub.inPage).map(sub =>
+                    ${(top.items || []).map(sub =>
                         `<li><a href="${sub.href}">${sub.label}${this._badgeHtml(sub.badge)}</a></li>`
                     ).join('')}
                 </ul>

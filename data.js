@@ -1881,11 +1881,11 @@ const CHURCH_DATA = {
             label: "교회 소개",
             href: "clergy.html",
             items: [
-                { label: "성공회란?",   short: "성공회", href: "clergy.html#what-is-anglican", inPage: true },
-                { label: "대한성공회",  href: "clergy.html#ack", inPage: true },
-                { label: "섬기는 이들", href: "clergy.html#priest-section", inPage: true },
-                { label: "교회 이야기", href: "clergy.html#philosophy", inPage: true },
-                { label: "교회 연혁",   short: "연혁", href: "clergy.html#history", inPage: true },
+                { label: "성공회란?",   short: "성공회", href: "clergy.html#what-is-anglican" },
+                { label: "대한성공회",  href: "clergy.html#ack" },
+                { label: "섬기는 이들", href: "clergy.html#priest-section" },
+                { label: "교회 이야기", href: "clergy.html#philosophy" },
+                { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
                 { label: "녹색교회",   href: "greenchurch.html" }
             ]
         },
@@ -1896,10 +1896,10 @@ const CHURCH_DATA = {
                 { label: "주일 감사성찬례",  href: "worship.html#main" },
                 { label: "설교와 강연",    href: "sermons.html" },
                 { label: "어린이 예배",     href: "children.html" },
-                { label: "감사성찬례 순서",  href: "worship.html#eucharist-order", inPage: true },
-                { label: "성무일과(매일기도)", href: "worship.html#daily-office", inPage: true },
-                { label: "예배 자료",       href: "worship.html#resources", inPage: true },
-                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal", inPage: true }
+                { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
+                { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
+                { label: "예배 자료",       href: "worship.html#resources" },
+                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" }
             ]
         },
         {
@@ -1914,23 +1914,23 @@ const CHURCH_DATA = {
             label: "교회력",
             href: "sundays.html",
             items: [
-                { label: "이달의 교회력",  href: "sundays.html#monthly", inPage: true },
-                { label: "전례독서",       href: "sundays.html#lectionary", inPage: true },
-                { label: "절기 안내",      href: "sundays.html#seasons", inPage: true },
-                { label: "특별 주일",      href: "sundays.html#special", inPage: true }
+                { label: "이달의 교회력",  href: "sundays.html#monthly" },
+                { label: "전례독서",       href: "sundays.html#lectionary" },
+                { label: "절기 안내",      href: "sundays.html#seasons" },
+                { label: "특별 주일",      href: "sundays.html#special" }
             ]
         },
         {
             label: "함께하기",
             href: "newcomer.html",
             items: [
-                { label: "인사말",         href: "newcomer.html#newcomer", inPage: true },
-                { label: "참여 안내",      href: "newcomer.html#firsttime", inPage: true },
-                { label: "성공회 전례",   href: "newcomer.html#liturgy", inPage: true },
-                { label: "전례 공간 안내", href: "newcomer.html#worship-space", inPage: true },
-                { label: "영성체 안내",    href: "newcomer.html#communion", inPage: true },
+                { label: "인사말",         href: "newcomer.html#newcomer" },
+                { label: "참여 안내",      href: "newcomer.html#firsttime" },
+                { label: "성공회 전례",   href: "newcomer.html#liturgy" },
+                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
+                { label: "영성체 안내",    href: "newcomer.html#communion" },
                 { label: "자주 묻는 질문", href: "faq.html" },
-                { label: "문의하기",       href: "newcomer.html#contact", inPage: true }
+                { label: "문의하기",       href: "newcomer.html#contact" }
             ]
         },
         {
