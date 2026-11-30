@@ -371,7 +371,7 @@ window DOMContentLoaded
       ├── IndexRenderer.render()      → index.html 전용
       │     _hero()    → #hero-title, #hero-sub (이름 + 슬로건)
       │     _about()   → #about-brief-content (lead = info.vision)
-      │     _worship() → #worship-grid, #worship-guide (예배 소개·주소·오시는 길/전화)
+      │     _worship() → #worship-grid, #worship-guide (시각·주소·예배 소개·함께 예배하기/오시는 길/전화)
       │
       ├── WorshipRenderer.render()    → #worship-full (worship.html)
       │     예배 카드 그리드(id="main"·"children") + guide-banner
@@ -517,11 +517,11 @@ window DOMContentLoaded
 <nav id="main-nav">                         ← NavRenderer
 <main id="main-content">
 <header class="hero">
-  #hero-title / #hero-sub / #hero-actions   ← IndexRenderer._hero()
-<section id="about-brief">
-  #about-brief-header / #about-brief-content           ← IndexRenderer._about()
+  #hero-title / #hero-sub                    ← IndexRenderer._hero()
 <section id="worship">
   #worship-header / #worship-grid / #worship-guide / #worship-more ← IndexRenderer._worship()
+<section id="about-brief">
+  #about-brief-header / #about-brief-content           ← IndexRenderer._about()
 <section class="home-end-links">
   #home-end-links (벤토 그리드 .home-end-tile, size big 2×2 / wide 2×1) ← IndexRenderer.render(), 데이터 home.endLinks
 </main>
