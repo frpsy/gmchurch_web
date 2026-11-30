@@ -246,7 +246,7 @@ const CHURCH_DATA = {
 
     // 홈(index.html) 전용 문구 — 예배 시간·위치 등 사실 정보는 info/worship에서 파생
     home: {
-        explore: { title: "둘러보기" },
+        explore: { title: "광명교회 둘러보기" },
         endLinks: [
             { label: "교회 주보", href: "bulletin.html", icon: "pen" },
             { label: "교회 소식", href: "news.html", icon: "mail" },
