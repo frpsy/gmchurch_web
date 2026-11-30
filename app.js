@@ -844,7 +844,7 @@ const NewcomerRenderer = {
         const { info, clergy } = CHURCH_DATA;
         const primary = clergy[0] || {};
 
-        el.innerHTML = `
+        const html = `
             <div class="liturgy-guide" id="newcomer">
 
                 <div class="newcomer-intro">
@@ -875,6 +875,12 @@ const NewcomerRenderer = {
                         <div class="checklist-item"><span class="check-icon">✓</span><p><strong>성가</strong>는 따라 부르지 않으셔도 됩니다.</p></div>
                                                 <div class="checklist-item"><span class="check-icon">✓</span><p>도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</p></div>
                     </div>
+                </div>
+
+                <div class="newcomer-cta-actions newcomer-more" id="newcomer-more">
+                    <a href="liturgy.html" class="newcomer-cta-link">성공회 전례 보기</a>
+                    <a href="worship-space.html" class="newcomer-cta-link">전례 공간 안내 보기</a>
+                    <a href="communion.html" class="newcomer-cta-link">영성체 안내 보기</a>
                 </div>
 
                 <div class="liturgy-section" id="liturgy">
@@ -946,6 +952,18 @@ const NewcomerRenderer = {
                 </div>
             </div>
         `;
+        // 하위 페이지(liturgy·worship-space·communion)는 각자 파일이 자기 섹션만 보여 준다.
+        // 함께하기 본문(newcomer.html)에서는 그 섹션들을 빼고, 하위 페이지로 가는 링크를 둔다.
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        const part = el.dataset.part;
+        if (part) {
+            const keep = tmp.querySelector(`#${part}`);
+            el.innerHTML = keep ? keep.outerHTML : '';
+        } else {
+            ['liturgy', 'worship-space', 'communion'].forEach(id => tmp.querySelector(`#${id}`)?.remove());
+            el.innerHTML = tmp.innerHTML;
+        }
     }
 };
 
@@ -4405,7 +4423,7 @@ const MenuOverlay = {
         }
         // 전례 공간 안내 (newcomer.html에서 렌더)
         if (wor.spaceGuide) (wor.spaceGuide.items || []).forEach(s =>
-            add(s.name, 'newcomer.html#worship-space', '전례 공간 안내', join(s.en, s.desc)));
+            add(s.name, 'worship-space.html', '전례 공간 안내', join(s.en, s.desc)));
 
         // 공동체 (community.html / smallgroup.html)
         const com = d.community || {};

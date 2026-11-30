@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000)})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>전례 공간 안내 — 대한성공회 광명교회</title>
+    <meta name="description" content="예배당의 제대, 강단, 성막 같은 전례 공간을 안내합니다.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d1f22" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://frpsy.github.io/gmchurch_web/worship-space.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="대한성공회 광명교회">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="전례 공간 안내 — 대한성공회 광명교회">
+    <meta property="og:description" content="예배당의 제대, 강단, 성막 같은 전례 공간을 안내합니다.">
+    <meta property="og:url" content="https://frpsy.github.io/gmchurch_web/worship-space.html">
+    <meta property="og:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v3.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="전례 공간 안내 — 대한성공회 광명교회">
+    <meta name="twitter:description" content="예배당의 제대, 강단, 성막 같은 전례 공간을 안내합니다.">
+    <meta name="twitter:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v3.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/pretendard/pretendardvariable-dynamic-subset.css" as="style">
+    <link rel="stylesheet" href="fonts/pretendard/pretendardvariable-dynamic-subset.css">
+    <!-- 첫 화면 글자의 98%가 든 조각 3개(91·90·89, 78KB)를 일찍 받는다. 낮은 우선순위라 CSS·첫 그림을 늦추지 않는다 -->
+    <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.91.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+    <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+    <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+    <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=a3bde7a">
+    <script>
+        try {
+            if (sessionStorage.getItem('menu-swipe-transition')) {
+                const ready = document.createElement('link');
+                ready.rel = 'expect';
+                ready.href = '#swipe-ready';
+                ready.setAttribute('blocking', 'render');
+                document.head.append(ready);
+            }
+        } catch {}
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+    <nav id="main-nav" class="nav-header"></nav>
+
+    <main id="main-content">
+    <div class="page-hero page-hero--illustrated">
+        <div class="container page-hero-layout">
+            <div>
+                <p class="section-eyebrow">Inside the Church</p>
+                <h1>전례 공간 안내</h1>
+                <p>성당 안의 제대와 성찬대 같은 예배 공간을 소개합니다.</p>
+            </div>
+            <picture>
+                <source media="(max-width: 768px)" srcset="images/hero/newcomer-open-door-tone-m.webp 1x, images/hero/newcomer-open-door-tone.webp 2x">
+                <img class="hero-illustration" src="images/hero/newcomer-open-door-tone.webp" width="1152" height="768" alt="" fetchpriority="high">
+            </picture>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div id="newcomer-full" data-part="worship-space"></div>
+        </div>
+    </section>
+
+    <section class="section next-step-cta" data-next-step="worship-space" aria-labelledby="next-step-title"></section>
+
+    </main>
+
+    <footer id="main-footer"></footer>
+
+    <script src="data.js?v=a3bde7a" defer></script>
+    <script src="app.js?v=a3bde7a" defer></script>
+    <span id="swipe-ready" hidden></span>
+</body>
+</html>
