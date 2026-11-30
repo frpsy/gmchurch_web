@@ -1927,13 +1927,13 @@ const CHURCH_DATA = {
             label: "함께하기",
             href: "newcomer.html",
             items: [
-                { label: "인사말",         href: "newcomer.html#newcomer" },
-                { label: "참여 안내",      href: "newcomer.html#firsttime" },
+                { label: "인사말",         href: "newcomer.html#newcomer", inPage: true },
+                { label: "참여 안내",      href: "newcomer.html#firsttime", inPage: true },
                 { label: "성공회 전례",   href: "liturgy.html" },
                 { label: "전례 공간 안내", href: "worship-space.html" },
                 { label: "영성체 안내",    href: "communion.html" },
                 { label: "자주 묻는 질문", href: "faq.html" },
-                { label: "문의하기",       href: "newcomer.html#contact" }
+                { label: "문의하기",       href: "newcomer.html#contact", inPage: true }
             ]
         },
         {
