@@ -1460,6 +1460,7 @@ const AboutNavRenderer = {
         if (!about || !about.items) return;
         const cfg = CHURCH_DATA.aboutJourney || {};
         const items = about.items.filter(it => it.href.startsWith('clergy.html#'));
+        items.push({ label: '언론보도', href: 'clergy.html#press' });
         const anchorOf = it => it.href.split('#')[1];
 
         host.innerHTML = `
