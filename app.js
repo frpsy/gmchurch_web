@@ -350,7 +350,7 @@ const FooterRenderer = {
     render() {
         const footer = document.getElementById('main-footer');
         if (!footer) return;
-        const { info, clergy, sns, worship, navigation } = CHURCH_DATA;
+        const { info, clergy, sns, worship } = CHURCH_DATA;
         const resources = worship.resources || [];
         footer.innerHTML = `
             <div class="container">
@@ -369,7 +369,8 @@ const FooterRenderer = {
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
                     <div class="footer-col footer-practical">
-                        <div class="footer-info-row footer-info-row--first">
+                        <h2>연락처</h2>
+                        <div class="footer-info-row">
                             <span class="footer-info-label">주소</span>
                             <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
                         </div>
