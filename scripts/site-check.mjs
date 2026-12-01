@@ -135,6 +135,37 @@ async function smoke(browser, base) {
         console.log(`${issues.length ? '✗' : '✓'} ${p}${issues.length ? '\n    ' + [...new Set(issues)].join('\n    ') : ''}`);
         await ctx.close();
     }
+    // 공통 푸터: 휴대폰·태블릿·PC와 라이트/다크 모드에서 링크·그리드 검증.
+    const footerIssues = [];
+    for (const colorScheme of ['light', 'dark']) {
+        const ctx = await browser.newContext({ viewport: VIEWPORTS.m, colorScheme });
+        await blockExternal(ctx, base);
+        const page = await ctx.newPage();
+        await page.goto(base + 'index.html', { waitUntil: 'networkidle' });
+        await page.locator('#main-footer .footer-inner').waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        for (const width of [320, 390, 600, 768, 900, 1280]) {
+            await page.setViewportSize({ width, height: 844 });
+            const result = await page.locator('#main-footer').evaluate((footer) => {
+                const cols = [...footer.querySelectorAll('.footer-col')];
+                const boxes = cols.map(c => c.getBoundingClientRect());
+                const links = [...footer.querySelectorAll('a')];
+                return {
+                    columns: getComputedStyle(footer.querySelector('.footer-inner')).gridTemplateColumns.split(' ').length,
+                    fullWidth: Math.abs(boxes[0].width - boxes[1].width) < 1 && Math.abs(boxes[0].left - boxes[1].left) < 1 && boxes[1].top > boxes[0].top && boxes[0].width > boxes[2].width,
+                    overflow: footer.scrollWidth - footer.clientWidth,
+                    minTarget: Math.min(...links.map(a => a.getBoundingClientRect().height)),
+                    headings: [...footer.querySelectorAll('h2')].map(h => h.textContent).join('|')
+                };
+            });
+            if (result.columns !== (width > 900 ? 4 : 2) || (width <= 600 && !result.fullWidth) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '연락처|예배 자료|채널') {
+                footerIssues.push(colorScheme + ' ' + width + 'px: ' + JSON.stringify(result));
+            }
+        }
+        await ctx.close();
+    }
+    console.log(footerIssues.length ? '✗ 푸터: ' + footerIssues.join('; ') : '✓ 푸터: 320·390·600·768·900·1280px / 라이트·다크');
+    if (footerIssues.length) problems.push({ page: '공통 푸터', issues: footerIssues });
     const jubo = await juboSmoke(browser, base);
     problems.push(...jubo);
     const growth = await pageSwitchListeners(browser, base);
