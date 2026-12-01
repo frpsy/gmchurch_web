@@ -959,6 +959,14 @@ const CHURCH_DATA = {
             url: "https://mobile.newsis.com/view_amp.html?ar_id=NISX20230515_0002303502"
         },
         {
+            year: "2026",
+            category: "여성 성직",
+            media: "뉴스앤조이",
+            title: "\"나는 그저 버틴 사람\"…성공회 첫 여성 성직자원 의장 된 민숙희 사제",
+            date: "인터뷰",
+            url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=400950"
+        },
+        {
             year: "2025",
             category: "여성 성직",
             media: "성공회신문",
