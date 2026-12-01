@@ -1894,6 +1894,7 @@ const CHURCH_DATA = {
                 { label: "섬기는 이들", href: "clergy.html#priest-section" },
                 { label: "교회 이야기", href: "clergy.html#philosophy" },
                 { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
+                { label: "언론보도", href: "clergy.html#press" },
                 { label: "녹색교회",   href: "greenchurch.html" }
             ]
         },
