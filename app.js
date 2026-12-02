@@ -841,34 +841,44 @@ const NewcomerRenderer = {
 
                 <div class="newcomer-intro">
                     <h2 class="newcomer-intro-title">${firstVisit.title}</h2>
-                    <dl class="newcomer-key-facts">
-                        <div class="newcomer-key-row">
-                            <dt class="newcomer-key-label">${firstVisit.serviceLabel}</dt>
-                            <dd class="newcomer-key-value">
-                                <strong>${sunday.time}</strong><br>
-                                ${sunday.title} · ${firstVisit.duration}
-                            </dd>
+                    <div class="newcomer-key-facts">
+                        <div class="newcomer-fact-group">
+                            <h3>${firstVisit.worshipHeading}</h3>
+                            <dl>
+                                <div class="newcomer-key-row">
+                                    <dt class="newcomer-key-label">${firstVisit.serviceLabel}</dt>
+                                    <dd class="newcomer-key-value">
+                                        <strong>${sunday.time}</strong><br>
+                                        ${sunday.title} · ${firstVisit.duration}
+                                    </dd>
+                                </div>
+                                <div class="newcomer-key-row">
+                                    <dt class="newcomer-key-label">${children.title}</dt>
+                                    <dd class="newcomer-key-value">${children.time} · ${childrenWorship.place}</dd>
+                                </div>
+                            </dl>
                         </div>
-                        <div class="newcomer-key-row">
-                            <dt class="newcomer-key-label">${children.title}</dt>
-                            <dd class="newcomer-key-value">${children.time} · ${childrenWorship.place}</dd>
+                        <div class="newcomer-fact-group">
+                            <h3>${firstVisit.travelHeading}</h3>
+                            <dl>
+                                <div class="newcomer-key-row">
+                                    <dt class="newcomer-key-label">${firstVisit.addressLabel}</dt>
+                                    <dd class="newcomer-key-value">${info.addressShort}</dd>
+                                </div>
+                                <div class="newcomer-key-row">
+                                    <dt class="newcomer-key-label">${visit.labels.bus}</dt>
+                                    <dd class="newcomer-key-value">
+                                        ${visit.bus.stop}<br>
+                                        ${visit.bus.routes.map(route => route.no).join(' · ')}
+                                    </dd>
+                                </div>
+                                <div class="newcomer-key-row">
+                                    <dt class="newcomer-key-label">${visit.labels.parking}</dt>
+                                    <dd class="newcomer-key-value">${visit.parking}</dd>
+                                </div>
+                            </dl>
                         </div>
-                        <div class="newcomer-key-row">
-                            <dt class="newcomer-key-label">${firstVisit.addressLabel}</dt>
-                            <dd class="newcomer-key-value">${info.addressShort}</dd>
-                        </div>
-                        <div class="newcomer-key-row">
-                            <dt class="newcomer-key-label">${visit.labels.bus}</dt>
-                            <dd class="newcomer-key-value">
-                                ${visit.bus.stop}<br>
-                                ${visit.bus.routes.map(route => route.no).join(' · ')}
-                            </dd>
-                        </div>
-                        <div class="newcomer-key-row">
-                            <dt class="newcomer-key-label">${visit.labels.parking}</dt>
-                            <dd class="newcomer-key-value">${visit.parking}</dd>
-                        </div>
-                    </dl>
+                    </div>
                     <div class="newcomer-detail-links">
                         <a class="btn-next" href="visit.html#location">${firstVisit.mapLink}</a>
                         <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
@@ -879,13 +889,12 @@ const NewcomerRenderer = {
                     <p class="section-eyebrow">First Visit</p>
                     <h2 class="section-title">참여 안내</h2>
                     <p class="liturgy-body">${firstVisit.welcome}</p>
-                    <div class="liturgy-checklist">
-                        <div class="checklist-item"><span class="check-icon">✓</span><p>예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다.</p></div>
-                        <div class="checklist-item"><span class="check-icon">✓</span><p>예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다.</p></div>
-                        <div class="checklist-item"><span class="check-icon">✓</span><p><strong>성가</strong>는 따라 부르지 않으셔도 됩니다.</p></div>
-                        <div class="checklist-item"><span class="check-icon">✓</span><p>도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</p></div>
-                    </div>
-                    <p class="liturgy-body">${firstVisit.pets}</p>
+                    <ul class="liturgy-checklist">
+                        <li>예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다.</li>
+                        <li>예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다.</li>
+                        <li>성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</li>
+                        <li>${firstVisit.pets}</li>
+                    </ul>
                     <div class="newcomer-detail-links" id="liturgy"><a class="btn-next" href="worship.html#eucharist-order">${firstVisit.orderLink}</a></div>
                 </div>
 
@@ -919,7 +928,14 @@ const NewcomerRenderer = {
                     <p class="section-eyebrow">Inside the Church</p>
                     <h2 class="section-title">전례 공간 안내</h2>
                     <details class="newcomer-space-details">
-                        <summary>${firstVisit.spaceLink}</summary>
+                        <summary>
+                            <span>${firstVisit.spaceLink}</span>
+                            <span class="newcomer-toggle-state">
+                                <span class="newcomer-toggle-expand">${firstVisit.expand}</span>
+                                <span class="newcomer-toggle-collapse">${firstVisit.collapse}</span>
+                                <span class="newcomer-toggle-chevron" aria-hidden="true"></span>
+                            </span>
+                        </summary>
                         <div class="space-grid">
                             ${spaceGuide.items.map(item => `
                                 <div class="space-item">

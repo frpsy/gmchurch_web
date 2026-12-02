@@ -628,13 +628,17 @@ const CHURCH_DATA = {
         },
         firstVisit: {
             title: "방문 전 확인",
+            worshipHeading: "예배 시간",
+            travelHeading: "주소와 교통",
             serviceLabel: "주일 예배",
             duration: "약 1시간",
             welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
             addressLabel: "주소",
             mapLink: "지도·길찾기",
             orderLink: "감사성찬례 순서",
-            spaceLink: "제대·성수대 등 자세히 보기",
+            spaceLink: "제대·성수대 등 둘러보기",
+            expand: "펼치기",
+            collapse: "접기",
             pets: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다."
         },
         eucharistOrder: [
