@@ -938,8 +938,8 @@ const NewcomerRenderer = {
                 <div class="newcomer-cta" id="contact">
                     <h3>예배 문의</h3>
                     <div class="newcomer-cta-actions">
-                        ${primary.contact ? `<a href="mailto:${primary.contact}" class="newcomer-cta-link">${icon('mail')} ${primary.name} 사제에게 이메일</a>` : ''}
-                        <a href="tel:${info.phone}" class="newcomer-cta-link">${icon('phone')} 교회 사무실 ${info.phone}</a>
+                        ${primary.contact ? `<a href="mailto:${primary.contact}" class="newcomer-cta-link" aria-label="${primary.name} 사제에게 이메일">${icon('mail')} 사제에게 이메일</a>` : ''}
+                        <a href="tel:${info.phone}" class="newcomer-cta-link" aria-label="교회 사무실 ${info.phone}에 전화">${icon('phone')} ${info.phone}</a>
                     </div>
                 </div>
             </div>
