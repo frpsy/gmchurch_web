@@ -707,7 +707,6 @@ main:has(.page-hero) {
 /* 서브 문구가 없는 헤더는 본문과의 간격을 줄여 리듬 정돈 */
 .section-header:not(:has(.section-sub)) { margin-bottom: var(--space-6); }
 /* 페이지 히어로가 이미 제목을 보여 주는 페이지(영상·사진 갤러리): 제목을 되풀이하지 않고 소개 문장만 둔다 */
-.section-header--intro { margin-bottom: var(--space-6); }
 
 /* ── Grid ────────────────────────────────────────────────── */
 .grid {
