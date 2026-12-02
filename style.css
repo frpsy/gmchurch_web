@@ -3123,17 +3123,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #main-footer .footer-brand-slogan { font-size: var(--fs-sm); color: var(--text); line-height: 1.55; margin: 0 0 0.4rem; }
 #main-footer .footer-brand-meta { font-size: var(--fs-md); color: var(--text-muted); line-height: 1.6; margin: 0; }
 
-/* 주소와 전화는 한 묶음으로 표시한다. */
-#main-footer .footer-practical {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--cream);
-    padding: 0.75rem 0.9rem;
-}
-#main-footer .footer-info-row + .footer-info-row { border-top: 1px solid var(--border); }
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
 #main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto;
-    display: inline-flex; align-items: center; gap: 0.35rem; }
+    display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 #main-footer .footer-info-label .ico { color: var(--md-primary); }
 #main-footer :is(.footer-info-link, .footer-ext-link, .footer-privacy-link) {
     color: var(--text);
@@ -4044,37 +4036,41 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 
 /* ── Photo Gallery (gallery.html) ───────────────────────── */
 .photo-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-}
-/* M3 filter chip — 8px 모서리(알약 아님), outline 테두리, 선택되면 secondary-container 면 */
-.photo-filter-btn {
     display: inline-flex;
-    align-items: center;
-    min-height: 40px;           /* M3 칩 32px보다 키워 터치 영역 확보 */
-    padding: 0 1rem;
-    border: 1px solid var(--md-outline);
-    border-radius: var(--radius-sm);
+    max-width: 100%;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--md-primary) 9%, var(--cream));
+    overflow-x: auto;
+}
+.photo-filter-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-inline: clamp(0.35rem, 2vw, 1rem);
+    border: 0;
+    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--text);
-    font-size: var(--md-label-l);
-    font-weight: 500;
-    font-family: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard);
-}
-.photo-filter-btn:hover { background-color: color-mix(in srgb, var(--md-primary) 8%, transparent); }
-.photo-filter-btn:active { background-color: color-mix(in srgb, var(--md-primary) 10%, transparent); }
-.photo-filter-btn.is-active {
-    background: var(--md-secondary-container);
-    border-color: transparent;
-    color: var(--md-on-secondary-container);
+    font: inherit;
+    font-size: var(--fs-sm);
     font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--dur) var(--md-ease-standard);
 }
-.photo-filter-btn.is-active:hover { background: color-mix(in srgb, var(--md-on-secondary-container) 8%, var(--md-secondary-container)); }
+@media (hover: hover) {
+    .photo-filter-btn:not([aria-pressed="true"]):hover {
+        background-color: color-mix(in srgb, var(--md-primary) 10%, transparent);
+    }
+}
+.photo-filter-btn[aria-pressed="true"] {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+}
+.photo-filter-btn:focus-visible { outline-offset: -3px; }
+.photo-filter-btn[aria-pressed="true"]:focus-visible { outline-color: var(--md-on-primary); }
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

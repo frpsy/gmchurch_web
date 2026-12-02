@@ -368,10 +368,10 @@ const FooterRenderer = {
                         <p class="footer-brand-slogan">${info.slogan}</p>
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
-                    <div class="footer-col footer-practical">
-                        <h2>연락처</h2>
+                    <div class="footer-col">
+                        <h2>위치와 문의</h2>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">${icon('map')} 주소</span>
+                            <span class="footer-info-label">${icon('map')} 오시는 길</span>
                             <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
                         </div>
                         <div class="footer-info-row">

@@ -158,7 +158,7 @@ async function smoke(browser, base) {
                     headings: [...footer.querySelectorAll('h2')].map(h => h.textContent).join('|')
                 };
             });
-            if (result.columns !== (width > 900 ? 4 : 2) || (width <= 600 && !result.fullWidth) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '연락처|예배 자료|채널') {
+            if (result.columns !== (width > 900 ? 4 : 2) || (width <= 600 && !result.fullWidth) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '위치와 문의|예배 자료|채널') {
                 footerIssues.push(colorScheme + ' ' + width + 'px: ' + JSON.stringify(result));
             }
         }
