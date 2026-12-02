@@ -612,7 +612,7 @@ const CHURCH_DATA = {
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
                 time: "일요일 오전 11:00",
-                desc: "교육관에서 드리는 어린이 예배입니다. 성공회 전례를 어린이 눈높이에 맞게 풀어서 드립니다."
+                desc: "교육관에서 어린이 눈높이에 맞춰 성공회 전례로 예배합니다."
             }
         ],
         guide: "",
@@ -938,7 +938,7 @@ const CHURCH_DATA = {
             sundays:     { actions: ["bulletin", "worship"] },
             videos:      { actions: ["sermons", "media"] },
             visit:       { actions: ["newcomer", "worship"] },
-            worship:     { actions: ["bulletin", "visit"] }
+            worship:     { actions: ["bulletin", "newcomer"] }
         }
     },
     sns: {

@@ -845,8 +845,8 @@ const NewcomerRenderer = {
                             <span class="newcomer-key-value">${firstVisit.duration}</span>
                         </div>
                         <div class="newcomer-key-row">
-                            <a href="worship.html#main">${firstVisit.serviceLink}</a>
-                            <a href="visit.html">${firstVisit.directionsLink}</a>
+                            <a class="newcomer-key-link" href="worship.html#main">${firstVisit.serviceLink}</a>
+                            <a class="newcomer-key-link" href="visit.html">${firstVisit.directionsLink}</a>
                         </div>
                     </div>
                 </div>
@@ -861,7 +861,7 @@ const NewcomerRenderer = {
                         <div class="checklist-item"><span class="check-icon">✓</span><p>도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</p></div>
                     </div>
                     <p class="liturgy-body">${firstVisit.pets}</p>
-                    <p class="liturgy-body" id="liturgy"><a href="worship.html#liturgy">${liturgy.orderLink}</a></p>
+                    <p class="liturgy-body" id="liturgy"><a class="newcomer-key-link" href="worship.html#liturgy">${liturgy.orderLink}</a></p>
                 </div>
 
                 ${spaceGuide && spaceGuide.items && spaceGuide.items.length ? `
