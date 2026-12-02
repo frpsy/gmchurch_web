@@ -28,10 +28,10 @@
 | `newcomer.html` | 처음 오신 분 | NewcomerRenderer |
 | `community.html` | 공동체 | CommunityRenderer |
 | `giving.html` | 헌금 | GivingRenderer |
-| `media.html` | 미디어·자료 허브 (카드 링크) | MediaHubRenderer |
-| `videos.html` | 영상 갤러리 (미디어·자료 메뉴) | MediaRenderer |
-| `gallery.html` | 사진 갤러리 (noindex, 미디어·자료 메뉴) | PhotoGalleryRenderer |
-| `links.html` | 관련 기관 (미디어·자료 메뉴) | LinksRenderer |
+| `media.html` | 미디어 허브 (카드 링크) | MediaHubRenderer |
+| `videos.html` | 영상 갤러리 (미디어 메뉴) | MediaRenderer |
+| `gallery.html` | 사진 갤러리 (noindex, 미디어 메뉴) | PhotoGalleryRenderer |
+| `links.html` | 관련 기관 (미디어 메뉴) | LinksRenderer |
 | `sundays.html` | 교회력 허브 — 이달의 교회력·전례독서·절기·특별 주일 (교회력 메뉴) | SundaysRenderer |
 | `visit.html` | 오시는 길 | VisitRenderer |
 | `hopecenter.html` | 광명 희망터 상세 | HopeCenterRenderer |
@@ -70,14 +70,14 @@
 공동체 (community.html)
   광명 희망터 / 엠마우스 코스 / 소그룹 모임
 
-미디어·자료 (media.html, 허브 — 카드 링크만)
+미디어 (media.html, 허브 — 카드 링크만)
   영상 갤러리(videos.html) / 사진 갤러리(gallery.html) / 관련 기관(links.html)
 
 오시는 길 (visit.html)
   주소·교통 / 주차 안내
 ```
 
-Footer 전용 링크: `giving.html`(헌금 안내), `clergy.html#logo-intro`(로고 소개), `clergy.html#press`(언론 보도), `privacy.html`
+Footer 전용 링크: `giving.html`(헌금 안내), `clergy.html#logo-intro`(로고 소개), `privacy.html`
 
 ### 모바일 스와이프 (`app.js` `SwipeNavigation`, 검사 `tests/swipeNavigation.test.js`, 2026-11-28)
 - 왼쪽으로 밀면 다음, 오른쪽으로 밀면 앞으로 간다. 상위 메뉴는 위 순서대로 오가고, 홈 ↔ 교회 소개가 양 끝을 잇는다.

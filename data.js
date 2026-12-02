@@ -255,7 +255,7 @@ const CHURCH_DATA = {
             { label: "공동체", href: "community.html", icon: "people" },
             { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
-            { label: "미디어·자료", href: "media.html", icon: "film" }
+            { label: "미디어", href: "media.html", icon: "film" }
         ],
         newcomerLabel: "함께 예배하기",
         about: {
@@ -1011,11 +1011,12 @@ const CHURCH_DATA = {
     liveUrl: "https://youtu.be/5tTJvrTX4aA",
 
     media: {
-        // 미디어·자료 허브(media.html) 카드 — MediaHubRenderer가 렌더
+        // 미디어 허브(media.html) 카드 — MediaHubRenderer가 렌더
         hub: {
             cards: [
                 { icon: "film", title: "영상 갤러리", desc: "성공회의 신앙과 예배, 광명교회 공동체 이야기를 담은 유튜브 영상.", href: "videos.html",  action: "영상 보기" },
                 { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간들을 담은 공동체 사진 모음.",            href: "gallery.html", action: "사진 보기" },
+                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식을 모았습니다.", href: "press.html", action: "기사 보기" },
                 { icon: "link", title: "관련 기관",   desc: "대한성공회와 세계성공회의 기관·공동체 안내.",                   href: "links.html",   action: "자세히 보기" }
             ]
         },
@@ -1902,7 +1903,6 @@ const CHURCH_DATA = {
                 { label: "섬기는 이들", href: "clergy.html#priest-section" },
                 { label: "교회 이야기", href: "clergy.html#philosophy" },
                 { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
-                { label: "언론보도", href: "clergy.html#press" },
                 { label: "녹색교회",   href: "greenchurch.html" }
             ]
         },
@@ -1960,11 +1960,12 @@ const CHURCH_DATA = {
             ]
         },
         {
-            label: "미디어·자료",
+            label: "미디어",
             href: "media.html",
             items: [
                 { label: "영상 갤러리",   href: "videos.html" },
                 { label: "사진 갤러리",   href: "gallery.html" },
+                { label: "언론보도", href: "press.html" },
                 { label: "관련 기관",     href: "links.html" }
             ]
         },
