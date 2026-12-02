@@ -1020,7 +1020,6 @@ const CHURCH_DATA = {
                 { icon: "link", title: "관련 기관",   desc: "대한성공회와 세계성공회의 기관·공동체 안내.",                   href: "links.html",   action: "자세히 보기" }
             ]
         },
-        intro: "성공회의 신앙과 예배, 광명교회 공동체 이야기를 담은 영상입니다.",
         channelUrl: "https://youtube.com/channel/UCDaJNUSrCsljsECQpKDBv7A",
         shorts: {
             channelUrl: "https://www.youtube.com/channel/UCDaJNUSrCsljsECQpKDBv7A/shorts",
@@ -1601,7 +1600,6 @@ const CHURCH_DATA = {
 
     // 사진 갤러리 (gallery.html)
     photoGallery: {
-        intro: "예배, 공동체 모임, 교회 풍경 등 광명교회의 순간들을 모았습니다.",
         categories: ["전체", "예배", "어린이 예배", "공동체", "교회 풍경"],
         photos: [
             {

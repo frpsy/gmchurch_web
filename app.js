@@ -1526,13 +1526,9 @@ const MediaRenderer = {
     render() {
         const el = document.getElementById('media-full');
         if (!el || !CHURCH_DATA.media) return;
-        const { intro, channelUrl, videos, shorts } = CHURCH_DATA.media;
+        const { channelUrl, videos, shorts } = CHURCH_DATA.media;
 
         el.innerHTML = `
-            <div class="section-header section-header--intro">
-                <h2 class="sr-only">영상</h2>
-                <p class="section-sub">${intro}</p>
-            </div>
             <div class="video-grid">
                 ${videos.map(v => `
                     <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
@@ -1647,16 +1643,13 @@ const PhotoGalleryRenderer = {
     render(signal) {
         const el = document.getElementById('gallery-full');
         if (!el || !CHURCH_DATA.photoGallery) return;
-        const { intro, badge, note, categories, photos } = CHURCH_DATA.photoGallery;
+        const { badge, note, categories, photos } = CHURCH_DATA.photoGallery;
 
         el.innerHTML = `
             ${badge ? `
             <div class="draft-banner">
                 <span class="draft-badge">${badge}</span>${note}
             </div>` : ''}
-            <div class="section-header section-header--intro">
-                <p class="section-sub">${intro}</p>
-            </div>
             <div class="photo-filters" role="group" aria-label="사진 분류 필터">
                 ${categories.map((c, i) => `
                     <button class="photo-filter-btn${i === 0 ? ' is-active' : ''}"
