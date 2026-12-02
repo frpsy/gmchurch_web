@@ -395,7 +395,7 @@ const FooterRenderer = {
                     <nav class="footer-bottom-links" aria-label="하단 안내">
                         <a href="giving.html" class="footer-privacy-link">헌금 안내</a>
                         <a href="clergy.html#logo-intro" class="footer-privacy-link">로고 소개</a>
-                        <a href="clergy.html#press" class="footer-privacy-link">언론 보도</a>
+                        <a href="press.html" class="footer-privacy-link">언론보도</a>
                         <a href="privacy.html" class="footer-privacy-link">개인정보 처리방침</a>
                     </nav>
                 </div>
@@ -1607,7 +1607,7 @@ const MediaRenderer = {
 };
 
 /* ── MediaHubRenderer ────────────────────────────────────── */
-/* 미디어·자료 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준 */
+/* 미디어 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준 */
 const MediaHubRenderer = {
     render() {
         const el = document.getElementById('media-hub');
@@ -1793,30 +1793,19 @@ const PressRenderer = {
         const el = document.getElementById('press-table');
         if (!el || !CHURCH_DATA.press) return;
 
-        const groups = [];
-        const seen = {};
-        CHURCH_DATA.press.forEach(p => {
-            const cat = p.category || '기타';
-            if (!seen[cat]) { seen[cat] = []; groups.push({ cat, items: seen[cat] }); }
-            seen[cat].push(p);
-        });
-
-        el.innerHTML = groups.map(g => `
-            <div class="press-category">
-                <h3 class="press-category-title">${g.cat}</h3>
-                <ul class="press-list">
-                    ${g.items.map(p => `
-                        <li class="press-item">
-                            <span class="press-year">${p.year}</span>
-                            <div class="press-main">
-                                <a href="${p.url}" target="_blank" rel="noopener" class="press-link">${p.title}</a>
-                                <span class="press-meta">${p.media} · ${p.date}</span>
-                            </div>
-                        </li>
-                    `).join('')}
-                </ul>
-            </div>
-        `).join('');
+        const articles = [...CHURCH_DATA.press].sort((a, b) => b.date.localeCompare(a.date));
+        el.innerHTML = `
+            <ul class="press-list">
+                ${articles.map(article => `
+                    <li class="press-item">
+                        <div class="press-main">
+                            <a href="${article.url}" target="_blank" rel="noopener" class="press-link">${article.title}</a>
+                            <span class="press-meta">${article.media} · ${article.date}</span>
+                        </div>
+                    </li>
+                `).join('')}
+            </ul>
+        `;
     }
 };
 

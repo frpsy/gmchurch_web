@@ -32,8 +32,9 @@ gmchurch_web/
 ├── links.html        관련 기관 상세 페이지
 ├── visit.html        오시는 길 (지도·교통·주차)
 ├── giving.html       헌금 (헌금 계좌·영수증 안내)
-├── media.html        미디어·자료 허브 (영상·사진·관련 기관 카드 링크)
+├── media.html        미디어 허브 (영상·사진·언론보도·관련 기관 카드 링크)
 ├── videos.html       영상 갤러리 상세 페이지
+├── press.html        언론보도 목록 페이지
 ├── gallery.html      사진 갤러리 상세 페이지 (noindex)
 ├── privacy.html      개인정보 처리방침 (noindex)
 ├── data.js           ★ 단일 콘텐츠 소스 — CHURCH_DATA
@@ -328,16 +329,17 @@ const CHURCH_DATA = {
   └ 엠마우스 코스      emmaus.html                      (상세 페이지로 직접 이동)
   └ 소그룹 모임        smallgroup.html                  (상세 페이지로 직접 이동)
 
-미디어·자료  media.html                                  (허브 — MediaHubRenderer가 카드 렌더)
+미디어  media.html                                  (허브 — MediaHubRenderer가 카드 렌더)
   └ 영상 갤러리        videos.html                      (상세 페이지로 직접 이동)
   └ 사진 갤러리        gallery.html                     (상세 페이지로 직접 이동)
+  └ 언론보도           press.html                       (기사 최신순)
   └ 관련 기관          links.html                       (상세 페이지로 직접 이동)
 
 오시는 길  visit.html
   └ 주소·교통          visit.html#location              (JS)
   └ 주차 안내          visit.html#parking               (JS)
 
-※ Footer 전용 링크: giving.html(헌금 안내), clergy.html#logo-intro(로고 소개), clergy.html#press(언론 보도), privacy.html(개인정보처리방침)
+※ Footer 전용 링크: giving.html(헌금 안내), clergy.html#logo-intro(로고 소개), privacy.html(개인정보처리방침)
 ```
 
 ---
@@ -460,9 +462,9 @@ window DOMContentLoaded
       │     기본은 key: true 항목(#history-key)만, .more-toggle 버튼으로 전체(#history-all) 전환
       │     (labels: history.moreLabel/lessLabel, Ctrl+F·인쇄 시 자동 펼침)
       │
-      ├── PressRenderer.render()      → #press-table (clergy.html)
-      │     press-list: press 배열의 모든 기사
-      │     각 항목: 연도 | 미디어 · 날짜 | 제목(링크)
+      ├── PressRenderer.render()      → #press-table (press.html)
+      │     press-list: press 배열의 모든 기사 (날짜 내림차순)
+      │     각 항목: 제목(링크) | 언론사 · 날짜
       │
       ├── FaqRenderer.render()        → #faq-full (faq.html)
       │     guide-banner(안내문) + faq-cat × 4 (정체성·신앙·사회참여·함께하기)
@@ -546,8 +548,7 @@ window DOMContentLoaded
   #history-full                             ← HistoryRenderer.render()
 <section id="logo-intro">
   #logo-content                             ← ClergyRenderer._logo()
-<section id="press">
-  #press-table                              ← PressRenderer.render()
+<section id="press">                        press.html로 연결
 ```
 
 ### faq.html
@@ -562,17 +563,17 @@ window DOMContentLoaded
 
 ### media.html
 ```html
-<div class="page-hero">                       미디어·자료 허브
+<div class="page-hero">                       미디어 허브
 <section>
   #media-hub                                ← MediaHubRenderer.render()
-    .resource-grid → .resource-card × 3       videos.html / gallery.html / links.html
+    .resource-grid → .resource-card × 4       videos.html / gallery.html / press.html / links.html
 ※ 카드 콘텐츠는 CHURCH_DATA.media.hub.cards
 ```
 
 ### videos.html
 ```html
 <div class="page-hero">
-<nav class="gc-page-nav">                     미디어·자료 페이지 이동 (영상/사진/관련 기관)
+<nav class="gc-page-nav">                     미디어 페이지 이동 (영상/사진/언론보도/관련 기관)
 <section>
   #media-full                               ← MediaRenderer.render()
     intro + 유튜브 채널 소개
