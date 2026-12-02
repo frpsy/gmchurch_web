@@ -2505,8 +2505,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     line-height: 1.7;
 }
 .newcomer-key-label {
-    flex-shrink: 0;
-    min-width: 44px;
+    flex: 0 0 5em;
     font-size: var(--fs-label);
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -2519,15 +2518,26 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     flex: 1;
     min-width: 0;
 }
-.newcomer-key-link {
-    display: inline-block;
-    margin-top: 0.25rem;
-    color: var(--theme);
-    font-size: var(--fs-md);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+.newcomer-detail-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.7rem;
+    margin-top: 1rem;
 }
+.newcomer-detail-links .btn-next {
+    width: auto;
+    min-height: 44px;
+    padding-inline: 0.95rem;
+}
+.newcomer-space-details summary {
+    width: fit-content;
+    min-height: 44px;
+    padding-block: 0.7rem;
+    color: var(--theme);
+    font-weight: 600;
+    cursor: pointer;
+}
+.newcomer-space-details[open] .space-grid { margin-top: 0.75rem; }
 
 /* Newcomer CTA (page closing) */
 /* ── Next Step CTA ────────────────────────────────────────── */
@@ -2582,12 +2592,11 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
 
-/* 휴대폰: 주 버튼은 한 줄을 다 쓰고, 나머지는 두 칸씩 나란히. 홀로 남는 버튼은 한 줄을 채운다 */
+/* 하단 CTA는 버튼 폭을 문구에 맞추고 터치 높이를 확보한다. */
+.next-step-cta .btn-next { min-height: 44px; }
 @media (max-width: 560px) {
-    .next-step-cta .next-step-cta-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; width: 100%; max-width: 360px; }
-    .next-step-cta .btn-next { width: 100%; max-width: none; min-width: 0; min-height: 44px; padding: 0.6rem 0.75rem; }
-    .next-step-cta .btn-next--primary,
-    .next-step-cta .btn-next:last-child:nth-child(even) { grid-column: 1 / -1; }
+    .next-step-cta .next-step-cta-actions { gap: 0.6rem; }
+    .next-step-cta .btn-next { width: auto; padding-inline: 0.8rem; }
     .btn-next { width: 100%; max-width: 320px; justify-content: center; }
 }
 

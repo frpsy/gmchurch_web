@@ -624,15 +624,17 @@ const CHURCH_DATA = {
                 "성공회는 초대교회에서 이어 온 말씀의 전례와 성찬의 전례를 중요하게 여깁니다.",
                 "전례(典禮, Liturgy)의 어원은 ‘공동체를 위해 수행하는 일’을 뜻하는 그리스어 레이투르기아(λειτουργία)입니다.",
                 "성직자와 회중이 함께 예배를 드립니다. 회중은 기도하고 응답하며 전례에 참여합니다."
-            ],
-            orderLink: "성공회 전례와 감사성찬례 순서"
+            ]
         },
         firstVisit: {
             title: "방문 전 확인",
-            durationLabel: "소요",
+            serviceLabel: "주일 예배",
             duration: "약 1시간",
-            serviceLink: "주일 예배 시간",
-            directionsLink: "교통·주차 안내",
+            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            addressLabel: "주소",
+            mapLink: "지도·길찾기",
+            orderLink: "감사성찬례 순서",
+            spaceLink: "제대·성수대 등 자세히 보기",
             pets: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다."
         },
         eucharistOrder: [
@@ -906,7 +908,7 @@ const CHURCH_DATA = {
             news:        { label: "교회 소식",       icon: "book",        href: "news.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
-            newcomer:    { label: "처음 오신 분",        icon: "dove",        href: "newcomer.html" },
+            newcomer:    { label: "함께하기",        icon: "dove",        href: "newcomer.html" },
             visit:       { label: "오시는 길",       icon: "map",         href: "visit.html" },
             community:   { label: "공동체 소개",     icon: "people",      href: "community.html" },
             greenchurch: { label: "녹색교회",        icon: "leaf",        href: "greenchurch.html" },
@@ -1366,7 +1368,7 @@ const CHURCH_DATA = {
                 items: [
                     {
                         q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>처음 오신 분</a> 페이지를 참고해 주세요.",
+                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>함께하기</a> 페이지를 참고해 주세요.",
                         refs: []
                     },
                     {
@@ -1916,13 +1918,13 @@ const CHURCH_DATA = {
 
     navigation: [
         {
-            label: "처음 오신 분",
+            label: "함께하기",
             href: "newcomer.html",
             items: [
                 { label: "방문 전 확인",    href: "newcomer.html#newcomer" },
                 { label: "참여 안내",      href: "newcomer.html#firsttime" },
-                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
                 { label: "영성체 안내",    href: "newcomer.html#communion" },
+                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
                 { label: "자주 묻는 질문", href: "faq.html" },
                 { label: "문의하기",       href: "newcomer.html#contact" }
             ]
