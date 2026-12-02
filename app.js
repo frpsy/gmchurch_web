@@ -727,7 +727,7 @@ const WorshipRenderer = {
         `;
     },
 
-    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder }) {
+    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, liturgy }) {
         return `
             <div class="liturgy-guide">
                 <div class="liturgy-section">
@@ -735,6 +735,10 @@ const WorshipRenderer = {
                     <h2 class="section-title">감사성찬례란?</h2>
                     <p class="liturgy-body">${eucharistIntro}</p>
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
+                </div>
+                <div class="liturgy-section" id="liturgy">
+                    <h2 class="section-title">${liturgy.title}</h2>
+                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                 </div>
                 <div class="liturgy-section">
                     <p class="section-eyebrow">Order of Service</p>
@@ -765,7 +769,6 @@ const WorshipRenderer = {
                 <div class="liturgy-section">
                     <p class="section-eyebrow">Worship Resources</p>
                     <h2 class="section-title">예배 자료</h2>
-                    <p class="liturgy-body liturgy-body--lead">기도서·성가·성서를 온라인으로도 보실 수 있습니다.</p>
                     <div class="resource-grid">
                         ${resources.map(r => `
                             <a class="resource-card" href="${r.url}" target="_blank" rel="noopener noreferrer">
@@ -827,7 +830,7 @@ const NewcomerRenderer = {
     render() {
         const el = document.getElementById('newcomer-full');
         if (!el) return;
-        const { liturgicalSeason: s, spaceGuide } = CHURCH_DATA.worship;
+        const { firstVisit, liturgy, spaceGuide } = CHURCH_DATA.worship;
         const { info, clergy } = CHURCH_DATA;
         const primary = clergy[0] || {};
 
@@ -835,20 +838,15 @@ const NewcomerRenderer = {
             <div class="liturgy-guide" id="newcomer">
 
                 <div class="newcomer-intro">
-                    <h2 class="newcomer-intro-title">예배 안내</h2>
-                    <p class="newcomer-intro-body">성공회 예배에서는 회중이 함께 기도하고 응답합니다.</p>
+                    <h2 class="newcomer-intro-title">${firstVisit.title}</h2>
                     <div class="newcomer-key-facts">
                         <div class="newcomer-key-row">
-                            <span class="newcomer-key-label">예배</span>
-                            <span class="newcomer-key-value"><strong>주일 감사성찬례</strong><br>일요일 오전 11:00</span>
+                            <span class="newcomer-key-label">${firstVisit.durationLabel}</span>
+                            <span class="newcomer-key-value">${firstVisit.duration}</span>
                         </div>
                         <div class="newcomer-key-row">
-                            <span class="newcomer-key-label">장소</span>
-                            <span class="newcomer-key-value">${info.name}<br>${info.addressShort}</span>
-                        </div>
-                        <div class="newcomer-key-row">
-                            <span class="newcomer-key-label">소요</span>
-                            <span class="newcomer-key-value">약 1시간</span>
+                            <a href="worship.html#main">${firstVisit.serviceLink}</a>
+                            <a href="visit.html">${firstVisit.directionsLink}</a>
                         </div>
                     </div>
                 </div>
@@ -860,24 +858,10 @@ const NewcomerRenderer = {
                         <div class="checklist-item"><span class="check-icon">✓</span><p>예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다.</p></div>
                         <div class="checklist-item"><span class="check-icon">✓</span><p>예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다.</p></div>
                         <div class="checklist-item"><span class="check-icon">✓</span><p><strong>성가</strong>는 따라 부르지 않으셔도 됩니다.</p></div>
-                                                <div class="checklist-item"><span class="check-icon">✓</span><p>도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</p></div>
+                        <div class="checklist-item"><span class="check-icon">✓</span><p>도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</p></div>
                     </div>
-                </div>
-
-                <div class="liturgy-section" id="liturgy">
-                    <p class="section-eyebrow">Anglican Liturgy</p>
-                    <h2 class="section-title">성공회 전례란?</h2>
-                    <p class="liturgy-body">성공회(Anglican Church)는 <strong>말씀과 성찬을 함께 중시하는 전례 교회</strong>입니다. 말씀의 전례와 성찬의 전례는 초대교회부터 이어 온 예배 전통입니다. 성공회는 16세기부터 이 전통을 지켜 오고 있습니다.</p>
-                    <p class="liturgy-body">예배는 <strong>성공회 기도서(Book of Common Prayer)</strong>에 따라 드립니다. 이 기도서는 1549년 캔터베리 대주교 토마스 크랜머가 펴냈습니다. 라틴어 대신 자기 나라 말로 예배하게 해서 <strong>모든 신자가 전례에 직접 참여</strong>할 수 있게 했습니다. 종교개혁이 남긴 중요한 유산입니다.</p>
-                    <div class="liturgy-card">
-                        <h3 class="liturgy-card-title">전례의 의미</h3>
-                        <p class="liturgy-body"><strong>'전례(典禮, Liturgy)'</strong>는 그리스어 <em>레이투르기아(λειτουργία)</em>에서 온 말입니다. '공동체를 위해 수행하는 일'을 뜻합니다. 전례는 <strong>그리스도인이 함께 드리고 함께 살아가는 신앙의 실천</strong>입니다.</p>
-                        <ul class="liturgy-list">
-                            <li>예배는 회중이 <strong>함께 기도하고 응답하는 대화 형식</strong>입니다.</li>
-                            <li>모든 신자가 성직자와 함께 <strong>예배를 드리는 주체</strong>가 됩니다.</li>
-                            <li>성서·성가집·기도서·주보를 펴고 함께 참여합니다.</li>
-                        </ul>
-                    </div>
+                    <p class="liturgy-body">${firstVisit.pets}</p>
+                    <p class="liturgy-body" id="liturgy"><a href="worship.html#liturgy">${liturgy.orderLink}</a></p>
                 </div>
 
                 ${spaceGuide && spaceGuide.items && spaceGuide.items.length ? `
@@ -2236,7 +2220,7 @@ const PageSwitch = {
     _routes: new Set([
         'index.html', 'clergy.html', 'worship.html', 'bulletin.html', 'news.html',
         'sundays.html', 'newcomer.html', 'community.html', 'media.html', 'visit.html',
-        'gallery.html', 'links.html', 'videos.html',
+        'gallery.html', 'links.html', 'videos.html', 'press.html', 'sermons.html',
     ]),
 
     _file(href) {
@@ -2464,7 +2448,7 @@ const SwipeNavigation = {
                 // 탭이 있는 페이지는 본문을 밀어도 탭 사이를 먼저 오간다.
                 const sibling = tabLinks[tab + (dx < 0 ? 1 : -1)];
                 if (sibling) return sibling;
-                // 탭 묶음에 상위 페이지가 없으면(영상·사진·관련 기관) 끝에서 상위 페이지로만 돌아간다.
+                // 탭 묶음에 상위 페이지가 없으면(미디어 하위 페이지) 끝에서 상위 페이지로만 돌아간다.
                 if (!tabLinks.some(link => fileOf(link.getAttribute('href')) === parentFile)) {
                     return dx > 0 ? parent : null;
                 }
