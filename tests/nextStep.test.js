@@ -24,10 +24,9 @@ describe('다음 걸음 영역', () => {
         expect(Object.keys(nextStep.pages).sort()).toEqual([...new Set(keys)].sort());
     });
 
-    it('버튼은 1~3개, 사전에 있는 목적지만 쓰고 한 페이지에서 겹치지 않는다', () => {
+    it('버튼은 2개, 사전에 있는 목적지만 쓰고 한 페이지에서 겹치지 않는다', () => {
         for (const [k, p] of Object.entries(nextStep.pages)) {
-            expect(p.actions.length, k).toBeGreaterThanOrEqual(1);
-            expect(p.actions.length, k).toBeLessThanOrEqual(3);
+            expect(p.actions.length, k).toBe(2);
             expect(new Set(p.actions).size, k).toBe(p.actions.length);
             for (const a of p.actions) expect(nextStep.links[a], `${k}:${a}`).toBeTruthy();
         }

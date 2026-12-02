@@ -257,7 +257,7 @@ const CHURCH_DATA = {
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
             { label: "미디어", href: "media.html", icon: "film" }
         ],
-        newcomerLabel: "함께 예배하기",
+        newcomerLabel: "처음 오신 분",
         about: {
             title: "광명교회",
             more: "교회 소개 보기"
@@ -602,7 +602,7 @@ const CHURCH_DATA = {
                 title: "주일 감사성찬례",
                 en: "Holy Eucharist",
                 time: "일요일 오전 11:00",
-                desc: "성공회 전례의 중심인 감사성찬례(Eucharist)입니다. 말씀과 성찬 안에서 예수 그리스도를 만납니다. 세례받은 그리스도인은 누구나 성체를 모실 수 있습니다. 반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다.",
+                desc: "성서 봉독과 설교를 듣고 함께 성찬을 나눕니다.",
                 summary: "말씀과 성찬을 나누는 성공회의 주일 예배입니다."
             },
             {
@@ -612,12 +612,29 @@ const CHURCH_DATA = {
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
                 time: "일요일 오전 11:00",
-                desc: "교육관에서 드리는 어린이 예배입니다. 성공회 전례를 어린이 눈높이에 맞게 풀어서 드립니다."
+                desc: "교육관에서 어린이 눈높이에 맞춰 성공회 전례로 예배합니다."
             }
         ],
         guide: "",
         eucharistIntro: "성공회 주일 예배의 중심은 <strong>감사성찬례</strong>입니다. 천주교의 '미사', 개신교의 '성만찬'에 해당하는 예배로, 그리스도교 예배의 뿌리이자 중심입니다.",
-        eucharistIntroQuote: "감사성찬례는 예수님의 마지막 만찬에서 비롯되었습니다. <strong>공동체가 함께 모여 말씀을 듣고 성찬을 나눕니다.</strong>",
+        eucharistIntroQuote: "감사성찬례는 예수님의 마지막 만찬에서 비롯되었습니다.",
+        liturgy: {
+            title: "성공회 전례",
+            paragraphs: [
+                "성공회는 초대교회에서 이어 온 말씀의 전례와 성찬의 전례를 중요하게 여깁니다.",
+                "전례(典禮, Liturgy)의 어원은 ‘공동체를 위해 수행하는 일’을 뜻하는 그리스어 레이투르기아(λειτουργία)입니다.",
+                "성직자와 회중이 함께 예배를 드립니다. 회중은 기도하고 응답하며 전례에 참여합니다."
+            ],
+            orderLink: "성공회 전례와 감사성찬례 순서"
+        },
+        firstVisit: {
+            title: "방문 전 확인",
+            durationLabel: "소요",
+            duration: "약 1시간",
+            serviceLink: "주일 예배 시간",
+            directionsLink: "교통·주차 안내",
+            pets: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다."
+        },
         eucharistOrder: [
             {
                 title: "개회예식",
@@ -751,8 +768,9 @@ const CHURCH_DATA = {
                     {
                         title: "공동기도서(Book of Common Prayer)란?",
                         body: [
+                            "토마스 크랜머 캔터베리 대주교가 1549년에 첫 공동기도서를 펴냈습니다. 회중이 자기 나라 말로 예배에 참여할 수 있게 했습니다.",
                             "성공회는 동방정교회나 로마가톨릭교회처럼 하나의 전례서(예배예식서)로 예배하는 '기도서의 교회'입니다. 성서, 기도서, 성가는 성공회 신앙생활의 세 기둥입니다.",
-                            "잉글랜드 종교개혁기에 토마스 크랜머 캔터베리 대주교가 성서와 개신교 교리를 바탕으로 동서고금의 훌륭한 기도문과 예식문을 참고해, 영국의 보통 사람들이 가정에서도 쓸 수 있도록 엮었습니다. 영문학에서도 중요한 자료로 꼽힙니다.",
+                            "잉글랜드 종교개혁기에 토마스 크랜머 캔터베리 대주교가 성서와 개신교 교리를 바탕으로 동서고금의 훌륭한 기도문과 예식문을 참고해 영국의 보통 사람들이 가정에서도 쓸 수 있도록 엮었습니다. 영문학에서도 중요한 자료로 꼽힙니다.",
                             "전례력(교회력), 성찬예배, 세례와 병자·혼인·상장례 같은 성사 예식, 성무일과(매일기도), 각종 기도문, 시편집으로 이뤄져 있습니다.",
                             "세계성공회는 이를 바탕으로 나라별 특성과 시대 변화를 반영한 공동기도서를 계속 만들어 가고 있습니다. 뉴질랜드 기도서는 마오리 원주민의 신앙을 잘 담아낸 예로 꼽힙니다."
                         ]
@@ -880,7 +898,7 @@ const CHURCH_DATA = {
     },
 
     // 페이지 끝 「다음 걸음」 영역(NextStepRenderer). 제목 없이 머리말 「다음 걸음」과 버튼만 둔다(2026-11-29).
-    // 같은 목적지는 늘 같은 이름·아이콘으로 보인다. 버튼은 1~3개, 첫 버튼이 주 버튼이고 이 페이지에서 가장 자연스럽게 이어지는 곳이다.
+    // 같은 목적지는 늘 같은 이름·아이콘으로 보인다. 버튼은 2개, 첫 버튼이 주 버튼이고 이 페이지에서 가장 자연스럽게 이어지는 곳이다.
     nextStep: {
         eyebrow: "다음 걸음",
         links: {
@@ -888,7 +906,7 @@ const CHURCH_DATA = {
             news:        { label: "교회 소식",       icon: "book",        href: "news.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
-            newcomer:    { label: "함께하기",        icon: "dove",        href: "newcomer.html" },
+            newcomer:    { label: "처음 오신 분",        icon: "dove",        href: "newcomer.html" },
             visit:       { label: "오시는 길",       icon: "map",         href: "visit.html" },
             community:   { label: "공동체 소개",     icon: "people",      href: "community.html" },
             greenchurch: { label: "녹색교회",        icon: "leaf",        href: "greenchurch.html" },
@@ -896,26 +914,31 @@ const CHURCH_DATA = {
             contact:     { label: "문의하기",        icon: "mail",        href: "newcomer.html#contact" },
             calendar:    { label: "교회력",          icon: "calendar",    href: "sundays.html" },
             about:       { label: "교회 소개",       icon: "pillar",      href: "clergy.html" },
+            media:       { label: "미디어",          icon: "film",        href: "media.html" },
+            sermons:     { label: "설교와 강연",     icon: "book",        href: "sermons.html" },
+            videos:      { label: "영상 갤러리",     icon: "film",        href: "videos.html" },
             smallgroup:  { label: "소그룹 모임",     icon: "footsteps",   href: "smallgroup.html" }
         },
         pages: {
-            bulletin:    { actions: ["news", "eucharist", "calendar"] },
-            clergy:      { actions: ["worship", "newcomer", "visit"] },
-            community:   { actions: ["smallgroup", "greenchurch", "worship"] },
-            emmaus:      { actions: ["smallgroup", "community", "contact"] },
-            faq:         { actions: ["contact", "newcomer", "visit"] },
-            gallery:     { actions: ["newcomer", "worship", "visit"] },
-            giving:      { actions: ["community", "worship", "contact"] },
-            greenchurch: { actions: ["community", "worship", "contact"] },
-            links:       { actions: ["about", "greenchurch", "news"] },
-            media:       { actions: ["newcomer", "community", "worship"] },
-            news:        { actions: ["bulletin", "calendar", "worship"] },
-            newcomer:    { actions: ["visit", "worship", "community"] },
+            bulletin:    { actions: ["news", "eucharist"] },
+            clergy:      { actions: ["worship", "newcomer"] },
+            community:   { actions: ["smallgroup", "greenchurch"] },
+            emmaus:      { actions: ["smallgroup", "community"] },
+            faq:         { actions: ["contact", "newcomer"] },
+            gallery:     { actions: ["media", "videos"] },
+            giving:      { actions: ["community", "worship"] },
+            greenchurch: { actions: ["community", "worship"] },
+            links:       { actions: ["about", "greenchurch"] },
+            media:       { actions: ["community", "newcomer"] },
+            news:        { actions: ["bulletin", "calendar"] },
+            newcomer:    { actions: ["visit", "worship"] },
+            press:       { actions: ["about", "media"] },
+            sermons:     { actions: ["videos", "media"] },
             smallgroup:  { actions: ["contact", "community"] },
-            sundays:     { actions: ["bulletin", "worship", "newcomer"] },
-            videos:      { actions: ["newcomer", "community", "worship"] },
+            sundays:     { actions: ["bulletin", "worship"] },
+            videos:      { actions: ["sermons", "media"] },
             visit:       { actions: ["newcomer", "worship"] },
-            worship:     { actions: ["bulletin", "visit", "newcomer"] }
+            worship:     { actions: ["bulletin", "newcomer"] }
         }
     },
     sns: {
@@ -1014,10 +1037,10 @@ const CHURCH_DATA = {
         // 미디어 허브(media.html) 카드 — MediaHubRenderer가 렌더
         hub: {
             cards: [
+                { icon: "book", title: "설교와 강연", desc: "주일 설교와 교회 강연을 글로 읽을 수 있습니다.", href: "sermons.html", action: "설교·강연 읽기" },
                 { icon: "film", title: "영상 갤러리", desc: "성공회의 신앙과 예배, 광명교회 공동체 이야기를 담은 유튜브 영상.", href: "videos.html",  action: "영상 보기" },
                 { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간들을 담은 공동체 사진 모음.",            href: "gallery.html", action: "사진 보기" },
-                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식을 모았습니다.", href: "press.html", action: "기사 보기" },
-                { icon: "link", title: "관련 기관",   desc: "대한성공회와 세계성공회의 기관·공동체 안내.",                   href: "links.html",   action: "자세히 보기" }
+                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식을 모았습니다.", href: "press.html", action: "기사 보기" }
             ]
         },
         channelUrl: "https://youtube.com/channel/UCDaJNUSrCsljsECQpKDBv7A",
@@ -1343,7 +1366,7 @@ const CHURCH_DATA = {
                 items: [
                     {
                         q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>함께하기</a> 페이지를 참고해 주세요.",
+                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>처음 오신 분</a> 페이지를 참고해 주세요.",
                         refs: []
                     },
                     {
@@ -1893,6 +1916,18 @@ const CHURCH_DATA = {
 
     navigation: [
         {
+            label: "처음 오신 분",
+            href: "newcomer.html",
+            items: [
+                { label: "방문 전 확인",    href: "newcomer.html#newcomer" },
+                { label: "참여 안내",      href: "newcomer.html#firsttime" },
+                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
+                { label: "영성체 안내",    href: "newcomer.html#communion" },
+                { label: "자주 묻는 질문", href: "faq.html" },
+                { label: "문의하기",       href: "newcomer.html#contact" }
+            ]
+        },
+        {
             label: "교회 소개",
             href: "clergy.html",
             items: [
@@ -1901,7 +1936,8 @@ const CHURCH_DATA = {
                 { label: "성공회란?",   short: "성공회", href: "clergy.html#what-is-anglican" },
                 { label: "대한성공회",  href: "clergy.html#ack" },
                 { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
-                { label: "녹색교회",   href: "greenchurch.html" }
+                { label: "녹색교회",   href: "greenchurch.html" },
+                { label: "관련 기관",   href: "links.html" }
             ]
         },
         {
@@ -1909,12 +1945,12 @@ const CHURCH_DATA = {
             href: "worship.html",
             items: [
                 { label: "주일 감사성찬례",  href: "worship.html#main" },
-                { label: "설교와 강연",    href: "sermons.html" },
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
                 { label: "예배 자료",       href: "worship.html#resources" },
-                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" }
+                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
+                { label: "교회력",         href: "sundays.html" }
             ]
         },
         {
@@ -1923,29 +1959,6 @@ const CHURCH_DATA = {
             items: [
                 { label: "주일 주보", href: "bulletin.html" },
                 { label: "교회 소식", href: "news.html" }
-            ]
-        },
-        {
-            label: "교회력",
-            href: "sundays.html",
-            items: [
-                { label: "이달의 교회력",  href: "sundays.html#monthly" },
-                { label: "전례독서",       href: "sundays.html#lectionary" },
-                { label: "절기 안내",      href: "sundays.html#seasons" },
-                { label: "특별 주일",      href: "sundays.html#special" }
-            ]
-        },
-        {
-            label: "함께하기",
-            href: "newcomer.html",
-            items: [
-                { label: "인사말",         href: "newcomer.html#newcomer" },
-                { label: "참여 안내",      href: "newcomer.html#firsttime" },
-                { label: "성공회 전례",   href: "newcomer.html#liturgy" },
-                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
-                { label: "영성체 안내",    href: "newcomer.html#communion" },
-                { label: "자주 묻는 질문", href: "faq.html" },
-                { label: "문의하기",       href: "newcomer.html#contact" }
             ]
         },
         {
@@ -1961,10 +1974,10 @@ const CHURCH_DATA = {
             label: "미디어",
             href: "media.html",
             items: [
+                { label: "설교와 강연",   href: "sermons.html" },
                 { label: "영상 갤러리",   href: "videos.html" },
                 { label: "사진 갤러리",   href: "gallery.html" },
-                { label: "언론보도", href: "press.html" },
-                { label: "관련 기관",     href: "links.html" }
+                { label: "언론보도", href: "press.html" }
             ]
         },
         {

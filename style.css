@@ -2525,9 +2525,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--theme);
     font-size: var(--fs-md);
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
-.newcomer-key-link:hover { text-decoration: underline; }
 
 /* Newcomer CTA (page closing) */
 /* ── Next Step CTA ────────────────────────────────────────── */
