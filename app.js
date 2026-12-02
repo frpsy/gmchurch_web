@@ -371,11 +371,11 @@ const FooterRenderer = {
                     <div class="footer-col footer-practical">
                         <h2>연락처</h2>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">주소</span>
+                            <span class="footer-info-label">${icon('map')} 주소</span>
                             <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
                         </div>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">전화</span>
+                            <span class="footer-info-label">${icon('phone')} 전화</span>
                             <a href="tel:${info.phone}" class="footer-info-link footer-addr-link">${info.phone}</a>
                         </div>
                     </div>
