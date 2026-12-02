@@ -23,6 +23,19 @@ function archMarkSVG({ fill = 'currentColor', cls = '' } = {}) {
     return `<svg viewBox="0 0 40 54"${klass} aria-hidden="true" focusable="false"><path d="${ARCH_MARK_PATH}" fill="${fill}"/></svg>`;
 }
 
+function brandLockup() {
+    const { name, tagline } = CHURCH_DATA.info;
+    return `
+        <span class="nav-logo-mark" aria-hidden="true">
+            ${archMarkSVG()}
+        </span>
+        <span class="nav-logo-text">
+            <span class="nav-logo-name">${name}</span>
+            <span class="nav-logo-sub">${tagline}</span>
+        </span>
+    `;
+}
+
 /* 아이콘 팩 — images/icons.svg 심볼. 스프라이트 캐시는 app.js와 같은 ?v=로 함께 갱신한다 */
 let iconSprite = null;
 function icon(name) {
@@ -165,14 +178,8 @@ const NavRenderer = {
 
         nav.innerHTML = `
             <div class="container nav-inner">
-                <a href="index.html" class="nav-logo">
-                    <span class="nav-logo-mark" aria-hidden="true">
-                        ${archMarkSVG()}
-                    </span>
-                    <span class="nav-logo-text">
-                        <span class="nav-logo-name">${CHURCH_DATA.info.name}</span>
-                        <span class="nav-logo-sub">${CHURCH_DATA.info.tagline}</span>
-                    </span>
+                <a href="index.html" class="nav-logo" aria-label="${CHURCH_DATA.info.name}">
+                    ${brandLockup()}
                 </a>
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
@@ -356,15 +363,7 @@ const FooterRenderer = {
             <div class="container">
                 <div class="footer-inner">
                     <div class="footer-col">
-                        <div class="footer-brand">
-                            <span class="footer-logo-mark" aria-hidden="true">
-                                ${archMarkSVG()}
-                            </span>
-                            <div>
-                                <strong class="footer-brand-name">${info.name}</strong>
-                                <span class="footer-brand-sub">${info.tagline}</span>
-                            </div>
-                        </div>
+                        <div class="nav-logo footer-brand">${brandLockup()}</div>
                         <p class="footer-brand-slogan">${info.slogan}</p>
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>

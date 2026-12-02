@@ -733,7 +733,7 @@ window DOMContentLoaded
 | `.video-info` / `.video-category` | 영상 카테고리·제목·설명 |
 | `.video-channel-cta` | 유튜브 채널 전체 보기 CTA 버튼 |
 | `.footer-inner` | 푸터 3단 그리드 |
-| `.footer-logo-mark` | 푸터 캔터베리 십자가 컨테이너 (38×38px, 흰색 SVG) |
+| `.nav-logo` | 상단과 푸터가 공유하는 아치창 마크와 교회 이름 |
 | `.ico` | 아이콘 팩 SVG (`images/icons.svg` 심볼, 1em 크기·가는 단색 선) |
 | `.reveal` | ScrollReveal 애니메이션 대상 (fade-in on scroll) |
 | `.page-hero--{clergy,community,greenchurch}` | 교회 정체성과 공동체를 소개하는 사진 상단. 다른 페이지에는 콘텐츠 높이에 맞는 공통 제목 영역을 사용 |
