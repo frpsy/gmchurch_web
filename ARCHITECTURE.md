@@ -68,7 +68,7 @@ gmchurch_web/
 워드마크(교회명 + `info.tagline`)는 `--font-brand`(BrandSerif 서브셋 → Pretendard 폴백). **교회명·부제 글자를 바꾸면
 `fonts/brand-serif.woff2` 서브셋을 다시 만들어야 한다** (없는 글자는 Pretendard로 표시되어 깨지지는 않음).
 favicon.svg · apple-touch-icon · OG 이미지는 작은 크기용으로 십자 틈을 넓힌 변형 경로를 쓴다 (`scripts/brand/`).
-캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 세계성공회 상징으로 로고 소개 섹션(`clergy.html#logo-intro`)에 남아 있다.
+캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`clergy.html#what-is-anglican`)에 있다.
 
 ---
 
