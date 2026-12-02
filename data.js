@@ -929,6 +929,14 @@ const CHURCH_DATA = {
         {
             year: "2026",
             category: "정의·평화",
+            media: "가톨릭뉴스 지금여기",
+            title: "성소수자와 함께하는 성공회 무지개숲 네트워크 출범",
+            date: "2026.12",
+            url: "https://www.catholicnews.co.kr/news/articleView.html?idxno=35605"
+        },
+        {
+            year: "2026",
+            category: "정의·평화",
             media: "에큐메니안",
             title: "6월 민주항쟁 39주년 시민기념식, 성공회 서울주교좌성당서 열려 — 민숙희 마가렛 사제 추모 설교",
             date: "2026.06",
