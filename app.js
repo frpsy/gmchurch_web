@@ -1653,7 +1653,7 @@ const PhotoGalleryRenderer = {
             <div class="photo-filters" role="group" aria-label="사진 분류 필터">
                 ${categories.map((c, i) => `
                     <button class="photo-filter-btn${i === 0 ? ' is-active' : ''}"
-                            data-filter="${c}" aria-pressed="${i === 0}" type="button">${c}</button>
+                            data-filter="${c}" aria-pressed="${i === 0}" type="button"><span>${c}</span></button>
                 `).join('')}
             </div>
             <div class="photo-grid" id="photo-grid-items">
@@ -1679,7 +1679,7 @@ const PhotoGalleryRenderer = {
                     </button>`;
                 }).join('')}
             </div>
-            <p class="photo-count" id="photo-count-text">${photos.length}장</p>
+            <p class="photo-count" id="photo-count-text" role="status">${photos.length}장</p>
         `;
 
         const grid    = el.querySelector('#photo-grid-items');
