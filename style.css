@@ -3123,17 +3123,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #main-footer .footer-brand-slogan { font-size: var(--fs-sm); color: var(--text); line-height: 1.55; margin: 0 0 0.4rem; }
 #main-footer .footer-brand-meta { font-size: var(--fs-md); color: var(--text-muted); line-height: 1.6; margin: 0; }
 
-/* 주소와 전화는 한 묶음으로 표시한다. */
-#main-footer .footer-practical {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--cream);
-    padding: 0.75rem 0.9rem;
-}
-#main-footer .footer-info-row + .footer-info-row { border-top: 1px solid var(--border); }
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
 #main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto;
-    display: inline-flex; align-items: center; gap: 0.35rem; }
+    display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 #main-footer .footer-info-label .ico { color: var(--md-primary); }
 #main-footer :is(.footer-info-link, .footer-ext-link, .footer-privacy-link) {
     color: var(--text);
