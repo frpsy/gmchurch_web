@@ -4372,7 +4372,7 @@ const MenuOverlay = {
                      an.title, an.subtitle, an.desc, an.history,
                      (an.elements || []).map(e => join(e.label, e.desc))));
         }
-        (d.press || []).forEach(p => add(p.title, 'clergy.html#press', '언론 보도', join(p.media, p.year)));
+        (d.press || []).forEach(p => add(p.title, 'press.html', '언론보도', join(p.media, p.year)));
 
         // 예배와 기도 (worship.html)
         const wor = d.worship || {};
