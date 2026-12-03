@@ -372,7 +372,7 @@ const FooterRenderer = {
                         <h2>위치와 문의</h2>
                         <div class="footer-info-row">
                             <span class="footer-info-label">${icon('map')} 주소</span>
-                            <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}${newWindow}</a>
+                            <span class="footer-info-link footer-addr-link">${info.addressShort}</span>
                         </div>
                         <div class="footer-info-row">
                             <span class="footer-info-label">${icon('phone')} 전화</span>
