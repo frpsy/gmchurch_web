@@ -480,7 +480,7 @@ window DOMContentLoaded
       │     items 모드: 그리드 앞 items개만 보이고 나머지는 같은 클래스의 형제 컨테이너(.more-body)로 옮김
       │     숨길 부분이 120px 미만이면 접지 않음 · 앵커 이동(_scrollToHash)·인쇄 시 자동 펼침
       │
-      ├── ScrollReveal.init()         (모든 페이지)
+      ├── ScrollReveal.init()         (설교 원고를 뺀 페이지)
       │     .reveal 클래스 요소들을 scroll 시 페이드인
       │     Intersection Observer 사용, 애니메이션 감소 설정 존중
       │

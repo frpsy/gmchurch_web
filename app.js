@@ -1888,34 +1888,6 @@ const FaqRenderer = {
     }
 };
 
-/* ── SermonHighlight ───────────────────────────────────────
-   설교·강연의 편집자 강조 문장에 형광펜 밑칠을 긋는다(2026-11-29 사용자 선택).
-   문장이 화면 아래쪽 1/4 위로 올라오면 한 번만 그어지고, 그 뒤로는 그대로 남는다.
-   동작 줄이기를 켰거나 IntersectionObserver가 없으면 아무것도 하지 않는다(처음부터 칠해진 상태). */
-const SermonHighlight = {
-    init(signal) {
-        const body = document.querySelector('.sermon-reading .sermon-body');
-        if (!body || prefersReducedMotion() || !window.IntersectionObserver) return;
-        const marks = [...body.querySelectorAll('.sermon-em')];
-        if (!marks.length) return;
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-drawn');
-                observer.unobserve(entry.target);
-            });
-        }, { rootMargin: '0px 0px -25% 0px' });
-        // 이미 지나간 문장(주소의 #위치로 들어온 경우 등)은 바로 칠해 둔다
-        const fold = innerHeight * 0.75;
-        marks.forEach(mark => {
-            if (mark.getBoundingClientRect().top < fold) mark.classList.add('is-drawn');
-            else observer.observe(mark);
-        });
-        body.dataset.highlightReady = '';
-        signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
-    }
-};
-
 /* ── ScrollReveal ────────────────────────────────────────── */
 /* ── 접기·펼치기 (긴 페이지 요약 보기) ─────────────────────────
    핵심 정보는 그대로 두고 보조 설명만 접어 스크롤 길이를 줄인다.
@@ -2010,7 +1982,7 @@ const MoreToggle = {
     }
 };
 
-/* 스크롤해 내려가면 아래쪽 블록이 스르륵 떠오른다(모든 페이지, 2026-11-29 전면 개편).
+/* 스크롤해 내려가면 아래쪽 블록이 스르륵 떠오른다(설교 원고를 뺀 페이지, 2026-11-29 전면 개편).
    - 처음 열었을 때 화면에 이미 보이는 요소는 손대지 않는다. 보이던 것을 숨겼다가 다시 띄우면 번쩍인다.
    - 같은 순간 들어온 블록끼리만 70ms씩 차례로 띄운다. 고정 지연을 두면 늦게 스크롤해도 굼뜨다.
    - 다 떠오르면 등장용 클래스를 떼어 요소 본래의 transition·hover로 돌려 놓는다. */
@@ -2065,6 +2037,8 @@ const ScrollReveal = {
             if (el.dataset.revealDelay !== undefined) { el.style.transitionDelay = el.dataset.revealDelay; delete el.dataset.revealDelay; }
         });
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // 설교·강연 원고는 읽는 글이라 움직이지 않는다(2026-12-03 사용자 지적: 어지럽다)
+        if (document.querySelector('.sermon-reading')) return;
         if (!window.IntersectionObserver) return;
         const main = document.querySelector('main');
         if (!main) return;
@@ -4037,7 +4011,6 @@ const App = {
         run('hashScroll', () => this._handleHashScroll());
         // 등장 효과는 해시 이동으로 스크롤 위치가 정해진 뒤에 고른다(처음 보이는 요소는 건드리지 않는다)
         run('ScrollReveal', () => ScrollReveal.init(this._page?.signal));
-        run('SermonHighlight', () => SermonHighlight.init(this._page?.signal));
         run('ScrollProgress', () => ScrollProgress.init());
         run('PageSwitch', () => PageSwitch.init());
         run('SwipeNavigation', () => SwipeNavigation.init());
