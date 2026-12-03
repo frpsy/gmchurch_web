@@ -623,8 +623,8 @@ const ChildrenRenderer = {
                 <div><p class="section-eyebrow">${d.eyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 <div class="children-service"><dl><div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div><div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div></dl>${service.detail ? `<p>${service.detail}</p>` : ''}</div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                     <a class="btn-next" href="visit.html">${d.visitLabel}</a>
+                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                 </div>
             </div></section>
             ${parents ? `<section class="section gc-section-alt children-parents"><div class="container children-join">
@@ -695,8 +695,8 @@ const HopeCenterRenderer = {
                 <div><p class="section-eyebrow">${d.joinEyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd>${CHURCH_DATA.info.phone}</dd></div></dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                     <a class="btn-next" href="giving.html">${d.givingLabel}</a>
+                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                 </div>
             </div></section>`;
     }
@@ -3100,10 +3100,11 @@ const NextStepRenderer = {
         document.querySelectorAll('[data-next-step]').forEach(el => {
             const p = d.pages[el.dataset.nextStep];
             if (!p) return;
+            // data.js의 첫 버튼이 주된 행동이다. 녹색으로 만들고 오른쪽에 놓는다.
             const actions = p.actions.map((key, i) => {
                 const l = d.links[key];
                 return `<a href="${l.href}" class="btn-next${i === 0 ? ' btn-next--primary' : ''}">${icon(l.icon)} ${l.label}</a>`;
-            }).join('');
+            }).reverse().join('');
             el.innerHTML = `
                 <div class="container">
                     <h2 class="next-step-cta-eyebrow" id="next-step-title">${d.eyebrow}</h2>
