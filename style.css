@@ -592,14 +592,14 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 .iona-link-card__icon { font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
 /* 글줄 속 작은 아이콘은 글자보다 한 단계 가볍게 — 글자가 주인공 (대비는 3:1 이상 유지) */
-.btn-next .ico, .newcomer-cta-link .ico, .resource-desc .ico, .emmaus-contact-link .ico,
+.btn-next .ico, .resource-desc .ico, .emmaus-contact-link .ico,
 .season-pop-period .ico, .clergy-card p > .ico, .lit-cal-hd-season .ico, .liturgy-season-badge .ico {
     opacity: 0.8;
 }
 .season-ribbon-mark { color: #fff; }
 .bishop-portrait-fallback { color: #fff; }
 .emmaus-contact-link .ico { margin-right: 0.3rem; }
-.btn-next .ico, .newcomer-cta-link .ico { width: 1.2em; height: 1.2em; }
+.btn-next .ico { width: 1.2em; height: 1.2em; }
 
 /* ── Page Hero (sub-pages) ───────────────────────────────── */
 main:has(.page-hero) {
@@ -2468,150 +2468,38 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin-left: 0.25rem;
     white-space: nowrap;
 }
-/* 첫 방문 안내: 같은 본문 폭 안에서 방문 정보와 안내를 한 흐름으로 읽는다. */
-.newcomer-guide-section > .container {
-    padding-inline: clamp(1.25rem, 6vw, 2rem);
+/* 처음 오신 분: 카드·정보 줄·타일은 사이트 공통 부품을 쓰고, 여기서는 배치만 정한다 */
+.newcomer-visit .info-card { display: flex; flex-direction: column; }
+.newcomer-visit .info-row strong { min-width: 4.75rem; }
+.newcomer-visit .btn-next { align-self: flex-start; margin-top: auto; }
+.newcomer-visit .info-row:last-of-type { margin-bottom: var(--space-5); }
+.newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
+/* 타일도 같은 페이지의 카드처럼 얇은 테두리만 둔다(윗선 장식·전례색 없음) */
+#newcomer-full .space-item { border-top: 1px solid var(--border); border-radius: var(--radius-lg); }
+@media (min-width: 600px) and (max-width: 899px) {
+    #worship-space .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #worship-space .space-item:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.625rem); }
 }
-.newcomer-intro {
-    padding-block-end: clamp(1.45rem, 4vw, 2.15rem);
+/* 참여 안내 네 칸은 2×2 (3+1로 한 장만 남지 않게) */
+.newcomer-tips { max-width: 900px; margin-inline: auto; }
+@media (min-width: 720px) { .space-grid.newcomer-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 전례 공간 다섯 칸: 넓은 화면에서 3+2, 아랫줄은 가운데로 모은다 */
+@media (min-width: 900px) {
+    #worship-space .space-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #worship-space .space-item { grid-column: span 2; }
+    #worship-space .space-item:nth-child(4) { grid-column: 2 / span 2; }
 }
-.newcomer-key-facts {
-    display: grid;
-    gap: 0.8rem;
+/* 휴대폰: 아이콘을 이름 옆에 두고 설명은 카드 폭을 모두 쓴다 */
+@media (max-width: 480px) {
+    #newcomer-full .space-grid { gap: 0.75rem; }
+    #newcomer-full .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.75rem; row-gap: 0.5rem; padding: 1.15rem 1rem; }
+    #newcomer-full .space-text { display: contents; }
+    #newcomer-full .space-name { margin: 0; }
+    #newcomer-full .space-desc { grid-column: 1 / -1; }
 }
-.newcomer-visit-fact { min-width: 0; }
-.newcomer-visit-fact h3 {
-    margin-block-end: 0.25rem;
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
-    font-weight: 620;
-}
-.newcomer-visit-value {
-    color: var(--heading);
-    font-size: clamp(1.125rem, 4.7vw, 1.35rem);
-    font-weight: 700;
-    line-height: 1.36;
-    letter-spacing: -0.025em;
-}
-.newcomer-service-time { font-variant-numeric: tabular-nums; }
-.newcomer-visit-note {
-    margin-block-start: 0.26rem;
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
-    line-height: 1.55;
-}
-.newcomer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.65rem;
-    margin-block-start: 0.55rem;
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
-}
-.newcomer-actions .btn-next {
-    width: auto;
-    min-height: 44px;
-    padding-inline: 0.85rem;
-}
-.newcomer-actions--after-copy { margin-block-start: 0.9rem; }
-.newcomer-travel-notes {
-    display: grid;
-    gap: 0.5rem;
-    margin-block-start: 0.8rem;
-    padding: 0.75rem 1rem;
-    background: var(--cream);
-    border-radius: var(--radius-sm);
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
-    line-height: 1.55;
-}
-.newcomer-travel-notes > div {
-    display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.25rem;
-}
-.newcomer-travel-notes dt {
-    color: var(--heading);
-    font-weight: 650;
-}
-@media (min-width: 800px) {
-    .newcomer-key-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2rem;
-    }
-    .newcomer-travel-notes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2rem;
-    }
-}
-#newcomer-full .liturgy-section {
-    margin: 0;
-    padding-block: clamp(1.5rem, 4vw, 2.4rem);
-    border-block-start: 1px solid var(--border);
-}
-#newcomer-full .liturgy-section .liturgy-body { line-height: 1.7; }
-#newcomer-full .liturgy-checklist {
-    margin: 0;
-    padding: 0 0 0 1.15rem;
-    border: 0;
-    background: transparent;
-    font-size: var(--fs-body);
-    line-height: 1.7;
-}
-#newcomer-full .communion-grid {
-    margin-top: 0;
-    gap: 1.15rem;
-}
-#newcomer-full .communion-card {
-    padding: 1rem 0 0;
-    border: 0;
-    border-block-start: 1px solid var(--border);
-    border-radius: 0;
-    background: transparent;
-}
-#newcomer-full .communion-card h3 {
-    padding: 0;
-    border: 0;
-    margin-bottom: 0.5rem;
-}
-.newcomer-space-details summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    min-height: 48px;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--white);
-    color: var(--heading);
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-}
-.newcomer-space-details summary::-webkit-details-marker { display: none; }
-.newcomer-space-details summary:hover { border-color: var(--md-primary); }
-.newcomer-space-details summary:focus-visible {
-    outline: 2px solid var(--md-primary);
-    outline-offset: 3px;
-}
-.newcomer-toggle-chevron {
-    flex: 0 0 auto;
-    width: 0.55rem;
-    height: 0.55rem;
-    color: var(--md-primary);
-    border-inline-end: 2px solid;
-    border-block-end: 2px solid;
-    transform: rotate(45deg);
-    margin-block-end: 0.2rem;
-}
-.newcomer-space-details[open] .newcomer-toggle-chevron {
-    transform: rotate(225deg);
-    margin-block-end: -0.2rem;
-}
-.newcomer-space-details[open] .space-grid { margin-top: 0.75rem; }
+.newcomer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.section-header + .newcomer-actions { margin-top: 0; }
+.space-grid + .newcomer-actions { margin-top: 1.5rem; }
 
 /* Newcomer CTA (page closing) */
 /* ── Next Step CTA ────────────────────────────────────────── */
@@ -2627,7 +2515,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-align: center;
 }
 /* 제목 없이 「다음 걸음」만 둔다. 영역의 유일한 글이라 작은 머리말 대신
-   문의 상자 제목(.newcomer-cta h3)과 같은 크기·굵기로 쓴다(2026-11-29) */
+   카드 소제목보다 한 단계 가벼운 크기·굵기로 쓴다(2026-11-29) */
 .next-step-cta-eyebrow {
     font-size: var(--fs-lead);
     font-weight: 700;
@@ -2672,51 +2560,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .next-step-cta .next-step-cta-actions { gap: 0.6rem; }
     .next-step-cta .btn-next { width: auto; padding-inline: 0.8rem; }
     .btn-next { width: 100%; max-width: 320px; justify-content: center; }
-}
-
-.newcomer-cta {
-    margin-top: 3rem;
-    padding: 2.25rem 2rem;
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    text-align: center;
-}
-.newcomer-cta h3 {
-    font-size: var(--fs-lead);
-    font-weight: 700;
-    color: var(--heading);
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.01em;
-}
-.newcomer-cta > p {
-    font-size: var(--fs-body);
-    color: var(--text-muted);
-    line-height: 1.9;
-    max-width: 520px;
-    margin: 0 auto 1.5rem;
-}
-.newcomer-cta-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem;
-}
-.newcomer-cta-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 44px;
-    padding: 0.6rem 0.8rem;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    color: var(--text);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    text-wrap: balance;
-    text-decoration: none;
-    transition: border-color var(--dur), color var(--dur), background var(--dur), transform var(--dur), box-shadow var(--dur);
 }
 
 .liturgy-section { margin-bottom: 3.5rem; }
@@ -2809,29 +2652,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     position: absolute;
     left: 0;
     color: var(--theme);
-}
-
-/* Communion */
-.communion-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-}
-.communion-card {
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--green-mid);
-    border-radius: var(--radius-md);
-    background: var(--white);
-    padding: 1.5rem 1.75rem;
-}
-.communion-card h3 {
-    font-size: var(--fs-body);
-    font-weight: 700;
-    color: var(--heading);
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
 }
 
 /* Worship page components */
@@ -3125,20 +2945,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     line-height: 1.75;
 }
 
-/* Checklist */
-.liturgy-checklist {
-    margin: 1rem 0 0;
-    padding: 1rem 1.25rem 1rem 2.1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--white);
-    color: var(--text);
-    font-size: var(--fs-sm);
-    line-height: 1.8;
-}
-.liturgy-checklist li + li { margin-top: 0.55rem; }
-.liturgy-checklist li::marker { color: var(--md-primary); }
-
 /* ── Footer ──────────────────────────────────────────────── */
 #main-footer {
     background: color-mix(in srgb, var(--md-primary) 7%, var(--cream));
@@ -3347,10 +3153,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     /* Info row */
     .info-row { gap: 0.6rem; }
     .info-row strong { min-width: 44px; }
-
-    /* Newcomer guide */
-    .newcomer-cta { padding: 1.75rem 1.4rem; }
-    .newcomer-cta h3 { font-size: var(--fs-body); }
 
 }
 
@@ -5268,7 +5070,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
    모바일은 아래 '모바일 세로 리듬'에서 따로 다루므로 769px 이상에만 적용 */
 @media (min-width: 769px) {
     .page-hero + .section,
-    .gc-page-nav + .section { padding-top: 2.5rem; }
+    .gc-page-nav + .section,
+    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 2.5rem; }
     .page-hero + .section > .container > :first-child,
     .page-hero + .section > .container > [id$="-full"] > :first-child,
     .gc-page-nav + .section > .container > :first-child { margin-top: 0; }
@@ -5301,7 +5104,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 
     /* 페이지 첫 화면과 바로 다음 섹션 — 하단·상단 여백이 겹치지 않게 */
     .page-hero + .section,
-    .gc-page-nav + .section { padding-top: 1.75rem; }
+    .gc-page-nav + .section,
+    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 1.75rem; }
     /* 섹션 맨 앞 블록의 위쪽 margin이 섹션 여백에 한 번 더 더해지지 않게 */
     .section > .container > :first-child,
     .section > .container > [id$="-full"] > :first-child { margin-top: 0; }
@@ -5325,7 +5129,6 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .logo-lockup-name { font-size: var(--fs-lead); }
     .faq-lead, .faq-cat, .links-group { margin-bottom: 2rem; }
     .video-grid { margin-bottom: 1.75rem; }
-    .newcomer-cta { margin-top: 2rem; }
     .placeholder-wrap { margin: 2.5rem auto; }
 
     /* 마무리 안내 띠 */
@@ -5476,7 +5279,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
    누를 수 없으므로 hover에 반응하지 않는다.
    누르는 카드·링크 상자는 떠오르지 않고, 면 위에 primary 상태 레이어(inset 그림자)를 덮는다.
    썸네일이 있는 카드는 그림 위가 아니라 글자 영역에만 막이 보인다. */
-.newcomer-cta-link, .resource-card, .map-btn, .links-card, .video-card, .shorts-card,
+.resource-card, .map-btn, .links-card, .video-card, .shorts-card,
 .value-card--link {
     -webkit-tap-highlight-color: transparent;
     /* opacity·transform은 스크롤 등장(.reveal)용 — 이 선언이 .reveal의 transition을 덮으므로 함께 둔다 */
@@ -5484,18 +5287,18 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
                 opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
-    .newcomer-cta-link:hover, .resource-card:hover, .map-btn:hover, .links-card:hover,
+    .resource-card:hover, .map-btn:hover, .links-card:hover,
     .video-card:hover, .shorts-card:hover, .value-card--link:hover {
         border-color: var(--md-outline);
         box-shadow: var(--md-elevation-1), var(--md-layer-hover);
     }
 }
-.newcomer-cta-link:focus-visible, .resource-card:focus-visible, .map-btn:focus-visible,
+.resource-card:focus-visible, .map-btn:focus-visible,
 .links-card:focus-visible, .video-card:focus-visible, .shorts-card:focus-visible,
 .value-card--link:focus-visible {
     box-shadow: var(--md-layer-focus);
 }
-.newcomer-cta-link:active, .resource-card:active, .map-btn:active, .links-card:active,
+.resource-card:active, .map-btn:active, .links-card:active,
 .video-card:active, .shorts-card:active, .value-card--link:active {
     box-shadow: var(--md-layer-pressed);
     transition: none;
@@ -5858,7 +5661,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     /* 모바일 본문: 양쪽 정렬은 한 줄 공백 몇 군데에 남는 폭을 몰아 넣어 어절 사이가 벌어지므로(iOS Safari는 글자 사이 분배 text-justify 미지원) 왼쪽 정렬로 둔다.
        줄은 어절 단위로 바꾼다. 음절 단위(break-all)는 「띕니 / 다.」처럼 낱말 중간을 끊어 읽기 어렵다(2026-11-27 사용자 지적) */
     .story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc,
-    .emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, .newcomer-intro-body,
+    .emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc,
     .worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note {
         text-align: left;
         word-break: keep-all;

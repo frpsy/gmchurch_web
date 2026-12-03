@@ -316,9 +316,8 @@ const CHURCH_DATA = {
   └ 특별 주일          sundays.html#special             (JS)
 
 처음 오신 분  newcomer.html
-  └ 인사말             newcomer.html#newcomer           (JS)
+  └ 방문 전 확인       newcomer.html#newcomer           (JS)
   └ 참여 안내          newcomer.html#firsttime          (JS)
-  └ 성공회 전례란?     newcomer.html#liturgy            (JS)
   └ 전례 공간 안내     newcomer.html#worship-space      (JS)  성수대·독서대·제대·성막·부활초
   └ 영성체 안내        newcomer.html#communion          (JS)
   └ 자주 묻는 질문     faq.html
@@ -384,13 +383,13 @@ window DOMContentLoaded
       │     ※ liturgicalSeason(s).color / s.colorLight 인라인 style 적용
       │
       ├── NewcomerRenderer.render()   → #newcomer-full (newcomer.html)
-      │     liturgy-guide (id="newcomer" — newcomer-intro 서두)
-      │       id="firsttime"        참여 안내 (체크리스트)
-      │       id="liturgy"          성공회 전례란?
-      │       id="worship-space"    전례 공간 안내 (성수대·독서대·제대·성막·부활초 / .space-grid)
-      │       id="communion"        영성체 안내
-      │       id="contact"          문의하기 CTA (newcomer-cta)
-      │     ※ 데이터 출처: CHURCH_DATA.worship.spaceGuide / liturgicalSeason
+      │     구역(.section)을 흰색·연회색으로 번갈아 놓는다. 부품은 사이트 공통(.info-card·.info-row·.bus-chip·.space-item)
+      │       id="newcomer"         방문 전 확인 (예배 카드 · 오시는 길 카드)
+      │       id="firsttime"        참여 안내 (타일 4개 + 감사성찬례 순서)
+      │       id="communion"        영성체 안내 (카드 2개)
+      │       id="worship-space"    전례 공간 안내 (성수대·독서대·제대·성막·부활초, 모두 펼침)
+      │       id="contact"          예배 문의
+      │     ※ 데이터 출처: CHURCH_DATA.worship.firstVisit / communion / spaceGuide, visit
       │
       ├── CommunityRenderer.render()  → #community-full (community.html)
       │     groups 카드 (id=각 그룹). detailUrl 있으면 '자세히 보기' 링크.
@@ -596,14 +595,13 @@ window DOMContentLoaded
 ### newcomer.html
 ```html
 <div class="page-hero">
-<section>
-  #newcomer-full                            ← NewcomerRenderer
-    #newcomer               환영합니다 (환영 서두 + key facts)
-    #firsttime              참여 안내 (체크리스트)
-    #liturgy                성공회 전례란?
-    #worship-space          전례 공간 안내 (성수대·독서대·제대·성막·부활초)
+<nav class="gc-page-nav">
+  #newcomer-full                            ← NewcomerRenderer (구역마다 <section class="section">)
+    #newcomer               방문 전 확인 (예배 · 오시는 길 카드)
+    #firsttime              참여 안내 (타일 4개)
     #communion              영성체 안내
-    #contact                문의하기 CTA
+    #worship-space          전례 공간 안내 (성수대·독서대·제대·성막·부활초)
+    #contact                예배 문의
 <section class="next-step-cta">           예배 안내로 유도 CTA
 ```
 
@@ -708,11 +706,10 @@ window DOMContentLoaded
 | `.sundays-page` | `sundays.html`의 `<main>` 클래스 — PC(769px~)에서 달력·전례독서 섹션을 560px 가운데 칼럼(제목·본문 같은 왼쪽선)으로, 현재 절기 카드를 760px 가운데로 배치. 제목은 좌측 정렬 유지, 모바일 변경 없음 |
 | `.liturgy-season-badge` | 현재 절기 배지 (색·심볼·절기명) |
 | `.liturgy-steps` / `.liturgy-step` | 감사성찬례 4단계 |
-| `.communion-grid` / `.communion-card` | 영성체 안내 카드 |
+| `.newcomer-visit` / `.newcomer-communion` / `.newcomer-tips` | 처음 오신 분 카드·타일 배치 (모양은 `.info-card`·`.space-item`) |
 | `.space-grid` / `.space-item` | 전례 공간 안내 카드 (아이콘 + 국문/영문명 + 설명) |
 | `.resource-grid` / `.resource-card` | 예배 자료 외부 링크 카드 (hover lift) |
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
-| `.liturgy-checklist` / `.checklist-item` | 처음 오신 분 체크리스트 |
 | `.nav-badge` | 내비 하위 메뉴 상태 칩 (골드, 예: "임시") |
 | `.draft-banner` | 임시/초안 페이지 상단 안내 배너 (골드) |
 | `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#identity, greenchurch.html) |

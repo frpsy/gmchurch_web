@@ -830,116 +830,95 @@ const NewcomerRenderer = {
     render() {
         const el = document.getElementById('newcomer-full');
         if (!el) return;
-        const { firstVisit, spaceGuide, main } = CHURCH_DATA.worship;
+        const { firstVisit: f, communion, spaceGuide, main } = CHURCH_DATA.worship;
         const { info, clergy, visit, childrenWorship } = CHURCH_DATA;
         const sunday = main.find(service => service.id === 'main');
         const children = main.find(service => service.id === 'children');
         const primary = clergy[0] || {};
+        const L = visit.labels;
+        const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
+        const tile = (iconName, name, desc) => `
+            <div class="space-item">
+                <span class="space-icon" aria-hidden="true">${icon(iconName)}</span>
+                <div class="space-text">
+                    <h3 class="space-name">${name}</h3>
+                    <p class="space-desc">${desc}</p>
+                </div>
+            </div>`;
 
         el.innerHTML = `
-            <div class="liturgy-guide" id="newcomer">
+            <section class="section" id="newcomer" aria-labelledby="newcomer-visit-title">
+                <div class="container">
+                    <h2 class="sr-only" id="newcomer-visit-title">${f.title}</h2>
+                    <div class="grid newcomer-visit">
+                        <div class="info-card">
+                            <h3>${sunday.title}</h3>
+                            ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
+                            ${row(f.durationLabel, f.duration)}
+                            ${row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${childrenWorship.place}`)}
+                            <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
+                        </div>
+                        <div class="info-card">
+                            <h3>${f.travelHeading}</h3>
+                            ${row(f.addressLabel, info.addressShort)}
+                            ${row(L.bus, `${visit.bus.stop}
+                                <span class="bus-list">${visit.bus.routes.map(r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`).join('')}</span>`)}
+                            ${row(L.parking, visit.parking)}
+                            <a class="btn-next" href="visit.html#location">${f.mapLink}</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                <section class="newcomer-intro" aria-labelledby="newcomer-intro-title">
+            <section class="section gc-section-alt" id="firsttime">
+                <div class="container">
                     <div class="section-header">
-                        <h2 class="section-title" id="newcomer-intro-title">${firstVisit.title}</h2>
+                        <h2 class="section-title">${f.joinTitle}</h2>
+                        <p class="section-sub section-sub--read">${f.welcome}</p>
                     </div>
-                    <div class="newcomer-key-facts">
-                        <div class="newcomer-visit-fact">
-                            <h3>${firstVisit.serviceLabel}</h3>
-                            <p class="newcomer-visit-value newcomer-service-time">${sunday.time}</p>
-                            <p class="newcomer-visit-note">${sunday.title} · ${firstVisit.duration}</p>
-                            <div class="newcomer-actions">
-                                <a class="btn-next newcomer-child-link" href="${children.href}" aria-describedby="newcomer-child-note">${children.linkLabel}</a>
-                                <span id="newcomer-child-note">${children.time === sunday.time ? firstVisit.sameTimeLabel : children.time} · ${childrenWorship.place}</span>
+                    <div class="space-grid newcomer-tips">
+                        ${f.tips.map(t => tile(t.icon, t.title, t.text)).join('')}
+                    </div>
+                    <div class="newcomer-actions"><a class="btn-next" href="worship.html#eucharist-order">${f.orderLink}</a></div>
+                </div>
+            </section>
+
+            <section class="section" id="communion">
+                <div class="container">
+                    <div class="section-header"><h2 class="section-title">${communion.title}</h2></div>
+                    <div class="grid newcomer-communion">
+                        ${communion.groups.map(g => `
+                            <div class="info-card">
+                                <h3>${g.title}</h3>
+                                <p class="liturgy-body">${g.lead}</p>
+                                <ul class="liturgy-list">${g.items.map(item => `<li>${item}</li>`).join('')}</ul>
                             </div>
-                        </div>
-                        <div class="newcomer-visit-fact">
-                            <h3>${firstVisit.travelHeading}</h3>
-                            <p class="newcomer-visit-value">${info.addressShort}</p>
-                            <div class="newcomer-actions">
-                                <a class="btn-next newcomer-map-link" href="visit.html#location">${firstVisit.mapLink}</a>
-                            </div>
-                        </div>
-                    </div>
-                    <dl class="newcomer-travel-notes">
-                        <div>
-                            <dt>${visit.labels.bus}</dt>
-                            <dd>${visit.bus.stop}<br>${visit.bus.routes.map(route => route.no).join(' · ')}</dd>
-                        </div>
-                        <div>
-                            <dt>${visit.labels.parking}</dt>
-                            <dd>${visit.parking}</dd>
-                        </div>
-                    </dl>
-                </section>
-
-                <div class="liturgy-section" id="firsttime">
-                    <h2 class="section-title">참여 안내</h2>
-                    <p class="liturgy-body">${firstVisit.welcome}</p>
-                    <ul class="liturgy-checklist">
-                        <li>예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다.</li>
-                        <li>예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다.</li>
-                        <li>성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</li>
-                        <li>${firstVisit.pets}</li>
-                    </ul>
-                    <div class="newcomer-actions newcomer-actions--after-copy" id="liturgy"><a class="btn-next" href="worship.html#eucharist-order">${firstVisit.orderLink}</a></div>
-                </div>
-
-                <div class="liturgy-section" id="communion">
-                    <h2 class="section-title">영성체 안내</h2>
-                    <div class="communion-grid">
-                        <div class="communion-card">
-                            <h3>세례받으신 분</h3>
-                            <p class="liturgy-body">성공회의 성찬은 모든 그리스도인에게 열려 있습니다. 교파에 관계없이 <strong>세례받은 그리스도인이라면 누구나</strong> 그리스도의 몸과 피를 모실 수 있습니다.</p>
-                            <ul class="liturgy-list">
-                                <li>제대 앞으로 나와 두 손을 펴고 빵을 받으십시오.</li>
-                                <li>받은 빵은 포도주에 찍어 <strong>영하십시오</strong>.<br><small style="color:var(--text-muted); font-size:0.82em;">영하다: 성체를 받아 모시다</small></li>
-                                <li>빵과 포도주를 받을 때 <em>"아멘"</em>으로 응답합니다.</li>
-                                <li>성찬 받는 방법이 궁금하시면 안내위원에게 문의해 주세요.</li>
-                            </ul>
-                        </div>
-                        <div class="communion-card">
-                            <h3>아직 세례를 받지 않으신 분</h3>
-                            <p class="liturgy-body"><strong>제대 앞으로 나오시면 강복(축복)을 받으실 수 있습니다.</strong></p>
-                            <ul class="liturgy-list">
-                                <li>두 손을 가슴에 X자로 모으시면 집전자가 머리에 손을 얹고 강복해 드립니다.</li>
-                                <li>이때 하느님께서 여러분을 맞이하십니다.</li>
-                            </ul>
-                        </div>
+                        `).join('')}
                     </div>
                 </div>
+            </section>
 
-                ${spaceGuide && spaceGuide.items && spaceGuide.items.length ? `
-                <div class="liturgy-section" id="worship-space">
-                    <h2 class="section-title">전례 공간 안내</h2>
-                    <details class="newcomer-space-details">
-                        <summary>
-                            <span>${firstVisit.spaceLink}</span>
-                            <span class="newcomer-toggle-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="space-grid">
-                            ${spaceGuide.items.map(item => `
-                                <div class="space-item">
-                                    <span class="space-icon" aria-hidden="true">${icon(item.icon)}</span>
-                                    <div class="space-text">
-                                        <h3 class="space-name">${item.name} <span class="space-en">${item.en}</span></h3>
-                                        <p class="space-desc">${item.desc}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </details>
-                </div>
-                ` : ''}
-
-                <div class="newcomer-cta" id="contact">
-                    <h3>예배 문의</h3>
-                    <div class="newcomer-cta-actions">
-                        ${primary.contact ? `<a href="mailto:${primary.contact}" class="newcomer-cta-link" aria-label="${primary.name} 사제에게 이메일">${icon('mail')} 사제에게 이메일</a>` : ''}
-                        <a href="tel:${info.phone}" class="newcomer-cta-link" aria-label="교회 사무실 ${info.phone}에 전화">${icon('phone')} ${info.phone}</a>
+            <section class="section gc-section-alt" id="worship-space">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">${spaceGuide.title}</h2>
+                        <p class="section-sub section-sub--read">${spaceGuide.intro}</p>
+                    </div>
+                    <div class="space-grid">
+                        ${spaceGuide.items.map(item => tile(item.icon, `${item.name} <span class="space-en">${item.en}</span>`, item.desc)).join('')}
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <section class="section" id="contact">
+                <div class="container">
+                    <div class="section-header"><h2 class="section-title">${f.contactTitle}</h2></div>
+                    <div class="newcomer-actions">
+                        ${primary.contact ? `<a href="mailto:${primary.contact}" class="btn-next" aria-label="${primary.name} ${f.mailLabel}">${icon('mail')} ${f.mailLabel}</a>` : ''}
+                        <a href="tel:${info.phone}" class="btn-next" aria-label="교회 사무실 ${info.phone}에 전화">${icon('phone')} ${info.phone}</a>
+                    </div>
+                </div>
+            </section>
         `;
     }
 };
@@ -3903,7 +3882,7 @@ const TapFeedback = {
 // 어절 간격은 건드리지 않고, 변화량은 눈에 띄지 않는 범위로 제한한다. 대상 목록은 style.css의 ≤480px 본문 규칙과 같다.
 const TextFit = {
     SELECTOR: '.story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc, ' +
-        '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, .newcomer-intro-body, ' +
+        '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, ' +
         '.worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
     CANDIDATES: [0, -0.01, -0.02, 0.01, 0.015],
     _isMobile() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 480px)').matches; },

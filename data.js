@@ -629,14 +629,47 @@ const CHURCH_DATA = {
         firstVisit: {
             title: "방문 전 확인",
             travelHeading: "오시는 길",
-            serviceLabel: "주일 예배",
-            sameTimeLabel: "같은 시간",
+            timeLabel: "시간",
+            durationLabel: "소요 시간",
             duration: "약 1시간",
-            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            childLabel: "어린이 예배",
+            sameTimeLabel: "같은 시간",
+            addressLabel: "주소",
             mapLink: "지도·길찾기",
+            joinTitle: "참여 안내",
+            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            tips: [
+                { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
+                { icon: "books", title: "주보와 기도서", text: "예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다." },
+                { icon: "music", title: "성가", text: "성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요." },
+                { icon: "paw", title: "반려동물", text: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다." }
+            ],
             orderLink: "감사성찬례 순서",
-            spaceLink: "제대·성수대 등 둘러보기",
-            pets: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다."
+            contactTitle: "예배 문의",
+            mailLabel: "사제에게 이메일"
+        },
+        communion: {
+            title: "영성체 안내",
+            groups: [
+                {
+                    title: "세례받으신 분",
+                    lead: "성공회의 성찬은 모든 그리스도인에게 열려 있습니다. 교파에 관계없이 <strong>세례받은 그리스도인이라면 누구나</strong> 그리스도의 몸과 피를 모실 수 있습니다.",
+                    items: [
+                        "제대 앞으로 나와 두 손을 펴고 빵을 받으십시오.",
+                        "받은 빵은 포도주에 찍어 <strong>영하십시오</strong>.<span class=\"liturgy-gloss\">영하다: 성체를 받아 모시다</span>",
+                        "빵과 포도주를 받을 때 \"아멘\"으로 응답합니다.",
+                        "성찬 받는 방법이 궁금하시면 안내위원에게 문의해 주세요."
+                    ]
+                },
+                {
+                    title: "아직 세례를 받지 않으신 분",
+                    lead: "<strong>제대 앞으로 나오시면 강복(축복)을 받으실 수 있습니다.</strong>",
+                    items: [
+                        "두 손을 가슴에 X자로 모으시면 집전자가 머리에 손을 얹고 강복해 드립니다.",
+                        "이때 하느님께서 여러분을 맞이하십니다."
+                    ]
+                }
+            ]
         },
         eucharistOrder: [
             {
@@ -674,6 +707,7 @@ const CHURCH_DATA = {
             }
         ],
         spaceGuide: {
+            title: "전례 공간 안내",
             intro: "성공회 성당에 처음 들어서면 낯선 공간과 물건이 눈에 띕니다.",
             items: [
                 {
