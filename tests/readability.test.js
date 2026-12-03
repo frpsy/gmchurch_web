@@ -22,3 +22,13 @@ describe('읽기와 누르기', () => {
         expect(rule(selector)).toMatch(/padding-block: \d/);
     });
 });
+
+describe('다음 걸음 버튼', () => {
+    it('칸을 나눠 넓게 채우고 높이를 52px 이상 둔다', () => {
+        expect(rule('.next-step-cta .next-step-cta-actions')).toMatch(/width: 100%;[\s\S]*max-width: 30rem;/);
+        const button = rule('.next-step-cta .btn-next');
+        expect(button).toContain('flex: 1 1 8rem');
+        expect(button).toContain('min-height: 3.25rem');
+        expect(css).not.toMatch(/\.next-step-cta \.btn-next \{ width: auto;/);
+    });
+});
