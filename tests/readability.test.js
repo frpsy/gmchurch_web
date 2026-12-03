@@ -45,3 +45,15 @@ describe('마무리 버튼 개수', () => {
         expect(css).not.toContain('.children-join .btn-next--primary { grid-column');
     });
 });
+
+describe('녹색 버튼은 오른쪽', () => {
+    it.each(['HomeRenderer', 'ChildrenRenderer', 'HopeCenterRenderer'])('%s: 버튼 두 개 가운데 뒤의 것이 녹색이다', name => {
+        const start = name === 'HomeRenderer' ? app.indexOf('<div class="home-actions">') : app.indexOf('id="join"', app.indexOf(`const ${name} = {`));
+        const group = app.slice(app.indexOf('-actions">', start - 20)).split('</div>')[0];
+        expect([...group.matchAll(/<a class="btn-next( btn-next--primary)?"/g)].map(m => Boolean(m[1]))).toEqual([false, true]);
+    });
+
+    it('「다음 걸음」은 data.js의 첫 버튼을 녹색으로 만들어 오른쪽에 놓는다', () => {
+        expect(renderer('NextStepRenderer')).toMatch(/\}\)\.reverse\(\)\.join\(''\)/);
+    });
+});
