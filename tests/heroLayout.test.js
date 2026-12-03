@@ -83,7 +83,7 @@ describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
     it('첫 화면은 일러스트, 원본 사진은 본문과 갤러리에 둔다', () => {
-        expect(hero).toContain('images/hero/hopecenter-paper.webp');
+        expect(hero).toContain('images/hero/hopecenter-basket-paper.webp');
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');

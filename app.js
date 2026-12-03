@@ -660,8 +660,8 @@ const HopeCenterRenderer = {
                         <p>${d.summary}</p>
                     </div>
                     <picture>
-                        <source media="(max-width: 768px)" srcset="images/hero/hopecenter-paper-m.webp 1x, images/hero/hopecenter-paper.webp 2x">
-                        <img class="hero-illustration" src="images/hero/hopecenter-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
+                        <source media="(max-width: 768px)" srcset="images/hero/hopecenter-basket-paper-m.webp 1x, images/hero/hopecenter-basket-paper.webp 2x">
+                        <img class="hero-illustration" src="images/hero/hopecenter-basket-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
                     </picture>
                 </div>
             </div>
