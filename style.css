@@ -2568,12 +2568,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
 
-/* 하단 CTA는 두 버튼이 칸을 나눠 넓게 채운다(「함께하기」 버튼과 같은 크기감). */
-.next-step-cta .next-step-cta-actions {
+/* 마무리 버튼(「다음 걸음」·「참여 안내」·「함께하기」)은 두 개가 칸을 나눠 넓게 채운다. */
+.next-step-cta .next-step-cta-actions,
+.children-join .next-step-cta-actions {
     width: 100%;
     max-width: 30rem;
 }
-.next-step-cta .btn-next {
+.next-step-cta .btn-next,
+.children-join .btn-next {
     flex: 1 1 8rem;
     min-height: 3.25rem;
     padding-inline: 1rem;
@@ -5674,8 +5676,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 
 /* 어린이 예배 */
 .children-lead { max-width: var(--content-read); margin-inline: auto; font-size: var(--fs-lead); line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); width: fit-content; text-align: start; word-break: keep-all; overflow-wrap: break-word; }
-.children-join .next-step-cta-actions { justify-content: center; margin-top: 1.5rem; }
-.children-join .btn-next { min-height: 44px; }
 .children-intro .children-service-summary { margin-top: 0; }
 .children-service-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 1.5rem 0 0; padding: 1rem 0; border-block: 1px solid var(--border); }
 .children-service-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .65rem; }
@@ -5697,11 +5697,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .children-card-heading { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .children-photo-grid--portrait { max-width: 640px; }
 .children-join { max-width: var(--content-read); }
+.children-join .next-step-cta-actions { margin: 1.5rem auto 0; }
 .children-join > div:first-child { text-align: center; }
 .children-join .children-service { max-width: 560px; margin: 1.75rem auto 0; }
-.children-join .next-step-cta-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; gap: .75rem; width: 100%; max-width: 560px; margin: 1.5rem auto 0; }
-.children-join .btn-next { min-width: 0; width: 100%; max-width: none; justify-content: center; padding: .85rem .75rem; text-align: center; text-decoration: none; }
-.children-join .btn-next--primary { grid-column: 1 / -1; }
 .children-service dl { margin: 0 0 1.5rem; }
 .children-service dl:last-child { margin-bottom: 0; }
 .children-service dl > div { display: grid; grid-template-columns: 2.5rem minmax(0,1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); align-items: baseline; }

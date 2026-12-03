@@ -25,10 +25,23 @@ describe('읽기와 누르기', () => {
 
 describe('다음 걸음 버튼', () => {
     it('칸을 나눠 넓게 채우고 높이를 52px 이상 둔다', () => {
-        expect(rule('.next-step-cta .next-step-cta-actions')).toMatch(/width: 100%;[\s\S]*max-width: 30rem;/);
-        const button = rule('.next-step-cta .btn-next');
+        expect(css.slice(css.indexOf('\n.next-step-cta .next-step-cta-actions,')).split('}')[0]).toMatch(/width: 100%;[\s\S]*max-width: 30rem;/);
+        const button = css.slice(css.indexOf('\n.next-step-cta .btn-next,')).split('}')[0];
         expect(button).toContain('flex: 1 1 8rem');
         expect(button).toContain('min-height: 3.25rem');
         expect(css).not.toMatch(/\.next-step-cta \.btn-next \{ width: auto;/);
+    });
+});
+
+describe('마무리 버튼 개수', () => {
+    it.each(['ChildrenRenderer', 'HopeCenterRenderer'])('%s의 참여 버튼은 두 개다', name => {
+        const body = renderer(name);
+        const join = body.slice(body.indexOf('id="join"')).split('</section>')[0];
+        expect(join.match(/<a class="btn-next/g)).toHaveLength(2);
+    });
+
+    it('참여 버튼과 다음 걸음 버튼은 같은 모양을 쓴다', () => {
+        expect(css).toMatch(/\.next-step-cta \.btn-next,\n\.children-join \.btn-next \{\n    flex: 1 1 8rem;/);
+        expect(css).not.toContain('.children-join .btn-next--primary { grid-column');
     });
 });

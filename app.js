@@ -625,7 +625,6 @@ const ChildrenRenderer = {
                 <div class="next-step-cta-actions">
                     <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                     <a class="btn-next" href="visit.html">${d.visitLabel}</a>
-                    <a class="btn-next" href="worship.html">${d.backLabel}</a>
                 </div>
             </div></section>
             ${parents ? `<section class="section gc-section-alt children-parents"><div class="container children-join">
@@ -694,11 +693,10 @@ const HopeCenterRenderer = {
             </div></section>
             <section class="section hope-join" id="join"><div class="container children-join">
                 <div><p class="section-eyebrow">${d.joinEyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
-                ${officer ? `<div class="children-service"><dl><div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div></dl></div>` : ''}
+                <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd>${CHURCH_DATA.info.phone}</dd></div></dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel} · ${CHURCH_DATA.info.phone}</a>
+                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                     <a class="btn-next" href="giving.html">${d.givingLabel}</a>
-                    <a class="btn-next" href="community.html">${d.communityLabel}</a>
                 </div>
             </div></section>`;
     }

@@ -188,7 +188,6 @@ const CHURCH_DATA = {
         "timeLabel": "시간",
         "joinIntro": "궁금한 점은 교회로 문의해 주세요.",
         "contactLabel": "어린이 예배 문의",
-        "backLabel": "전체 예배 안내",
         "parentsIntro": "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 매달 모여 가정의 신앙 교육에 관해 이야기하고 서로를 위해 기도합니다.",
         "parentsScheduleLabel": "일정",
         "parentsPlaceLabel": "장소",
@@ -235,8 +234,7 @@ const CHURCH_DATA = {
         joinIntro: "희망터 활동은 교우 여러분의 봉사와 봉헌으로 이어집니다. 기도로도 함께해 주세요.",
         officerRole: "희망터 총무",
         contactLabel: "희망터 문의",
-        givingLabel: "헌금 안내",
-        communityLabel: "공동체 전체 보기"
+        givingLabel: "헌금 안내"
     },
 
     ui: {
