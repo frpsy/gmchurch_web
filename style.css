@@ -2568,11 +2568,18 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
 
-/* 하단 CTA는 버튼 폭을 문구에 맞추고 터치 높이를 확보한다. */
-.next-step-cta .btn-next { min-height: 44px; }
+/* 하단 CTA는 두 버튼이 칸을 나눠 넓게 채운다(「함께하기」 버튼과 같은 크기감). */
+.next-step-cta .next-step-cta-actions {
+    width: 100%;
+    max-width: 30rem;
+}
+.next-step-cta .btn-next {
+    flex: 1 1 8rem;
+    min-height: 3.25rem;
+    padding-inline: 1rem;
+    white-space: nowrap;  /* 좁은 화면에서 문구가 두 줄이 될 바에는 버튼을 한 줄씩 쌓는다 */
+}
 @media (max-width: 560px) {
-    .next-step-cta .next-step-cta-actions { gap: 0.6rem; }
-    .next-step-cta .btn-next { width: auto; padding-inline: 0.8rem; }
     .btn-next { width: 100%; max-width: 320px; justify-content: center; }
 }
 
