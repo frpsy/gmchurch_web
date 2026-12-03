@@ -1437,16 +1437,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 0 auto;
     text-align: center;
 }
-.about-brief-lead {
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-    font-weight: 700;
-    color: var(--heading);
-    letter-spacing: -0.025em;
-    margin-bottom: var(--space-5);
-    line-height: var(--lh-snug);
-    word-break: keep-all;
-    overflow-wrap: break-word;
-}
 .about-brief-desc {
     font-size: var(--fs-body);
     line-height: var(--lh-relaxed);
@@ -1664,18 +1654,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-weight: 700;
 }
 
-.home #about-brief .about-brief-lead {
-    max-width: 34rem;   /* 강제 줄바꿈 없이 자연스럽게 흐르고, 줄은 가운데 정렬 */
-    margin: 0 auto;
-    color: var(--text);
-    font-size: var(--fs-body);
-    font-weight: 400;
-    letter-spacing: normal;
-    line-height: 1.75;
-    text-align: center;
-    word-break: keep-all;
-    text-wrap: pretty;   /* 마지막 줄에 한 낱말만 남지 않게(2026-11-29) */
-}
 .home-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1715,14 +1693,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 @media (hover: hover) {
     .home-detail-link:hover { background: color-mix(in srgb, var(--md-primary) 16%, var(--white)); }
 }
-/* PC에서 나란한 두 카드는 높이가 같으므로 버튼을 카드 바닥에 붙여 두 버튼의 줄을 맞춘다 */
+/* PC에서 나란한 두 카드는 짜임이 같다. 높이가 남으면 내용을 세로 가운데에 둔다 */
 @media (min-width: 960px) {
     .home main > :is(#about-brief, #worship) > .container { display: flex; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { display: flex; flex: 1; flex-direction: column; }
-    .home :is(#about-brief-content, #worship-grid) > .home-about-more { margin-top: auto; padding-top: 1.5rem; }
-    .home #about-brief .about-brief-lead { margin: auto; }   /* 짧은 소개 글은 제목과 버튼 사이 가운데에 */
-    .home #about-brief-content > .home-about-more { margin-top: 0; }
-    .home #worship-grid { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
+    .home :is(#about-brief-content, #worship-grid) { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
+    .home #about-brief .home-detail-link { min-height: 3.05rem; }   /* 옆 카드 버튼과 높이를 맞춘다 */
 }
 /* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다 */
 .home-worship-time {
@@ -1745,6 +1721,15 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-worship-list + .home-actions {
     width: 100%;
     max-width: 34rem;
+    margin-top: 0.9rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
+}
+/* 「광명교회」 카드도 「예배 안내」와 같은 짜임: 알약 · 두 항목 · 줄 · 버튼(2026-12-03) */
+.home-worship-list + .home-about-more {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
     margin-top: 0.9rem;
     padding-top: 1.1rem;
     border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
