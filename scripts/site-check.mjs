@@ -152,13 +152,13 @@ async function smoke(browser, base) {
                 const links = [...footer.querySelectorAll('a')];
                 return {
                     columns: getComputedStyle(footer.querySelector('.footer-inner')).gridTemplateColumns.split(' ').length,
-                    fullWidth: Math.abs(boxes[0].width - boxes[1].width) < 1 && Math.abs(boxes[0].left - boxes[1].left) < 1 && boxes[1].top > boxes[0].top && boxes[0].width > boxes[2].width,
+                    stacked: boxes.every((b, i) => Math.abs(b.width - boxes[0].width) < 1 && Math.abs(b.left - boxes[0].left) < 1 && (!i || b.top > boxes[i - 1].top)),
                     overflow: footer.scrollWidth - footer.clientWidth,
                     minTarget: Math.min(...links.map(a => a.getBoundingClientRect().height)),
                     headings: [...footer.querySelectorAll('h2')].map(h => h.textContent).join('|')
                 };
             });
-            if (result.columns !== (width > 900 ? 4 : 2) || (width <= 600 && !result.fullWidth) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '위치와 문의|예배 자료|채널') {
+            if (result.columns !== (width > 900 ? 4 : width > 600 ? 2 : 1) || (width <= 600 && !result.stacked) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '위치와 문의|예배 자료|채널') {
                 footerIssues.push(colorScheme + ' ' + width + 'px: ' + JSON.stringify(result));
             }
         }

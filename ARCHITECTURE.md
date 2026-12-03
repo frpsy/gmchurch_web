@@ -729,7 +729,8 @@ window DOMContentLoaded
 | `.video-play-btn` | 영상 재생 버튼 아이콘 (> 기호) |
 | `.video-info` / `.video-category` | 영상 카테고리·제목·설명 |
 | `.video-channel-cta` | 유튜브 채널 전체 보기 CTA 버튼 |
-| `.footer-inner` | 푸터 3단 그리드 |
+| `.footer-inner` | 푸터 4칸 그리드 (폭은 하위 페이지 본문과 같은 66rem) |
+| `.footer-links` / `.footer-ext-mark` | 자료·채널 링크 묶음(휴대폰에서 가로 배열) / 새 창 표시 아이콘 |
 | `.nav-logo` | 상단과 푸터가 공유하는 아치창 마크와 교회 이름 |
 | `.ico` | 아이콘 팩 SVG (`images/icons.svg` 심볼, 1em 크기·가는 단색 선) |
 | `.reveal` | ScrollReveal 애니메이션 대상 (fade-in on scroll) |
