@@ -863,7 +863,10 @@ const NewcomerRenderer = {
                             <dl>
                                 <div class="newcomer-key-row">
                                     <dt class="newcomer-key-label">${firstVisit.addressLabel}</dt>
-                                    <dd class="newcomer-key-value">${info.addressShort}</dd>
+                                    <dd class="newcomer-key-value">
+                                        ${info.addressShort}
+                                        <a class="btn-next newcomer-map-link" href="visit.html#location">${firstVisit.mapLink}</a>
+                                    </dd>
                                 </div>
                                 <div class="newcomer-key-row">
                                     <dt class="newcomer-key-label">${visit.labels.bus}</dt>
@@ -880,7 +883,6 @@ const NewcomerRenderer = {
                         </div>
                     </div>
                     <div class="newcomer-detail-links">
-                        <a class="btn-next" href="visit.html#location">${firstVisit.mapLink}</a>
                         <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
                     </div>
                 </div>
@@ -930,11 +932,7 @@ const NewcomerRenderer = {
                     <details class="newcomer-space-details">
                         <summary>
                             <span>${firstVisit.spaceLink}</span>
-                            <span class="newcomer-toggle-state">
-                                <span class="newcomer-toggle-expand">${firstVisit.expand}</span>
-                                <span class="newcomer-toggle-collapse">${firstVisit.collapse}</span>
-                                <span class="newcomer-toggle-chevron" aria-hidden="true"></span>
-                            </span>
+                            <span class="newcomer-toggle-chevron" aria-hidden="true"></span>
                         </summary>
                         <div class="space-grid">
                             ${spaceGuide.items.map(item => `
