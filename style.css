@@ -3007,6 +3007,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 #main-footer .footer-visitors { display: block; margin-top: 0.25rem; color: var(--text-muted); }
 #main-footer .footer-visitors[hidden] { display: none; }
+/* 옆 여백이 좁은 PC 폭에서 「맨 위로」 단추가 아래 줄 링크를 가리지 않게 자리를 비운다 */
+@media (min-width: 769px) and (max-width: 1299px) {
+    #main-footer .footer-bottom { padding-inline-end: 3rem; }
+}
 #main-footer .footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
 #main-footer .footer-privacy-link { white-space: nowrap; }
 
@@ -5092,7 +5096,7 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .nav-item:last-child .dropdown { left: auto; right: 0; }
 }
 @media (min-width: 769px) and (max-width: 959px) {
-    .nav-logo-text { display: none; }
+    #main-nav .nav-logo-text { display: none; }   /* 푸터 로고의 교회 이름은 남긴다 */
 }
 
 /* ── 모바일 세로 리듬 ─────────────────────────────────────────
