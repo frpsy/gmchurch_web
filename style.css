@@ -2218,64 +2218,80 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .bus-chip.bus-green { background: #3a7252; }
 
 /* ── Press List ─────────────────────────────────────────── */
-.press-category { margin-bottom: 1.8rem; }
-.press-category:last-child { margin-bottom: 0; }
-.press-category-title {
-    font-size: var(--fs-label);
+/* 연도 흐름 + 기사별 분류. 상자 없이 가는 줄로 나눈다 */
+.press-group {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: var(--space-5);
+    border-top: 1px solid var(--border);
+    padding-block: var(--space-4);
+}
+.press-group:first-child { border-top: 2px solid var(--heading); }
+.press-group:last-child { border-bottom: 1px solid var(--border); }
+.press-year {
+    padding-top: var(--space-3);
+    font-size: var(--fs-sub);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 0.5rem;
-    padding-left: 0.25rem;
+    line-height: var(--lh-heading);
+    color: var(--heading);
+    font-variant-numeric: tabular-nums;
 }
-.press-list {
-    list-style: none;
-    background: var(--white);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    overflow: hidden;
-}
+.press-list { list-style: none; margin: 0; padding: 0; }
 .press-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.1rem 1.5rem;
-    border-bottom: 1px solid var(--border);
+    position: relative;   /* .press-link::after가 줄 전체를 누를 수 있게 한다 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-4) var(--space-3);
+    border-radius: var(--radius-sm);
     transition: background var(--dur);
 }
-.press-item:last-child { border-bottom: none; }
+.press-item + .press-item::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--space-3) auto;
+    border-top: 1px solid var(--border);
+}
 .press-item:hover { background: var(--green-light); }
-.press-year {
-    flex-shrink: 0;
-    background: var(--green-deep);
-    color: #fff;
-    font-size: var(--fs-label);
-    font-weight: 700;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    letter-spacing: 0.03em;
-    margin-top: 0.18rem;
-    min-width: 38px;
-    text-align: center;
-}
-.press-main { flex: 1; min-width: 0; }
-.press-link {
-    display: block;
-    padding-block: 2px;
-    color: var(--text);
-    font-weight: 600;
-    font-size: var(--fs-sm);
-    line-height: 1.55;
-    transition: color var(--dur);
-    word-break: keep-all;
-}
-.press-link:hover { color: var(--theme); text-decoration: underline; }
 .press-meta {
-    display: block;
-    margin-top: 0.2rem;
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin-bottom: var(--space-2);
     font-size: var(--fs-label);
     color: var(--text-muted);
+}
+.press-category {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    color: var(--md-primary);
+}
+.press-link {
+    grid-column: 1;
+    padding-block: 2px;
+    color: var(--heading);
+    font-weight: 600;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-snug);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+.press-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-sm); }
+.press-link:focus-visible { outline: none; }
+.press-link:focus-visible::after { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+.press-item:hover .press-link { text-decoration: underline; text-underline-offset: 0.2em; }
+.press-mark { grid-column: 2; grid-row: 1 / span 2; color: var(--text-muted); }
+.press-item:hover .press-mark { color: var(--md-primary); }
+
+@media (max-width: 640px) {
+    .press-group { grid-template-columns: minmax(0, 1fr); }
+    .press-year { padding: var(--space-2) var(--space-3) 0; }
+    .press-link { font-size: var(--fs-body); }
 }
 
 /* ── FAQ (faq.html) ─────────────────────────────────────── */

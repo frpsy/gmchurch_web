@@ -1814,18 +1814,32 @@ const PressRenderer = {
         if (!el || !CHURCH_DATA.press) return;
 
         const articles = [...CHURCH_DATA.press].sort((a, b) => b.date.localeCompare(a.date));
-        el.innerHTML = `
-            <ul class="press-list">
-                ${articles.map(article => `
-                    <li class="press-item">
-                        <div class="press-main">
-                            <a href="${article.url}" target="_blank" rel="noopener" class="press-link">${article.title}</a>
-                            <span class="press-meta">${article.media} · ${article.date}</span>
-                        </div>
-                    </li>
-                `).join('')}
-            </ul>
-        `;
+        const years = new Map();
+        articles.forEach(article => {
+            const year = article.date.slice(0, 4);
+            if (!years.has(year)) years.set(year, []);
+            years.get(year).push(article);
+        });
+
+        const itemHtml = ({ category, media, title, date, url }) => {
+            const month = date.slice(5, 7);
+            return `
+                <li class="press-item">
+                    <p class="press-meta">
+                        <span class="press-category">${category}</span>
+                        <span>${media}</span>
+                        <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time>
+                    </p>
+                    <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
+                    <span class="press-mark">${icon('external')}</span>
+                </li>`;
+        };
+
+        el.innerHTML = [...years].map(([year, list]) => `
+            <section class="press-group" aria-labelledby="press-${year}">
+                <h2 class="press-year" id="press-${year}">${year}</h2>
+                <ul class="press-list">${list.map(itemHtml).join('')}</ul>
+            </section>`).join('');
     }
 };
 

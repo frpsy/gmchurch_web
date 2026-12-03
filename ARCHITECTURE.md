@@ -462,7 +462,7 @@ window DOMContentLoaded
       │     (labels: history.moreLabel/lessLabel, Ctrl+F·인쇄 시 자동 펼침)
       │
       ├── PressRenderer.render()      → #press-table (press.html)
-      │     press-list: press 배열의 모든 기사 (날짜 내림차순)
+      │     press-group: 연도별 묶음(최신순). 기사마다 분류·매체·월
       │     각 항목: 제목(링크) | 언론사 · 날짜
       │
       ├── FaqRenderer.render()        → #faq-full (faq.html)
@@ -720,7 +720,7 @@ window DOMContentLoaded
 | `.logo-intro-grid` | 로고 소개 그리드 (마크 + 설명) |
 | `.logo-lockup` / `.logo-swatches` | 교회 로고 가로형 조합 / 로고 색 칩 |
 | `.logo-anglican` | 로고 소개 안 세계성공회 상징 단락 |
-| `.press-list` / `.press-item` | 언론 보도 리스트 |
+| `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄 |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |
 | `.values-grid` / `.value-card` | 교회 철학 카드 |
