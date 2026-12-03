@@ -843,47 +843,29 @@ const NewcomerRenderer = {
                     <h2 class="newcomer-intro-title">${firstVisit.title}</h2>
                     <div class="newcomer-key-facts">
                         <div class="newcomer-fact-group">
-                            <h3>${firstVisit.worshipHeading}</h3>
-                            <dl>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${firstVisit.serviceLabel}</dt>
-                                    <dd class="newcomer-key-value">
-                                        <strong>${sunday.time}</strong><br>
-                                        ${sunday.title} · ${firstVisit.duration}
-                                    </dd>
-                                </div>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${children.title}</dt>
-                                    <dd class="newcomer-key-value">${children.time} · ${childrenWorship.place}</dd>
-                                </div>
-                            </dl>
+                            <h3>${firstVisit.serviceLabel}</h3>
+                            <p class="newcomer-fact-lead newcomer-service-time">${sunday.time}</p>
+                            <p class="newcomer-fact-support">${sunday.title} · ${firstVisit.duration}</p>
+                            <div class="newcomer-child-detail">
+                                <a class="newcomer-fact-link" href="${children.href}">${children.linkLabel}</a>
+                                <span>${children.time === sunday.time ? firstVisit.sameTimeLabel : children.time} · ${childrenWorship.place}</span>
+                            </div>
                         </div>
                         <div class="newcomer-fact-group">
                             <h3>${firstVisit.travelHeading}</h3>
-                            <dl>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${firstVisit.addressLabel}</dt>
-                                    <dd class="newcomer-key-value">
-                                        ${info.addressShort}
-                                        <a class="btn-next newcomer-map-link" href="visit.html#location">${firstVisit.mapLink}</a>
-                                    </dd>
+                            <p class="newcomer-fact-lead">${info.addressShort}</p>
+                            <a class="newcomer-fact-link newcomer-map-link" href="visit.html#location">${firstVisit.mapLink}</a>
+                            <dl class="newcomer-travel-notes">
+                                <div>
+                                    <dt>${visit.labels.bus}</dt>
+                                    <dd>${visit.bus.stop} · ${visit.bus.routes.map(route => route.no).join(' · ')}</dd>
                                 </div>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${visit.labels.bus}</dt>
-                                    <dd class="newcomer-key-value">
-                                        ${visit.bus.stop}<br>
-                                        ${visit.bus.routes.map(route => route.no).join(' · ')}
-                                    </dd>
-                                </div>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${visit.labels.parking}</dt>
-                                    <dd class="newcomer-key-value">${visit.parking}</dd>
+                                <div>
+                                    <dt>${visit.labels.parking}</dt>
+                                    <dd>${visit.parking}</dd>
                                 </div>
                             </dl>
                         </div>
-                    </div>
-                    <div class="newcomer-detail-links">
-                        <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
                     </div>
                 </div>
 
