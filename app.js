@@ -659,7 +659,10 @@ const HopeCenterRenderer = {
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    ${picture(d.heroImage, '(max-width: 799px) calc(100vw - 2rem), 360px', d.heroImage.width, d.heroImage.height, true).replace('<img ', '<img class="hero-illustration" ')}
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="images/hero/hopecenter-paper-m.webp 1x, images/hero/hopecenter-paper.webp 2x">
+                        <img class="hero-illustration" src="images/hero/hopecenter-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
+                    </picture>
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
@@ -668,6 +671,7 @@ const HopeCenterRenderer = {
                 <dl class="children-service-summary hope-facts">
                     ${d.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
                 </dl>
+                <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height)}</figure>
             </div></section>
             <section class="section gc-section-alt hope-weekly" id="weekly"><div class="container">
                 <div class="children-story-heading"><p class="section-eyebrow">${d.weeklyEyebrow}</p><h2 class="section-title">${d.weeklyTitle}</h2><p class="children-lead">${d.weeklyIntro}</p></div>
