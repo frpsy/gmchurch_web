@@ -338,7 +338,7 @@ const CHURCH_DATA = {
   └ 주소·교통          visit.html#location              (JS)
   └ 주차 안내          visit.html#parking               (JS)
 
-※ Footer 전용 링크: giving.html(헌금 안내), clergy.html#logo-intro(로고 소개), privacy.html(개인정보처리방침)
+※ Footer 전용 링크: giving.html(헌금 안내), privacy.html(개인정보처리방침)
 ```
 
 ---
