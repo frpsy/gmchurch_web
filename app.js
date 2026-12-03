@@ -358,7 +358,7 @@ const FooterRenderer = {
     render() {
         const footer = document.getElementById('main-footer');
         if (!footer) return;
-        const { info, clergy, sns, worship } = CHURCH_DATA;
+        const { info, sns, worship } = CHURCH_DATA;
         const resources = worship.resources || [];
         const newWindow = `<span class="footer-ext-mark">${icon('external')}</span><span class="sr-only">(새 창)</span>`;
         footer.innerHTML = `
@@ -367,7 +367,6 @@ const FooterRenderer = {
                     <div class="footer-col">
                         <div class="nav-logo footer-brand">${brandLockup()}</div>
                         <p class="footer-brand-slogan">${info.slogan}</p>
-                        <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
                     <div class="footer-col">
                         <h2>위치와 문의</h2>
@@ -399,8 +398,6 @@ const FooterRenderer = {
                     <span>© ${new Date().getFullYear()} ${info.name}<span class="footer-visitors" id="footer-visitors" hidden></span></span>
                     <nav class="footer-bottom-links" aria-label="하단 안내">
                         <a href="giving.html" class="footer-privacy-link">헌금 안내</a>
-                        <a href="clergy.html#logo-intro" class="footer-privacy-link">로고 소개</a>
-                        <a href="press.html" class="footer-privacy-link">언론보도</a>
                         <a href="privacy.html" class="footer-privacy-link">개인정보 처리방침</a>
                     </nav>
                 </div>

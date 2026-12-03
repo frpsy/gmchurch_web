@@ -77,7 +77,7 @@
   주소·교통 / 주차 안내
 ```
 
-Footer 전용 링크: `giving.html`(헌금 안내), `clergy.html#logo-intro`(로고 소개), `privacy.html`
+Footer 전용 링크: `giving.html`(헌금 안내), `privacy.html`
 
 ### 모바일 스와이프 (`app.js` `SwipeNavigation`, 검사 `tests/swipeNavigation.test.js`, 2026-11-28)
 - 왼쪽으로 밀면 다음, 오른쪽으로 밀면 앞으로 간다. 상위 메뉴는 위 순서대로 오가고, 홈 ↔ 교회 소개가 양 끝을 잇는다.
