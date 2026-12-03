@@ -53,7 +53,8 @@ function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 function scrollBehavior() {
-    return prefersReducedMotion() ? 'auto' : 'smooth';
+    // 설교 원고는 「목차」 창과 「맨 위로」도 미끄러지지 않는다
+    return prefersReducedMotion() || document.querySelector('.sermon-reading') ? 'auto' : 'smooth';
 }
 
 /* ── MapHelper ───────────────────────────────────────────── */

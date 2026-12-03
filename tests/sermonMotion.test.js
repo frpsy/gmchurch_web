@@ -20,4 +20,9 @@ describe('설교 원고에는 움직임을 두지 않는다', () => {
     it('목차 이동은 미끄러지지 않는다', () => {
         expect(css).toContain('html:has(.sermon-reading) { scroll-behavior: auto; }');
     });
+
+    it('스크립트 이동도 원고에서는 바로 옮긴다', () => {
+        const fn = app.slice(app.indexOf('function scrollBehavior()')).split('\n}')[0];
+        expect(fn).toContain("document.querySelector('.sermon-reading') ? 'auto' : 'smooth'");
+    });
 });
