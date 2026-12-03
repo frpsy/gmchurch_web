@@ -5705,6 +5705,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 /* 광명 희망터 (hopecenter.html) — 어린이 예배 페이지의 lead·요약·참여 블록을 재사용 */
 .hope-intro { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .hope-facts { max-width: 560px; margin-inline: auto; }
+.hope-intro-photo { max-width: 1000px; margin: 2rem auto 0; border-radius: var(--radius-md); overflow: hidden; }
+.hope-intro-photo img { display: block; width: 100%; height: auto; }
 .hope-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; max-width: 1080px; margin: 0 auto; padding: 0; counter-reset: none; }
 .hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
 .hope-step figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }

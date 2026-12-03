@@ -206,7 +206,7 @@ const CHURCH_DATA = {
         title: "광명 희망터",
         summary: "지역의 소외된 이웃과 함께하는 나눔 사역",
         intro: "광명교회는 2004년 3월 부설기관 광명 희망터를 세웠습니다. 하느님의 사랑을 실천하고 이웃의 필요에 귀 기울이려는 뜻이었습니다.",
-        heroImage: { src: "kitchen", alt: "희망터 주방에서 고개 숙여 기도하는 봉사자 세 사람", width: 1440, height: 665 },
+        kitchenImage: { src: "kitchen", alt: "희망터 주방에서 고개 숙여 기도하는 봉사자 세 사람", width: 1440, height: 665 },
         facts: [
             { label: "설립", value: "2004년 3월" },
             { label: "지원", value: "10가정" },
