@@ -2949,13 +2949,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #main-footer {
     background: color-mix(in srgb, var(--md-primary) 7%, var(--cream));
     color: var(--text-muted);
-    border-top: 2px solid color-mix(in srgb, var(--md-primary) 38%, var(--border));
+    border-top: 1px solid color-mix(in srgb, var(--md-primary) 24%, var(--border));
     padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.25rem, 2.5vw, 2rem);
     text-align: start;
 }
+#main-footer > .container { max-width: 66rem; }   /* 하위 페이지 본문과 좌우 선을 맞춘다 */
 #main-footer .footer-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.25fr) repeat(2, minmax(0, 0.8fr));
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) repeat(2, minmax(0, 0.8fr));
     gap: clamp(0.85rem, 2.2vw, 2rem);
     margin-bottom: 1.5rem;
     align-items: start;
@@ -2977,7 +2978,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
 #main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto;
     display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
-#main-footer .footer-info-label .ico { color: var(--md-primary); }
+#main-footer .footer-info-label .ico { color: var(--md-primary); width: 1.25rem; height: 1.25rem; }
+#main-footer .footer-ext-mark { display: inline-flex; flex: 0 0 auto; margin-inline-start: 0.2rem; color: var(--text-muted); }
+#main-footer .footer-ext-mark .ico { width: 0.85rem; height: 0.85rem; }
 #main-footer :is(.footer-info-link, .footer-ext-link, .footer-privacy-link) {
     color: var(--text);
     font-size: var(--fs-sm);
@@ -3008,7 +3011,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #main-footer .footer-visitors { display: block; margin-top: 0.25rem; color: var(--text-muted); }
 #main-footer .footer-visitors[hidden] { display: none; }
 /* 옆 여백이 좁은 PC 폭에서 「맨 위로」 단추가 아래 줄 링크를 가리지 않게 자리를 비운다 */
-@media (min-width: 769px) and (max-width: 1299px) {
+@media (min-width: 769px) and (max-width: 1159px) {
     #main-footer .footer-bottom { padding-inline-end: 3rem; }
 }
 #main-footer .footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
@@ -3020,12 +3023,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     #main-footer .footer-bottom-links { order: -1; }
 }
 @media (max-width: 600px) {
-    #main-footer .footer-inner { gap: 1.25rem; margin-bottom: 1rem; }
-    #main-footer .footer-col:nth-child(-n+2) { grid-column: 1 / -1; }
-    #main-footer .footer-bottom-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0 0.9rem; }
-}
-@media (max-width: 340px) {
-    #main-footer .footer-inner { column-gap: 0.75rem; }
+    #main-footer .footer-inner { gap: 0.85rem; margin-bottom: 0.75rem; }
+    #main-footer .footer-col { grid-column: 1 / -1; }
+    #main-footer .footer-col h2 { margin-bottom: 0; }
+    #main-footer .footer-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
 }
 
 /* ── Utilities ───────────────────────────────────────────── */

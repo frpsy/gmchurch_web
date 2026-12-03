@@ -359,6 +359,7 @@ const FooterRenderer = {
         if (!footer) return;
         const { info, clergy, sns, worship } = CHURCH_DATA;
         const resources = worship.resources || [];
+        const newWindow = `<span class="footer-ext-mark">${icon('external')}</span><span class="sr-only">(새 창)</span>`;
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">
@@ -370,8 +371,8 @@ const FooterRenderer = {
                     <div class="footer-col">
                         <h2>위치와 문의</h2>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">${icon('map')} 오시는 길</span>
-                            <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
+                            <span class="footer-info-label">${icon('map')} 주소</span>
+                            <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}${newWindow}</a>
                         </div>
                         <div class="footer-info-row">
                             <span class="footer-info-label">${icon('phone')} 전화</span>
@@ -380,13 +381,17 @@ const FooterRenderer = {
                     </div>
                     <div class="footer-col">
                         <h2>예배 자료</h2>
-                        ${resources.map(r => `<a href="${r.url}" target="_blank" rel="noopener" class="footer-ext-link">${r.title}</a>`).join('')}
+                        <div class="footer-links">
+                            ${resources.map(r => `<a href="${r.url}" target="_blank" rel="noopener" class="footer-ext-link">${r.title}${newWindow}</a>`).join('')}
+                        </div>
                     </div>
                     <div class="footer-col">
                         <h2>채널</h2>
-                        <a href="${sns.youtube}"           target="_blank" rel="noopener" class="footer-ext-link">유튜브</a>
-                        <a href="${sns.instagram}"         target="_blank" rel="noopener" class="footer-ext-link">인스타그램</a>
-                        <a href="${sns['naver blog']}"     target="_blank" rel="noopener" class="footer-ext-link">네이버 블로그</a>
+                        <div class="footer-links">
+                            <a href="${sns.youtube}" target="_blank" rel="noopener" class="footer-ext-link">유튜브${newWindow}</a>
+                            <a href="${sns.instagram}" target="_blank" rel="noopener" class="footer-ext-link">인스타그램${newWindow}</a>
+                            <a href="${sns['naver blog']}" target="_blank" rel="noopener" class="footer-ext-link">네이버 블로그${newWindow}</a>
+                        </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
