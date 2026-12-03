@@ -839,38 +839,37 @@ const NewcomerRenderer = {
         el.innerHTML = `
             <div class="liturgy-guide" id="newcomer">
 
-                <div class="newcomer-intro">
-                    <h2 class="newcomer-intro-title">${firstVisit.title}</h2>
+                <section class="newcomer-intro" aria-labelledby="newcomer-intro-title">
+                    <h2 class="newcomer-intro-title" id="newcomer-intro-title">${firstVisit.title}</h2>
                     <div class="newcomer-key-facts">
-                        <div class="newcomer-fact-group">
+                        <div class="newcomer-visit-fact">
                             <h3>${firstVisit.serviceLabel}</h3>
-                            <p class="newcomer-fact-lead newcomer-service-time">${sunday.time}</p>
-                            <p class="newcomer-fact-support">${sunday.title} · ${firstVisit.duration}</p>
-                            <div class="newcomer-child-detail">
-                                <a class="newcomer-fact-link" href="${children.href}">${children.linkLabel}</a>
-                                <span>${children.time === sunday.time ? firstVisit.sameTimeLabel : children.time} · ${childrenWorship.place}</span>
-                            </div>
+                            <p class="newcomer-visit-value newcomer-service-time">${sunday.time}</p>
+                            <p class="newcomer-visit-note">${sunday.title} · ${firstVisit.duration}</p>
+                            <a class="newcomer-fact-link newcomer-child-link" href="${children.href}">
+                                <span>${children.linkLabel}</span>
+                                <small>${children.time === sunday.time ? firstVisit.sameTimeLabel : children.time} · ${childrenWorship.place}</small>
+                            </a>
                         </div>
-                        <div class="newcomer-fact-group">
+                        <div class="newcomer-visit-fact">
                             <h3>${firstVisit.travelHeading}</h3>
-                            <p class="newcomer-fact-lead">${info.addressShort}</p>
-                            <a class="newcomer-fact-link newcomer-map-link" href="visit.html#location">${firstVisit.mapLink}</a>
-                            <dl class="newcomer-travel-notes">
-                                <div>
-                                    <dt>${visit.labels.bus}</dt>
-                                    <dd>${visit.bus.stop} · ${visit.bus.routes.map(route => route.no).join(' · ')}</dd>
-                                </div>
-                                <div>
-                                    <dt>${visit.labels.parking}</dt>
-                                    <dd>${visit.parking}</dd>
-                                </div>
-                            </dl>
+                            <p class="newcomer-visit-value">${info.addressShort}</p>
+                            <a class="newcomer-fact-link newcomer-map-link" href="visit.html#location"><span>${firstVisit.mapLink}</span></a>
                         </div>
                     </div>
-                </div>
+                    <dl class="newcomer-travel-notes">
+                        <div>
+                            <dt>${visit.labels.bus}</dt>
+                            <dd>${visit.bus.stop}<br>${visit.bus.routes.map(route => route.no).join(' · ')}</dd>
+                        </div>
+                        <div>
+                            <dt>${visit.labels.parking}</dt>
+                            <dd>${visit.parking}</dd>
+                        </div>
+                    </dl>
+                </section>
 
                 <div class="liturgy-section" id="firsttime">
-                    <p class="section-eyebrow">First Visit</p>
                     <h2 class="section-title">참여 안내</h2>
                     <p class="liturgy-body">${firstVisit.welcome}</p>
                     <ul class="liturgy-checklist">
@@ -879,11 +878,10 @@ const NewcomerRenderer = {
                         <li>성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</li>
                         <li>${firstVisit.pets}</li>
                     </ul>
-                    <div class="newcomer-detail-links" id="liturgy"><a class="btn-next" href="worship.html#eucharist-order">${firstVisit.orderLink}</a></div>
+                    <div class="newcomer-detail-links" id="liturgy"><a class="newcomer-fact-link" href="worship.html#eucharist-order"><span>${firstVisit.orderLink}</span></a></div>
                 </div>
 
                 <div class="liturgy-section" id="communion">
-                    <p class="section-eyebrow">Holy Communion</p>
                     <h2 class="section-title">영성체 안내</h2>
                     <div class="communion-grid">
                         <div class="communion-card">
@@ -909,7 +907,6 @@ const NewcomerRenderer = {
 
                 ${spaceGuide && spaceGuide.items && spaceGuide.items.length ? `
                 <div class="liturgy-section" id="worship-space">
-                    <p class="section-eyebrow">Inside the Church</p>
                     <h2 class="section-title">전례 공간 안내</h2>
                     <details class="newcomer-space-details">
                         <summary>
