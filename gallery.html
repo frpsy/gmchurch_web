@@ -52,9 +52,18 @@
     <main id="main-content">
 
         <!-- ── Page Hero ─────────────────────────────────────── -->
-        <div class="page-hero">
-            <p class="section-eyebrow">Photo Gallery</p>
-            <h1>사진 갤러리</h1>
+        <div class="page-hero page-hero--illustrated">
+            <div class="container page-hero-layout">
+                <div>
+                    <p class="section-eyebrow">Photo Gallery</p>
+                    <h1>사진 갤러리</h1>
+                    <p>예배와 나눔, 교회 절기의 사진을 모았습니다.</p>
+                </div>
+                <picture>
+                    <source media="(max-width: 768px)" srcset="images/hero/gallery-paper-m.webp 1x, images/hero/gallery-paper.webp 2x">
+                    <img class="hero-illustration" src="images/hero/gallery-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
+                </picture>
+            </div>
         </div>
 
         <!-- ── 섹션 내비게이션 ────────────────────────────── -->

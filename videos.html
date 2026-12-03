@@ -51,9 +51,18 @@
     <main id="main-content">
 
         <!-- ── Page Hero ─────────────────────────────────────── -->
-        <div class="page-hero">
-            <p class="section-eyebrow">Video Gallery</p>
-            <h1>영상 갤러리</h1>
+        <div class="page-hero page-hero--illustrated">
+            <div class="container page-hero-layout">
+                <div>
+                    <p class="section-eyebrow">Video Gallery</p>
+                    <h1>영상 갤러리</h1>
+                    <p>신앙과 예배, 공동체를 담은 영상을 모았습니다.</p>
+                </div>
+                <picture>
+                    <source media="(max-width: 768px)" srcset="images/hero/videos-paper-m.webp 1x, images/hero/videos-paper.webp 2x">
+                    <img class="hero-illustration" src="images/hero/videos-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
+                </picture>
+            </div>
         </div>
 
         <!-- ── 섹션 내비게이션 ────────────────────────────── -->

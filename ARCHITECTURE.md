@@ -419,7 +419,7 @@ window DOMContentLoaded
       │
       ├── AboutNavRenderer.render()   → clergy.html 전용
       │     #about-section-nav → sticky 섹션 내비(gc-page-nav 재사용) + 스크롤 스파이
-      │     .side-nav-layout(본문 묶음) 안의 .side-nav-host가 sticky. 1180px 이상은 왼쪽 사이드바 목차, 그 아래는 위쪽 가로 목차
+      │     .side-nav-host는 display: contents라 목차가 첫 화면 바로 아래 가로 탭으로 붙는다(PC도 같음)
       │     데이터원: navigation[0].items, aboutJourney
       │
       ├── MediaRenderer.render()      → #media-full (videos.html)
@@ -679,7 +679,7 @@ window DOMContentLoaded
 | `.nav-chevron` | 모바일 드롭다운 토글 화살표 버튼 (desktop: hidden) |
 | `.nav-item.mobile-open` | 모바일 드롭다운 열림 상태 |
 | `.hero` | 이미지 없는 홈 소개와 방문 바로가기 |
-| `.page-hero` | 서브 페이지 상단 헤더 (가운데 정렬, 제목과 설명에 맞춰 높이 조정) |
+| `.page-hero` | 서브 페이지 첫 화면. `--illustrated`는 눈썹글·제목·한 줄 소개 + 그림 |
 | `.section` / `.section-header` | 섹션 레이아웃 |
 | `.container` | 최대폭 1200px, 패딩 clamp |
 | `.grid` | auto-fit minmax(280px) 그리드 |
@@ -734,7 +734,7 @@ window DOMContentLoaded
 | `.nav-logo` | 상단과 푸터가 공유하는 아치창 마크와 교회 이름 |
 | `.ico` | 아이콘 팩 SVG (`images/icons.svg` 심볼, 1em 크기·가는 단색 선) |
 | `.reveal` | ScrollReveal 애니메이션 대상 (fade-in on scroll) |
-| `.page-hero--{clergy,community,greenchurch}` | 교회 정체성과 공동체를 소개하는 사진 상단. 다른 페이지에는 콘텐츠 높이에 맞는 공통 제목 영역을 사용 |
+| `.page-hero--illustrated` | `privacy.html`과 설교 읽기 화면을 뺀 모든 서브 페이지. 그림은 PC 358×224px, 799px 이하는 폭 전체×168px로 같게 두고 좌우를 본문 선에 맞춘다. PC의 글 칸은 왼쪽 정렬 |
 
 ### 반응형 브레이크포인트
 
@@ -787,7 +787,7 @@ window DOMContentLoaded
 3. `App.init()` 메서드에서 조건부로 렌더러 호출
    - 페이지별 렌더러는 해당 HTML 페이지에서만 실행 (예: `if (document.getElementById('media-full'))`)
 4. `data.js`의 `navigation` 배열에 새 메뉴 항목 추가
-5. 첫 화면 이미지가 필요한 페이지는 `page-hero--illustrated`와 `picture`를 사용해 제목과 사진을 분리하고 모바일용 파일을 제공
+5. 첫 화면 규칙(`tests/heroLayout.test.js`): `page-hero--illustrated` + 눈썹글·제목·한 줄 소개 + 그림(모바일용 파일 포함). 형제 페이지 탭은 첫 화면 바로 아래에 두고, 탭 이름과 순서는 상단 메뉴와 맞춘다
 6. ARCHITECTURE.md와 docs/ 작업 지시서 동기화
 
 ### Git 워크플로
