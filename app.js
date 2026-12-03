@@ -716,6 +716,7 @@ const WorshipRenderer = {
 
     _services({ main, guide, liturgicalSeason: s }) {
         return `
+            <h2 class="sr-only">예배 안내</h2>
             <div class="worship-services-grid grid">
                 ${main.map(w => `
                     <div class="info-card" id="${w.id}">
@@ -948,6 +949,7 @@ const CommunityRenderer = {
         const el = document.getElementById('community-full');
         if (!el) return;
         el.innerHTML = `
+            <h2 class="sr-only">모임 안내</h2>
             <div class="grid">
                 ${CHURCH_DATA.community.groups.map(g => `
                     <div class="card" id="${g.id}" style="text-align:center;">
@@ -1011,6 +1013,7 @@ const GivingRenderer = {
         const { bankName, bank, holder, report, receiptInfo } = CHURCH_DATA.giving;
 
         el.innerHTML = `
+            <h2 class="sr-only">헌금 안내</h2>
             <div class="info-card" id="offering" style="max-width:640px; margin:0 auto;">
                 <h3>헌금 계좌</h3>
                 <div class="bank-card">
@@ -1037,6 +1040,7 @@ const VisitRenderer = {
         const tel = `<a href="tel:${phone}" class="link-plain">${phone}</a>`;
 
         el.innerHTML = `
+            <h2 class="sr-only">주소와 교통</h2>
             <div class="info-card info-card--wide" id="location">
                 <h3>${v.locationTitle}</h3>
                 ${MapHelper.html()}
@@ -1534,6 +1538,7 @@ const MediaRenderer = {
         const { channelUrl, videos, shorts } = CHURCH_DATA.media;
 
         el.innerHTML = `
+            <h2 class="sr-only">영상 목록</h2>
             <div class="video-grid">
                 ${videos.map(v => `
                     <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
