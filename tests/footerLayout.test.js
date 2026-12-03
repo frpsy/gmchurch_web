@@ -18,6 +18,9 @@ describe('푸터 배치', () => {
 
     it('푸터 폭은 하위 페이지 본문과 같다', () => {
         expect(css).toContain('#main-footer > .container { max-width: 66rem; }');
+        // 머리글과 홈 카드도 같은 선에 선다.
+        expect(css).toMatch(/\.nav-inner \{\s*max-width: 66rem;/);
+        expect(css).toContain('max-width: min(61rem, calc(100% - 2rem));');
     });
 
     it('새 창으로 여는 링크에는 표시와 읽어 주는 말이 있다', () => {
