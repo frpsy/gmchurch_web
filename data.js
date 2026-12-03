@@ -647,7 +647,7 @@ const CHURCH_DATA = {
             ],
             orderLink: "감사성찬례 순서",
             contactTitle: "예배 문의",
-            mailLabel: "사제에게 이메일"
+            mailLabel: "이메일 문의"
         },
         communion: {
             title: "영성체 안내",
