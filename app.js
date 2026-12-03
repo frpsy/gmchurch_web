@@ -505,11 +505,19 @@ const IndexRenderer = {
     _about() {
         const el = document.getElementById('about-brief-content');
         if (!el) return;
-        const { aboutLead } = CHURCH_DATA.info;
+        const { established } = CHURCH_DATA.info;
         const { about } = CHURCH_DATA.home;
         this._header('about-brief-header', about);
         el.innerHTML = `
-            <p class="about-brief-lead">${aboutLead}</p>
+            <p class="home-worship-time">${icon('calendar')}<span>설립 ${established}</span></p>
+            <ul class="home-worship-list">
+                ${about.items.map(item => `
+                        <li><a href="${item.href}">
+                            <span class="home-worship-row"><strong>${item.title}</strong></span>
+                            <span class="home-worship-summary">${item.summary}</span>
+                        </a></li>
+                    `).join('')}
+            </ul>
             <div class="home-about-more">
                 <a href="clergy.html" class="home-detail-link">${about.more}</a>
             </div>
