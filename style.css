@@ -649,13 +649,14 @@ main:has(.page-hero) {
     align-items: center;
     gap: clamp(1.25rem, 4vw, 3.5rem);
 }
-/* 히어로 그림은 자르지 않고 원래 비율로 줄인다. 좁은 화면은 글 아래에 두고, 태블릿에서 커지지 않게 폭에 상한을 둔다. */
+/* 히어로 그림은 홈을 포함해 모두 2:1 원본이다(images/hero/band). 자르지 않고 줄인다.
+   좁은 화면은 글 아래 최대 400px, 두 칸 화면은 최대 384×192px로 어느 페이지나 높이가 같다. */
 .page-hero-layout .hero-illustration {
     display: block;
     width: 100%;
     max-width: 25rem;
     height: auto;
-    aspect-ratio: auto;
+    aspect-ratio: 2 / 1;
     object-fit: contain;
     margin-inline: auto;
 }
@@ -665,7 +666,7 @@ main:has(.page-hero) {
     .page-hero-layout > div { text-align: start; }
     .page-hero-layout > div :is(p, .section-eyebrow) { margin-inline: 0; }
     .page-hero-layout > picture { justify-self: end; }
-    .page-hero-layout .hero-illustration { justify-self: end; width: auto; max-width: min(100%, 22.375rem); max-height: 14rem; margin: 0 0 0 auto; }
+    .page-hero-layout .hero-illustration { justify-self: end; max-width: 24rem; margin: 0 0 0 auto; }
 }
 @media (max-width: 799px) {
     .page-hero-layout { gap: 1rem; }
@@ -1575,22 +1576,20 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     grid-area: image;
     display: block;
 }
-/* 홈 그림: 원본은 바닥 여백이 커서(상 138·하 208px / 1344×840) 그림이 위로 떠 보인다.
-   파일은 그대로 두고 아래 70px만 덜어 위아래 여백을 맞춘다. 누런 기도 조금 덜어 낸다(2026-11-29). */
 .home .home-hero-image {
-    aspect-ratio: 1344 / 770;
-    object-position: 50% 0;
-    filter: saturate(0.82);
-}
-@media (prefers-color-scheme: dark) {
-    .home .home-hero-image { filter: saturate(0.82) brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
+    width: 100%;
+    max-width: 25rem;
+    margin-inline: auto;
 }
 .hero-illustration {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
     border-radius: var(--radius-xl);
+}
+@media (prefers-color-scheme: dark) {
+    .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 }
 @media (min-width: 800px) {
     .home .hero-content {
@@ -1602,6 +1601,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home-hero-copy { align-self: center; text-align: start; }
     .home .hero h1 { margin-inline: 0; }
     .home-hero-image { align-self: center; }
+    .home .home-hero-image { justify-self: end; max-width: 24rem; margin: 0; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 

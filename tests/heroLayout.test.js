@@ -79,11 +79,26 @@ describe('히어로 그림은 자르지 않는다', () => {
     });
 });
 
+describe('히어로 그림은 모두 2:1이라 페이지마다 높이가 같다', () => {
+    const sources = [...heroPages.filter(f => !textOnly.has(f)), 'index.html', 'app.js'];
+    const tags = sources.flatMap(f => (read(f).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
+    it.each(tags)('%s: 2:1 원본과 800px 후보를 쓴다', (file, tag) => {
+        const w = Number(tag.match(/ width="(\d+)"/)[1]);
+        const h = Number(tag.match(/ height="(\d+)"/)[1]);
+        expect(w).toBe(h * 2);
+        const set = tag.match(/ srcset="([^"]+)"/)[1];
+        expect(set).toContain('-800.webp 800w');
+        expect(set).toContain(`.webp ${w}w`);
+        for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
+    });
+    it('홈을 포함해 22장이다', () => expect(tags).toHaveLength(22));
+});
+
 describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
     it('첫 화면은 일러스트, 원본 사진은 본문과 갤러리에 둔다', () => {
-        expect(hero).toContain('images/hero/hopecenter-basket-paper.webp');
+        expect(hero).toContain('images/hero/band/hopecenter.webp');
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');
