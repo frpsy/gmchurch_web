@@ -284,6 +284,7 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 .nav-inner {
+    max-width: 66rem;   /* 머리글·히어로·본문·푸터의 좌우 끝을 한 줄로(2026-12-03) */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1606,7 +1607,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         column-gap: clamp(2rem, 5vw, 4rem);
         max-width: 66rem;
     }
-    .home-hero-copy { align-self: center; }
+    .home-hero-copy { align-self: center; text-align: start; }
+    .home .hero h1 { margin-inline: 0; }
     .home-hero-image { align-self: center; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
@@ -1634,17 +1636,21 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border: 1px solid color-mix(in srgb, var(--md-primary) 10%, var(--border));
     border-radius: 24px;
 }
-/* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드(52rem)와 맞춘다(2026-11-29) */
+/* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드와 맞춘다(2026-11-29) */
 @media (min-width: 960px) {
     .home main {
         display: grid;
-        grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 26rem) minmax(0, 26rem) minmax(1.5rem, 1fr);
+        grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 30.5rem) minmax(0, 30.5rem) minmax(2.5rem, 1fr);
     }
     .home main > * { grid-column: 1 / -1; }
     .home main > #about-brief { grid-column: 2; grid-row: 2; padding-left: 0; padding-right: 0.5rem; }
     .home main > #worship { grid-column: 3; grid-row: 2; padding-left: 0.5rem; padding-right: 0; padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
+}
+/* 넓은 화면의 홈 카드는 히어로·푸터와 같은 976px(61rem) 선에 선다(2026-12-03) */
+@media (min-width: 800px) {
+    .home main > .section > .container { max-width: min(61rem, calc(100% - 2rem)); }
 }
 .home main > .section .section-header {
     margin-bottom: clamp(0.9rem, 2.2vw, 1.35rem);
