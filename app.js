@@ -604,7 +604,7 @@ const ChildrenRenderer = {
                         <h1>${service.title}</h1>
                         <p>${service.summary}</p>
                     </div>
-                    <img class="hero-illustration" src="images/children/welcome-hairstyles.webp" alt="${d.heroAlt}" width="1679" height="937" fetchpriority="high" decoding="async">
+                    <img class="hero-illustration" src="images/hero/band/children.webp" srcset="images/hero/band/children-800.webp 800w, images/hero/band/children.webp 1344w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1344" height="672" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <section class="section children-intro">
@@ -664,10 +664,7 @@ const HopeCenterRenderer = {
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="images/hero/hopecenter-basket-paper-m.webp 1x, images/hero/hopecenter-basket-paper.webp 2x">
-                        <img class="hero-illustration" src="images/hero/hopecenter-basket-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
-                    </picture>
+                    <img class="hero-illustration" src="images/hero/band/hopecenter.webp" srcset="images/hero/band/hopecenter-800.webp 800w, images/hero/band/hopecenter.webp 1344w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1344" height="672" alt="" fetchpriority="high">
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}

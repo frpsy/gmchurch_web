@@ -734,7 +734,7 @@ window DOMContentLoaded
 | `.nav-logo` | 상단과 푸터가 공유하는 아치창 마크와 교회 이름 |
 | `.ico` | 아이콘 팩 SVG (`images/icons.svg` 심볼, 1em 크기·가는 단색 선) |
 | `.reveal` | ScrollReveal 애니메이션 대상 (fade-in on scroll) |
-| `.page-hero--illustrated` | `privacy.html`과 설교 읽기 화면을 뺀 모든 서브 페이지. 그림은 자르지 않고 원래 비율로 줄인다. PC는 358×224px 안에서 본문 오른쪽 선에 붙이고, 799px 이하는 폭 전체(최대 400px, 가운데)에 맞춘다. PC의 글 칸은 왼쪽 정렬 |
+| `.page-hero--illustrated` | `privacy.html`과 설교 읽기 화면을 뺀 모든 서브 페이지. 홈을 포함한 히어로 그림 22장은 모두 2:1 원본(`images/hero/band/<쪽>.webp`와 `-800.webp`)이라 같은 화면에서 높이가 같다. 799px 이하는 폭 전체(최대 400px, 가운데), 800px부터는 최대 384×192px로 본문 오른쪽 선에 붙인다. 그림은 자르지 않고 줄인다. 새 그림은 밝은 중성 아이보리 바탕의 종이 공예 화풍을 따른다. PC의 글 칸은 왼쪽 정렬 |
 
 ### 반응형 브레이크포인트
 
