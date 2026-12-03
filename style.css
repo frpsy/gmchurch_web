@@ -2501,7 +2501,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .newcomer-key-facts {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
 }
 .newcomer-fact-group + .newcomer-fact-group {
     border-block-start: 1px solid var(--border);
@@ -2509,7 +2509,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 @media (min-width: 800px) {
     .newcomer-key-facts {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.5rem;
     }
     .newcomer-fact-group + .newcomer-fact-group {
@@ -2521,46 +2521,64 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .newcomer-fact-group h3 {
     color: var(--heading);
-    font-size: var(--fs-md);
-    margin-bottom: 0.6rem;
-}
-.newcomer-fact-group dl { display: grid; gap: 0.45rem; }
-.newcomer-key-row {
-    display: flex;
-    align-items: baseline;
-    gap: 0.85rem;
     font-size: var(--fs-sm);
-    line-height: 1.7;
+    margin-block-end: 0.25rem;
 }
-.newcomer-key-label {
-    flex: 0 0 5.5em;
-    white-space: nowrap;
-    font-size: var(--fs-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+.newcomer-fact-lead {
     color: var(--heading);
-    padding-top: 0.15rem;
+    font-size: var(--fs-body);
+    font-weight: 650;
+    line-height: 1.45;
 }
-.newcomer-key-value {
-    color: var(--text);
-    flex: 1;
-    min-width: 0;
+.newcomer-service-time {
+    font-size: clamp(1.2rem, 3.7vw, 1.4rem);
+    font-weight: 750;
+}
+.newcomer-fact-support,
+.newcomer-child-detail,
+.newcomer-travel-notes {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+.newcomer-fact-support { margin-block-start: 0.2rem; }
+.newcomer-child-detail {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 0.7rem;
+}
+.newcomer-fact-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--md-primary);
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+.newcomer-fact-link:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+.newcomer-travel-notes {
+    display: grid;
+    gap: 0.4rem;
+}
+.newcomer-travel-notes dt,
+.newcomer-travel-notes dd { display: inline; }
+.newcomer-travel-notes dt {
+    color: var(--heading);
+    font-weight: 650;
+    margin-inline-end: 0.3rem;
 }
 .newcomer-detail-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 0.7rem;
     margin-top: 1rem;
-}
-.newcomer-map-link.btn-next {
-    display: flex;
-    width: fit-content;
-    min-height: 44px;
-    margin-block-start: 0.3rem;
-    padding: 0.4rem 0.85rem;
-    color: var(--md-primary);
-    border-color: var(--md-primary);
 }
 .newcomer-detail-links .btn-next {
     width: auto;
@@ -3342,8 +3360,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     /* Newcomer guide */
     .newcomer-intro { padding: 1.1rem 1.2rem; }
     .newcomer-intro-title { font-size: 1.3rem; }
-    .newcomer-key-row { gap: 0.7rem; font-size: var(--fs-sm); }
-    .newcomer-key-label { min-width: 38px; font-size: var(--fs-label); }
     .newcomer-cta { padding: 1.75rem 1.4rem; }
     .newcomer-cta h3 { font-size: var(--fs-body); }
 
