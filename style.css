@@ -2469,9 +2469,13 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     white-space: nowrap;
 }
 @media (max-width: 799px) {
-    .newcomer-hero { padding-bottom: 1.1rem; }
-    .newcomer-hero .page-hero-layout { gap: 1rem; }
-    .newcomer-hero .hero-illustration { width: min(100%, 17rem); }
+    .newcomer-hero { padding-block: calc(var(--nav-h) + 0.75rem) 0.75rem; }
+    .newcomer-hero .page-hero-layout { gap: 0.65rem; }
+    .newcomer-hero .hero-illustration { width: min(100%, 13rem); }
+    .newcomer-guide-section { padding-top: 1rem; }
+}
+@media (max-width: 349px) {
+    .newcomer-hero .hero-illustration { width: min(100%, 10rem); }
 }
 
 /* Newcomer intro block */
@@ -2497,15 +2501,23 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .newcomer-key-facts {
     display: grid;
-    gap: 0.75rem;
+    gap: 1rem;
+}
+.newcomer-fact-group + .newcomer-fact-group {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 0.85rem;
 }
 @media (min-width: 800px) {
-    .newcomer-key-facts { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-}
-.newcomer-fact-group {
-    padding: 1rem 1.15rem;
-    background: var(--md-secondary-container);
-    border-radius: var(--radius-md);
+    .newcomer-key-facts {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 1.5rem;
+    }
+    .newcomer-fact-group + .newcomer-fact-group {
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--border);
+        padding-block-start: 0;
+        padding-inline-start: 1.5rem;
+    }
 }
 .newcomer-fact-group h3 {
     color: var(--heading);
@@ -2541,6 +2553,15 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     gap: 0.5rem 0.7rem;
     margin-top: 1rem;
 }
+.newcomer-map-link.btn-next {
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    margin-block-start: 0.3rem;
+    padding: 0.4rem 0.85rem;
+    color: var(--md-primary);
+    border-color: var(--md-primary);
+}
 .newcomer-detail-links .btn-next {
     width: auto;
     min-height: 44px;
@@ -2567,25 +2588,16 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     outline: 2px solid var(--md-primary);
     outline-offset: 3px;
 }
-.newcomer-toggle-state {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 0.6rem;
-    color: var(--theme);
-    font-size: var(--fs-label);
-}
 .newcomer-toggle-chevron {
-    width: 0.45rem;
-    height: 0.45rem;
+    flex: 0 0 auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    color: var(--md-primary);
     border-inline-end: 2px solid;
     border-block-end: 2px solid;
     transform: rotate(45deg);
     margin-block-end: 0.2rem;
 }
-.newcomer-toggle-collapse,
-.newcomer-space-details[open] .newcomer-toggle-expand { display: none; }
-.newcomer-space-details[open] .newcomer-toggle-collapse { display: inline; }
 .newcomer-space-details[open] .newcomer-toggle-chevron {
     transform: rotate(225deg);
     margin-block-end: -0.2rem;
@@ -3328,7 +3340,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .info-row strong { min-width: 44px; }
 
     /* Newcomer guide */
-    .newcomer-intro { padding: 1.75rem 1.4rem; }
+    .newcomer-intro { padding: 1.1rem 1.2rem; }
     .newcomer-intro-title { font-size: 1.3rem; }
     .newcomer-key-row { gap: 0.7rem; font-size: var(--fs-sm); }
     .newcomer-key-label { min-width: 38px; font-size: var(--fs-label); }

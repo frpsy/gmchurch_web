@@ -637,8 +637,6 @@ const CHURCH_DATA = {
             mapLink: "지도·길찾기",
             orderLink: "감사성찬례 순서",
             spaceLink: "제대·성수대 등 둘러보기",
-            expand: "펼치기",
-            collapse: "접기",
             pets: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다."
         },
         eucharistOrder: [
