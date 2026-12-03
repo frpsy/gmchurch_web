@@ -67,3 +67,14 @@ describe('페이지 히어로', () => {
         expect(read('greenchurch.html')).not.toMatch(/data-gc-section="press">언론 보도</);
     });
 });
+
+describe('히어로 그림은 자르지 않는다', () => {
+    const rules = read('style.css').match(/\.page-hero-layout \.hero-illustration[^{}]*\{[^}]*\}/g);
+    it('어느 폭에서도 object-fit: cover나 고정 높이를 쓰지 않는다', () => {
+        expect(rules.length).toBeGreaterThan(0);
+        for (const rule of rules) {
+            expect(rule).not.toContain('cover');
+            expect(rule).not.toMatch(/(?<![-\w])height:\s*\d/);
+        }
+    });
+});
