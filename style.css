@@ -654,6 +654,17 @@ main:has(.page-hero) {
     /* 두 칸에서는 그림이 높이를 정하므로 짧은 소개글 옆이 비지 않게 그림을 낮춘다(비율 유지). */
     .page-hero-layout .hero-illustration { width: auto; max-width: 100%; max-height: 14rem; }
 }
+/* 모든 히어로 그림은 같은 크기로 두고 본문 좌우 선에 맞춘다. PC의 글 칸은 왼쪽 정렬(docs/dev-guide.md 정렬 규칙 5). */
+@media (min-width: 800px) {
+    .page-hero-layout > div { text-align: start; }
+    .page-hero-layout > div :is(p, .section-eyebrow) { margin-inline: 0; }
+    .page-hero-layout .hero-illustration { justify-self: end; margin: 0; width: 22.375rem; height: 14rem; object-fit: cover; }
+}
+@media (max-width: 799px) {
+    .page-hero-layout { gap: 1rem; }
+    .page-hero-layout .hero-illustration,
+    .page-hero-layout .hero-illustration img { width: 100%; height: 10.5rem; object-fit: cover; }
+}
 
 /* ── Scroll Reveal ───────────────────────────────────────── */
 /* 스크롤 등장: 첫 화면 아래 블록이 화면에 들어올 때 스르륵 떠오른다(app.js ScrollReveal).
@@ -4475,56 +4486,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     }
 }
 
-/* ── 쪽 안 사이드바 목차 (clergy.html .side-nav-layout) ──
-   목차를 감싼 칸이 목차 높이뿐이면 sticky가 붙지 않는다. 감싼 칸 자체를 본문 전체 묶음 안에서 붙인다. */
-.side-nav-layout > .side-nav-host {
-    position: sticky;
-    top: var(--nav-h);
-    z-index: 900;
-}
-.side-nav-layout .gc-page-nav { position: static; }
-@media (min-width: 1180px) {
-    /* 높이 0으로 두어 본문을 밀어내지 않고, 목차는 왼쪽 여백 위에 떠 있게 한다 */
-    .side-nav-layout > .side-nav-host { height: 0; z-index: 20; }
-    .side-nav-layout .gc-page-nav {
-        background: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        border: 0;
-        pointer-events: none;
-    }
-    .side-nav-layout .gc-page-nav .container {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.15rem;
-        overflow: visible;
-        padding-top: 2rem;
-    }
-    .side-nav-layout .gc-page-nav .container > :is(:first-child, :last-child) { margin: 0; }
-    .side-nav-layout .gc-nav-link {
-        pointer-events: auto;
-        width: 11rem;
-        padding: 0.55rem 0.9rem;
-        border-bottom: 0;
-        border-left: 2px solid var(--border);
-        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-        font-size: var(--fs-sm);
-        white-space: normal;
-    }
-    .side-nav-layout .gc-nav-link.is-active { border-left-color: var(--md-primary); }
-    /* 본문은 목차 폭만큼 오른쪽으로 비켜 둔다. 띠 배경은 화면 끝까지 그대로 둔다 */
-    .side-nav-layout > .section > .container,
-    .side-nav-layout .anglican-welcome > .container {
-        padding-left: calc(clamp(1.25rem, 5vw, 2.5rem) + 13rem);
-    }
-    /* 본문이 끝나면 다음 걸음 영역이 목차를 덮으며 올라온다 */
-    .side-nav-layout + .next-step-cta { position: relative; z-index: 21; }
-}
-@media (min-width: 1180px) and (hover: hover) {
-    .side-nav-layout .gc-nav-link:hover {
-        border-left-color: color-mix(in srgb, var(--md-primary) 45%, transparent);
-    }
-}
+/* 교회 소개 목차는 코드가 감싼 칸 안에 그린다. 칸을 없는 것처럼 두어야 목차가 본문 위에 붙는다. */
+.side-nav-host { display: contents; }
 
 @media (max-width: 380px) {
     .gc-nav-link { padding-left: 0.35rem; padding-right: 0.35rem; }
@@ -5694,16 +5657,11 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     }
 }
 
-/* 어린이 예배는 그림의 흰 여백을 살리고 사진의 원래 비율을 유지한다. */
-.children-hero-inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "art details"; align-items: center; column-gap: 3rem; row-gap: 1.5rem; }
-.children-hero-details { grid-area: details; align-self: center; min-width: 0; }
+/* 어린이 예배 */
 .children-lead { max-width: var(--content-read); margin-inline: auto; font-size: var(--fs-lead); line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); width: fit-content; text-align: start; word-break: keep-all; overflow-wrap: break-word; }
 .children-join .next-step-cta-actions { justify-content: center; margin-top: 1.5rem; }
-/* 두 칸 첫 화면의 글 칸은 왼쪽 정렬(docs/dev-guide.md 정렬 규칙 5) */
-.children-hero-details .children-service-summary, .children-hero-details .children-service-summary > div { justify-content: flex-start; }
 .children-join .btn-next { min-height: 44px; }
-.children-illustration { grid-area: art; border-radius: var(--radius-md); overflow: hidden; }
-.children-illustration img { display: block; width: 100%; height: auto; }
+.children-intro .children-service-summary { margin-top: 0; }
 .children-service-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 1.5rem 0 0; padding: 1rem 0; border-block: 1px solid var(--border); }
 .children-service-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .65rem; }
 .children-service-summary dt { font-size: var(--fs-sm); color: var(--text-muted); }
@@ -5738,8 +5696,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .children-service > p { line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); text-align: center; }
 /* 광명 희망터 (hopecenter.html) — 어린이 예배 페이지의 lead·요약·참여 블록을 재사용 */
 .hope-intro { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-.hope-intro-photo { max-width: 1000px; margin: 0 auto 2rem; border-radius: var(--radius-md); overflow: hidden; }
-.hope-intro-photo img { display: block; width: 100%; height: auto; }
 .hope-facts { max-width: 560px; margin-inline: auto; }
 .hope-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; max-width: 1080px; margin: 0 auto; padding: 0; counter-reset: none; }
 .hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
@@ -5770,12 +5726,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .hope-history-inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 560px; }
 }
 @media (max-width: 768px) {
-    .hope-intro-photo { margin-bottom: 1.5rem; }
-}
-@media (max-width: 768px) {
-    .children-hero-inner { grid-template-columns: minmax(0,1fr); grid-template-areas: "art" "details"; gap: 1.25rem; }
-    .children-illustration { width: 100%; max-width: 560px; margin-inline: auto; }
-    .children-hero-details { max-width: 560px; margin-inline: auto; }
     .children-lead { font-size: 1rem; }
     .children-rhythm-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; max-width: 560px; margin-inline: auto; }
     .children-rhythm-grid h3 { font-size: 1.125rem; }

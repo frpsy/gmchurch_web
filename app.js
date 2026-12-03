@@ -572,6 +572,13 @@ const BcpRenderer = {
     }
 };
 
+/* 같은 상위 메뉴의 형제 페이지 탭 — 이름과 순서는 상단 메뉴(data.js navigation)를 따른다 */
+function siblingTabs(parentHref, currentHref, label) {
+    const items = (CHURCH_DATA.navigation.find(n => n.href === parentHref)?.items || []).filter(it => !it.href.includes('#'));
+    return `<nav class="gc-page-nav" aria-label="${label}" data-swipe-tabs><div class="container">${items.map(it =>
+        `<a href="${it.href}" class="gc-nav-link${it.href === currentHref ? ' is-active' : ''}"${it.href === currentHref ? ' aria-current="page"' : ''}>${it.short || it.label}</a>`).join('')}</div></nav>`;
+}
+
 /* ── WorshipRenderer ─────────────────────────────────────── */
 const ChildrenRenderer = {
     render() {
@@ -584,20 +591,22 @@ const ChildrenRenderer = {
             ? `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 480w, images/children/${name}.webp 640w" sizes="(max-width: 768px) 50vw, 400px" alt="${alt}" width="640" height="914" loading="lazy" decoding="async">`
             : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="(max-width: 1040px) 50vw, 40vw" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
         el.innerHTML = `
-            <div class="page-hero">
-                <p class="section-eyebrow">${d.heroEyebrow}</p>
-                <h1>${service.title}</h1>
-                <p>${service.summary}</p>
+            <div class="page-hero page-hero--illustrated">
+                <div class="container page-hero-layout">
+                    <div>
+                        <p class="section-eyebrow">${d.heroEyebrow}</p>
+                        <h1>${service.title}</h1>
+                        <p>${service.summary}</p>
+                    </div>
+                    <img class="hero-illustration" src="images/children/welcome-hairstyles.webp" alt="${d.heroAlt}" width="1679" height="937" fetchpriority="high" decoding="async">
+                </div>
             </div>
             <section class="section children-intro">
-                <div class="container children-hero-inner">
-                    <div class="children-illustration"><img src="images/children/welcome-hairstyles.webp" alt="${d.heroAlt}" width="1679" height="937" fetchpriority="high" decoding="async"></div>
-                    <div class="children-hero-details">
-                        <dl class="children-service-summary">
-                            <div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div>
-                            <div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div>
-                        </dl>
-                    </div>
+                <div class="container">
+                    <dl class="children-service-summary">
+                        <div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div>
+                        <div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div>
+                    </dl>
                 </div>
             </section>
             <section class="section children-rhythm"><div class="container">
@@ -643,13 +652,18 @@ const HopeCenterRenderer = {
         const picture = (img, sizes, w = 1440, h = 960, eager = false) => `<img src="images/hopecenter/${img.src}.webp?v=${d.imageVersion}" srcset="images/hopecenter/${img.src}-sm.webp?v=${d.imageVersion} 720w, images/hopecenter/${img.src}.webp?v=${d.imageVersion} ${w}w" sizes="${sizes}" alt="${img.alt}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
         const stepSize = { prayer: [960, 640], dishes: [1440, 960], handoff: [1055, 703] };
         el.innerHTML = `
-            <div class="page-hero">
-                <p class="section-eyebrow">${d.heroEyebrow}</p>
-                <h1>${d.title}</h1>
-                <p>${d.summary}</p>
+            <div class="page-hero page-hero--illustrated">
+                <div class="container page-hero-layout">
+                    <div>
+                        <p class="section-eyebrow">${d.heroEyebrow}</p>
+                        <h1>${d.title}</h1>
+                        <p>${d.summary}</p>
+                    </div>
+                    ${picture(d.heroImage, '(max-width: 799px) calc(100vw - 2rem), 360px', d.heroImage.width, d.heroImage.height, true).replace('<img ', '<img class="hero-illustration" ')}
+                </div>
             </div>
+            ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
             <section class="section hope-intro"><div class="container">
-                <figure class="hope-intro-photo">${picture(d.heroImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.heroImage.width, d.heroImage.height, true)}</figure>
                 <p class="children-lead hope-intro-lead">${d.intro}</p>
                 <dl class="children-service-summary hope-facts">
                     ${d.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
@@ -1986,7 +2000,7 @@ const ScrollReveal = {
     // 고정·sticky 요소와 탭은 움직이지 않는다(조상에 transform이 걸리면 위치 기준이 바뀐다)
     _skip: 'dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
     // 안으로 들어가 자식을 대상으로 삼는 감싸개
-    _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text, .side-nav-layout, .side-nav-content',
+    _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text',
 
     _targets(main) {
         const found = [];
@@ -4082,9 +4096,9 @@ const App = {
         }
         const navH = parseInt(getComputedStyle(document.documentElement)
             .getPropertyValue('--nav-h')) || 64;
-        // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 가로 목차가 아닌 사이드 목차는 그대로 둔다.
+        // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 붙지 않는 목차는 더하지 않는다.
         const subNav = document.querySelector('.gc-page-nav');
-        const stickyNav = subNav?.closest('.side-nav-host') || subNav;
+        const stickyNav = subNav;
         const subH = stickyNav && getComputedStyle(stickyNav).position === 'sticky'
             ? stickyNav.getBoundingClientRect().height : 0;
         window.scrollTo({
