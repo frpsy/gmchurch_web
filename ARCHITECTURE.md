@@ -378,7 +378,7 @@ window DOMContentLoaded
       │     예배 카드 그리드(id="main"·"children") + guide-banner
       │     liturgy-guide (liturgy-season-badge)
       │       (감사성찬례란?)        감사성찬례 소개 + 인용
-      │       id="eucharist-order"  감사성찬례 순서 4단계
+      │       id="eucharist-order"  감사성찬례 순서 4단계 (구역 id는 "eucharist")
       │       id="resources"        예배 자료 (기도서·성가·성서 외부 링크 카드)
       │     ※ liturgicalSeason(s).color / s.colorLight 인라인 style 적용
       │
