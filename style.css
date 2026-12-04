@@ -4511,6 +4511,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     }
 }
 
+/* 주소의 #구역으로 바로 열면 브라우저의 기본 이동과 App._scrollToHash가 겹친다. 어느 쪽이 나중이어도 같은 자리에
+   서도록 기본 이동의 위 여백에 목차 높이를 더한다(없으면 구역 머리가 목차 뒤로 숨는다). */
+html:has(.gc-page-nav) { scroll-padding-top: calc(var(--nav-h) + 49px); }
+@media (min-width: 641px) { html:has(.gc-page-nav) { scroll-padding-top: calc(var(--nav-h) + 54px); } }
+html:has(.gc-page-nav) .sermon-heading { scroll-margin-top: 0; }
+
 /* 교회 소개 목차는 코드가 감싼 칸 안에 그린다. 칸을 없는 것처럼 두어야 목차가 본문 위에 붙는다. */
 .side-nav-host { display: contents; }
 
