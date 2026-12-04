@@ -246,7 +246,7 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            { label: "교회 주보", href: "bulletin.html", icon: "pen" },
+            { label: "주일 주보", href: "bulletin.html", icon: "pen" },
             { label: "교회 소식", href: "news.html", icon: "mail" },
             { label: "설교·강연", href: "sermons.html", icon: "book" },
             { label: "교회력", href: "sundays.html", icon: "calendar" },
@@ -1576,7 +1576,7 @@ const CHURCH_DATA = {
 
     bulletins: {
         labels: { thisWeek: "이번 주", latest: "최근 등록" },
-        intro: "예배 순서와 공동체 소식을 담은 주간 주보입니다.",
+        intro: "예배 순서와 공동체 소식을 담은 주일 주보입니다.",
         newsEmpty: "등록된 교회소식이 없습니다.",
         // 모바일 주보(jubo/)는 홈페이지에서 연결하지 않는다(교우에게만 주소 안내, 2026-11-01). 다시 연결하려면 mobile: { href, label, desc }
         items: [
