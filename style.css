@@ -4417,6 +4417,13 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--text);
     opacity: 0.85;
 }
+.bishop-more .bishop-desc { margin-bottom: 0.75rem; }
+.bishop-sources {
+    margin-top: 1.25rem;
+    font-size: var(--fs-label);
+    color: var(--text-muted);
+}
+.bishop-sources a { display: inline-block; padding-block: 0.3rem; color: var(--theme); text-decoration: underline; text-underline-offset: 2px; }
 .bishop-note {
     font-size: var(--fs-label);
     color: var(--text-muted);
@@ -6041,4 +6048,5 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .season-cards .resource-title { margin-top: 0; padding-right: 2.5rem; }
 }
 
-.refs-wrap > .more-toggle:first-child { margin-top: var(--space-4); }
+.refs-wrap > .more-toggle:first-child,
+.bishop-more > .more-toggle:first-child { margin-top: var(--space-4); }

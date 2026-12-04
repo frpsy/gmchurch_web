@@ -1350,7 +1350,14 @@ const ClergyRenderer = {
                         <p class="bishop-name">${bishop.name} 주교</p>
                         <p class="bishop-title">${bishop.title}</p>
                         ${bishop.ordained ? `<p class="bishop-ordained">${bishop.ordained}</p>` : ''}
+                        ${bishop.quote ? `<div class="quote-block"><p>"${bishop.quote}"</p></div>` : ''}
                         <p class="bishop-desc">${bishop.desc}</p>
+                        ${bishop.bio ? `<div class="bishop-more">
+                            ${(bishop.direction || []).map(p => `<p class="bishop-desc">${p}</p>`).join('')}
+                            ${this._bioSection(bishop.bio)}
+                            ${bishop.sources ? `<p class="bishop-sources">자료: ${bishop.sources.map(r =>
+                                `<a href="${r.url}" target="_blank" rel="noopener">${r.label}</a>`).join(' · ')}</p>` : ''}
+                        </div>` : ''}
                         ${bishop.note ? `<p class="bishop-note">${bishop.note}</p>` : ''}
                     </div>
                 </div>
@@ -1432,10 +1439,10 @@ const ClergyRenderer = {
                 <p class="bio-label" style="margin-top:1.5rem;">교단 내 소임</p>
                 <div class="bio-roles">${roles}</div>
                 ${externalRolesHtml}
-                <div class="bio-ministry-note">
+                ${bio.ministryNote ? `<div class="bio-ministry-note">
                     <span class="bio-ministry-icon">${icon('dove')}</span>
                     <p>${bio.ministryNote}</p>
-                </div>
+                </div>` : ''}
                 ${bio.source ? `
                 <p class="bio-source">출처: ${bio.source.author} 지음, ${bio.source.title}, ${bio.source.publisher} (${bio.source.year})</p>
                 ` : ''}
@@ -1896,7 +1903,7 @@ const MoreToggle = {
         // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
         { sel: '#climate .story-value-body, #vegan .story-value-body, #animals .story-value-body', keep: 3, label: '더 읽기', narrow: true },
         { sel: '.refs-wrap', keep: 0, label: '참고 자료 보기', narrow: true },
-        { sel: '.bishop-card-body', keep: 3, label: '주교 약력 보기', narrow: true },
+        { sel: '.bishop-card .bishop-more', keep: 0, label: '주교 약력 더 보기' },
     ],
     // 숨길 부분이 이보다 짧으면 버튼이 오히려 번거로우므로 접지 않음
     _MIN_HIDDEN_PX: 120,
@@ -4392,7 +4399,8 @@ const MenuOverlay = {
         (d.clergy || []).forEach(c => add(c.name, 'clergy.html#priest-section', '섬기는 이들',
             join(c.title, c.desc, c.quote, c.bio && c.bio.ministryNote, c.bio && c.bio.roles)));
         if (d.bishop) add(d.bishop.name, 'clergy.html#priest-section', '섬기는 이들',
-            join(d.bishop.title, d.bishop.desc));
+            join(d.bishop.title, d.bishop.desc, d.bishop.quote, d.bishop.direction,
+                 d.bishop.bio ? d.bishop.bio.milestones.map(m => m.text) : []));
         if (d.philosophy) add('교회 철학', 'clergy.html#philosophy', '교회 소개',
             join(d.philosophy.title, d.philosophy.intro,
                  d.philosophy.closing, d.philosophy.searchWords));
