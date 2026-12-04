@@ -961,11 +961,11 @@ const CommunityRenderer = {
             <h2 class="sr-only">모임 안내</h2>
             <div class="grid">
                 ${CHURCH_DATA.community.groups.map(g => `
-                    <div class="card" id="${g.id}" style="text-align:center;">
+                    <div class="card" id="${g.id}">
                         <div class="card-icon">${icon(g.icon)}</div>
                         <h3>${g.title}</h3>
-                        <p style="color:var(--text-muted); font-size:var(--fs-desc);">${g.desc}</p>
-                        ${g.note ? `<p style="font-size:var(--fs-desc); color:var(--text-muted); margin-top:0.5rem;">${g.note}</p>` : ''}
+                        <p class="community-card-desc">${g.desc}</p>
+                        ${g.note ? `<p class="community-card-desc community-card-note-line">${g.note}</p>` : ''}
                         ${g.footnote ? `<p class="community-card-note">${g.footnote}</p>` : ''}
                         ${g.detailUrl ? `<a href="${g.detailUrl}" class="community-detail-link">자세히 보기</a>` : ''}
                     </div>
