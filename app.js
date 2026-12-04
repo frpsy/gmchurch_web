@@ -4099,8 +4099,10 @@ const App = {
         const stickyNav = subNav;
         const subH = stickyNav && getComputedStyle(stickyNav).position === 'sticky'
             ? stickyNav.getBoundingClientRect().height : 0;
+        // 구역은 목차 바로 아래에 붙인다. 틈을 두면 앞 구역의 바탕색이 띠로 비치고, 첫 구역에서는 목차가 머리글에 붙지 않는다.
+        const gap = subH && el.matches('.section') ? 0 : 16;
         window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY - navH - subH - 16,
+            top: el.getBoundingClientRect().top + window.scrollY - navH - subH - gap,
             behavior: scrollBehavior()
         });
     },
