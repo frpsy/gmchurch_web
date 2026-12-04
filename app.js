@@ -766,6 +766,7 @@ const WorshipRenderer = {
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
                 </div>
                 <div class="liturgy-section" id="liturgy">
+                    <p class="section-eyebrow">Liturgy</p>
                     <h2 class="section-title">${liturgy.title}</h2>
                     ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                 </div>
@@ -843,7 +844,6 @@ const WorshipRenderer = {
                         <a class="resource-card" href="${prayer.intercession.url}" target="_blank" rel="noopener noreferrer">
                             <span class="resource-icon" aria-hidden="true">${icon(prayer.intercession.icon)}</span>
                             <h3 class="resource-title">${prayer.intercession.title}</h3>
-                            <p class="resource-desc resource-en">${prayer.intercession.en}</p>
                             <p class="resource-desc">${prayer.intercession.desc}</p>
                             <span class="resource-link">PDF 내려받기</span>
                         </a>

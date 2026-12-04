@@ -601,6 +601,8 @@ const CHURCH_DATA = {
         main: [
             {
                 id: "main",
+                href: "#eucharist-order",
+                linkLabel: "감사성찬례 순서 보기",
                 title: "주일 감사성찬례",
                 en: "Holy Eucharist",
                 time: "일요일 오전 11:00",
