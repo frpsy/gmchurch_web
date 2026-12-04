@@ -603,7 +603,6 @@ const CHURCH_DATA = {
                 title: "주일 감사성찬례",
                 en: "Holy Eucharist",
                 time: "일요일 오전 11:00",
-                desc: "성서 봉독과 설교를 듣고 함께 성찬을 나눕니다.",
                 summary: "말씀과 성찬을 나누는 성공회의 주일 예배입니다."
             },
             {
@@ -613,7 +612,7 @@ const CHURCH_DATA = {
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
                 time: "일요일 오전 11:00",
-                desc: "교육관에서 어린이 눈높이에 맞춰 성공회 전례로 예배합니다."
+                place: "교육관"
             }
         ],
         guide: "",

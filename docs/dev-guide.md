@@ -202,7 +202,7 @@ echo "Done: $TODAY"
 - 레이아웃은 시각적 무게, 정렬, 여백의 리듬, 제목과 본문의 위계, 색과 아이콘의 통일성으로 평가한다. 불필요한 구분선·장식·중복 요소는 제거하고, 실제 정보 탐색과 조작 흐름을 개선한다.
 - 기존 녹색 테마와 디자인 시스템을 유지하되 수치나 컴포넌트 규격을 기계적으로 적용하지 않는다. 모바일과 데스크톱, 라이트·다크모드에서 변경 전후 화면과 전체 페이지의 조화를 비교한다. 화면 검증을 못 했다면 보고에 명시한다.
 - **사진 캡션과 한 줄 설명글은 가운데 정렬 + 연한 진회색.** 두 줄을 넘는 설명글은 아래 「정렬」 규칙대로 왼쪽으로 읽힌다. 본문색을 `color-mix(in srgb, var(--text) 72%, var(--white))`로 섞어 쓴다(예: `.children-photo-grid figcaption`). 색 변수라 다크모드에서도 자동 전환되며 대비는 AA 이상이다.
-- **본문 문단과 버튼은 붙이지 않는다.** 문단 바로 뒤에 버튼이 오면 위 여백(약 1.25rem)을 둔다(예: `.worship-card-desc + .btn-next`).
+- **본문 문단과 버튼은 붙이지 않는다.** 문단 바로 뒤에 버튼이 오면 위 여백(약 1.25rem)을 둔다(예: `.worship-services-grid .info-row + .btn-next`).
 - **한 단락의 제목과 본문은 같은 칼럼 폭에 둔다.** 예배 페이지 단락은 760px 가운데 칼럼이다. 새 단락을 만들 때 제목만 컨테이너 왼쪽에 붙고 본문이 칼럼 안에 들어가는 어긋남이 생기기 쉽다(공동기도서 단락 `#worship-bcp` 사례, PR #531 → `max-width: 760px; margin: 0 auto;`로 수정). 단락 컨테이너에 칼럼 폭을 직접 준다.
 - 취향 판단이 필요한 시각 조정(색 농도·간격)은 "미학적으로 나은 쪽"을 직접 골라 적용하고, 고른 값을 한 줄로 알린다.
 
@@ -241,7 +241,7 @@ echo "Done: $TODAY"
 | 표현 | 화면 요소 | 위치 |
 |---|---|---|
 | 어린이 예배 사진 설명 | `children.html` 사진 아래 캡션 | `app.js` `.children-photo-grid figcaption`, `data.js` photos `caption` |
-| 예배 카드 설명 문단 | `worship.html` 카드 설명 | `.worship-card-desc`, `data.js` `worship.main[].desc` |
+| 예배 카드 시간·장소 | `worship.html` 카드(설명 문단 없음) | `.info-row`, `data.js` `worship.main[].time`·`place` |
 | 어린이 예배 만나보기 버튼 | `worship.html`·홈 카드의 링크 | `.btn-next`(worship), `.about-brief-link`(홈), `data.js` `linkLabel` |
 
 > 새로 표현이 확인되면 이 표에 추가한다. 확인하지 못한 대응은 적지 않는다(추측 금지).

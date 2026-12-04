@@ -730,7 +730,11 @@ const WorshipRenderer = {
                             <strong>시간</strong>
                             <span class="worship-time">${w.time}</span>
                         </div>
-                        <p class="worship-card-desc">${w.desc}</p>
+                        ${w.place ? `
+                        <div class="info-row">
+                            <strong>장소</strong>
+                            <span>${w.place}</span>
+                        </div>` : ''}
                         ${w.href ? `<a class="btn-next" href="${w.href}">${w.linkLabel}</a>` : ''}
                         ${w.verse ? `
                         <blockquote class="liturgy-inner-quote worship-card-quote">
@@ -3901,7 +3905,7 @@ const TapFeedback = {
 const TextFit = {
     SELECTOR: '.story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc, ' +
         '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, ' +
-        '.worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
+        '.worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
     CANDIDATES: [0, -0.01, -0.02, 0.01, 0.015],
     _isMobile() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 480px)').matches; },
 
@@ -4414,7 +4418,7 @@ const MenuOverlay = {
         // 예배와 기도 (worship.html)
         const wor = d.worship || {};
         (wor.main || []).forEach(m => add(m.title, m.href || 'worship.html#' + m.id, '예배와 기도',
-            join(m.time, m.desc, m.detail, m.verse)));
+            join(m.time, m.place, m.detail, m.verse)));
         (wor.resources || []).forEach(r => add(r.title, 'worship.html#resources', '예배 자료', r.desc));
         if (wor.prayer) {
             (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과(매일기도)',

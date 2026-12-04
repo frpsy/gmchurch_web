@@ -145,7 +145,7 @@ const CHURCH_DATA = {
   home: {                           // index.html 전용 문구 (예배 시간·위치는 worship.main/info에서 파생)
     heroActions: [{ label, href, primary? }],
     about:   { eyebrow, title, facts: [{ label, key }], more },  // key = info의 필드명
-    worship: { eyebrow, title, sub, more },     // 카드는 worship.main[].summary(없으면 desc)
+    worship: { eyebrow, title, sub, more },     // 카드는 worship.main[].summary
     thisSunday: { title, labels: { season, first, second, gospel }, more, bulletin },  // 다가오는 주일 카드
     guide:   { eyebrow, title, sub, cards: [{ icon, title, desc, href, action }] },
     visit:   { eyebrow, title, sub, phoneLabel, more }
@@ -230,8 +230,8 @@ const CHURCH_DATA = {
   worship: {
     liturgicalSeason: LiturgicalCalendar.compute(),  // 자동 산출
     main: [
-      { id: "main",     title: "주일 감사성찬례", time, desc },
-      { id: "children", title: "어린이 예배",     time, desc }
+      { id: "main",     title: "주일 감사성찬례", time, summary },
+      { id: "children", title: "어린이 예배",     time, place, summary }
     ],
     guide: String,        // 안내 배너 한 줄 (빈 문자열이면 미표시)
     spaceGuide: {         // 전례 공간 안내 (worship.html#worship-space)
