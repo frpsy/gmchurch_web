@@ -162,7 +162,7 @@ h1, h2, h3, h4,
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 /* 부드러운 스크롤은 모션 민감 사용자에게는 비활성화 (전정기관 자극 방지) */
 @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html.scroll-ready { scroll-behavior: smooth; }
 }
 /* 설교 원고는 목차를 눌러도 미끄러지지 않고 바로 옮긴다(2026-12-03 어지럼 지적) */
 html:has(.sermon-reading) { scroll-behavior: auto; }
