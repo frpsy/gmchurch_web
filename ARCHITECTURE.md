@@ -293,7 +293,7 @@ const CHURCH_DATA = {
   └ 성공회란?          clergy.html#what-is-anglican
   └ 대한성공회         clergy.html#ack
   └ 섬기는 이들        clergy.html#priest-section       (JS)
-  └ 교회 이야기        clergy.html#philosophy   (철학 #philosophy + 이야기 #identity 섹션)
+  └ 교회 이야기        clergy.html#philosophy   (비전 소개와 다섯 가지 이야기를 한 섹션에)
   └ 교회 연혁          clergy.html#history              (JS, data.js history)
   └ 녹색교회           greenchurch.html                 (상세 페이지로 직접 이동)
 
@@ -541,7 +541,7 @@ window DOMContentLoaded
   #clergy-full   (id="priest" on 첫 카드)  ← ClergyRenderer._clergy()
 <section id="philosophy">
   #philosophy-full                          ← ClergyRenderer._philosophy()
-<section id="identity"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
+<section id="philosophy"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
   01 전례 전통  02 평등 공동체  03 부활 신앙  04 밥상 공동체  05 약자·창조 돌봄
 <section id="history">
   #history-full                             ← HistoryRenderer.render()
@@ -712,7 +712,7 @@ window DOMContentLoaded
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
 | `.nav-badge` | 내비 하위 메뉴 상태 칩 (골드, 예: "임시") |
 | `.draft-banner` | 임시/초안 페이지 상단 안내 배너 (골드) |
-| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#identity, greenchurch.html) |
+| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#philosophy, greenchurch.html) |
 | `.faq-cat` / `.faq-item` / `.faq-q` / `.faq-a` / `.faq-refs` / `.faq-ref` | FAQ 카테고리·문답(`<details>`)·출처 링크 (faq.html) |
 | `.container--narrow` | 읽기 폭 제한 컨테이너 (max 820px, faq.html) |
 | `.anglican-pillars` | 성공회 3기둥 카드 그리드 |
