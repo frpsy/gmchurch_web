@@ -115,7 +115,7 @@ it('returns a short drag to its origin without opening a tab', () => {
 
 it.each([true, false])('uses the same document and never freezes a cold destination (prepared=%s)', prepared => {
     const { main, links, touch, frame, context } = setup({ native: true });
-    links[1].href = 'https://site.test/clergy.html';
+    links[1].href = 'https://site.test/about.html';
     const go = vi.fn().mockResolvedValue(undefined);
     const page = runInContext('PageSwitch', context);
     page.go = go;
@@ -129,10 +129,10 @@ it.each([true, false])('uses the same document and never freezes a cold destinat
     expect(links[1].click).not.toHaveBeenCalled();
     if (prepared) {
         expect(main.animate).not.toHaveBeenCalled();
-        expect(go).toHaveBeenCalledWith('clergy.html', true, 304.5);
+        expect(go).toHaveBeenCalledWith('about.html', true, 304.5);
     } else {
         expect(main.animate.mock.calls[0][0][1]).toEqual({ translate: '0px' });
-        expect(go).toHaveBeenCalledWith('clergy.html', true);
+        expect(go).toHaveBeenCalledWith('about.html', true);
     }
 });
 
@@ -295,7 +295,7 @@ it('follows a quick short flick but not a drag pulled back toward the start', ()
 
 it('keeps a loading destination in place briefly before animating to it', async () => {
     const { main, links, touch, frame, context } = setup({ native: true });
-    links[1].href = 'https://site.test/clergy.html';
+    links[1].href = 'https://site.test/about.html';
     let resolve;
     const page = runInContext('PageSwitch', context);
     page.go = vi.fn().mockResolvedValue(undefined);
@@ -311,7 +311,7 @@ it('keeps a loading destination in place briefly before animating to it', async 
     expect(page.go).not.toHaveBeenCalled();
     resolve(true);
     await new Promise(r => setTimeout(r, 0));
-    expect(page.go).toHaveBeenCalledWith('clergy.html', true, 304.5);
+    expect(page.go).toHaveBeenCalledWith('about.html', true, 304.5);
     expect(main.animate).not.toHaveBeenCalled();
 });
 

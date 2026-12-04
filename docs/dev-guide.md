@@ -19,7 +19,7 @@
 | 파일 | 역할 | 렌더러 (app.js) |
 |---|---|---|
 | `index.html` | 홈 | IndexRenderer |
-| `clergy.html` | 교회 소개 (교회 이야기 `#philosophy` 안 정적 HTML 포함) | AnglicanRenderer, ClergyRenderer, HistoryRenderer, AboutNavRenderer, PressRenderer |
+| `about.html` | 교회 소개 (교회 이야기 `#philosophy` 안 정적 HTML 포함) | AnglicanRenderer, ClergyRenderer, HistoryRenderer, AboutNavRenderer, PressRenderer |
 | `faq.html` | 자주 묻는 질문 (성공회 오해·궁금증) | FaqRenderer |
 | `worship.html` | 예배 | WorshipRenderer |
 | `bulletin.html` | 주일 주보 (noindex, 미디어 메뉴) | BulletinRenderer |
@@ -52,8 +52,8 @@
 실제 소스: `data.js` → `CHURCH_DATA.navigation`
 
 ```
-교회 소개 (clergy.html)
-  성공회란? / 대한성공회 / 섬기는 이들 / 교회 이야기(clergy.html#philosophy — 철학·이야기 두 섹션을 하나로) / 교회 연혁(clergy.html#history) / 녹색교회(greenchurch.html)
+교회 소개 (about.html)
+  성공회란? / 대한성공회 / 섬기는 이들 / 교회 이야기(about.html#philosophy — 철학·이야기 두 섹션을 하나로) / 교회 연혁(about.html#history) / 녹색교회(greenchurch.html)
 
 예배와 기도 (worship.html)
   주일 감사성찬례 / 어린이 예배 / 감사성찬례 순서 / 성무일과 / 예배 자료 / 공동기도서와 성가
@@ -227,7 +227,7 @@ echo "Done: $TODAY"
 - HTML에 직접 콘텐츠 하드코딩 (data.js를 거쳐야 함)
 - nav에 링크 없이 새 페이지 추가
 - 기존 CSS 클래스 확인 없이 동일 목적의 새 클래스 추가
-- `clergy.html`의 `id="philosophy"` 중복 사용 금지 (이미 섹션에 존재)
+- `about.html`의 `id="philosophy"` 중복 사용 금지 (이미 섹션에 존재)
 - 렌더러가 없는 페이지에 `id="xxx-full"` div 추가 후 렌더러 연결 누락
 
 ## 요청 해석 기준

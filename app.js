@@ -517,7 +517,7 @@ const IndexRenderer = {
                     `).join('')}
             </ul>
             <div class="home-about-more">
-                <a href="clergy.html" class="home-detail-link">${about.more}</a>
+                <a href="about.html" class="home-detail-link">${about.more}</a>
             </div>
         `;
     },
@@ -1476,10 +1476,10 @@ const AboutNavRenderer = {
     render(signal) {
         const host = document.getElementById('about-section-nav');
         if (!host) return;
-        const about = (CHURCH_DATA.navigation || []).find(n => n.href === 'clergy.html');
+        const about = (CHURCH_DATA.navigation || []).find(n => n.href === 'about.html');
         if (!about || !about.items) return;
         const cfg = CHURCH_DATA.aboutJourney || {};
-        const items = about.items.filter(it => it.href.startsWith('clergy.html#'));
+        const items = about.items.filter(it => it.href.startsWith('about.html#'));
         const anchorOf = it => it.href.split('#')[1];
 
         host.innerHTML = `
@@ -1752,7 +1752,7 @@ const PhotoGalleryRenderer = {
 };
 
 /* ── PressRenderer ───────────────────────────────────────── */
-// 교회 연혁 (clergy.html#history) — 섬기는 이들 약력과 같은 타임라인 마크업 재사용
+// 교회 연혁 (about.html#history) — 섬기는 이들 약력과 같은 타임라인 마크업 재사용
 const HistoryRenderer = {
     render(signal) {
         const el = document.getElementById('history-full');
@@ -2240,7 +2240,7 @@ const PageSwitch = {
     _currentFile: null,
     _preloaded: new Map(),
     _routes: new Set([
-        'index.html', 'clergy.html', 'worship.html', 'bulletin.html', 'news.html',
+        'index.html', 'about.html', 'worship.html', 'bulletin.html', 'news.html',
         'sundays.html', 'newcomer.html', 'community.html', 'media.html', 'visit.html',
         'gallery.html', 'links.html', 'videos.html', 'press.html', 'sermons.html',
     ]),
@@ -4308,7 +4308,7 @@ const MenuOverlay = {
     // 본문이 data.js가 아닌 HTML에 직접 있는 정적 페이지 (런타임 fetch로 인덱싱)
     // sections: 지정 시 해당 id 섹션만 인덱싱 (나머지는 nav 라벨로 이미 색인됨)
     _staticPages: [
-        { url: 'clergy.html',      group: '교회 이야기', sections: ['identity'] },
+        { url: 'about.html',      group: '교회 이야기', sections: ['identity'] },
         { url: 'emmaus.html',      group: '엠마우스 코스' },
         { url: 'greenchurch.html', group: '녹색교회' }
     ],
@@ -4353,29 +4353,29 @@ const MenuOverlay = {
         const join = (...parts) => parts.flat().filter(Boolean).join(' ');
         const add = (label, href, group, text) => { if (label) out.push({ label, href, group, text: text || '' }); };
 
-        // 교회 소개 (clergy.html)
+        // 교회 소개 (about.html)
         if (d.anglican) {
             const w = d.anglican.what;
-            add('성공회란?', 'clergy.html#what-is-anglican', '교회 소개',
+            add('성공회란?', 'about.html#what-is-anglican', '교회 소개',
                 join(w.paras, w.pillars.map(p => join(p.title, p.desc)), w.pillarNote,
                      w.mission ? w.mission.marks.map(m => join(m.ko, m.en)) : []));
             const k = d.anglican.korea;
-            add('대한성공회', 'clergy.html#ack', '교회 소개',
+            add('대한성공회', 'about.html#ack', '교회 소개',
                 join(k.paras, k.highlights.map(h => h.text)));
         }
-        (d.clergy || []).forEach(c => add(c.name, 'clergy.html#priest-section', '섬기는 이들',
+        (d.clergy || []).forEach(c => add(c.name, 'about.html#priest-section', '섬기는 이들',
             join(c.title, c.desc, c.quote, c.bio && c.bio.ministryNote, c.bio && c.bio.roles)));
-        if (d.bishop) add(d.bishop.name, 'clergy.html#priest-section', '섬기는 이들',
+        if (d.bishop) add(d.bishop.name, 'about.html#priest-section', '섬기는 이들',
             join(d.bishop.title, d.bishop.desc, d.bishop.quote, d.bishop.direction,
                  d.bishop.bio ? d.bishop.bio.milestones.map(m => m.text) : []));
-        if (d.philosophy) add('교회 철학', 'clergy.html#philosophy', '교회 소개',
+        if (d.philosophy) add('교회 철학', 'about.html#philosophy', '교회 소개',
             join(d.philosophy.title, d.philosophy.intro,
                  d.philosophy.closing, d.philosophy.searchWords));
-        if (d.history) add(d.history.title, 'clergy.html#history', '교회 소개',
+        if (d.history) add(d.history.title, 'about.html#history', '교회 소개',
             join(d.history.sub, d.history.items.map(m => join(m.year + '년', m.date, m.text))));
         if (d.logo) {
             const ch = d.logo.church || {}, an = d.logo.anglican || {};
-            add('로고 소개', 'clergy.html#logo-intro', '교회 소개',
+            add('로고 소개', 'about.html#logo-intro', '교회 소개',
                 join(d.logo.title, ch.name, ch.subtitle, ch.desc,
                      (ch.elements || []).map(e => join(e.label, e.desc)),
                      (ch.colors || []).map(c => join(c.name, c.desc)),
