@@ -2249,10 +2249,6 @@ const PageSwitch = {
         return href.split('/').pop() || 'index.html';
     },
 
-    pendingFile() {
-        return this._request?.file;
-    },
-
     targetFor(link) {
         const url = new URL(link.href);
         const base = new URL('.', window.location.href);
@@ -2428,7 +2424,7 @@ const PageSwitch = {
     }
 };
 
-/* ── SwipeNavigation — 본문은 상위 메뉴, 탭은 관련 페이지 사이 이동 ── */
+/* ── SwipeNavigation — 첫 화면(히어로)을 밀어 상위 메뉴 사이를 이동 ── */
 const SwipeNavigation = {
     _controls: 'button, summary, input, select, textarea, label, iframe, video, audio, [contenteditable], [role="button"], [role="dialog"], .shorts-track',
 
@@ -2439,59 +2435,37 @@ const SwipeNavigation = {
         return this._excluded.includes((href || '').split('#')[0].split('/').pop());
     },
 
+    _fileOf(href) {
+        return (href || '').split('#')[0].split('/').pop() || 'index.html';
+    },
+
+    // 홈이거나, 지금 페이지가 상위 메뉴 페이지 자체일 때만 민다. 하위 페이지는 밀리지 않는다.
+    _onMenuPage(nav) {
+        const current = nav.querySelector(':scope > .nav-item > .nav-link[aria-current="page"]');
+        return Boolean(current) && this._fileOf(current.getAttribute('href')) === this._fileOf(window.location.pathname);
+    },
+
     _context(target) {
         if (this._isExcluded(window.location.pathname)) return null;
         const main = target.closest('main');
-        if (!main) return null;
-        const tabs = target.closest('nav[data-swipe-tabs]');
-        const nav = tabs || document.getElementById('nav-menu');
-        if (!nav) return null;
-        const onHome = !tabs && document.body.classList.contains('home');
-        if (tabs) {
-            const strip = tabs.querySelector('.container') || tabs;
-            if (strip.scrollWidth > strip.clientWidth + 1) return null;
-        } else if (target.closest('nav') || target.closest(this._controls) || (!onHome && !nav.querySelector('.nav-link[aria-current="page"]'))) {
-            return null;
-        }
-        return { main, nav, onTabs: Boolean(tabs), onHome };
+        if (!main || !target.closest('.page-hero, .hero')) return null;
+        const nav = document.getElementById('nav-menu');
+        if (!nav || target.closest(this._controls)) return null;
+        const onHome = document.body.classList.contains('home');
+        if (!onHome && !this._onMenuPage(nav)) return null;
+        return { main, nav, onHome };
     },
 
-    _destination({ nav, onTabs, onHome }, dx) {
+    _destination({ nav, onHome }, dx) {
         if (!nav.isConnected || dx === 0 || this._isExcluded(window.location.pathname)) return null;
-        const selector = onTabs ? 'a[href]' : ':scope > .nav-item > .nav-link';
-        const links = Array.from(nav.querySelectorAll(selector))
+        const links = Array.from(nav.querySelectorAll(':scope > .nav-item > .nav-link'))
             .filter(link => !this._isExcluded(link.getAttribute('href')));
         // 홈과 메뉴는 고리로 이어진다: 홈 ← 왼쪽으로 밀면 첫 메뉴, 오른쪽으로 밀면 마지막 메뉴.
         if (onHome) return dx < 0 ? links[0] : links[links.length - 1] || null;
-        const pending = onTabs && PageSwitch.pendingFile();
-        const current = links.findIndex(link => pending
-            ? link.getAttribute('href') === pending
-            : link.getAttribute('aria-current') === 'page');
-        if (current < 0) return null;
-        if (!onTabs) {
-            const fileOf = href => (href || '').split('#')[0].split('/').pop() || 'index.html';
-            const parent = links[current];
-            const parentFile = fileOf(parent.getAttribute('href'));
-            const tabs = document.querySelector('main nav[data-swipe-tabs]');
-            const tabLinks = tabs ? Array.from(tabs.querySelectorAll('a[href]')) : [];
-            const tab = tabLinks.findIndex(link => link.getAttribute('aria-current') === 'page');
-            if (tab >= 0) {
-                // 탭이 있는 페이지는 본문을 밀어도 탭 사이를 먼저 오간다.
-                const sibling = tabLinks[tab + (dx < 0 ? 1 : -1)];
-                if (sibling) return sibling;
-                // 탭 묶음에 상위 페이지가 없으면(미디어 하위 페이지) 끝에서 상위 페이지로만 돌아간다.
-                if (!tabLinks.some(link => fileOf(link.getAttribute('href')) === parentFile)) {
-                    return dx > 0 ? parent : null;
-                }
-            } else if (fileOf(window.location.pathname) !== parentFile) {
-                // 하위 페이지(설교·강연, 녹색교회 등)는 오른쪽으로 밀면 상위 메뉴로 돌아간다.
-                return dx > 0 ? parent : null;
-            }
-        }
+        const current = links.findIndex(link => link.getAttribute('aria-current') === 'page');
+        if (current < 0 || this._fileOf(links[current].getAttribute('href')) !== this._fileOf(window.location.pathname)) return null;
         // 첫 메뉴에서 오른쪽으로, 마지막 메뉴에서 왼쪽으로 밀면 홈으로 돌아가 고리가 닫힌다.
-        const next = links[current + (dx < 0 ? 1 : -1)];
-        if (!onTabs && !next) return document.querySelector('a.nav-logo[href]');
-        return next;
+        return links[current + (dx < 0 ? 1 : -1)] || document.querySelector('a.nav-logo[href]');
     },
 
     warm() {
@@ -2499,14 +2473,10 @@ const SwipeNavigation = {
         const nav = document.getElementById('nav-menu');
         if (!nav) return;
         const home = document.body.classList.contains('home');
-        const targets = [{ nav, onTabs: false, onHome: home }];
-        const tabs = document.querySelector('nav[data-swipe-tabs]');
-        if (tabs) targets.push({ nav: tabs, onTabs: true, onHome: false });
-        for (const target of targets) {
-            for (const direction of [-1, 1]) {
-                const link = this._destination(target, direction);
-                if (link) PageSwitch.preload(link);
-            }
+        if (!home && !this._onMenuPage(nav)) return;
+        for (const direction of [-1, 1]) {
+            const link = this._destination({ nav, onHome: home }, direction);
+            if (link) PageSwitch.preload(link);
         }
     },
 
@@ -2577,7 +2547,7 @@ const SwipeNavigation = {
 
         const settle = (gesture, next, direction) => {
             cancelFrame();
-            const { main, paintedOffset: offset, onTabs } = gesture;
+            const { main, paintedOffset: offset } = gesture;
             const target = next && PageSwitch.targetFor(next);
             if (target) {
                 const travel = -direction * gesture.width + offset;
@@ -2608,7 +2578,7 @@ const SwipeNavigation = {
             }
             const navigate = () => {
                 if (!main.isConnected || !next?.isConnected) return;
-                if (!onTabs) PageSwitch.cancel();
+                PageSwitch.cancel();
                 next.click();
             };
             if (!offset || reducedMotion.matches || !main.animate || (next && Math.sign(offset) !== direction)) {

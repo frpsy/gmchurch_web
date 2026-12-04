@@ -4,7 +4,7 @@ import { createContext, runInContext } from 'node:vm';
 
 const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 
-function setup({ reduced = false, onTabs = false, overflow = false, zoom = 1, home = false, targetTag, currentIndex = 0, native = false, page, tabs } = {}) {
+function setup({ reduced = false, hero = true, zoom = 1, home = false, targetTag, currentIndex = 0, native = false, page } = {}) {
     const listeners = new Map();
     const animation = { cancel: vi.fn() };
     const main = { isConnected: true, style: {}, animate: vi.fn(() => animation) };
@@ -17,19 +17,10 @@ function setup({ reduced = false, onTabs = false, overflow = false, zoom = 1, ho
         },
         click: vi.fn(),
     }));
-    const tabLinks = (tabs?.files || []).map((file, index) => ({
-        href: 'https://site.test/' + file,
-        isConnected: true,
-        getAttribute: name => name === 'href' ? file : (name === 'aria-current' && index === tabs.current ? 'page' : null),
-        click: vi.fn(),
-    }));
-    const tabNav = tabs && { querySelectorAll: () => tabLinks };
     const homeLink = { href: 'https://site.test/index.html', isConnected: true, getAttribute: () => null, click: vi.fn() };
     const nav = {
         isConnected: true,
-        clientWidth: 390,
-        scrollWidth: overflow ? 500 : 390,
-        querySelector: selector => selector === '.container' || home ? null : links[0],
+        querySelector: () => home ? null : links[currentIndex],
         querySelectorAll: vi.fn(() => links),
     };
     const window = {
@@ -48,7 +39,6 @@ function setup({ reduced = false, onTabs = false, overflow = false, zoom = 1, ho
         getElementById: () => nav,
         querySelector: selector => {
             if (selector === 'a.nav-logo[href]') return homeLink;
-            if (selector === 'main nav[data-swipe-tabs]') return tabNav || null;
             return null;
         },
         addEventListener: (type, fn) => listeners.set(type, fn),
@@ -67,7 +57,7 @@ function setup({ reduced = false, onTabs = false, overflow = false, zoom = 1, ho
     runInContext('SwipeNavigation.init()', context);
     const target = { closest: selector => {
         if (selector === 'main') return main;
-        if (selector === 'nav[data-swipe-tabs]' && onTabs) return nav;
+        if (selector === '.page-hero, .hero') return hero ? target : null;
         if (targetTag && selector.split(', ').includes(targetTag)) return target;
         return null;
     } };
@@ -84,7 +74,7 @@ function setup({ reduced = false, onTabs = false, overflow = false, zoom = 1, ho
         callback?.();
     };
     return {
-        tabLinks, main, links, touch, animation, frame, requestAnimationFrame, nav, homeLink,
+        main, links, touch, animation, frame, requestAnimationFrame, nav, homeLink,
         storage: context.sessionStorage, listeners, context,
     };
 }
@@ -113,7 +103,7 @@ it('hands off to document navigation from the painted position without a separat
 });
 
 it('returns a short drag to its origin without opening a tab', () => {
-    const { main, links, touch, animation, frame } = setup({ onTabs: true });
+    const { main, links, touch, animation, frame } = setup();
     touch('touchstart', 240);
     touch('touchmove', 213);
     frame();
@@ -146,7 +136,7 @@ it.each([true, false])('uses the same document and never freezes a cold destinat
     }
 });
 
-it.each([{ zoom: 2 }, { onTabs: true, overflow: true }, {}])('leaves native vertical scrolling alone (%j)', options => {
+it.each([{ zoom: 2 }, {}])('leaves native vertical scrolling alone (%j)', options => {
     const { main, links, touch } = setup(options);
     touch('touchstart', 240);
     expect(touch('touchmove', 234, 185).preventDefault).not.toHaveBeenCalled();
@@ -205,16 +195,16 @@ it('wraps from the last main menu to the homepage when swiping left', () => {
     expect(links[0].click).not.toHaveBeenCalled();
 });
 
-it('keeps tab strips from jumping to the homepage', () => {
-    const { homeLink, touch, frame, context } = setup({ onTabs: true, currentIndex: 0 });
-    const page = runInContext('PageSwitch', context);
-    page.go = vi.fn().mockResolvedValue(undefined);
-    touch('touchstart', 150);
-    touch('touchmove', 240);
-    frame();
-    touch('touchend', 240);
-    expect(homeLink.click).not.toHaveBeenCalled();
-    expect(page.go).not.toHaveBeenCalled();
+it('ignores drags that start outside the hero', () => {
+    for (const options of [{ hero: false }, { hero: false, home: true }]) {
+        const { main, links, touch, frame } = setup(options);
+        touch('touchstart', 240);
+        expect(touch('touchmove', 120).preventDefault).not.toHaveBeenCalled();
+        frame();
+        touch('touchend', 120);
+        expect(main.style.translate).toBeUndefined();
+        links.forEach(link => expect(link.click).not.toHaveBeenCalled());
+    }
 });
 
 it('paints only the latest position in each frame and keeps tracking past a quarter screen', () => {
@@ -325,46 +315,12 @@ it('keeps a loading destination in place briefly before animating to it', async 
     expect(main.animate).not.toHaveBeenCalled();
 });
 
-it.each([[240, 150, null], [150, 240, 0]])('sends a sub page back to its parent menu only on a right swipe (%i→%i)', (from, to, expected) => {
-    const { links, touch } = setup({ reduced: true, page: 'greenchurch.html' });
+it.each([[240, 150], [150, 240]])('does not move a sub page in either direction (%i→%i)', (from, to) => {
+    const { links, homeLink, touch } = setup({ reduced: true, page: 'greenchurch.html' });
     touch('touchstart', from);
     touch('touchmove', to);
     touch('touchend', to);
-    expect(links[0].click).toHaveBeenCalledTimes(expected === 0 ? 1 : 0);
-    expect(links[1].click).not.toHaveBeenCalled();
-});
-
-it('moves between tabs from the page body and continues to the next menu after the last tab', () => {
-    const tabs = { files: ['menu-0.html', 'press.html'], current: 0 };
-    const first = setup({ reduced: true, tabs });
-    const page = runInContext('PageSwitch', first.context);
-    page.go = vi.fn().mockResolvedValue(undefined);
-    first.touch('touchstart', 240);
-    first.touch('touchmove', 150);
-    first.touch('touchend', 150);
-    expect(page.go).toHaveBeenCalledWith('press.html', true);
-    expect(first.links[1].click).not.toHaveBeenCalled();
-
-    const last = setup({ reduced: true, page: 'press.html', tabs: { ...tabs, current: 1 } });
-    last.touch('touchstart', 240);
-    last.touch('touchmove', 150);
-    last.touch('touchend', 150);
-    expect(last.links[1].click).toHaveBeenCalledOnce();
-});
-
-it('returns from the first child tab to its parent hub and stops after the last one', () => {
-    const tabs = { files: ['videos.html', 'links.html'] };
-    const first = setup({ reduced: true, page: 'videos.html', tabs: { ...tabs, current: 0 } });
-    first.touch('touchstart', 150);
-    first.touch('touchmove', 240);
-    first.touch('touchend', 240);
-    expect(first.links[0].click).toHaveBeenCalledOnce();
-
-    const last = setup({ reduced: true, page: 'links.html', tabs: { ...tabs, current: 1 } });
-    last.touch('touchstart', 240);
-    last.touch('touchmove', 150);
-    last.touch('touchend', 150);
-    expect(last.links[1].click).not.toHaveBeenCalled();
+    [...links, homeLink].forEach(link => expect(link.click).not.toHaveBeenCalled());
 });
 
 it('preloads the destination hero with the candidate the phone would pick', async () => {
@@ -392,16 +348,14 @@ it('preloads the destination hero with the candidate the phone would pick', asyn
     expect(page._preloadHero({ querySelector: () => null })).toBeNull();
 });
 
-it.each(['bulletin.html', 'news.html'])('%s에서는 본문도 탭도 스와이프로 넘어가지 않는다', file => {
-    for (const onTabs of [false, true]) {
-        const { main, links, touch, frame } = setup({ page: file, onTabs });
-        touch('touchstart', 240);
-        expect(touch('touchmove', 120).preventDefault).not.toHaveBeenCalled();
-        frame();
-        touch('touchend', 120);
-        expect(main.style.translate || '').toBe('');
-        links.forEach(link => expect(link.click).not.toHaveBeenCalled());
-    }
+it.each(['bulletin.html', 'news.html'])('%s에서는 스와이프로 넘어가지 않는다', file => {
+    const { main, links, touch, frame } = setup({ page: file });
+    touch('touchstart', 240);
+    expect(touch('touchmove', 120).preventDefault).not.toHaveBeenCalled();
+    frame();
+    touch('touchend', 120);
+    expect(main.style.translate || '').toBe('');
+    links.forEach(link => expect(link.click).not.toHaveBeenCalled());
 });
 
 it('이웃 메뉴에서 밀면 주보·소식을 건너뛴다', () => {
