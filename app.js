@@ -4420,8 +4420,8 @@ const MenuOverlay = {
             join(m.time, m.place, m.detail, m.verse)));
         (wor.resources || []).forEach(r => add(r.title, 'worship.html#resources', '예배 자료', r.desc));
         if (wor.prayer) {
-            (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과(매일기도)',
-                join(o.en, o.desc)));
+            (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과',
+                join(o.en, o.desc, '매일기도')));
             const ic = wor.prayer.intercession;
             if (ic) add(ic.title, 'worship.html#intercession', '예배와 기도', join(ic.en, ic.desc));
         }
