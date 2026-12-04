@@ -335,17 +335,17 @@ it.each([[240, 150, null], [150, 240, 0]])('sends a sub page back to its parent 
 });
 
 it('moves between tabs from the page body and continues to the next menu after the last tab', () => {
-    const tabs = { files: ['menu-0.html', 'news.html'], current: 0 };
+    const tabs = { files: ['menu-0.html', 'press.html'], current: 0 };
     const first = setup({ reduced: true, tabs });
     const page = runInContext('PageSwitch', first.context);
     page.go = vi.fn().mockResolvedValue(undefined);
     first.touch('touchstart', 240);
     first.touch('touchmove', 150);
     first.touch('touchend', 150);
-    expect(page.go).toHaveBeenCalledWith('news.html', true);
+    expect(page.go).toHaveBeenCalledWith('press.html', true);
     expect(first.links[1].click).not.toHaveBeenCalled();
 
-    const last = setup({ reduced: true, page: 'news.html', tabs: { ...tabs, current: 1 } });
+    const last = setup({ reduced: true, page: 'press.html', tabs: { ...tabs, current: 1 } });
     last.touch('touchstart', 240);
     last.touch('touchmove', 150);
     last.touch('touchend', 150);
@@ -390,4 +390,32 @@ it('preloads the destination hero with the candidate the phone would pick', asyn
     expect(result.srcset).toBe('images/hero/b-m.webp 1x, images/hero/b.webp 2x');
     expect(result.src).toBe('images/hero/b.webp');
     expect(page._preloadHero({ querySelector: () => null })).toBeNull();
+});
+
+it.each(['bulletin.html', 'news.html'])('%s에서는 본문도 탭도 스와이프로 넘어가지 않는다', file => {
+    for (const onTabs of [false, true]) {
+        const { main, links, touch, frame } = setup({ page: file, onTabs });
+        touch('touchstart', 240);
+        expect(touch('touchmove', 120).preventDefault).not.toHaveBeenCalled();
+        frame();
+        touch('touchend', 120);
+        expect(main.style.translate || '').toBe('');
+        links.forEach(link => expect(link.click).not.toHaveBeenCalled());
+    }
+});
+
+it('이웃 메뉴에서 밀면 주보·소식을 건너뛴다', () => {
+    const { context } = setup();
+    const link = (file, current) => ({ getAttribute: name => name === 'href' ? file : (current ? 'page' : null) });
+    const links = [link('worship.html'), link('bulletin.html'), link('sundays.html')];
+    context.menu = { isConnected: true, querySelectorAll: () => links };
+    const go = (current, dx) => {
+        links.forEach((l, i) => { links[i] = link(l.getAttribute('href'), l.getAttribute('href') === current); });
+        context.dx = dx;
+        return runInContext('SwipeNavigation._destination({ nav: menu }, dx)', context)?.getAttribute('href');
+    };
+    context.window.location = new URL('https://site.test/worship.html');
+    expect(go('worship.html', -1)).toBe('sundays.html');
+    context.window.location = new URL('https://site.test/sundays.html');
+    expect(go('sundays.html', 1)).toBe('worship.html');
 });
