@@ -1054,10 +1054,10 @@ const CHURCH_DATA = {
         // 미디어 허브(media.html) 카드 — MediaHubRenderer가 렌더
         hub: {
             cards: [
-                { icon: "book", title: "설교와 강연", desc: "주일 설교와 교회 강연을 글로 읽을 수 있습니다.", href: "sermons.html", action: "설교·강연 읽기" },
-                { icon: "film", title: "영상 갤러리", desc: "성공회의 신앙과 예배, 광명교회 공동체 이야기를 담은 유튜브 영상.", href: "videos.html",  action: "영상 보기" },
-                { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간들을 담은 공동체 사진 모음.",            href: "gallery.html", action: "사진 보기" },
-                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식을 모았습니다.", href: "press.html", action: "기사 보기" }
+                { icon: "book", title: "설교와 강연", desc: "글로 읽는 주일 설교와 교회 강연", href: "sermons.html", action: "설교·강연 읽기" },
+                { icon: "film", title: "영상 갤러리", desc: "성공회 신앙과 예배, 광명교회 이야기를 담은 영상", href: "videos.html",  action: "영상 보기" },
+                { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간을 담은 사진",            href: "gallery.html", action: "사진 보기" },
+                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식", href: "press.html", action: "기사 보기" }
             ]
         },
         channelUrl: "https://youtube.com/channel/UCDaJNUSrCsljsECQpKDBv7A",
