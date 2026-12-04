@@ -24,7 +24,11 @@ describe('쪽 안 목차가 가리키는 구역', () => {
         expect(read('style.css')).toMatch(/html:has\(\.gc-page-nav\) \{ scroll-padding-top: calc\(var\(--nav-h\) \+ 49px\); \}/);
     });
 
-    it('주소로 바로 열 때는 미끄러지지 않고 바로 옮긴다', () => {
-        expect(read('app.js')).toContain('this._scrollToHash(hash, { instant: true })');
+    it('주소로 바로 열 때는 바로 옮기고, 처음 여는 동안에는 부드러운 스크롤을 켜지 않는다', () => {
+        const js = read('app.js');
+        expect(js).toContain('this._scrollToHash(hash, { instant: true })');
+        expect(js).not.toContain('el.getBoundingClientRect().top + window.scrollY - navH');
+        expect(read('style.css')).toContain('html.scroll-ready { scroll-behavior: smooth; }');
+        expect(read('style.css')).not.toMatch(/\n\s*html \{ scroll-behavior: smooth; \}/);
     });
 });

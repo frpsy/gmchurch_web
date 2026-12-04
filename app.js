@@ -4102,21 +4102,41 @@ const App = {
         // 구역은 목차 바로 아래에 붙인다. 틈을 두면 앞 구역의 바탕색이 띠로 비치고, 첫 구역에서는 목차가 머리글에 붙지 않는다.
         const gap = subH && el.matches('.section') ? 0 : 16;
         window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY - navH - subH - gap,
+            // 문서 맨 위와의 거리로 잰다. scrollY를 더하면 브라우저가 스크롤하는 중에 두 값이 어긋나 거리가 겹칠 수 있다.
+            top: el.getBoundingClientRect().top - document.documentElement.getBoundingClientRect().top - navH - subH - gap,
             behavior: instant ? 'instant' : scrollBehavior()
         });
     },
 
+    /* 처음 여는 동안에는 부드러운 스크롤을 켜지 않는다(style.css의 scroll-ready). 브라우저의 #구역 이동이 미끄러지는
+       중에 사이트가 다시 옮기면 아이폰에서 엉뚱한 곳에 선다. */
+    _allowSmoothScroll(delay = 0) {
+        const on = () => setTimeout(() => document.documentElement.classList.add('scroll-ready'), delay);
+        if (document.readyState === 'complete') on();
+        else window.addEventListener('load', on, { once: true });
+    },
+
     _handleHashScroll() {
         const hash = window.location.hash;
-        if (!hash) return;
+        if (!hash) { this._allowSmoothScroll(); return; }
+        this._allowSmoothScroll(2200);   // 아래 재확인이 끝난 뒤
         // Wait for Pretendard (CDN font) to finish loading so layout is stable
         const ready = (document.fonts && document.fonts.ready)
             ? document.fonts.ready
             : Promise.resolve();
-        // 처음 열 때는 바로 옮긴다. 브라우저 기본 이동이 미끄러지는 중에 같은 곳으로 부드럽게 다시 보내면
-        // 웹킷에서 중간에 멈춘다.
-        ready.then(() => requestAnimationFrame(() => this._scrollToHash(hash, { instant: true })));
+        // 처음 열 때는 바로 옮기고, 잠시 뒤 몇 번 다시 맞춘다. 늦게 끝나는 브라우저 이동이나 레이아웃 변화로
+        // 밀려도 제자리로 돌아온다. 방문자가 화면을 건드리면 곧바로 그만둔다.
+        let touched = false;
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
+            window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
+        const settle = () => {
+            if (!touched && window.location.hash === hash) this._scrollToHash(hash, { instant: true });
+        };
+        ready.then(() => requestAnimationFrame(() => {
+            settle();
+            [250, 800, 1800].forEach(ms => setTimeout(settle, ms));
+        }));
+        window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
     }
 };
 
