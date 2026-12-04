@@ -67,7 +67,7 @@
     --hover-shadow:    0 12px 36px rgba(28, 67, 54, 0.14);
     --hover-shadow-sm: 0 8px 26px rgba(28, 67, 54, 0.11);
     /* Type scale — 본문·컴포넌트 공통 (크기 난립 방지) */
-    --fs-label:  0.78rem;   /* 소형 라벨·캡션 */
+    --fs-label:  0.8125rem;   /* 소형 라벨·캡션 */
     --fs-md:     0.85rem;   /* 중간 캡션·부가 본문 */
     --fs-sub:    1.3rem;    /* 작은 구역 제목 */
     --fs-sm:     0.9rem;    /* 보조 본문 */
@@ -2397,6 +2397,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border: 1px solid var(--green-soft);
     border-radius: var(--radius-pill);
     padding: 0.25rem 0.7rem;
+    min-height: 36px;
     line-height: 1.4;
     transition: background var(--dur), color var(--dur);
     word-break: keep-all;
@@ -2828,6 +2829,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 /* 본문 참조 → 공동번역 성서 링크 */
 .lectionary-ref-link {
+    display: inline-block;
+    padding-block: 0.3rem;
     color: var(--theme);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -3422,7 +3425,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--theme);
     font-size: var(--fs-sm);
     font-weight: 600;
-    margin-top: 0.35rem;
+    padding-block: 0.4rem;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
@@ -6030,3 +6033,12 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     margin: 0 auto 1.25rem;
     color: var(--text-muted);
 }
+
+/* 휴대폰의 교회력 절기 카드는 아이콘을 빼고 낮게 쌓는다 */
+@media (max-width: 599px) {
+    .season-cards .resource-card { padding: 1.1rem 1.25rem; }
+    .season-cards .resource-icon { display: none; }
+    .season-cards .resource-title { margin-top: 0; padding-right: 2.5rem; }
+}
+
+.refs-wrap > .more-toggle:first-child { margin-top: var(--space-4); }

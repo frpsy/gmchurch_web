@@ -1893,6 +1893,10 @@ const MoreToggle = {
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
         { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
+        // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
+        { sel: '#climate .story-value-body, #vegan .story-value-body, #animals .story-value-body', keep: 3, label: '더 읽기', narrow: true },
+        { sel: '.refs-wrap', keep: 0, label: '참고 자료 보기', narrow: true },
+        { sel: '.bishop-card-body', keep: 3, label: '주교 약력 보기', narrow: true },
     ],
     // 숨길 부분이 이보다 짧으면 버튼이 오히려 번거로우므로 접지 않음
     _MIN_HIDDEN_PX: 120,
@@ -1914,6 +1918,7 @@ const MoreToggle = {
     },
 
     _setup(el, t) {
+        if (t.narrow && !window.matchMedia?.('(max-width: 599px)').matches) return;
         const rest = Array.from(el.children).slice(t.items || t.keep);
         if (!rest.length) return;
         if (rest.reduce((sum, n) => sum + n.getBoundingClientRect().height, 0) < this._MIN_HIDDEN_PX) return;
@@ -1923,6 +1928,12 @@ const MoreToggle = {
         const label = t.items ? `${t.label} (${rest.length})` : t.label;
         const btn = this._button(body.id, label);
         rest.forEach(n => body.appendChild(n));
+        // 같은 이름의 버튼이 여럿일 때 화면 낭독기가 대상을 알 수 있게 소제목을 설명으로 잇는다
+        const heading = el.querySelector(':scope > h3');
+        if (heading) {
+            if (!heading.id) heading.id = `${body.id}-title`;
+            btn.setAttribute('aria-describedby', heading.id);
+        }
         if (t.items) {
             // 그리드 배치를 그대로 쓰도록 원래 컨테이너의 클래스를 이어받는다
             body.className = `${el.className} more-body`;
@@ -3850,7 +3861,7 @@ const SundaysRenderer = {
                 <h2 class="section-title">교회력 절기</h2>
                 <p class="section-sub section-sub--read">성공회는 교회력에 따라 그리스도의 생애를 한 해 동안 함께 기억합니다. 교회력의 새해는 1월이 아니라 대림절에 시작합니다. 아래 ①~⑧의 순서로 이어집니다. 각 절기의 색은 기도서 전례색입니다.</p>
             </div>
-            <div class="resource-grid">${cards}</div>`;
+            <div class="resource-grid season-cards">${cards}</div>`;
     },
 
     /* 특별 주일 카드 그리드 */

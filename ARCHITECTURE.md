@@ -473,7 +473,7 @@ window DOMContentLoaded
       │     이달의 교회력(#monthly) · 전례독서(#lectionary) · 절기 안내(#seasons) · 특별 주일(#special)
       │     ※ worship.html의 #worship-calendar / #worship-special 위젯도 담당
       │
-      ├── MoreToggle.init()           (clergy 사제 이력·캔터베리 십자가 / worship 공동기도서와 성가 / sundays 특별 주일)
+      ├── MoreToggle.init()           (clergy 사제 이력·캔터베리 십자가 / worship 공동기도서와 성가 / sundays 특별 주일 / 휴대폰: 녹색교회 본문·참고 자료, 주교 약력)
       │     _TARGETS 목록의 블록에 토글 버튼(.more-toggle) 하나를 붙여 보조 설명을 접음
       │     버튼은 항상 보이는 부분 바로 아래·숨긴 부분(.more-body) 바로 위 → 눌러도 제자리에서 아래로 펼침
       │     text 모드: 앞 keep개 자식만 보이고 나머지를 블록 안 .more-body[hidden=until-found]로 묶음 (Ctrl+F로 찾으면 자동 펼침)
@@ -658,7 +658,7 @@ window DOMContentLoaded
 --radius-sm 8 · --radius-md 12 · --radius-lg 16 · --radius-xl 28   /* M3 모양 척도 */
 --content-max:  1200px
 --radius-xs/sm/md/lg: 4px / 8px / 14px / 20px
---fs-label/md/sm/body/lead: 12.48 / 13.6 / 14.4 / 16 / 18px   /* 라벨 하한은 12.48px */
+--fs-label/md/sm/body/lead: 13 / 13.6 / 14.4 / 16 / 18px      /* 라벨 하한은 13px */
 --fs-desc:      0.95rem   /* 문장형 카드·목록 설명 15.2px (내비용 --fs-sm과 분리) */
 --lh-tight/snug/body/relaxed: 1.2 / 1.55 / 1.75 / 1.9   /* 큰 제목 / 여러 줄 제목·리드 / 본문 / 장문 */
 --space-4h/6h:  1.25rem / 1.75rem
