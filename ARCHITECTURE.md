@@ -301,9 +301,9 @@ const CHURCH_DATA = {
   └ 주일 감사성찬례    worship.html#main                (JS)
   └ 어린이 예배        worship.html#children            (JS)
   └ 감사성찬례 순서    worship.html#eucharist-order     (JS)
-  └ 성무일과(매일기도) worship.html#daily-office        (JS)
-  └ 예배 자료          worship.html#resources           (JS)
   └ 공동기도서와 성가  worship.html#bcp-hymnal          (JS)
+  └ 예배 자료          worship.html#resources           (JS)
+  └ 성무일과(매일기도) worship.html#daily-office        (JS)
 
 주보·소식  bulletin.html
   ├ 주일 주보          bulletin.html                    (상세 페이지로 직접 이동)

@@ -2704,6 +2704,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .worship-services-grid .btn-next { margin-top: auto; }
 @media (min-width: 600px) { .worship-services-grid .btn-next { align-self: flex-start; } }
 .liturgy-body--lead    { margin-bottom: 1.5rem; }
+.office-intro          { margin-bottom: 1.5rem; }
 .resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */
 .resource-grid--single { --resource-cols: 1; grid-template-columns: 1fr; }
 /* 카드가 네 장일 때 3+1로 한 장만 남지 않게 2×2로 놓는다 (성무일과) */
