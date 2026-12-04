@@ -221,7 +221,7 @@ const CHURCH_DATA = {
         ],
         historyEyebrow: "Our Journey",
         historyTitle: "걸어온 길",
-        historyIntro: "광명 희망터는 어르신 일자리 사업과 노숙인 급식 사업을 해 왔습니다. 홀로 사는 어르신에게 반찬도 전해 왔습니다.",
+        historyIntro: "광명 희망터가 그동안 해 온 일입니다.",
         historyImage: { src: "delivery", alt: "나눔 물품 상자를 가득 실은 차량 앞에 선 봉사자 세 사람", caption: "나눔 물품을 싣고" },
         programs: [
             { title: "노인 일자리 사업", icon: "people" },
@@ -512,7 +512,7 @@ const CHURCH_DATA = {
             {
                 icon: "hands-heart",
                 title: "열린 교회",
-                desc: "성소수자·장애인·이주노동자·어린이·노인·동물 등 사회적 소수자와 모든 생명에 열려 있습니다."
+                desc: "성소수자·장애인·이주노동자·어린이·노인 등 사회적 소수자뿐 아니라 동물을 비롯한 모든 생명에 열려 있습니다."
             },
             {
                 icon: "scales",
@@ -717,7 +717,7 @@ const CHURCH_DATA = {
                     icon: "drop",
                     name: "성수대",
                     en: "Holy Water",
-                    desc: "예배당 입구에 성수를 담아 둔 곳입니다. 손끝에 성수를 적셔 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다."
+                    desc: "예배당 입구에 성수를 담아 둔 곳입니다. 손끝에 성수를 묻혀 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다."
                 },
                 {
                     icon: "book",
