@@ -230,8 +230,8 @@ const CHURCH_DATA = {
   worship: {
     liturgicalSeason: LiturgicalCalendar.compute(),  // 자동 산출
     main: [
-      { id: "main",     title: "주일 감사성찬례", time, desc, summary },
-      { id: "children", title: "어린이 예배",     time, place, desc, summary }
+      { id: "main",     title: "주일 감사성찬례", time, summary },
+      { id: "children", title: "어린이 예배",     time, place, summary }
     ],
     guide: String,        // 안내 배너 한 줄 (빈 문자열이면 미표시)
     spaceGuide: {         // 전례 공간 안내 (worship.html#worship-space)
