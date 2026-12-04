@@ -163,7 +163,7 @@ https://frpsy.github.io/gmchurch_web/
 https://frpsy.github.io/gmchurch_web/worship.html
 https://frpsy.github.io/gmchurch_web/visit.html
 https://frpsy.github.io/gmchurch_web/newcomer.html
-https://frpsy.github.io/gmchurch_web/clergy.html
+https://frpsy.github.io/gmchurch_web/about.html
 ```
 
 ### 3-6. 잘 됐는지 확인
@@ -227,7 +227,7 @@ site:frpsy.github.io/gmchurch_web
 >
 > ⚠️ 단, **화면에 보이는 내용과 다른 글을 숨겨 넣으면 안 됩니다.** 실제 페이지에 나오는 내용을 요약하는 선까지만. 그 이상은 '숨김 텍스트'로 간주돼 불이익을 받습니다.
 
-우선순위 페이지: `index.html`, `worship.html`, `visit.html`, `newcomer.html`, `clergy.html`
+우선순위 페이지: `index.html`, `worship.html`, `visit.html`, `newcomer.html`, `about.html`
 
 ---
 

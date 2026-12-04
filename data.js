@@ -248,7 +248,7 @@ const CHURCH_DATA = {
         endLinks: [
             { label: "주일 주보", href: "bulletin.html", icon: "pen" },
             { label: "교회 소식", href: "news.html", icon: "mail" },
-            { label: "설교·강연", href: "sermons.html", icon: "book" },
+            { label: "설교와 강연", href: "sermons.html", icon: "book" },
             { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "공동체", href: "community.html", icon: "people" },
             { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
@@ -958,7 +958,7 @@ const CHURCH_DATA = {
             giving:      { label: "헌금 안내",       icon: "hands-heart", href: "giving.html" },
             contact:     { label: "문의하기",        icon: "mail",        href: "newcomer.html#contact" },
             calendar:    { label: "교회력",          icon: "calendar",    href: "sundays.html" },
-            about:       { label: "교회 소개",       icon: "pillar",      href: "clergy.html" },
+            about:       { label: "교회 소개",       icon: "pillar",      href: "about.html" },
             media:       { label: "미디어",          icon: "film",        href: "media.html" },
             sermons:     { label: "설교와 강연",     icon: "book",        href: "sermons.html" },
             videos:      { label: "영상 갤러리",     icon: "film",        href: "videos.html" },
@@ -966,7 +966,7 @@ const CHURCH_DATA = {
         },
         pages: {
             bulletin:    { actions: ["news", "eucharist"] },
-            clergy:      { actions: ["worship", "newcomer"] },
+            about:       { actions: ["worship", "newcomer"] },
             community:   { actions: ["smallgroup", "greenchurch"] },
             emmaus:      { actions: ["smallgroup", "community"] },
             faq:         { actions: ["contact", "newcomer"] },
@@ -1974,13 +1974,13 @@ const CHURCH_DATA = {
         },
         {
             label: "교회 소개",
-            href: "clergy.html",
+            href: "about.html",
             items: [
-                { label: "교회 이야기", href: "clergy.html#philosophy" },
-                { label: "섬기는 이들", href: "clergy.html#priest-section" },
-                { label: "성공회란?",   short: "성공회", href: "clergy.html#what-is-anglican" },
-                { label: "대한성공회",  href: "clergy.html#ack" },
-                { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
+                { label: "교회 이야기", href: "about.html#philosophy" },
+                { label: "섬기는 이들", href: "about.html#priest-section" },
+                { label: "성공회란?",   short: "성공회", href: "about.html#what-is-anglican" },
+                { label: "대한성공회",  href: "about.html#ack" },
+                { label: "교회 연혁",   short: "연혁", href: "about.html#history" },
                 { label: "녹색교회",   href: "greenchurch.html" },
                 { label: "관련 기관",   href: "links.html" }
             ]

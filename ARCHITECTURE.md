@@ -17,7 +17,7 @@
 ```
 gmchurch_web/
 ├── index.html        메인 페이지
-├── clergy.html       교회 소개 (성공회·사제·철학·교회 이야기·연혁·로고·언론)
+├── about.html       교회 소개 (성공회·사제·철학·교회 이야기·연혁·로고·언론)
 ├── faq.html          자주 묻는 질문 (성공회 오해·궁금증 FAQ)
 ├── worship.html      예배 안내 (예배 카드·감사성찬례란·순서·예배 자료)
 ├── newcomer.html     처음 오신 분 (환영·참여 안내·전례·전례 공간·영성체·문의)
@@ -68,7 +68,7 @@ gmchurch_web/
 워드마크(교회명 + `info.tagline`)는 `--font-brand`(BrandSerif 서브셋 → Pretendard 폴백). **교회명·부제 글자를 바꾸면
 `fonts/brand-serif.woff2` 서브셋을 다시 만들어야 한다** (없는 글자는 Pretendard로 표시되어 깨지지는 않음).
 favicon.svg · apple-touch-icon · OG 이미지는 작은 크기용으로 십자 틈을 넓힌 변형 경로를 쓴다 (`scripts/brand/`).
-캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`clergy.html#what-is-anglican`)에 있다.
+캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`about.html#what-is-anglican`)에 있다.
 
 ---
 
@@ -173,7 +173,7 @@ const CHURCH_DATA = {
     }
   },
 
-  logo: {                           // 로고 소개 (clergy.html#logo-intro)
+  logo: {                           // 로고 소개 (about.html#logo-intro)
     eyebrow, title,
     church: { name, subtitle, desc[], elements[{label,desc}], colors[{name,hex,desc}] },  // 교회 로고 '열린 빛'
     anglican: { lead, title, subtitle, desc, history, elements[], refs[] }               // 세계성공회 상징(캔터베리 십자가)
@@ -289,12 +289,12 @@ const CHURCH_DATA = {
 `(JS)` = JS 렌더러가 동적으로 생성하는 ID. nav item에 `badge` 필드가 있으면 하위 메뉴에 칩(.nav-badge) 표시.
 
 ```
-교회 소개  clergy.html
-  └ 성공회란?          clergy.html#what-is-anglican
-  └ 대한성공회         clergy.html#ack
-  └ 섬기는 이들        clergy.html#priest-section       (JS)
-  └ 교회 이야기        clergy.html#philosophy   (비전 소개와 다섯 가지 이야기를 한 섹션에)
-  └ 교회 연혁          clergy.html#history              (JS, data.js history)
+교회 소개  about.html
+  └ 성공회란?          about.html#what-is-anglican
+  └ 대한성공회         about.html#ack
+  └ 섬기는 이들        about.html#priest-section       (JS)
+  └ 교회 이야기        about.html#philosophy   (비전 소개와 다섯 가지 이야기를 한 섹션에)
+  └ 교회 연혁          about.html#history              (JS, data.js history)
   └ 녹색교회           greenchurch.html                 (상세 페이지로 직접 이동)
 
 예배와 기도  worship.html
@@ -406,18 +406,18 @@ window DOMContentLoaded
       │     id="location" : Google Maps iframe + 주소
       │     id="parking"  : 버스 칩(505 파랑 / 5627·5633·6637 녹색) + 주차
       │
-      ├── AnglicanRenderer.render()   → clergy.html 전용
+      ├── AnglicanRenderer.render()   → about.html 전용
       │     _welcome() → #anglican-welcome-banner
       │     _what()    → #anglican-what  (성공회란? + 3기둥 pillars)
       │     _korea()   → #anglican-korea (2단 레이아웃: 텍스트 + 배지)
       │
-      ├── ClergyRenderer.render()     → clergy.html 전용
+      ├── ClergyRenderer.render()     → about.html 전용
       │     _logo()       → #logo-content  (교회 로고 '열린 빛' + 세계성공회 상징 캔터베리 십자가)
       │     _clergy()     → #clergy-full   (주교 + 카테고리별 성직자 clergy-card / 임원진 officer-card)
       │       _bioSection(bio) → 타임라인 + 소임 태그 + 교회 밖 활동 + 출처
       │     _philosophy() → #philosophy-full  (비전 소개 두 문단 + 맺음말)
       │
-      ├── AboutNavRenderer.render()   → clergy.html 전용
+      ├── AboutNavRenderer.render()   → about.html 전용
       │     #about-section-nav → sticky 섹션 내비(gc-page-nav 재사용) + 스크롤 스파이
       │     .side-nav-host는 display: contents라 목차가 첫 화면 바로 아래 가로 탭으로 붙는다(PC도 같음)
       │     데이터원: navigation[0].items, aboutJourney
@@ -455,7 +455,7 @@ window DOMContentLoaded
       ├── LinksRenderer.render()      → #links-full (links.html)
       │     관련 기관 목록.
       │
-      ├── HistoryRenderer.render()    → #history-full (clergy.html)
+      ├── HistoryRenderer.render()    → #history-full (about.html)
       │     history.items { year, date, text, key?, first? } — 약력 타임라인(.bio-timeline) 재사용,
       │     같은 해 둘째 항목부터 연도 칸 비움. .history-timeline/.history-date
       │     기본은 key: true 항목(#history-key)만, .more-toggle 버튼으로 전체(#history-all) 전환
@@ -529,7 +529,7 @@ window DOMContentLoaded
 <footer id="main-footer">                   ← FooterRenderer
 ```
 
-### clergy.html
+### about.html
 ```html
 <div class="page-hero">
 #anglican-welcome-banner                    ← AnglicanRenderer._welcome()
@@ -712,7 +712,7 @@ window DOMContentLoaded
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
 | `.nav-badge` | 내비 하위 메뉴 상태 칩 (골드, 예: "임시") |
 | `.draft-banner` | 임시/초안 페이지 상단 안내 배너 (골드) |
-| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#philosophy, greenchurch.html) |
+| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (about.html#philosophy, greenchurch.html) |
 | `.faq-cat` / `.faq-item` / `.faq-q` / `.faq-a` / `.faq-refs` / `.faq-ref` | FAQ 카테고리·문답(`<details>`)·출처 링크 (faq.html) |
 | `.container--narrow` | 읽기 폭 제한 컨테이너 (max 820px, faq.html) |
 | `.anglican-pillars` | 성공회 3기둥 카드 그리드 |
@@ -776,7 +776,7 @@ window DOMContentLoaded
 - `:focus-visible` 스타일 — style.css Accessibility 섹션 참조
 
 ### 중복 ID 금지
-- `clergy.html` 섹션 태그에 `id="philosophy"` 이미 있음
+- `about.html` 섹션 태그에 `id="philosophy"` 이미 있음
 - `ClergyRenderer._philosophy()` 내부 div에 동일 ID 추가 금지
 - `videos.html` 페이지에서 id="media-full" 사용
 

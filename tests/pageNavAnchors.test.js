@@ -14,8 +14,8 @@ describe('쪽 안 목차가 가리키는 구역', () => {
     });
 
     it('교회 소개 목차의 모든 항목에 같은 id의 구역이 있다', () => {
-        const ids = idsOf(read('clergy.html'));
-        const anchors = [...read('data.js').matchAll(/href:\s*"clergy\.html#([\w-]+)"/g)].map(m => m[1]);
+        const ids = idsOf(read('about.html'));
+        const anchors = [...read('data.js').matchAll(/href:\s*"about\.html#([\w-]+)"/g)].map(m => m[1]);
         expect(anchors.length).toBeGreaterThan(3);
         expect(anchors.filter(a => !ids.includes(a))).toEqual([]);
     });

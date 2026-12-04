@@ -3479,7 +3479,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .placeholder-contact:hover { background: var(--theme); color: var(--theme-on); }
 
-/* ── 교회 이야기 (clergy.html#philosophy, greenchurch.html) ─── */
+/* ── 교회 이야기 (about.html#philosophy, greenchurch.html) ─── */
 
 .story-lead {
     max-width: 760px;
