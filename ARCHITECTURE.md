@@ -293,7 +293,7 @@ const CHURCH_DATA = {
   └ 성공회란?          clergy.html#what-is-anglican
   └ 대한성공회         clergy.html#ack
   └ 섬기는 이들        clergy.html#priest-section       (JS)
-  └ 교회 이야기        clergy.html#philosophy   (철학 #philosophy + 이야기 #identity 섹션)
+  └ 교회 이야기        clergy.html#philosophy   (비전 소개와 다섯 가지 이야기를 한 섹션에)
   └ 교회 연혁          clergy.html#history              (JS, data.js history)
   └ 녹색교회           greenchurch.html                 (상세 페이지로 직접 이동)
 
@@ -415,7 +415,7 @@ window DOMContentLoaded
       │     _logo()       → #logo-content  (교회 로고 '열린 빛' + 세계성공회 상징 캔터베리 십자가)
       │     _clergy()     → #clergy-full   (주교 + 카테고리별 성직자 clergy-card / 임원진 officer-card)
       │       _bioSection(bio) → 타임라인 + 소임 태그 + 교회 밖 활동 + 출처
-      │     _philosophy() → #philosophy-full  (.values-grid, 녹색교회 카드는 greenchurch.html 링크)
+      │     _philosophy() → #philosophy-full  (비전 소개 두 문단 + 맺음말)
       │
       ├── AboutNavRenderer.render()   → clergy.html 전용
       │     #about-section-nav → sticky 섹션 내비(gc-page-nav 재사용) + 스크롤 스파이
@@ -541,7 +541,7 @@ window DOMContentLoaded
   #clergy-full   (id="priest" on 첫 카드)  ← ClergyRenderer._clergy()
 <section id="philosophy">
   #philosophy-full                          ← ClergyRenderer._philosophy()
-<section id="identity"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
+<section id="philosophy"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
   01 전례 전통  02 평등 공동체  03 부활 신앙  04 밥상 공동체  05 약자·창조 돌봄
 <section id="history">
   #history-full                             ← HistoryRenderer.render()
@@ -712,7 +712,7 @@ window DOMContentLoaded
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
 | `.nav-badge` | 내비 하위 메뉴 상태 칩 (골드, 예: "임시") |
 | `.draft-banner` | 임시/초안 페이지 상단 안내 배너 (골드) |
-| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#identity, greenchurch.html) |
+| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#philosophy, greenchurch.html) |
 | `.faq-cat` / `.faq-item` / `.faq-q` / `.faq-a` / `.faq-refs` / `.faq-ref` | FAQ 카테고리·문답(`<details>`)·출처 링크 (faq.html) |
 | `.container--narrow` | 읽기 폭 제한 컨테이너 (max 820px, faq.html) |
 | `.anglican-pillars` | 성공회 3기둥 카드 그리드 |
@@ -723,7 +723,6 @@ window DOMContentLoaded
 | `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄 |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |
-| `.values-grid` / `.value-card` | 교회 철학 카드 |
 | `.video-grid` / `.video-card` | 유튜브 영상 카드 (썸네일 + 정보) |
 | `.video-thumb` | 영상 썸네일 컨테이너 (재생 버튼 오버레이) |
 | `.video-play-btn` | 영상 재생 버튼 아이콘 (> 기호) |

@@ -1446,31 +1446,13 @@ const ClergyRenderer = {
     _philosophy() {
         const el = document.getElementById('philosophy-full');
         if (!el) return;
-        const { intro, values, closing } = CHURCH_DATA.philosophy;
-        const introHtml = intro ? `
+        const { intro, closing } = CHURCH_DATA.philosophy;
+        el.innerHTML = `
             <div class="philosophy-intro">
                 ${intro.map(p => `<p>${p}</p>`).join('')}
-            </div>` : '';
-        const closingHtml = closing ? `
-            <div class="philosophy-closing">
-                <p>${closing}</p>
-            </div>` : '';
-        el.innerHTML = `
-            ${introHtml}
-            <div class="values-grid">
-                ${values.map(v => {
-                    const inner = `
-                        <div class="val-icon">${icon(v.icon)}</div>
-                        <h3>${v.title}</h3>
-                        <p>${v.desc}</p>
-                        ${v.href && v.cta ? `<span class="value-card-cta">${v.cta}</span>` : ''}`;
-                    return v.href
-                        ? `<a class="value-card value-card--link" href="${v.href}">${inner}</a>`
-                        : `<div class="value-card">${inner}</div>`;
-                }).join('')}
-            </div>
-            ${closingHtml}
-        `;
+            </div>`;
+        const end = document.getElementById('philosophy-closing');
+        if (end && closing) end.innerHTML = `<div class="philosophy-closing"><p>${closing}</p></div>`;
     }
 };
 
@@ -4402,7 +4384,7 @@ const MenuOverlay = {
             join(d.bishop.title, d.bishop.desc));
         if (d.philosophy) add('교회 철학', 'clergy.html#philosophy', '교회 소개',
             join(d.philosophy.title, d.philosophy.intro,
-                 d.philosophy.values.map(v => join(v.title, v.desc)), d.philosophy.closing));
+                 d.philosophy.closing, d.philosophy.searchWords));
         if (d.history) add(d.history.title, 'clergy.html#history', '교회 소개',
             join(d.history.sub, d.history.items.map(m => join(m.year + '년', m.date, m.text))));
         if (d.logo) {

@@ -25,7 +25,7 @@
 ## 꼭 지킬 것
 - **디자인 최우선 기준(2026-11-30 사용자 지시)**: 시각적 완성도·균형미·사용자 경험(UX)을 함께 최우선으로 판단한다. 특정 연령층만을 이유로 글자·버튼·여백을 과도하게 키우지 않는다. 기본 접근성은 유지하고 전체 페이지의 통일성 및 실제 화면의 미학을 검수한다. 상세 `docs/dev-guide.md` 「디자인 취향」.
 
-1. 콘텐츠는 `data.js`에만(예외: `clergy.html` `#identity`, 렌더러 없는 상세 페이지, 설교 본문 `data/sermon-bodies.json`). 설교 본문은 검색 창을 처음 쓸 때만 받는다(2026-11-28). 새 페이지는 `navigation`이나 푸터에서 갈 수 있어야 한다.
+1. 콘텐츠는 `data.js`에만(예외: `clergy.html` `#philosophy`의 교회 이야기, 렌더러 없는 상세 페이지, 설교 본문 `data/sermon-bodies.json`). 설교 본문은 검색 창을 처음 쓸 때만 받는다(2026-11-28). 새 페이지는 `navigation`이나 푸터에서 갈 수 있어야 한다.
 2. 색은 CSS 변수만. `#rrggbb` 하드코딩 금지(다크모드 가독성), 불가피하면 다크 대응값을 함께. 대비 4.5:1 이상.
 3. 새 CSS 클래스 전에 `ARCHITECTURE.md` 클래스 목록에서 재사용할 것을 찾는다. 이모티콘 대신 `images/icons.svg`.
 4. 전례독서 병합 규칙은 `scripts/lib/lectionary.js`와 `app.js` `_applyOverrides` 두 곳 — 함께 고친다.
