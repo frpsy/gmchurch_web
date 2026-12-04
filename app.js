@@ -765,11 +765,6 @@ const WorshipRenderer = {
                     <p class="liturgy-body">${eucharistIntro}</p>
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
                 </div>
-                <div class="liturgy-section" id="liturgy">
-                    <p class="section-eyebrow">Liturgy</p>
-                    <h2 class="section-title">${liturgy.title}</h2>
-                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
-                </div>
                 <div class="liturgy-section" id="eucharist-order">
                     <p class="section-eyebrow">Order of Service</p>
                     <h2 class="section-title">감사성찬례 순서</h2>
@@ -787,6 +782,11 @@ const WorshipRenderer = {
                             </div>
                         `).join('')}
                     </div>
+                </div>
+                <div class="liturgy-section" id="liturgy">
+                    <p class="section-eyebrow">Liturgy</p>
+                    <h2 class="section-title">${liturgy.title}</h2>
+                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                 </div>
             </div>
         `;
@@ -821,9 +821,9 @@ const WorshipRenderer = {
                 <div class="liturgy-section">
                     <p class="section-eyebrow">DIVINE OFFICE</p>
                     <h2 class="section-title">성무일과(매일기도)</h2>
-                    ${(prayer.dailyOfficeIntro || []).map((p, i) => `
-                        <p class="liturgy-body${i === prayer.dailyOfficeIntro.length - 1 ? ' liturgy-body--lead' : ''}">${p}</p>
-                    `).join('')}
+                    <div class="office-intro">
+                        ${(prayer.dailyOfficeIntro || []).map(p => `<p class="liturgy-body">${p}</p>`).join('')}
+                    </div>
                     <div class="resource-grid resource-grid--pair">
                         ${prayer.dailyOffice.map(o => `
                             <a class="resource-card" href="${o.url}" target="_blank" rel="noopener noreferrer">
@@ -1909,6 +1909,7 @@ const MoreToggle = {
         { sel: '.clergy-card .bio-section', keep: 0, label: '주요 이력 보기' },
         { sel: '#anglican-symbol .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
+        { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
     ],
     // 숨길 부분이 이보다 짧으면 버튼이 오히려 번거로우므로 접지 않음

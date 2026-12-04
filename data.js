@@ -1988,8 +1988,8 @@ const CHURCH_DATA = {
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
-                { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
                 { label: "예배 자료",       href: "worship.html#resources" },
+                { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
                 { label: "교회력",         href: "sundays.html" }
             ]
         },
