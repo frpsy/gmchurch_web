@@ -1994,8 +1994,7 @@ const CHURCH_DATA = {
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "예배 자료",       href: "worship.html#resources" },
-                { label: "성무일과", href: "worship.html#daily-office" },
-                { label: "교회력",         href: "sundays.html" }
+                { label: "성무일과", href: "worship.html#daily-office" }
             ]
         },
         {
@@ -2004,6 +2003,16 @@ const CHURCH_DATA = {
             items: [
                 { label: "주일 주보", href: "bulletin.html" },
                 { label: "교회 소식", href: "news.html" }
+            ]
+        },
+        {
+            label: "교회력",
+            href: "sundays.html",
+            items: [
+                { label: "이달의 교회력", href: "sundays.html#monthly" },
+                { label: "전례독서",     href: "sundays.html#lectionary" },
+                { label: "절기 안내",    href: "sundays.html#seasons" },
+                { label: "특별 주일",    href: "sundays.html#special" }
             ]
         },
         {
