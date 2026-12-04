@@ -348,28 +348,25 @@ it('preloads the destination hero with the candidate the phone would pick', asyn
     expect(page._preloadHero({ querySelector: () => null })).toBeNull();
 });
 
-it.each(['bulletin.html', 'news.html'])('%s에서는 스와이프로 넘어가지 않는다', file => {
-    const { main, links, touch, frame } = setup({ page: file });
-    touch('touchstart', 240);
-    expect(touch('touchmove', 120).preventDefault).not.toHaveBeenCalled();
-    frame();
-    touch('touchend', 120);
-    expect(main.style.translate || '').toBe('');
-    links.forEach(link => expect(link.click).not.toHaveBeenCalled());
-});
-
-it('이웃 메뉴에서 밀면 주보·소식을 건너뛴다', () => {
+it('예배와 기도에서 밀면 주일 주보가 나온다', () => {
     const { context } = setup();
-    const link = (file, current) => ({ getAttribute: name => name === 'href' ? file : (current ? 'page' : null) });
-    const links = [link('worship.html'), link('bulletin.html'), link('sundays.html')];
-    context.menu = { isConnected: true, querySelectorAll: () => links };
-    const go = (current, dx) => {
-        links.forEach((l, i) => { links[i] = link(l.getAttribute('href'), l.getAttribute('href') === current); });
+    const files = ['worship.html', 'bulletin.html', 'sundays.html'];
+    const go = (page, dx) => {
+        const links = files.map(file => ({ getAttribute: name => name === 'href' ? file : (file === page ? 'page' : null) }));
+        context.menu = { isConnected: true, querySelectorAll: () => links };
         context.dx = dx;
+        context.window.location = new URL('https://site.test/' + page);
         return runInContext('SwipeNavigation._destination({ nav: menu }, dx)', context)?.getAttribute('href');
     };
-    context.window.location = new URL('https://site.test/worship.html');
-    expect(go('worship.html', -1)).toBe('sundays.html');
-    context.window.location = new URL('https://site.test/sundays.html');
-    expect(go('sundays.html', 1)).toBe('worship.html');
+    expect(go('worship.html', -1)).toBe('bulletin.html');
+    expect(go('bulletin.html', -1)).toBe('sundays.html');
+    expect(go('bulletin.html', 1)).toBe('worship.html');
+});
+
+it('교회 소식은 하위 페이지라 밀리지 않는다', () => {
+    const { links, homeLink, touch } = setup({ reduced: true, page: 'news.html' });
+    touch('touchstart', 240);
+    touch('touchmove', 120);
+    touch('touchend', 120);
+    [...links, homeLink].forEach(link => expect(link.click).not.toHaveBeenCalled());
 });

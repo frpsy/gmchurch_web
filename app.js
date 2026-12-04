@@ -2428,13 +2428,6 @@ const PageSwitch = {
 const SwipeNavigation = {
     _controls: 'button, summary, input, select, textarea, label, iframe, video, audio, [contenteditable], [role="button"], [role="dialog"], .shorts-track',
 
-    // 주일 주보·교회 소식은 스와이프에서 뺀다. 그 화면에서 밀어도 넘어가지 않고, 밀어서 들어오지도 않는다.
-    _excluded: ['bulletin.html', 'news.html'],
-
-    _isExcluded(href) {
-        return this._excluded.includes((href || '').split('#')[0].split('/').pop());
-    },
-
     _fileOf(href) {
         return (href || '').split('#')[0].split('/').pop() || 'index.html';
     },
@@ -2446,7 +2439,6 @@ const SwipeNavigation = {
     },
 
     _context(target) {
-        if (this._isExcluded(window.location.pathname)) return null;
         const main = target.closest('main');
         if (!main || !target.closest('.page-hero, .hero')) return null;
         const nav = document.getElementById('nav-menu');
@@ -2457,9 +2449,8 @@ const SwipeNavigation = {
     },
 
     _destination({ nav, onHome }, dx) {
-        if (!nav.isConnected || dx === 0 || this._isExcluded(window.location.pathname)) return null;
-        const links = Array.from(nav.querySelectorAll(':scope > .nav-item > .nav-link'))
-            .filter(link => !this._isExcluded(link.getAttribute('href')));
+        if (!nav.isConnected || dx === 0) return null;
+        const links = Array.from(nav.querySelectorAll(':scope > .nav-item > .nav-link'));
         // 홈과 메뉴는 고리로 이어진다: 홈 ← 왼쪽으로 밀면 첫 메뉴, 오른쪽으로 밀면 마지막 메뉴.
         if (onHome) return dx < 0 ? links[0] : links[links.length - 1] || null;
         const current = links.findIndex(link => link.getAttribute('aria-current') === 'page');
