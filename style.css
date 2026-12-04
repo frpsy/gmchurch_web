@@ -2698,9 +2698,13 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .worship-card-quote    { margin-top: 1.25rem; font-size: var(--fs-sm); }
 .worship-card-cite     { font-size: var(--fs-label); font-style: normal; color: var(--text-muted); }
 .worship-card-detail   { margin-top: 1rem; font-size: var(--fs-desc); color: var(--text-muted); line-height: 1.9; }
-.worship-services-grid .info-row + .btn-next { margin-top: 1.25rem; }
+/* 두 시간 카드의 버튼은 카드 바닥에 나란히 둔다 */
+.worship-services-grid .info-card { display: flex; flex-direction: column; }
+.worship-services-grid .info-row:last-of-type { margin-bottom: var(--space-5); }
+.worship-services-grid .btn-next { margin-top: auto; }
+@media (min-width: 600px) { .worship-services-grid .btn-next { align-self: flex-start; } }
 .liturgy-body--lead    { margin-bottom: 1.5rem; }
-.resource-en           { font-size: var(--fs-label); color: var(--text-muted); margin-bottom: 0.4rem; }
+.resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */
 .resource-grid--single { --resource-cols: 1; grid-template-columns: 1fr; }
 /* 카드가 네 장일 때 3+1로 한 장만 남지 않게 2×2로 놓는다 (성무일과) */
 @media (min-width: 600px) {
@@ -2757,22 +2761,27 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .liturgy-guide--brand .resource-grid { gap: 0.625rem; }
     .liturgy-guide--brand .resource-card {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
         column-gap: 0.875rem;
         align-content: center;
         padding: 0.875rem 1rem;
         border-radius: var(--radius-md);
     }
-    .liturgy-guide--brand .resource-card > * { grid-column: 2; margin: 0; }
-    .liturgy-guide--brand .resource-icon { grid-column: 1; grid-row: 1 / span 4; align-self: center; font-size: 1.5rem; }
+    .liturgy-guide--brand .resource-card > * { grid-column: 2 / 4; margin: 0; }
+    /* 영문 이름은 우리말 이름 옆에 놓아 한 줄을 아낀다 */
+    .liturgy-guide--brand .resource-card:has(.resource-en) > .resource-title { grid-column: 2; }
+    .liturgy-guide--brand .resource-card > .resource-desc.resource-en { grid-column: 3; align-self: baseline; margin: 0 0 0 -0.375rem; }
+    .liturgy-guide--brand .resource-card > .resource-title { align-self: baseline; }
+    .liturgy-guide--brand .resource-icon { grid-column: 1; grid-row: 1 / span 3; align-self: center; font-size: 1.5rem; }
     .liturgy-guide--brand .resource-icon svg { width: 1.5rem; height: 1.5rem; }
     .liturgy-guide--brand .resource-desc { line-height: 1.6; }
-    .liturgy-guide--brand .resource-card::after { content: "›"; grid-column: 3; grid-row: 1 / span 4; align-self: center; color: var(--md-primary); font-size: 1.4rem; }
+    .liturgy-guide--brand .resource-card::after { content: "›"; grid-column: 4; grid-row: 1 / span 3; align-self: center; color: var(--md-primary); font-size: 1.4rem; }
     /* 동작 이름은 화살표가 대신한다(낭독기에는 남긴다). PDF 내려받기는 눌러야 아는 정보라 글자를 둔다 */
     .liturgy-guide--brand .resource-grid:not(.resource-grid--single) .resource-link { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (max-width: 374px) {
+    .liturgy-guide--brand .resource-card { column-gap: 0.625rem; padding-inline: 0.75rem; }
     .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
 }
 
