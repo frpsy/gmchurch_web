@@ -2690,8 +2690,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .worship-services-grid { margin-bottom: 2rem; }
 .worship-season { text-align: center; }
 .worship-season .liturgy-season-badge { margin-bottom: 0; }   /* 단락 끝이라 아래 여백은 섹션 여백에 맡긴다 */
-.worship-card-desc     { margin-top: var(--space-3); color: var(--text-muted); font-size: var(--fs-desc); line-height: 1.8; word-break: keep-all; text-wrap: pretty; }
-.worship-services-grid .worship-card-desc + .btn-next { margin-top: 1.25rem; }
 .worship-time          { color: var(--green-mid); font-weight: 700; }
 .worship-services-grid .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
 .worship-card-quote    { margin-top: 1.25rem; font-size: var(--fs-sm); }
@@ -5662,7 +5660,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
        줄은 어절 단위로 바꾼다. 음절 단위(break-all)는 「띕니 / 다.」처럼 낱말 중간을 끊어 읽기 어렵다(2026-11-27 사용자 지적) */
     .story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc,
     .emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc,
-    .worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note {
+    .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note {
         text-align: left;
         word-break: keep-all;
         overflow-wrap: break-word;
