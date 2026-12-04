@@ -2757,6 +2757,33 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
 }
 
+/* 허브 카드(공동체·미디어): 아이콘 옆에 글을 두고 네 장을 2×2로 놓는다 */
+.resource-grid.resource-grid--hub { grid-template-columns: minmax(0, 1fr); }
+.resource-grid--hub .resource-card { flex-direction: row; align-items: flex-start; gap: 1.25rem; padding: 1.75rem; }
+.resource-grid--hub .resource-icon { flex-shrink: 0; margin: 0; }
+.resource-body { display: flex; flex-direction: column; flex: 1; align-self: stretch; min-width: 0; }
+.resource-grid--hub .resource-title { font-size: var(--md-title-l); margin-top: 0.15rem; }
+.resource-grid--hub .resource-desc { flex-grow: 0; margin-bottom: 0; line-height: 1.65; }
+.resource-footnote { font-size: var(--fs-label); color: var(--text-muted); margin-top: 0.4rem; }
+.resource-grid--hub .resource-link { margin-top: auto; padding-top: 1rem; }
+.resource-grid--hub .resource-link::after { content: " →"; content: " →" / ""; }
+@media (min-width: 700px) {
+    .resource-grid.resource-grid--hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 안내만 하는 상자는 누를 수 없으므로 hover에 반응하지 않는다 */
+.resource-grid--hub div.resource-card:hover { border-color: var(--border); box-shadow: none; }
+/* 휴대폰: 한 줄 목록. 동작 이름은 화살표가 대신한다(낭독기에는 남긴다) */
+@media (max-width: 599px) {
+    .resource-grid.resource-grid--hub { gap: 0.625rem; }
+    .resource-grid--hub .resource-card { gap: 0.875rem; padding: 1rem; border-radius: var(--radius-md); }
+    .resource-grid--hub a.resource-card { padding-right: 2.25rem; }
+    .resource-grid--hub .resource-icon { font-size: 1.4rem; }
+    .resource-grid--hub .resource-icon svg { width: 1.4rem; height: 1.4rem; }
+    .resource-grid--hub .resource-title { margin-bottom: 0.2rem; }
+    .resource-grid--hub .resource-link { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .resource-grid--hub a.resource-card::after { content: "›"; content: "›" / ""; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--md-primary); font-size: 1.4rem; }
+}
+
 /* Lectionary Calendar */
 .lectionary-cal-wrap {
     position: relative;
@@ -3230,31 +3257,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 @media (max-width: 480px) {
     .btn-live, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
 }
-
-/* ── Community card note (footnote) ─────────────────────── */
-.community-card-note { font-size: var(--fs-label); color: var(--text-muted); margin-top: 0.5rem; }
-
-/* ── Community detail link ───────────────────────────────── */
-.community-detail-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: 1rem;
-    padding: 0.4rem 0;
-    color: var(--theme);
-    font-size: var(--fs-md);
-    font-weight: 700;
-    transition: color var(--dur), gap var(--dur-slow) var(--ease-out);
-}
-.community-detail-link:hover {
-    color: var(--heading);
-    gap: 0.55rem;
-}
-/* 카드 높이가 같은 행에서 '자세히 보기' 링크가 같은 높이에 놓이도록 하단 정렬 */
-#community-full .card { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.community-card-desc { color: var(--text-muted); font-size: var(--fs-desc); }
-.community-card-note-line { margin-top: 0.5rem; }
-#community-full .card .community-detail-link { margin-top: auto; padding-top: 1.4rem; align-self: center; }   /* auto margin은 기존 1rem 간격을 대체하므로 padding으로 보존 */
 
 /* ── Emmaus page ─────────────────────────────────────────── */
 .emmaus-intro-grid {
@@ -5665,19 +5667,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .liturgy-section .info-card h2.section-title--sub { margin: 0; }
 .nowrap { white-space: nowrap; }
 
-/* 4개 카드는 2×2로(community) */
-#community-full .grid { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 700px) { #community-full .grid { grid-template-columns: 1fr; } }
-/* 휴대폰: 아이콘 옆에 이름·설명을 두어 카드 높이를 줄인다 */
-@media (max-width: 599px) {
-    #community-full .grid { gap: 0.75rem; }
-    #community-full .card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.875rem; align-content: start; text-align: start; padding: 1.15rem 1rem; }
-    #community-full .card > * { grid-column: 2; margin: 0; }
-    #community-full .card > .card-icon { grid-column: 1; grid-row: 1 / span 4; align-self: start; font-size: 1.4rem; }
-    #community-full .card > h3 { margin-bottom: 0.25rem; }
-    #community-full .card > .community-card-note { margin-top: 0.25rem; }
-    #community-full .card > .community-detail-link { justify-self: start; align-self: start; padding: 0.625rem 0 0; }
-}
 
 /* 모바일 본문 폭 확보: keep-all 한글은 어절 단위로만 줄을 바꿔 좁은 칸에서 줄 끝이 들쭉날쭉해지므로 좌우 여백을 줄여 한 줄 글자 수를 늘린다 */
 @media (max-width: 480px) {

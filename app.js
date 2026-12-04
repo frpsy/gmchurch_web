@@ -952,26 +952,34 @@ const NewcomerRenderer = {
     }
 };
 
+/* ── 허브 카드 (공동체·미디어 공용) ──────────────────────── */
+// 두 페이지가 같은 모양을 쓴다. href가 있으면 카드 전체가 링크이고, 없으면 안내만 하는 상자다.
+const hubCards = cards => `
+    <div class="resource-grid resource-grid--hub">
+        ${cards.map(c => {
+            const tag = c.href ? 'a' : 'div';
+            return `
+            <${tag} class="resource-card"${c.id ? ` id="${c.id}"` : ''}${c.href ? ` href="${c.href}"` : ''}>
+                <span class="resource-icon" aria-hidden="true">${icon(c.icon)}</span>
+                <div class="resource-body">
+                    <h3 class="resource-title">${c.title}</h3>
+                    <p class="resource-desc">${c.desc}</p>
+                    ${c.note ? `<p class="resource-desc">${c.note}</p>` : ''}
+                    ${c.footnote ? `<p class="resource-footnote">${c.footnote}</p>` : ''}
+                    ${c.href ? `<span class="resource-link">${c.action}</span>` : ''}
+                </div>
+            </${tag}>`;
+        }).join('')}
+    </div>
+`;
+
 /* ── CommunityRenderer ───────────────────────────────────── */
 const CommunityRenderer = {
     render() {
         const el = document.getElementById('community-full');
         if (!el) return;
-        el.innerHTML = `
-            <h2 class="sr-only">모임 안내</h2>
-            <div class="grid">
-                ${CHURCH_DATA.community.groups.map(g => `
-                    <div class="card" id="${g.id}">
-                        <div class="card-icon">${icon(g.icon)}</div>
-                        <h3>${g.title}</h3>
-                        <p class="community-card-desc">${g.desc}</p>
-                        ${g.note ? `<p class="community-card-desc community-card-note-line">${g.note}</p>` : ''}
-                        ${g.footnote ? `<p class="community-card-note">${g.footnote}</p>` : ''}
-                        ${g.detailUrl ? `<a href="${g.detailUrl}" class="community-detail-link">자세히 보기</a>` : ''}
-                    </div>
-                `).join('')}
-            </div>
-        `;
+        const cards = CHURCH_DATA.community.groups.map(g => ({ ...g, href: g.detailUrl, action: '자세히 보기' }));
+        el.innerHTML = `<h2 class="sr-only">모임 안내</h2>${hubCards(cards)}`;
     }
 };
 
@@ -1626,23 +1634,12 @@ const MediaRenderer = {
 };
 
 /* ── MediaHubRenderer ────────────────────────────────────── */
-/* 미디어 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준 */
+/* 미디어 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준, 모양은 hubCards */
 const MediaHubRenderer = {
     render() {
         const el = document.getElementById('media-hub');
         if (!el || !CHURCH_DATA.media || !CHURCH_DATA.media.hub) return;
-        el.innerHTML = `
-            <div class="resource-grid">
-                ${CHURCH_DATA.media.hub.cards.map(c => `
-                    <a class="resource-card" href="${c.href}">
-                        <span class="resource-icon" aria-hidden="true">${icon(c.icon)}</span>
-                        <p class="resource-title">${c.title}</p>
-                        <p class="resource-desc">${c.desc}</p>
-                        <span class="resource-link">${c.action}</span>
-                    </a>
-                `).join('')}
-            </div>
-        `;
+        el.innerHTML = hubCards(CHURCH_DATA.media.hub.cards);
     }
 };
 

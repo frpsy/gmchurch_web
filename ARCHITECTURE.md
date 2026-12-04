@@ -430,7 +430,7 @@ window DOMContentLoaded
       │     video-channel-cta: 유튜브 채널 전체 보기 버튼
       │
       ├── MediaHubRenderer.render()   → #media-hub (media.html)
-      │     data.media.hub.cards 기준 resource-grid (영상·사진·관련 기관 카드)
+      │     data.media.hub.cards 기준. 공동체와 같은 hubCards(resource-grid--hub)로 그린다
       │
       ├── PhotoGalleryRenderer.render() → #gallery-full (gallery.html)
       │     CHURCH_DATA.photoGallery 기준 카테고리별 사진 갤러리
