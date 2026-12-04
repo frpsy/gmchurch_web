@@ -5721,7 +5721,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .step-list li, .liturgy-body.liturgy-body--lead {
         word-break: keep-all;
         overflow-wrap: break-word;
-        text-wrap: pretty;
     }
 }
 
