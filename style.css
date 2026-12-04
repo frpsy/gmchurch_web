@@ -2448,12 +2448,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 
 .liturgy-season-badge .season-dot      { background: var(--season); }
 .liturgy-season-badge .season-name     { color: var(--season-ink, var(--season)); font-weight: 700; }
-.liturgy-guide .section-eyebrow        { color: var(--season-ink, var(--season)); }
+.liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { color: var(--season-ink, var(--season)); }
 .liturgy-guide .liturgy-inner-quote    { border-left-color: var(--season); }
+/* 예배 페이지: 구조 요소는 브랜드 녹색, 전례색은 절기 표시와 순서 번호에만 */
+.liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
 .liturgy-guide .step-num               { background: var(--season); color: var(--season-on, #fff); }
-.liturgy-guide .resource-card          { border-top: 3px solid var(--season); }
-.liturgy-guide .resource-link          { color: var(--season-ink, var(--season)); }
+.liturgy-guide:not(.liturgy-guide--brand) .resource-card { border-top: 3px solid var(--season); }
+.liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .space-item             { border-top-color: var(--season); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
 
@@ -2462,7 +2464,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 4rem auto 0;
 }
 /* 공동기도서와 성가: 제목도 다른 예배 단락처럼 본문과 같은 760px 칼럼에 맞춘다 */
-#worship-bcp { max-width: 760px; margin: 0 auto; }
+#worship-services, #worship-bcp { max-width: 760px; margin: 0 auto; }
+#worship-resources .section-title { margin-bottom: var(--space-6); }
 .liturgy-season-badge {
     display: inline-flex;
     flex-wrap: wrap;   /* 좁은 화면: '성령강림 후'가 글자 중간에서 끊기지 않고 항목 단위로 줄바꿈 */
@@ -2748,6 +2751,30 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     overflow-wrap: break-word;
 }
 .resource-link { color: var(--md-primary); font-size: var(--fs-md); font-weight: 700; letter-spacing: 0.01em; }
+
+/* 휴대폰: 예배 페이지의 링크 카드는 「아이콘 · 이름 · 설명 · 화살표」 한 줄 목록으로 줄인다 */
+@media (max-width: 599px) {
+    .liturgy-guide--brand .resource-grid { gap: 0.625rem; }
+    .liturgy-guide--brand .resource-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 0.875rem;
+        align-content: center;
+        padding: 0.875rem 1rem;
+        border-radius: var(--radius-md);
+    }
+    .liturgy-guide--brand .resource-card > * { grid-column: 2; margin: 0; }
+    .liturgy-guide--brand .resource-icon { grid-column: 1; grid-row: 1 / span 4; align-self: center; font-size: 1.5rem; }
+    .liturgy-guide--brand .resource-icon svg { width: 1.5rem; height: 1.5rem; }
+    .liturgy-guide--brand .resource-desc { line-height: 1.6; }
+    .liturgy-guide--brand .resource-card::after { content: "›"; grid-column: 3; grid-row: 1 / span 4; align-self: center; color: var(--md-primary); font-size: 1.4rem; }
+    /* 동작 이름은 화살표가 대신한다(낭독기에는 남긴다). PDF 내려받기는 눌러야 아는 정보라 글자를 둔다 */
+    .liturgy-guide--brand .resource-grid:not(.resource-grid--single) .resource-link { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (max-width: 374px) {
+    .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
+}
 
 /* Lectionary Calendar */
 .lectionary-cal-wrap {
@@ -4178,9 +4205,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
     }
     /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
-    .liturgy-guide .section-eyebrow,
+    .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
     .liturgy-season-badge .season-name,
-    .liturgy-guide .resource-link,
+    .liturgy-guide:not(.liturgy-guide--brand) .resource-link,
     .liturgy-guide .check-icon {
         color: color-mix(in srgb, var(--season) 50%, var(--heading));
     }

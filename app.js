@@ -758,7 +758,7 @@ const WorshipRenderer = {
 
     _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, liturgy }) {
         return `
-            <div class="liturgy-guide">
+            <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
                     <p class="section-eyebrow">Eucharist</p>
                     <h2 class="section-title">감사성찬례란?</h2>
@@ -769,7 +769,7 @@ const WorshipRenderer = {
                     <h2 class="section-title">${liturgy.title}</h2>
                     ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                 </div>
-                <div class="liturgy-section">
+                <div class="liturgy-section" id="eucharist-order">
                     <p class="section-eyebrow">Order of Service</p>
                     <h2 class="section-title">감사성찬례 순서</h2>
                     <p class="liturgy-body liturgy-body--lead">감사성찬례는 성공회 기도서에 따라 <strong>네&nbsp;부분</strong>으로 이루어집니다.</p>
@@ -794,7 +794,7 @@ const WorshipRenderer = {
     _resources({ resources }) {
         if (!resources || !resources.length) return '';
         return `
-            <div class="liturgy-guide">
+            <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
                     <p class="section-eyebrow">Worship Resources</p>
                     <h2 class="section-title">예배 자료</h2>
@@ -816,7 +816,7 @@ const WorshipRenderer = {
     _prayer({ prayer }) {
         if (!prayer) return '';
         return `
-            <div class="liturgy-guide">
+            <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
                     <p class="section-eyebrow">DIVINE OFFICE</p>
                     <h2 class="section-title">성무일과(매일기도)</h2>
