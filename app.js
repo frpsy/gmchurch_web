@@ -602,7 +602,7 @@ const ChildrenRenderer = {
                     <div>
                         <p class="section-eyebrow">${d.heroEyebrow}</p>
                         <h1>${service.title}</h1>
-                        <p>${service.summary}</p>
+                        <p>${d.heroLead}</p>
                     </div>
                     <img class="hero-illustration" src="images/hero/band/children.webp" srcset="images/hero/band/children-800.webp 800w, images/hero/band/children.webp 1344w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1344" height="672" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
