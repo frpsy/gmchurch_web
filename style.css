@@ -2496,6 +2496,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 /* 처음 오신 분: 카드·정보 줄·타일은 사이트 공통 부품을 쓰고, 여기서는 배치만 정한다 */
 .newcomer-visit .info-card { display: flex; flex-direction: column; }
+/* 카드 제목과 첫 내용 사이를 예배 시간 카드와 같은 간격으로 */
+.newcomer-visit .info-card h3, .newcomer-communion .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
 .newcomer-visit .info-row strong { min-width: 4.75rem; }
 .newcomer-visit .btn-next { align-self: flex-start; margin-top: auto; }
 .newcomer-visit .info-row:last-of-type { margin-bottom: var(--space-5); }
@@ -2515,10 +2517,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     #worship-space .space-item { grid-column: span 2; }
     #worship-space .space-item:nth-child(4) { grid-column: 2 / span 2; }
 }
-/* 휴대폰: 아이콘을 이름 옆에 두고 설명은 카드 폭을 모두 쓴다 */
+/* 휴대폰: 카드 여러 장을 구분선으로 나눈 한 묶음으로 줄인다. 아이콘은 이름 옆에, 설명은 폭을 모두 쓴다 */
 @media (max-width: 480px) {
-    #newcomer-full .space-grid { gap: 0.75rem; }
-    #newcomer-full .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.75rem; row-gap: 0.5rem; padding: 1.15rem 1rem; }
+    #newcomer-full .space-grid { gap: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    #newcomer-full .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.625rem; row-gap: 0.375rem; padding: 0.875rem 1rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+    #newcomer-full .space-item + .space-item { border-top: 1px solid var(--border); }
+    #newcomer-full .space-icon { font-size: 1.2rem; }
     #newcomer-full .space-text { display: contents; }
     #newcomer-full .space-name { margin: 0; }
     #newcomer-full .space-desc { grid-column: 1 / -1; }
