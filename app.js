@@ -4077,7 +4077,7 @@ const App = {
         run('ReadingTools', () => ReadingTools.render(signal));
     },
 
-    _scrollToHash(hash, { focus = false } = {}) {
+    _scrollToHash(hash, { focus = false, instant = false } = {}) {
         // 교회소식 공유 주소는 펼친 본문이 아니라 날짜 줄로 가야 머리가 메뉴에 가리지 않는다
         hash = hash?.replace(/^#news-(\d{4}-\d{2}-\d{2})$/, '#news-item-$1');
         // '#'만 있거나 선택자로 쓸 수 없는 해시(텍스트 조각 등)는 무시
@@ -4103,7 +4103,7 @@ const App = {
         const gap = subH && el.matches('.section') ? 0 : 16;
         window.scrollTo({
             top: el.getBoundingClientRect().top + window.scrollY - navH - subH - gap,
-            behavior: scrollBehavior()
+            behavior: instant ? 'instant' : scrollBehavior()
         });
     },
 
@@ -4114,7 +4114,9 @@ const App = {
         const ready = (document.fonts && document.fonts.ready)
             ? document.fonts.ready
             : Promise.resolve();
-        ready.then(() => requestAnimationFrame(() => this._scrollToHash(hash)));
+        // 처음 열 때는 바로 옮긴다. 브라우저 기본 이동이 미끄러지는 중에 같은 곳으로 부드럽게 다시 보내면
+        // 웹킷에서 중간에 멈춘다.
+        ready.then(() => requestAnimationFrame(() => this._scrollToHash(hash, { instant: true })));
     }
 };
 
