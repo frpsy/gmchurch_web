@@ -23,4 +23,8 @@ describe('쪽 안 목차가 가리키는 구역', () => {
     it('목차가 있는 쪽은 브라우저 기본 이동도 목차 높이만큼 띄운다', () => {
         expect(read('style.css')).toMatch(/html:has\(\.gc-page-nav\) \{ scroll-padding-top: calc\(var\(--nav-h\) \+ 49px\); \}/);
     });
+
+    it('주소로 바로 열 때는 미끄러지지 않고 바로 옮긴다', () => {
+        expect(read('app.js')).toContain('this._scrollToHash(hash, { instant: true })');
+    });
 });
