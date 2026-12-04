@@ -216,7 +216,7 @@ const CHURCH_DATA = {
         weeklyIntro: "광명 희망터는 홀로 사는 어르신과 장애인 가정 등 모두 10가정에 반찬을 전합니다. 매주 토요일 봉사자들이 모여 반찬을 만들고 각 가정에 직접 배달합니다.",
         steps: [
             { title: "한자리에 모입니다", desc: "매주 토요일, 봉사자들이 희망터 주방에 모입니다.", image: { src: "prayer", alt: "주방 조리대 앞에서 두 손을 모으고 기도하는 봉사자들" } },
-            { title: "반찬을 조리합니다", desc: "이웃 가정에 드릴 반찬을 정성껏 만듭니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
+            { title: "반찬을 만듭니다", desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
             { title: "가정에 전합니다", desc: "만든 반찬을 각 가정에 직접 배달합니다.", image: { src: "handoff", alt: "봉사자가 이웃에게 반찬 봉투를 건네는 모습" } }
         ],
         historyEyebrow: "Our Journey",
@@ -640,10 +640,10 @@ const CHURCH_DATA = {
             addressLabel: "주소",
             mapLink: "지도·길찾기",
             joinTitle: "참여 안내",
-            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            welcome: "교회가 처음이신 분도, 세례를 받지 않으신 분도 함께 예배하실 수 있습니다.",
             tips: [
-                { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
-                { icon: "books", title: "주보와 기도서", text: "예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다." },
+                { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>일어서거나 앉는</strong> 때가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
+                { icon: "books", title: "주보와 기도서", text: "예배 순서는 <strong>주보</strong>에 있습니다. 응답할 때는 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다." },
                 { icon: "music", title: "성가", text: "성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요." },
                 { icon: "paw", title: "반려동물", text: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다." }
             ],
@@ -717,7 +717,7 @@ const CHURCH_DATA = {
                     icon: "drop",
                     name: "성수대",
                     en: "Holy Water",
-                    desc: "예배당 입구에 놓인 성수입니다. 손끝에 성수를 적셔 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다."
+                    desc: "예배당 입구에 성수를 담아 둔 곳입니다. 손끝에 성수를 적셔 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다."
                 },
                 {
                     icon: "book",
@@ -862,13 +862,13 @@ const CHURCH_DATA = {
                 id: "agape",
                 title: "주일 애찬",
                 desc: "예배 후 함께 음식을 나누는 자리",
-                note: "비건 음식도 함께 준비합니다",
-                footnote: "* 비건: 계란·우유도 포함하지 않는 완전 채식",
+                note: "비건 음식도 준비합니다",
+                footnote: "* 비건: 달걀과 우유도 넣지 않는 완전 채식",
                 icon: "bowl"
             }
         ],
         smallgroups: {
-            intro: "정해진 교재나 형식 없이 솔직한 만남을 중심에 둔 작은 모임입니다.",
+            intro: "정해진 교재나 형식은 없습니다. 솔직한 만남이 중심인 작은 모임입니다.",
             groups: [
                 {
                     id: "parents",
@@ -876,7 +876,7 @@ const CHURCH_DATA = {
                     title: "어린이 예배 양육자모임",
                     en: "Sunday School Parents",
                     schedule: "매월 셋째 주일 애찬 후",
-                    desc: "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 모여 가정의 신앙 교육을 솔직하게 이야기하고 서로를 위해 기도합니다.",
+                    desc: "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 모입니다. 가정의 신앙 교육을 두고 솔직하게 이야기하고 서로를 위해 기도합니다.",
                     details: [
                         "매월 셋째 주일 애찬을 마친 뒤 교회 소모임 공간에서 모입니다.",
                         "그달의 관심사와 고민을 자유롭게 나눕니다.",
@@ -1718,7 +1718,7 @@ const CHURCH_DATA = {
             {
                 id: "p15",
                 title: "이웃에게 드릴 반찬",
-                desc: "이웃 가정에 드릴 반찬을 정성껏 만듭니다.",
+                desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.",
                 category: "공동체",
                 date: "",
                 src: "images/gallery/community/hopecenter-dishes.webp",
