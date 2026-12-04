@@ -19,4 +19,8 @@ describe('쪽 안 목차가 가리키는 구역', () => {
         expect(anchors.length).toBeGreaterThan(3);
         expect(anchors.filter(a => !ids.includes(a))).toEqual([]);
     });
+
+    it('목차가 있는 쪽은 브라우저 기본 이동도 목차 높이만큼 띄운다', () => {
+        expect(read('style.css')).toMatch(/html:has\(\.gc-page-nav\) \{ scroll-padding-top: calc\(var\(--nav-h\) \+ 49px\); \}/);
+    });
 });
