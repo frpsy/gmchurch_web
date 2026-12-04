@@ -415,7 +415,7 @@ window DOMContentLoaded
       │     _logo()       → #logo-content  (교회 로고 '열린 빛' + 세계성공회 상징 캔터베리 십자가)
       │     _clergy()     → #clergy-full   (주교 + 카테고리별 성직자 clergy-card / 임원진 officer-card)
       │       _bioSection(bio) → 타임라인 + 소임 태그 + 교회 밖 활동 + 출처
-      │     _philosophy() → #philosophy-full  (.values-grid, 녹색교회 카드는 greenchurch.html 링크)
+      │     _philosophy() → #philosophy-full  (비전 소개 두 문단 + 맺음말)
       │
       ├── AboutNavRenderer.render()   → clergy.html 전용
       │     #about-section-nav → sticky 섹션 내비(gc-page-nav 재사용) + 스크롤 스파이
@@ -723,7 +723,6 @@ window DOMContentLoaded
 | `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄 |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |
-| `.values-grid` / `.value-card` | 교회 철학 카드 |
 | `.video-grid` / `.video-card` | 유튜브 영상 카드 (썸네일 + 정보) |
 | `.video-thumb` | 영상 썸네일 컨테이너 (재생 버튼 오버레이) |
 | `.video-play-btn` | 영상 재생 버튼 아이콘 (> 기호) |

@@ -4384,7 +4384,7 @@ const MenuOverlay = {
             join(d.bishop.title, d.bishop.desc));
         if (d.philosophy) add('교회 철학', 'clergy.html#philosophy', '교회 소개',
             join(d.philosophy.title, d.philosophy.intro,
-                 d.philosophy.closing));
+                 d.philosophy.closing, d.philosophy.searchWords));
         if (d.history) add(d.history.title, 'clergy.html#history', '교회 소개',
             join(d.history.sub, d.history.items.map(m => join(m.year + '년', m.date, m.text))));
         if (d.logo) {
