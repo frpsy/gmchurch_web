@@ -1524,12 +1524,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 .home-hero-copy { grid-area: copy; text-align: center; }
-/* 첫 화면의 예배 시각·주소와 두 버튼. 무슨 시간인지 이름을 붙이고, 시간과 주소를 한 줄씩 둔다(2026-12-05) */
+/* 첫 화면의 예배 시각·주소와 두 버튼. 좁으면 시각과 주소가 두 줄로 나뉜다 */
 .home-hero-when {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    row-gap: 0.15rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.9rem;
     margin: 1rem 0 0.75rem;
     color: var(--heading);
     font-size: var(--fs-body);
@@ -1580,7 +1580,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         max-width: 66rem;
     }
     .home-hero-copy { align-self: center; text-align: start; }
-    .home-hero-when { align-items: flex-start; }
+    .home-hero-when { justify-content: flex-start; }
     .home-hero-visit .home-actions { margin-inline: 0; }
     .home .hero h1 { margin-inline: 0; }
     .home-hero-image { align-self: center; }
