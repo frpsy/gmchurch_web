@@ -668,6 +668,11 @@ main:has(.page-hero) {
     .page-hero-layout > picture { justify-self: end; }
     .page-hero-layout .hero-illustration { justify-self: end; max-width: 24rem; margin: 0 0 0 auto; }
 }
+/* 미디어만 3:2 원본을 그대로 쓴다(2026-12-05 사용자 요청). 너비를 2:1의 3/4로 줄여 높이를 맞춘다. */
+.page-hero-layout .hero-illustration.hero-illustration--3x2 { aspect-ratio: 3 / 2; width: 75%; max-width: 18.75rem; }
+@media (min-width: 800px) {
+    .page-hero-layout .hero-illustration.hero-illustration--3x2 { max-width: 18rem; }
+}
 @media (max-width: 799px) {
     .page-hero-layout { gap: 1rem; }
 }
