@@ -25,7 +25,7 @@ const BOOKS = {
     '데살로니카전서': '데살로니카인들에게 보낸 첫째 편지', '1데살': '데살로니카인들에게 보낸 첫째 편지',
     '데살로니카후서': '데살로니카인들에게 보낸 둘째 편지', '2데살': '데살로니카인들에게 보낸 둘째 편지',
     '히브리': '히브리인들에게 보낸 편지', '야고보': '야고보의 편지', '야고': '야고보의 편지',
-    '베드로전서': '베드로의 첫째 편지', '베드로후서': '베드로의 둘째 편지',
+    '베드로전서': '베드로의 첫째 편지', '1베드': '베드로의 첫째 편지', '베드로후서': '베드로의 둘째 편지', '2베드': '베드로의 둘째 편지',
     '요한1서': '요한의 첫째 편지', '1요한': '요한의 첫째 편지',
     '묵시': '요한의 묵시록', '묵시록': '요한의 묵시록',
 };
@@ -53,18 +53,19 @@ export function parseRef(ref) {
         const verses = `${x[3]}${x[4] || ''}-${x[5]}:${x[6]}${x[7] || ''}`;
         return { book, chapter: Number(x[2]), from: Number(x[3]), to: Number(x[6]), segments: [], verses, crossChapter: true };
     }
-    const m = /^(\S+) (\d+):(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)$/.exec(ref.trim());
+    // 절 끝의 "상·하"(반절)는 표기로 남기고 절 전체를 읽는다. 반절만 남기는 일은 사람이 readings.json에서 한다.
+    const m = /^(\S+) (\d+):(\d+[상하]?(?:-\d+[상하]?)?(?:,\d+[상하]?(?:-\d+[상하]?)?)*)$/.exec(ref.trim());
     if (!m) throw new Error(`성경 참조 형식이 아닙니다: ${ref}`);
     const book = BOOKS[m[1]];
     if (!book) throw new Error(`책 이름을 모릅니다: ${m[1]} (scripts/lib/bible.js BOOKS에 추가)`);
     const segments = m[3].split(',').map(part => {
-        const [a, b] = part.split('-').map(Number);
+        const [a, b] = part.replace(/[상하]/g, '').split('-').map(Number);
         return { from: a, to: b ?? a };
     });
     for (let i = 0; i < segments.length; i++) {
         if (segments[i].to < segments[i].from || (i && segments[i].from <= segments[i - 1].to)) throw new Error(`구절 범위가 올바르지 않습니다: ${ref}`);
     }
-    const verses = segments.map(g => (g.to !== g.from ? `${g.from}-${g.to}` : `${g.from}`)).join(',');
+    const verses = /[상하]/.test(m[3]) ? m[3] : segments.map(g => (g.to !== g.from ? `${g.from}-${g.to}` : `${g.from}`)).join(',');
     return { book, chapter: Number(m[2]), from: segments[0].from, to: segments.at(-1).to, segments, verses };
 }
 
@@ -236,7 +237,8 @@ export async function fetchOnlineChapter(book, chapter) {
             t += seg.text.replace(/^¶\s*/, '');
             prev = seg;
         }
-        verses.set(v.number, t);
+        // 공동번역은 다른 장의 절을 끼워 넣은 곳이 있다(이사 40장 안의 41:6-7). 먼저 나온 절이 그 장의 절이다.
+        if (!verses.has(v.number)) verses.set(v.number, t);
     }
     return verses;
 }

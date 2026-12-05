@@ -135,7 +135,7 @@ describe('슬라이드', () => {
             expect(reads.length).toBe(week.items.filter(i => i.type === 'reading').length);
             for (const s of reads) {
                 // 장을 넘는 구절(이사야 63:19하-64:8)도 허용한다(2026-11-29)
-                expect(s.ref).toMatch(/^.+ \d+:(\d+(-\d+)?(,\d+(-\d+)?)*|\d+[상하]?-\d+:\d+[상하]?)$/);
+                expect(s.ref).toMatch(/^.+ \d+:(\d+[상하]?(-\d+[상하]?)?(,\d+[상하]?(-\d+[상하]?)?)*|\d+[상하]?-\d+:\d+[상하]?)$/);
                 expect(s.lines.map(l => l.r)).toEqual(['l', 'a']);
             }
         });
