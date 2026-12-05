@@ -27,3 +27,8 @@ describe('홈 최근 설교·강연', () => {
         expect(() => readFileSync(new URL(`../sermon-${item.pageId}.html`, import.meta.url))).not.toThrow();
     });
 });
+
+it('첫 화면 바로 아래 첫 구역은 최근 설교다', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    expect(html.match(/<section class="section[^"]*" (?:id="([^"]+)")?/)[1]).toBe('recent-sermon');
+});
