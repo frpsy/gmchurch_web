@@ -360,7 +360,7 @@ const FooterRenderer = {
         if (!footer) return;
         const { info, sns, worship } = CHURCH_DATA;
         const resources = worship.resources || [];
-        const newWindow = `<span class="footer-ext-mark">${icon('external')}</span><span class="sr-only">(새 창)</span>`;
+        const newWindow = '<span class="sr-only">(새 창)</span>';
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">

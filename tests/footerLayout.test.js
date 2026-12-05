@@ -23,12 +23,12 @@ describe('푸터 배치', () => {
         expect(css).toContain('max-width: min(61rem, calc(100% - 2rem));');
     });
 
-    it('새 창으로 여는 링크에는 표시와 읽어 주는 말이 있다', () => {
+    it('새 창으로 여는 링크에는 읽어 주는 말이 있고, ↗ 표시는 붙이지 않는다', () => {
         const blank = footer.match(/<a [^>]*target="_blank"[^>]*>.*?<\/a>/g);
         expect(blank.length).toBeGreaterThan(0);
         blank.forEach(link => expect(link).toContain('${newWindow}'));
         expect(footer).toContain('(새 창)');
-        expect(read('images/icons.svg')).toContain('<symbol id="external"');
+        expect(footer).not.toContain("icon('external')");
     });
 
     it('네이버 지도를 여는 주소 줄은 메뉴와 헷갈리지 않게 「주소」라고 부른다', () => {
