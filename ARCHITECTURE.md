@@ -445,8 +445,9 @@ window DOMContentLoaded
       │     배지(한국 날짜 기준): 오늘~6일 뒤 '이번 주', 지난 7일 '지난주', 그 밖의 최신 항목 '최근 등록'
       │
       ├── SermonsRenderer.render()    → #sermons-full (sermons.html)
-      │     매거진 형식: 최신 1편 .sermon-card--feature, 지난 글 정렬 순서의 앞 2편 .sermon-card(2열), 나머지 .sermon-list 목록 줄
+      │     최신 1편 .sermon-card--feature, 지난 글은 모두 .sermon-list 목록 줄(최신순), 편집 안내문은 맨 끝
       │     카드 인용은 편집자 강조(**…**) 첫 문장(_quote), 정렬 버튼은 지난 글 영역을 다시 그린다
+      ├── SermonShare.render()      → 읽기 페이지 글 끝 .sermon-share(공유 창, 없으면 주소 복사)
       ├── SermonReading.render()      → 설교 읽기 페이지(sermon-*.html, scripts/build-sermons.js 생성)
       │     70rem 이상에서 목차(.sermon-toc) 펼침 + 지금 읽는 절 강조(AboutNavRenderer.bindSpy 재사용)
       │     봉독 구절(.sermon-scripture-ref)을 SundaysRenderer._bibleUrl로 공동번역 본문 링크로 바꾼다(약어는 _bibleBooks에 추가)

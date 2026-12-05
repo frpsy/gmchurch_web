@@ -2986,12 +2986,6 @@ const BulletinRenderer = {
 /* ── SermonsRenderer ─────────────────────────────────────── */
 // 설교 원문 목록(sermons.html). 글 모양은 교회소식(news-post)과 같은 클래스를 쓴다.
 const SermonsRenderer = {
-    // 정렬 기준. 값은 설교 항목 두 개를 받아 순서를 돌려준다.
-    _SORTS: {
-        'date-desc': (a, b) => b.date.localeCompare(a.date),
-        'date-asc': (a, b) => a.date.localeCompare(b.date)
-    },
-
     _dateLabel(date) {
         const weekday = NewsRenderer._weekdayOf(date);
         const [y, m, d] = date.split('-').map(Number);
@@ -3027,7 +3021,7 @@ const SermonsRenderer = {
         return item.quote || '';
     },
 
-    // 매거진 카드: feature(최신 1편, 크게)와 card(다음 2편, 중간). 목록 줄과 같은 개별 페이지로 간다
+    // 최신 1편 카드. 목록 줄과 같은 개별 페이지로 간다
     _cardHtml(item, size) {
         const quote = this._quote(item);
         return `
@@ -3040,17 +3034,15 @@ const SermonsRenderer = {
                     </span>
                     <h3 class="sermon-card-title" id="sermon-${item.date}">${item.title}</h3>
                     ${quote ? `<span class="sermon-card-quote">${quote}</span>` : ''}
-                    ${item.scripture ? `<span class="sermon-card-scripture">${item.scripture}</span>` : ''}
+                    ${item.scripture ? `<span class="sermon-card-scripture">${this._refsHtml(item.scripture)}</span>` : ''}
                 </a>
             </article>`;
     },
 
-    // 지난 글: 정렬 순서의 앞 두 편은 카드로, 나머지는 목록 줄로 보인다
-    _archiveHtml(archive) {
-        const [cards, rest] = [archive.slice(0, 2), archive.slice(2)];
-        return `
-            <div class="sermon-card-grid">${cards.map(item => this._cardHtml(item, 'card')).join('')}</div>
-            ${rest.length ? `<div class="bulletin-list sermon-list" id="sermon-list">${rest.map(item => this._itemHtml(item)).join('')}</div>` : ''}`;
+    // 봉독 구절은 「마르 / 13:24」처럼 가운데서 끊기지 않게 구절마다 묶는다. 빗금은 앞 구절에 붙인다
+    _refsHtml(scripture) {
+        const refs = scripture.split(' / ');
+        return refs.map((ref, i) => `<span class="sermon-card-ref">${ref}${i < refs.length - 1 ? '&nbsp;/' : ''}</span>`).join(' ');
     },
 
     render(signal) {
@@ -3063,7 +3055,7 @@ const SermonsRenderer = {
             el.innerHTML = `<p class="news-empty" role="status">${data.empty || '등록된 설교 말씀이 없습니다.'}</p>`;
             return;
         }
-        const [latest, ...archive] = [...items].sort(this._SORTS['date-desc']);
+        const [latest, ...archive] = [...items].sort((a, b) => b.date.localeCompare(a.date));
         el.innerHTML = `
             <section class="sermon-feature" aria-labelledby="sermon-feature-title">
                 <h2 id="sermon-feature-title">최신 ${latest.kind || '설교'}</h2>
@@ -3071,26 +3063,12 @@ const SermonsRenderer = {
             </section>
             ${archive.length ? `
                 <section aria-labelledby="sermon-archive-title">
-                    ${data.editorNote ? `<p class="sermon-editor-note">${data.editorNote}</p>` : ''}
                     <div class="sermon-archive-header">
                         <h2 id="sermon-archive-title">지난 설교${archive.some(item => item.kind) ? '와 강연' : ''}</h2>
-                        <div class="sermon-sort" role="group" aria-label="지난 글 정렬">
-                            <button type="button" class="sermon-sort-btn" data-sort="date-desc" aria-pressed="true"><span>최신순</span></button>
-                            <button type="button" class="sermon-sort-btn" data-sort="date-asc" aria-pressed="false"><span>오래된순</span></button>
-                        </div>
                     </div>
-                    <div class="sermon-archive" id="sermon-archive">${this._archiveHtml(archive)}</div>
-                </section>` : ''}`;
-
-        const archiveEl = el.querySelector('#sermon-archive');
-        const sortBtns = el.querySelectorAll('.sermon-sort-btn');
-        const sortGroup = el.querySelector('.sermon-sort');
-        sortBtns.forEach((btn, index) => btn.addEventListener('click', () => {
-            sortBtns.forEach(control => control.setAttribute('aria-pressed', String(control === btn)));
-            sortGroup.style.setProperty('--sort-index', index);
-            const cmp = this._SORTS[btn.dataset.sort] || this._SORTS['date-desc'];
-            archiveEl.innerHTML = this._archiveHtml([...archive].sort(cmp));
-        }));
+                    <div class="bulletin-list sermon-list" id="sermon-list">${archive.map(item => this._itemHtml(item)).join('')}</div>
+                </section>` : ''}
+            ${data.editorNote ? `<p class="sermon-editor-note">${data.editorNote}</p>` : ''}`;
 
         // 예전에 공유한 설교·목차·각주 주소를 새 읽기 페이지로 연결한다.
         const openFromHash = () => {
@@ -4099,6 +4077,7 @@ const App = {
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());
         run('SermonReading', () => SermonReading.render(signal));
+        run('SermonShare', () => SermonShare.render(signal));
         run('ReadingTools', () => ReadingTools.render(signal));
     },
 
@@ -4162,6 +4141,44 @@ const App = {
             [250, 800, 1800].forEach(ms => setTimeout(settle, ms));
         }));
         window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
+    }
+};
+
+/* 설교·강연 읽기 페이지의 공유 버튼. 휴대폰은 공유 창을 열고, 없으면 주소를 복사한다 */
+const SermonShare = {
+    async send(target, nav) {
+        if (nav.share) {
+            try {
+                await nav.share(target);
+                return 'shared';
+            } catch (error) {
+                if (error.name === 'AbortError') return 'cancelled';
+            }
+        }
+        try {
+            await nav.clipboard.writeText(target.url);
+            return 'copied';
+        } catch {
+            return 'failed';
+        }
+    },
+
+    render(signal) {
+        const footer = document.querySelector('.sermon-reading-footer');
+        const title = document.getElementById('sermon-title');
+        if (!footer || !title) return;
+        const row = document.createElement('div');
+        row.className = 'sermon-share';
+        row.innerHTML = `<button type="button" class="sermon-share-btn">이 글 공유하기</button>
+            <span class="sermon-share-status" role="status"></span>`;
+        footer.insertBefore(row, footer.querySelector('.sermon-pager') || footer.querySelector('.sermon-archive-link'));
+        const status = row.querySelector('.sermon-share-status');
+        const messages = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' };
+        row.querySelector('button').addEventListener('click', async () => {
+            const url = location.origin + location.pathname;
+            status.textContent = messages[await this.send({ title: title.textContent, url }, navigator)] || '';
+        }, { signal });
+        signal.addEventListener('abort', () => row.remove(), { once: true });
     }
 };
 

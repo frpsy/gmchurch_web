@@ -981,7 +981,7 @@ const CHURCH_DATA = {
             news:        { actions: ["bulletin", "calendar"] },
             newcomer:    { actions: ["visit", "worship"] },
             press:       { actions: ["about", "media"] },
-            sermons:     { actions: ["videos", "media"] },
+            sermons:     { actions: ["bulletin", "worship"] },
             smallgroup:  { actions: ["contact", "community"] },
             sundays:     { actions: ["bulletin", "worship"] },
             videos:      { actions: ["sermons", "media"] },
