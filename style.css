@@ -1620,8 +1620,11 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home main > * { grid-column: 1 / -1; }
     .home main > #about-brief { grid-column: 2; grid-row: 2; padding-left: 0; padding-right: 0.5rem; }
     .home main > #worship { grid-column: 3; grid-row: 2; padding-left: 0.5rem; padding-right: 0; padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
-    .home main > :is(#about-brief, #worship) { display: flex; }
-    .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
+    /* 「최근 설교」와 「최근 강연」도 같은 두 칸에 나란히 선다(2026-12-05) */
+    .home main > #recent-sermon { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
+    .home main > #recent-lecture { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
+    .home main > :is(#about-brief, #worship, #recent-sermon, #recent-lecture) { display: flex; }
+    .home main > :is(#about-brief, #worship, #recent-sermon, #recent-lecture) > .container { flex: 1; max-width: none; }
 }
 /* 넓은 화면의 홈 카드는 히어로·푸터와 같은 976px(61rem) 선에 선다(2026-12-03) */
 @media (min-width: 800px) {
@@ -1751,6 +1754,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-worship-row strong {
     font-size: var(--fs-body);
     font-weight: 700;
+    text-wrap: balance;
 }
 .home-worship-meta,
 .home-worship-summary {
@@ -1811,10 +1815,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 /* 태블릿 세로(720~959px)는 카드가 위아래로 쌓인다. 항목 줄도 아래 타일과 같은 왼쪽 선에 세운다(2026-12-05) */
 @media (min-width: 720px) and (max-width: 959px) {
     .home-worship-list, .home-worship-list + .home-about-more { max-width: none; }
-}
-/* 넓은 화면의 「최근 설교」는 가로로 꽉 찬 카드다. 아래 타일과 같은 선에 세운다(2026-12-05) */
-@media (min-width: 960px) {
-    #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
 }
 
 @media (max-width: 768px) {
