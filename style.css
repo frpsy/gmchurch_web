@@ -1655,7 +1655,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-align: center;
     word-break: keep-all;
 }
-.home-actions .btn-next:not(.btn-next--primary) { background: var(--white); }
+.home-actions .btn-next:not(.btn-next--primary) {
+    background: var(--white);
+    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+}
 /* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
 .home-about-more { margin-top: 1.5rem; text-align: center; }
 /* 「교회 소개 보기」「예배 안내 보기」: 세이지 면의 둥근 버튼. 히어로·오시는 길 버튼과 같은 알약 모양으로 맞춘다 */
@@ -1682,24 +1685,21 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home :is(#about-brief-content, #worship-grid) { display: flex; flex: 1; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
 }
-/* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다 */
+/* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다.
+   면을 칠한 알약은 버튼처럼 보여, 아이콘과 글만 둔다(2026-12-05) */
 .home-worship-time {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: fit-content;
-    gap: 0.45em;
-    margin: calc(-1 * clamp(0.25rem, 0.8vw, 0.5rem)) auto 0.75rem;
-    padding: 0.35rem 0.95rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--md-primary) 8%, var(--white));
-    color: var(--md-primary);
-    font-size: var(--fs-body);
-    font-weight: 700;
+    gap: 0.4em;
+    margin: calc(-1 * clamp(0.25rem, 0.8vw, 0.5rem)) auto 0.35rem;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
-.home-worship-time .ico { width: 1.05em; height: 1.05em; }
-/* 「광명교회」와 「예배 안내」 카드는 같은 짜임: 알약 · 두 항목 · 줄 · 버튼(2026-12-03) */
+.home-worship-time .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
+/* 「광명교회」와 「예배 안내」 카드는 같은 짜임: 정보 한 줄 · 두 항목 · 줄 · 버튼(2026-12-03) */
 .home-worship-list + .home-about-more {
     width: 100%;
     max-width: 34rem;
@@ -1720,13 +1720,26 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 .home-worship-list a {
     display: grid;
-    gap: 0.25rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
     min-height: 3.25rem;
     padding-block: 0.9rem;
     color: var(--heading);
     line-height: 1.6;
     word-break: keep-all;
     overflow-wrap: anywhere;
+}
+/* 터치 화면에는 hover가 없어, 누르면 넘어가는 줄이라는 표시를 늘 둔다(2026-12-05) */
+.home-worship-list a > * { grid-column: 1; }
+.home-worship-list a::after {
+    content: "›" / "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--md-primary);
+    font-size: 1.35rem;
+    line-height: 1;
 }
 .home-worship-row {
     display: flex;
@@ -1744,6 +1757,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--text);
     font-size: var(--fs-sm);
 }
+.home-worship-summary { text-wrap: pretty; }
 .home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
 .home-end-links ul {
@@ -1786,6 +1800,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 @media (hover: hover) {
     .home-worship-list a:hover strong { color: var(--md-primary); }
     .home-end-links a:hover { background: color-mix(in srgb, var(--md-primary) 12%, var(--white)); }
+}
+@media (max-width: 359px) {
+    .home-end-links ul { gap: 0.5rem; }
+    .home-end-links a { gap: 0.4em; padding-inline: 0.5rem; font-size: var(--fs-sm); }
 }
 @media (min-width: 720px) {
     .home-end-links ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
