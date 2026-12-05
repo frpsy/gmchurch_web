@@ -3095,7 +3095,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     transition: color var(--dur);
 }
 #main-footer .footer-info-link { min-width: 0; flex: 1; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
-/* 전화번호는 눌러서 걸 수 있다. 주소 글과 같아 보이지 않게 색과 밑줄을 둔다(2026-12-05) */
+/* 주소(지도)와 전화번호는 누를 수 있으므로 색과 밑줄을 둔다(2026-12-05) */
 #main-footer a.footer-info-link { min-height: 2.75rem; color: var(--md-primary); text-decoration: underline; text-underline-offset: 0.2em; }
 #main-footer .footer-ext-link { word-break: keep-all; overflow-wrap: anywhere; }
 #main-footer a:hover { color: var(--md-primary); text-decoration: underline; text-underline-offset: 3px; }
