@@ -1618,12 +1618,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 30.5rem) minmax(0, 30.5rem) minmax(2.5rem, 1fr);
     }
     .home main > * { grid-column: 1 / -1; }
-    /* 「최근 설교」는 위에, 「최근 강연」은 아래에 가로로 꽉 차게 서고 가운데 두 카드만 나란하다(2026-12-05) */
+    /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다(2026-12-05) */
     .home main > #about-brief { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
     .home main > #worship { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
-    :is(#recent-sermon, #recent-lecture) .home-worship-list { max-width: none; }
+    #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
 }
 /* 넓은 화면의 홈 카드는 히어로·푸터와 같은 976px(61rem) 선에 선다(2026-12-03) */
 @media (min-width: 800px) {
