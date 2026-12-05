@@ -528,7 +528,7 @@ const IndexRenderer = {
         this._visit();
     },
 
-    // 처음 온 사람이 먼저 찾는 「언제·어디」와 두 갈래 길을 첫 화면에 둔다(2026-12-05)
+    // 처음 온 사람이 먼저 찾는 예배 시각과 두 갈래 길을 첫 화면에 둔다. 주소는 「오시는 길」과 푸터에 있다(2026-12-05)
     _visit() {
         const el = document.getElementById('hero-visit');
         if (!el) return;
@@ -536,8 +536,7 @@ const IndexRenderer = {
         const main = CHURCH_DATA.worship.main[0];
         el.innerHTML = `
             <p class="home-hero-when">
-                <span>${icon('calendar')}${main.time}</span>
-                <span>${home.heroPlace}</span>
+                <span>${icon('calendar')}${home.heroWhen} ${main.time.replace(/^일요일\s*/, '')}</span>
             </p>
             <div class="home-actions">
                 <a class="btn-next" href="visit.html">${home.worship.visitLabel}</a>
