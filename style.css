@@ -1524,7 +1524,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 .home-hero-copy { grid-area: copy; text-align: center; }
-/* 첫 화면의 예배 시각·주소와 두 버튼. 좁으면 시각과 주소가 두 줄로 나뉜다 */
+/* 첫 화면의 예배 시각 한 줄과 두 버튼 */
 .home-hero-when {
     display: flex;
     flex-wrap: wrap;
