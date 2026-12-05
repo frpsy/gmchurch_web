@@ -1847,7 +1847,7 @@ const CHURCH_DATA = {
             {
                 date: "2026-11-29",
                 pageId: "2026-11-29",
-                title: "아, 하늘을 쪼개시고 내려오십시오",
+                title: "기다림은 깨어있는 삶입니다",
                 toc: [{ index: 0, label: "대림절의 첫 촛불" }, { index: 1, label: "하늘을 향한 호소" }, { index: 2, label: "자신을 돌아보는 기도" }, { index: 4, label: "늘 깨어 있어라" }, { index: 5, label: "외면하지 않는 신앙" }, { index: 7, label: "새 성전, 새로운 마음" }],
                 scripture: "이사 63:19하-64:8 / 시편 80 / 1고린 1:3-9 / 마르 13:24-37",
                 preacher: "민숙희(마가렛) 사제",
