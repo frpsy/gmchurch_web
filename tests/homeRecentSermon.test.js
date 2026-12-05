@@ -1,0 +1,28 @@
+// 홈 「최근 설교」는 강연(kind)을 빼고 날짜가 가장 늦은 주일 설교 한 편이다. 데이터 순서에 기대지 않는다.
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { createContext, runInContext } from 'node:vm';
+import { CHURCH_DATA } from './helpers/loadData.js';
+
+const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+const body = source.slice(source.indexOf('const IndexRenderer = {'), source.indexOf('/* ── BcpRenderer'));
+const sandbox = {};
+runInContext(`${body}\nglobalThis.renderer = IndexRenderer;`, createContext(sandbox));
+const latest = items => sandbox.renderer._latestSermon(items);
+
+describe('홈 최근 설교', () => {
+    it('강연은 빼고 날짜가 가장 늦은 설교를 고른다', () => {
+        const items = [
+            { date: '2026-11-26', kind: '강연' },
+            { date: '2026-06-14' },
+            { date: '2026-11-22' },
+        ];
+        expect(latest(items).date).toBe('2026-11-22');
+        expect(items[0].date).toBe('2026-11-26');   // 원본 순서를 바꾸지 않는다
+    });
+    it('설교가 없으면 없다', () => expect(latest([{ date: '2026-11-26', kind: '강연' }])).toBeUndefined());
+    it('실제 데이터의 설교 페이지가 있다', () => {
+        const item = latest(CHURCH_DATA.sermons.items);
+        expect(() => readFileSync(new URL(`../sermon-${item.pageId}.html`, import.meta.url))).not.toThrow();
+    });
+});

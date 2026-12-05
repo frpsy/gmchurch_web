@@ -270,7 +270,8 @@ const CHURCH_DATA = {
             visitLabel: "오시는 길",
             more: "예배 안내 보기",
             phoneLabel: "전화하기"
-        }
+        },
+        sermon: { title: "최근 설교", more: "설교와 강연 보기" }
     },
 
     anglican: {
