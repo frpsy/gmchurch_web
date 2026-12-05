@@ -471,6 +471,7 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
+        this._sermon();
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
         if (links) links.innerHTML = CHURCH_DATA.home.endLinks.map(link => `
@@ -479,6 +480,32 @@ const IndexRenderer = {
                 <span class="home-end-label">${link.label}</span>
             </a></li>
         `).join('');
+    },
+
+    // 강연(kind)을 뺀 가장 최근 주일 설교. data.js의 순서에 기대지 않는다
+    _latestSermon(items) {
+        return items.filter(item => !item.kind).sort((a, b) => b.date.localeCompare(a.date))[0];
+    },
+
+    _sermon() {
+        const el = document.getElementById('recent-sermon-content');
+        if (!el) return;
+        const text = CHURCH_DATA.home.sermon;
+        const item = this._latestSermon(CHURCH_DATA.sermons.items);
+        el.closest('section').hidden = !item;
+        if (!item) return;
+        this._header('recent-sermon-header', text);
+        el.innerHTML = `
+            <ul class="home-worship-list">
+                <li><a href="sermon-${item.pageId}.html">
+                    <span class="home-worship-row"><strong>${item.title}</strong></span>
+                    <span class="home-worship-summary">${SermonsRenderer._dateLabel(item.date)} · ${item.preacher}</span>
+                </a></li>
+            </ul>
+            <div class="home-about-more">
+                <a href="sermons.html" class="home-detail-link">${text.more}</a>
+            </div>
+        `;
     },
 
     _header(id, { title, sub }) {
