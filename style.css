@@ -1534,7 +1534,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--heading);
     font-size: var(--fs-body);
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
 }
 .home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
@@ -1698,7 +1697,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--text);
     font-size: var(--fs-sm);
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
 }
 .home-worship-time .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
 /* 「광명교회」와 「예배 안내」 카드는 같은 짜임: 정보 한 줄 · 두 항목 · 줄 · 버튼(2026-12-03) */
