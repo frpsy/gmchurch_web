@@ -3080,8 +3080,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto;
     display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 #main-footer .footer-info-label .ico { color: var(--md-primary); width: 1.25rem; height: 1.25rem; }
-#main-footer .footer-ext-mark { display: inline-flex; flex: 0 0 auto; margin-inline-start: 0.2rem; color: var(--text-muted); }
-#main-footer .footer-ext-mark .ico { width: 0.85rem; height: 0.85rem; }
+/* 푸터 링크는 모두 같은 모양이다. 밑줄·강조색·↗ 없이 두고, 올려놓을 때만 표시한다 */
 #main-footer :is(.footer-info-link, .footer-ext-link, .footer-privacy-link) {
     color: var(--text);
     font-size: var(--fs-sm);
@@ -3094,9 +3093,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-decoration: none;
     transition: color var(--dur);
 }
-#main-footer .footer-info-link { min-width: 0; flex: 1; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
-/* 주소(지도)와 전화번호는 누를 수 있으므로 색과 밑줄을 둔다(2026-12-05) */
-#main-footer a.footer-info-link { min-height: 2.75rem; color: var(--md-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+#main-footer .footer-info-link { min-width: 0; flex: 1; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
 #main-footer .footer-ext-link { word-break: keep-all; overflow-wrap: anywhere; }
 #main-footer a:hover { color: var(--md-primary); text-decoration: underline; text-underline-offset: 3px; }
 
