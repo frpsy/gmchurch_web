@@ -498,6 +498,25 @@ const IndexRenderer = {
 
         if (title) title.textContent = slogan;
         if (sub)   sub.textContent   = vision;
+        this._visit();
+    },
+
+    // 처음 온 사람이 먼저 찾는 「언제·어디」와 두 갈래 길을 첫 화면에 둔다(2026-12-05)
+    _visit() {
+        const el = document.getElementById('hero-visit');
+        if (!el) return;
+        const home = CHURCH_DATA.home;
+        const main = CHURCH_DATA.worship.main[0];
+        el.innerHTML = `
+            <p class="home-hero-when">
+                <span>${icon('calendar')}${main.time}</span>
+                <span>${home.heroPlace}</span>
+            </p>
+            <div class="home-actions">
+                <a class="btn-next" href="visit.html">${home.worship.visitLabel}</a>
+                <a class="btn-next btn-next--primary" href="newcomer.html">${home.newcomerLabel}</a>
+            </div>
+        `;
     },
 
     _about() {
@@ -544,9 +563,8 @@ const IndexRenderer = {
                         </a></li>
                     `).join('')}
             </ul>
-            <div class="home-actions">
-                <a class="btn-next" href="visit.html">${home.visitLabel}</a>
-                <a class="btn-next btn-next--primary" href="newcomer.html">${CHURCH_DATA.home.newcomerLabel}</a>
+            <div class="home-about-more">
+                <a href="worship.html" class="home-detail-link">${home.more}</a>
             </div>
         `;
         const guide = document.getElementById('worship-guide');

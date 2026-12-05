@@ -1524,6 +1524,21 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 .home-hero-copy { grid-area: copy; text-align: center; }
+/* 첫 화면의 예배 시각·주소와 두 버튼. 좁으면 시각과 주소가 두 줄로 나뉜다 */
+.home-hero-when {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.9rem;
+    margin: 1rem 0 0.75rem;
+    color: var(--heading);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
+.home-hero-visit .home-actions { max-width: 22rem; }
 .home .hero h1 {
     max-width: 8em;
     margin: 0 auto 0.55rem;
@@ -1565,6 +1580,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         max-width: 66rem;
     }
     .home-hero-copy { align-self: center; text-align: start; }
+    .home-hero-when { justify-content: flex-start; }
+    .home-hero-visit .home-actions { margin-inline: 0; }
     .home .hero h1 { margin-inline: 0; }
     .home-hero-image { align-self: center; }
     .home .home-hero-image { justify-self: end; max-width: 24rem; margin: 0; }
@@ -1664,7 +1681,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home main > :is(#about-brief, #worship) > .container { display: flex; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { display: flex; flex: 1; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
-    .home #about-brief .home-detail-link { min-height: 3.05rem; }   /* 옆 카드 버튼과 높이를 맞춘다 */
 }
 /* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다 */
 .home-worship-time {
@@ -1683,15 +1699,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-variant-numeric: tabular-nums;
 }
 .home-worship-time .ico { width: 1.05em; height: 1.05em; }
-/* 예배 목록 아래는 줄 하나를 두고 버튼을 잇는다 */
-.home-worship-list + .home-actions {
-    width: 100%;
-    max-width: 34rem;
-    margin-top: 0.9rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
-}
-/* 「광명교회」 카드도 「예배 안내」와 같은 짜임: 알약 · 두 항목 · 줄 · 버튼(2026-12-03) */
+/* 「광명교회」와 「예배 안내」 카드는 같은 짜임: 알약 · 두 항목 · 줄 · 버튼(2026-12-03) */
 .home-worship-list + .home-about-more {
     width: 100%;
     max-width: 34rem;
