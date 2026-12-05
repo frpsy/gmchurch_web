@@ -4277,6 +4277,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     backdrop-filter: blur(12px);
 }
 .reading-tools[hidden] { display: none; }
+/* 글 끝에서 하단 도구가 바닥글 링크를 가리지 않게 그만큼 자리를 비운다 */
+.reading-tools-active #main-footer::after { content: ""; display: block; height: calc(4.5rem + env(safe-area-inset-bottom)); }
 .reading-tools :is(button, a) {
     display: grid;
     place-items: center;
@@ -5413,7 +5415,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-toc a:hover { color: var(--md-primary); text-decoration: underline; }
 .sermon-toc-sub { padding-left: 1rem; }
 .sermon-body :is(.sermon-section, .sermon-subsection) { scroll-margin-top: calc(var(--nav-h) + 1rem); }
-/* ── 설교 목록 매거진: 최신 1편(feature)은 크게, 다음 2편(card)은 2열, 나머지는 목록 줄 ── */
+/* ── 설교 목록: 최신 1편은 카드, 지난 글은 목록 줄 ── */
 .sermon-card { display: flex; }
 .sermon-card-link {
     flex: 1;
@@ -5478,15 +5480,20 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     font-size: var(--fs-lead);
     -webkit-line-clamp: 4;
 }
-.sermon-card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 0.75rem;
-    margin: var(--space-3) 0 0.75rem;
+.sermon-card-ref { white-space: nowrap; }
+/* 어두운 화면에서는 밝은 초록 덩어리가 무겁다. 옅게 물든 바탕에 밝은 글자를 쓴다 */
+@media (prefers-color-scheme: dark) {
+    .sermon-card--feature .sermon-card-link { background: color-mix(in srgb, var(--md-primary) 22%, var(--white)); border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white)); color: var(--text); }
+    .sermon-card--feature :is(.sermon-card-title, .sermon-kind) { color: var(--heading); }
+    .sermon-card--feature :is(.sermon-card-quote, .sermon-card-scripture, .sermon-byline) { color: var(--text); }
+    .sermon-card--feature .sermon-card-quote { border-left-color: var(--md-primary); }
+}
+@media (prefers-color-scheme: dark) and (hover: hover) {
+    .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 30%, var(--white)); }
 }
 /* 설교 줄은 펼치지 않고 새 페이지로 가므로 화살표가 오른쪽을 향한다 */
 .sermon-item .bulletin-row-chevron { transform: rotate(-90deg); }
-.sermon-editor-note { margin: 0 0 1rem; color: var(--text-muted); font-size: var(--fs-label); line-height: 1.6; }
+.sermon-editor-note { margin: 1rem 0 0; color: var(--text-muted); font-size: var(--fs-label); line-height: 1.6; }
 .sermon-archive-header {
     display: flex;
     flex-wrap: wrap;
@@ -5553,64 +5560,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-notes li a { color: var(--text-muted); text-decoration: none; }
 /* 본문으로 돌아가기: 글자 링크로 두어 이모지처럼 보이지 않게 한다 */
 .sermon-backref { margin-left: 0.25rem; font-size: 0.85em; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
-/* 정렬 세그먼트: 선택 표시가 버튼 사이를 미끄러져 옮겨 간다(JS가 --sort-index를 바꾼다). */
-.sermon-sort {
-    --sort-index: 0;
-    --sort-count: 2;
-    position: relative;
-    isolation: isolate;
-    display: inline-grid;
-    grid-template-columns: repeat(var(--sort-count), 1fr);
-    max-width: 100%;
-    padding: 4px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: transparent;
-}
-.sermon-sort::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    top: 4px;
-    bottom: 4px;
-    inset-inline-start: 4px;
-    width: calc((100% - 8px) / var(--sort-count));
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--text) 8%, transparent);
-    transform: translateX(calc(var(--sort-index) * 100%));
-    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-    .sermon-sort::before { transition: none; }
-}
-.sermon-sort-btn {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 var(--space-3);
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: var(--fs-md);
-    font-weight: 600;
-    line-height: 1.25;
-    white-space: nowrap;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: color 240ms ease, transform 160ms ease;
-}
-.sermon-sort-btn:hover { color: var(--heading); }
-.sermon-sort-btn:active { transform: scale(0.95); }
-.sermon-sort-btn[aria-pressed="true"] { color: var(--heading); font-weight: 700; }
-.sermon-sort-btn:focus-visible { outline: 2px solid var(--green-mid); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-    .sermon-sort-btn, .sermon-sort-btn:active { transition: none; transform: none; }
-}
 /* 제목 줄 헤딩은 목록 버튼의 모양을 그대로 쓰고, 스크롤 시 고정 머리글에 가리지 않게 여백을 준다 */
 .sermon-heading { margin: 0; font: inherit; font-size: inherit; font-weight: inherit; scroll-margin-top: 5rem; }
 
@@ -5970,6 +5919,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     text-decoration: none;
 }
 .sermon-reading-footer .sermon-archive-link:hover { text-decoration: underline; }
+.sermon-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-block: 1rem; }
+.sermon-share-btn { min-block-size: 44px; padding-inline: 1.1rem; border: 1px solid var(--md-primary); border-radius: 0.35rem; background: transparent; color: var(--md-primary); font: inherit; font-size: 0.875rem; font-weight: 650; cursor: pointer; }
+.sermon-share-status { color: var(--text-muted); font-size: var(--fs-label); }
 .sermon-reading :focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
 
 @media (min-width: 70rem) {
