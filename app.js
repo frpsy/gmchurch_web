@@ -471,7 +471,8 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
-        this._sermon();
+        this._recent('sermon');
+        this._recent('lecture', '강연');
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
         if (links) links.innerHTML = CHURCH_DATA.home.endLinks.map(link => `
@@ -482,19 +483,18 @@ const IndexRenderer = {
         `).join('');
     },
 
-    // 강연(kind)을 뺀 가장 최근 주일 설교. data.js의 순서에 기대지 않는다
-    _latestSermon(items) {
-        return items.filter(item => !item.kind).sort((a, b) => b.date.localeCompare(a.date))[0];
+    // 주일 설교(kind 없음)와 강연(kind "강연")에서 날짜가 가장 늦은 한 편. data.js의 순서에 기대지 않는다
+    _latest(items, kind) {
+        return items.filter(item => item.kind === kind).sort((a, b) => b.date.localeCompare(a.date))[0];
     },
 
-    _sermon() {
-        const el = document.getElementById('recent-sermon-content');
+    _recent(key, kind) {
+        const el = document.getElementById(`recent-${key}-content`);
         if (!el) return;
-        const text = CHURCH_DATA.home.sermon;
-        const item = this._latestSermon(CHURCH_DATA.sermons.items);
+        const item = this._latest(CHURCH_DATA.sermons.items, kind);
         el.closest('section').hidden = !item;
         if (!item) return;
-        this._header('recent-sermon-header', text);
+        this._header(`recent-${key}-header`, CHURCH_DATA.home[key]);
         el.innerHTML = `
             <ul class="home-worship-list">
                 <li><a href="sermon-${item.pageId}.html">
@@ -502,9 +502,6 @@ const IndexRenderer = {
                     <span class="home-worship-summary">${SermonsRenderer._dateLabel(item.date)} · ${item.preacher}</span>
                 </a></li>
             </ul>
-            <div class="home-about-more">
-                <a href="sermons.html" class="home-detail-link">${text.more}</a>
-            </div>
         `;
     },
 
