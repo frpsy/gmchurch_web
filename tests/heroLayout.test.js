@@ -79,19 +79,13 @@ describe('히어로 그림은 자르지 않는다', () => {
     });
 });
 
-describe('히어로 그림은 모두 2:1이라 페이지마다 높이가 같다', () => {
+describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', () => {
     const sources = [...heroPages.filter(f => !textOnly.has(f)), 'index.html', 'app.js'];
     const tags = sources.flatMap(f => (read(f).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
-    it('미디어는 사용자가 고른 3:2 원본을 쓴다', () => {
-        const [, tag] = tags.find(([f]) => f === 'media.html');
-        expect(tag).toContain('hero-illustration--3x2');
-        expect(tag).toContain('src="images/hero/media-resources-tone.webp"');
-        expect(tag).toContain('width="1152" height="768"');
-    });
-    it.each(tags.filter(([f]) => f !== 'media.html'))('%s: 2:1 원본과 800px 후보를 쓴다', (file, tag) => {
+    it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
         const w = Number(tag.match(/ width="(\d+)"/)[1]);
         const h = Number(tag.match(/ height="(\d+)"/)[1]);
-        expect(w).toBe(h * 2);
+        expect(w * 2).toBe(h * 3);
         const set = tag.match(/ srcset="([^"]+)"/)[1];
         expect(set).toContain('-800.webp 800w');
         expect(set).toContain(`.webp ${w}w`);
