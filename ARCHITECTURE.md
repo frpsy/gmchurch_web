@@ -442,7 +442,7 @@ window DOMContentLoaded
       ├── NewsRenderer.render()       → #news-full (news.html)
       │     bulletins.items[].news(sync가 data/bulletin-news.json에서 합침)를 게시판 목록으로 렌더 (주보 목록(bulletin-list) 스타일 재사용, 날짜 클릭 시 그 주 소식 펼침·최신 주 기본 펼침·#news-날짜 딥링크, "일시 : …" 줄은 항목표로 렌더)
       │     한 주 소식은 .news-grid 카드 그리드(_gridHtml): 짧은 글 둘은 나란히(.news-post--half), 나머지는 한 줄 전체(.news-post--wide), 순서는 인쇄 순서 그대로
-      │     '이번 주' 배지는 한국 시간 기준 이번 주 주보에만, 아니면 최신 항목에 '최근 등록'
+      │     배지(한국 날짜 기준): 오늘~6일 뒤 '이번 주', 지난 7일 '지난주', 그 밖의 최신 항목 '최근 등록'
       │
       ├── SermonsRenderer.render()    → #sermons-full (sermons.html)
       │     매거진 형식: 최신 1편 .sermon-card--feature, 지난 글 정렬 순서의 앞 2편 .sermon-card(2열), 나머지 .sermon-list 목록 줄

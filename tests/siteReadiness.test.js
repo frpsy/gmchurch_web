@@ -12,15 +12,19 @@ function loadRenderers(fetch = vi.fn()) {
 afterEach(() => vi.useRealTimers());
 
 describe('주보 날짜 안내', () => {
+    // now는 UTC. 15:00Z가 한국의 다음 날 0시다.
     it.each([
-        ['2026-10-03T14:59:59Z', '2026-09-27', true],
-        ['2026-10-03T15:00:00Z', '2026-09-27', false],
-        ['2026-10-03T15:00:00Z', '2026-10-04', true],
-        ['2026-10-10T14:59:59Z', '2026-10-04', true],
-        ['2026-10-08T00:00:00Z', '2026-10-11', false],
-        ['2027-01-01T00:00:00Z', '2026-12-27', true]
-    ])('한국 시간의 주일 경계를 적용한다: %s / %s', (now, date, expected) => {
-        expect(loadRenderers().BulletinRenderer._isThisWeek(date, new Date(now))).toBe(expected);
+        ['2026-12-05T09:00:00Z', '2026-12-06', 'thisWeek'],  // 토요일: 내일 주일
+        ['2026-12-05T09:00:00Z', '2026-11-29', 'lastWeek'],  // 6일 전
+        ['2026-12-05T15:00:00Z', '2026-12-06', 'thisWeek'],  // 주일 당일
+        ['2026-12-05T15:00:00Z', '2026-11-29', 'lastWeek'],  // 7일 전
+        ['2026-12-05T15:00:00Z', '2026-11-22', ''],
+        ['2026-12-06T15:00:00Z', '2026-12-06', 'lastWeek'],  // 월요일부터 지난주
+        ['2026-12-06T15:00:00Z', '2026-12-13', 'thisWeek'],
+        ['2026-12-05T09:00:00Z', '2026-12-13', ''],
+        ['2027-01-01T00:00:00Z', '2026-12-27', 'lastWeek']
+    ])('한국 날짜로 이번 주와 지난주를 나눈다: %s / %s', (now, date, expected) => {
+        expect(loadRenderers().BulletinRenderer._weekKey(date, new Date(now))).toBe(expected);
     });
 
     it('오래된 최신 주보를 이번 주로 소개하지 않는다', () => {
@@ -31,6 +35,15 @@ describe('주보 날짜 안내', () => {
         expect(html).toContain('최근 등록');
         expect(html).not.toContain('이번 주');
         expect(BulletinRenderer._rowHtml(CHURCH_DATA.bulletins.items[1], false)).not.toContain('최근 등록');
+    });
+
+    it('지난 7일 안의 주보에는 지난주 표시를 붙인다', () => {
+        vi.useFakeTimers();
+        const { BulletinRenderer, CHURCH_DATA } = loadRenderers();
+        vi.setSystemTime(new Date(Date.parse(`${CHURCH_DATA.bulletins.items[0].date}T03:00:00Z`) + 3 * 86400000));
+        const html = BulletinRenderer._rowHtml(CHURCH_DATA.bulletins.items[0], true);
+        expect(html).toContain('지난주');
+        expect(html).not.toContain('최근 등록');
     });
 
     it('실제 이번 주 주보에만 이번 주 표시를 붙인다', () => {

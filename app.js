@@ -2791,22 +2791,32 @@ const PortraitLightbox = {
 const BulletinRenderer = {
     _PER_PAGE: 5,
 
-    _isThisWeek(date, now = new Date()) {
-        // 해외 방문자에게도 교회 소재지의 주일~토요일을 기준으로 표시한다.
+    // 오늘부터 6일 안의 주보는 「이번 주」, 지난 7일 안의 주보는 「지난주」(2026-12-05 사용자 지시).
+    // 해외 방문자에게도 교회 소재지(한국) 날짜를 기준으로 한다.
+    _weekKey(date, now = new Date()) {
         const parts = new Intl.DateTimeFormat('en-US', {
             timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
         }).formatToParts(now);
         const value = type => Number(parts.find(p => p.type === type).value);
-        const sunday = new Date(Date.UTC(value('year'), value('month') - 1, value('day')));
-        sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
-        const bulletinDate = Date.parse(date + 'T00:00:00Z');
-        return bulletinDate >= sunday.getTime() && bulletinDate < sunday.getTime() + 7 * 86400000;
+        const today = Date.UTC(value('year'), value('month') - 1, value('day'));
+        const days = Math.round((Date.parse(date + 'T00:00:00Z') - today) / 86400000);
+        if (days >= 0 && days <= 6) return 'thisWeek';
+        if (days < 0 && days >= -7) return 'lastWeek';
+        return '';
+    },
+
+    _isThisWeek(date, now = new Date()) {
+        return this._weekKey(date, now) === 'thisWeek';
+    },
+
+    _badge(date, isLatest) {
+        const labels = CHURCH_DATA.bulletins.labels;
+        return labels[this._weekKey(date)] || (isLatest ? labels.latest : '');
     },
 
     _rowHtml(item, isLatest, open = false) {
         const count = item.images ? item.images.length : 0;
-        const labels = CHURCH_DATA.bulletins.labels;
-        const badge = this._isThisWeek(item.date) ? labels.thisWeek : (isLatest ? labels.latest : '');
+        const badge = this._badge(item.date, isLatest);
         return `
             <button class="bulletin-row" id="bulletin-${item.date}" aria-expanded="${open}" aria-controls="bulletin-panel-${item.date}" type="button">
                 <div class="bulletin-row-info">
@@ -3241,8 +3251,7 @@ const NewsRenderer = {
     },
 
     _rowHtml(item, isLatest, isOpen) {
-        const labels = CHURCH_DATA.bulletins.labels;
-        const badge = BulletinRenderer._isThisWeek(item.date) ? labels.thisWeek : (isLatest ? labels.latest : '');
+        const badge = BulletinRenderer._badge(item.date, isLatest);
         return `
             <button class="bulletin-row" type="button" id="news-btn-${item.date}"
                     aria-expanded="${isOpen}" aria-controls="news-${item.date}">
