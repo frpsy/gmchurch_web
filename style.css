@@ -649,14 +649,14 @@ main:has(.page-hero) {
     align-items: center;
     gap: clamp(1.25rem, 4vw, 3.5rem);
 }
-/* 히어로 그림은 홈을 포함해 모두 2:1 원본이다(images/hero/band). 자르지 않고 줄인다.
-   좁은 화면은 글 아래 최대 400px, 두 칸 화면은 최대 384×192px로 어느 페이지나 높이가 같다. */
+/* 히어로 그림은 홈을 포함해 모두 3:2 원본이다(images/hero/band). 자르지 않고 줄인다.
+   좁은 화면은 글 아래 최대 400px, 두 칸 화면은 최대 384×256px로 어느 페이지나 높이가 같다. */
 .page-hero-layout .hero-illustration {
     display: block;
     width: 100%;
     max-width: 25rem;
     height: auto;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 3 / 2;
     object-fit: contain;
     margin-inline: auto;
 }
@@ -667,11 +667,6 @@ main:has(.page-hero) {
     .page-hero-layout > div :is(p, .section-eyebrow) { margin-inline: 0; }
     .page-hero-layout > picture { justify-self: end; }
     .page-hero-layout .hero-illustration { justify-self: end; max-width: 24rem; margin: 0 0 0 auto; }
-}
-/* 미디어만 3:2 원본을 그대로 쓴다(2026-12-05 사용자 요청). 너비를 2:1의 3/4로 줄여 높이를 맞춘다. */
-.page-hero-layout .hero-illustration.hero-illustration--3x2 { aspect-ratio: 3 / 2; width: 75%; max-width: 18.75rem; }
-@media (min-width: 800px) {
-    .page-hero-layout .hero-illustration.hero-illustration--3x2 { max-width: 18rem; }
 }
 @media (max-width: 799px) {
     .page-hero-layout { gap: 1rem; }
@@ -1555,7 +1550,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .hero-illustration {
     width: 100%;
     height: auto;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 3 / 2;
     object-fit: contain;
     border-radius: var(--radius-xl);
 }
