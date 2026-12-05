@@ -649,7 +649,7 @@ main:has(.page-hero) {
     align-items: center;
     gap: clamp(1.25rem, 4vw, 3.5rem);
 }
-/* 히어로 그림은 홈을 포함해 모두 3:2 원본이다(images/hero/band). 자르지 않고 줄인다.
+/* 히어로 그림은 홈을 포함해 모두 3:2 원본이다(images/hero/wide). 자르지 않고 줄인다.
    좁은 화면은 글 아래 최대 400px, 두 칸 화면은 최대 384×256px로 어느 페이지나 높이가 같다. */
 .page-hero-layout .hero-illustration {
     display: block;
