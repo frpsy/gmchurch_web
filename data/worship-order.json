@@ -2067,6 +2067,320 @@
           "stage": "파송"
         }
       ]
+    },
+    "2026-12-06": {
+      "title": "(나해) 대림2주일 감사성찬례",
+      "celebrant": "민숙희 마가렛 사제",
+      "preacher": "민숙희 마가렛 사제",
+      "form": "1형식 (D곡)",
+      "theme": {
+        "title": "대림2주일",
+        "subtitle": "감사성찬례",
+        "image": null
+      },
+      "items": [
+        {
+          "section": "Ⅰ 개회예식"
+        },
+        {
+          "type": "hymn",
+          "label": "입당성가",
+          "number": 138,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임"
+        },
+        {
+          "type": "bcp",
+          "label": "정심기도",
+          "page": 244,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임"
+        },
+        {
+          "type": "hymn",
+          "label": "우리에게 오시어",
+          "number": 88,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임"
+        },
+        {
+          "section": "Ⅱ 말씀의 전례"
+        },
+        {
+          "type": "dialog",
+          "label": "본기도",
+          "dialog": "collect",
+          "by": "집전자",
+          "stand": true,
+          "stage": "말씀"
+        },
+        {
+          "type": "reading",
+          "label": "제1독서",
+          "kind": "구약",
+          "ref": "이사 40:1-11",
+          "by": "서태석 다윗",
+          "stage": "말씀"
+        },
+        {
+          "type": "psalm",
+          "label": "성시",
+          "ref": "85편",
+          "by": "다 함께",
+          "stage": "말씀",
+          "score": "data/worship/scores/20261206-psalm.png",
+          "lines": [
+            {
+              "n": 1,
+              "text": "나는 들었나니, 주께서 무슨 말씀 하셨는가?"
+            },
+            {
+              "mark": "○",
+              "text": "하느님께서 하신 말씀, 그것은 분명히 평화로다."
+            },
+            {
+              "n": 2,
+              "text": "당신을 경외하는 자에게는 구원이 정녕 가까우니"
+            },
+            {
+              "mark": "○",
+              "text": "그의 영광이 우리 땅에 깃드시리라."
+            },
+            {
+              "n": 3,
+              "text": "사랑과 진실이 눈을 맞추고"
+            },
+            {
+              "mark": "○",
+              "text": "정의와 평화가 입을 맞추리라."
+            },
+            {
+              "n": 4,
+              "text": "땅에서는 진실이 돋아 나오고"
+            },
+            {
+              "mark": "○",
+              "text": "하늘에서 정의가 굽어보리라."
+            },
+            {
+              "n": 5,
+              "text": "주께서 복을 내리시리니"
+            },
+            {
+              "mark": "○",
+              "text": "우리 땅이 열매를 맺어 주리라."
+            },
+            {
+              "n": 6,
+              "text": "정의가 당신 앞을 걸어 나가고,"
+            },
+            {
+              "mark": "○",
+              "text": "평화가 그 발자취를 따라가리라."
+            },
+            {
+              "mark": "◉",
+              "text": "영광이 성부와"
+            },
+            {
+              "mark": "○",
+              "text": "성자와 성령께 처음과 같이 지금도"
+            },
+            {
+              "mark": "○",
+              "text": "그리고 영원히 아멘"
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "label": "제2독서",
+          "kind": "서신",
+          "ref": "2베드 3:8-15상",
+          "by": "윤준섭 토마",
+          "stage": "말씀"
+        },
+        {
+          "type": "hymn",
+          "label": "층계성가",
+          "number": 141,
+          "by": "다 함께 (3회)",
+          "stand": true,
+          "stage": "말씀"
+        },
+        {
+          "type": "reading",
+          "label": "복음",
+          "kind": "복음서",
+          "gospel": true,
+          "ref": "마르 1:1-8",
+          "by": "집전자",
+          "stand": true,
+          "stage": "말씀"
+        },
+        {
+          "type": "sermon",
+          "label": "설교",
+          "by": "집전자",
+          "stage": "말씀"
+        },
+        {
+          "type": "bcp",
+          "label": "사도신경",
+          "page": 250,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답"
+        },
+        {
+          "type": "intercession",
+          "label": "교회와 세상을 위한 기도",
+          "by": "이인숙 데레사",
+          "stand": true,
+          "stage": "응답",
+          "refrain": "주여, 우리의 기도를 들어주소서."
+        },
+        {
+          "section": "Ⅲ 성찬의 전례"
+        },
+        {
+          "type": "bcp",
+          "label": "평화의 인사",
+          "page": 256,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답"
+        },
+        {
+          "type": "hymn",
+          "label": "봉헌성가",
+          "number": 426,
+          "by": "황주익 베드로",
+          "stage": "응답",
+          "sub": "예물 준비"
+        },
+        {
+          "type": "dialog",
+          "label": "예물 기도",
+          "dialog": "offertory",
+          "by": "집전자",
+          "stage": "응답",
+          "sub": "예물 준비",
+          "extra": true
+        },
+        {
+          "type": "bcp",
+          "label": "성찬기도",
+          "page": 257,
+          "by": "1양식",
+          "stand": true,
+          "stage": "응답",
+          "sub": "성찬기도"
+        },
+        {
+          "type": "hymn",
+          "label": "거룩하시다",
+          "number": 86,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답",
+          "sub": "성찬기도",
+          "after": "eucharist-form1-after"
+        },
+        {
+          "type": "dialog",
+          "label": "성찬기도",
+          "dialog": "doxology",
+          "by": "집전자",
+          "stage": "응답",
+          "sub": "성찬기도",
+          "extra": true
+        },
+        {
+          "type": "hymn",
+          "label": "주의기도",
+          "number": 65,
+          "by": "다 함께",
+          "stage": "응답",
+          "sub": "성찬기도"
+        },
+        {
+          "type": "bcp",
+          "label": "성체나눔",
+          "page": 269,
+          "by": "다 함께",
+          "stage": "응답",
+          "sub": "성체 나눔"
+        },
+        {
+          "type": "hymn",
+          "label": "하느님의 어린양",
+          "number": 87,
+          "by": "다 함께",
+          "stage": "응답",
+          "sub": "성체 나눔"
+        },
+        {
+          "type": "dialog",
+          "label": "영성체 (기도서 270쪽)",
+          "dialog": "communion-invite",
+          "by": "집전자",
+          "stage": "응답",
+          "sub": "영성체",
+          "extra": true
+        },
+        {
+          "type": "hymn",
+          "label": "성체성가",
+          "number": 395,
+          "by": "다 함께",
+          "stage": "응답"
+        },
+        {
+          "type": "bcp",
+          "label": "영성체후기도",
+          "page": 271,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답"
+        },
+        {
+          "section": "Ⅳ 파송예식"
+        },
+        {
+          "type": "dialog",
+          "label": "축복기도",
+          "dialog": "blessing-advent",
+          "by": "집전자",
+          "stand": true,
+          "stage": "파송"
+        },
+        {
+          "type": "dialog",
+          "label": "파송",
+          "dialog": "dismissal",
+          "by": "집전자",
+          "stage": "파송",
+          "extra": true
+        },
+        {
+          "type": "notice",
+          "label": "교회소식",
+          "by": "박경준 프란시스 위원",
+          "stage": "파송"
+        },
+        {
+          "type": "hymn",
+          "label": "파송성가",
+          "number": 140,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "파송"
+        }
+      ]
     }
   }
 }
