@@ -256,6 +256,7 @@ const CHURCH_DATA = {
             { label: "미디어", href: "media.html", icon: "film" }
         ],
         newcomerLabel: "처음 오신 분",
+        heroPlace: "광명시 아방리 2길 10",
         about: {
             title: "광명교회",
             items: [
@@ -267,6 +268,7 @@ const CHURCH_DATA = {
         worship: {
             title: "예배 안내",
             visitLabel: "오시는 길",
+            more: "예배 안내 보기",
             phoneLabel: "전화하기"
         }
     },
