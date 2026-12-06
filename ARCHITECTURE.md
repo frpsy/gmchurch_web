@@ -534,17 +534,6 @@ window DOMContentLoaded
 <footer id="main-footer">                   ← FooterRenderer
 ```
 
-### 하위 쪽 첫 화면 글판 (2026-12-06)
-```html
-<div class="page-hero page-hero--illustrated page-hero--plate">   ← 글이 주인공: 왼쪽 정렬, 머리말 앞 짧은 선
-  <div class="hero-plate" aria-hidden="true">                     ← 숲 녹색 판(라이트·다크 값 따로)
-    <span class="hero-plate-word">영문 낱말</span>               ← 기준선 위 가는 낱말(11.2cqw / 데스크톱 8cqw)
-    <svg class="hero-plate-art" viewBox="0 0 80 108" focusable="false">
-      <use class="hero-plate-arch" href="images/hero-art.svg#arch"/>  ← 아치 창 + 절기색 점
-      <use href="images/hero-art.svg#<쪽 이름>"/>                     ← 선 픽토그램(id = 파일 이름)
-```
-교회 소개(about)만 `.hero-illustration`(교회 건물 그림)을 그대로 쓴다.
-
 ### about.html
 ```html
 <div class="page-hero">
