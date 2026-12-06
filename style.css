@@ -1527,10 +1527,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-hero-copy::before {
     content: '';
     position: absolute;
-    right: -5.5rem;
-    top: -4.5rem;
+    right: -3.4rem;
+    top: -1.5rem;
     z-index: -1;
-    width: 15rem;
+    width: 9.5rem;
     aspect-ratio: 1;
     border-radius: 50%;
     background: color-mix(in srgb, var(--md-primary) 14%, var(--white));
@@ -1548,7 +1548,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     flex-wrap: wrap;
     justify-content: flex-start;
     column-gap: 0.9rem;
-    margin: 1.75rem 0 0.75rem;
+    margin: 2rem 0 0.9rem;
     color: var(--heading);
     font-size: var(--fs-body);
     font-weight: 600;
@@ -1602,7 +1602,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home-hero-when { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
     .home-hero-when > span { display: block; }
     .home-hero-when .ico { display: none; }
-    .home-hero-when-text { display: flex; flex-direction: column; gap: 0.35rem; }
+    .home-hero-when-text { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }   /* 원의 한가운데에 놓는다 */
     .home-hero-when-label { color: var(--md-primary); font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.04em; }
     .home-hero-when-time { color: var(--heading); font-size: clamp(2.75rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
 }
