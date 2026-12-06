@@ -92,6 +92,8 @@ scripts/merge-when-green.sh <PR번호> lmkhkm/GMSKH_Homepage
 
 - **개발 주소(frpsy.github.io)**: `robots.txt`가 `Disallow: /`로 검색을 막는다. 공식 주소용 원본은 `scripts/robots.official.txt`이고 `release-official.sh`가 공식 반영 때만 바꿔 넣는다. 개발 `robots.txt`를 공식에 그대로 올리지 않는다.
 - **성가 스캔(`data/hymnal-2015/`)**: 저장소에는 전부 보관하지만 웹(두 사이트)에는 순서지(`jubo/`)가 쓰는 쪽(`data/worship/*.book.json`이 가리키는 이미지)만 올린다. 원본 PDF `sources/`와 쓰지 않는 쪽은 개발은 `_config.yml`의 자동 생성 구간으로, 공식은 `scripts/hymnal-web-exclude.txt`를 `deploy/publish.sh`가 읽어 막는다.
+- **공식 반영 뒤 반드시 비교한다(2026-12-06)**: 공식 PR은 squash 머지라 병합 기준점이 옛 개발 커밋에 머문다. 개발에서 지우거나 되돌린 파일·줄이 「공식 쪽 변경」으로 오인돼 공식에 남는다(#1185 반영 때 지운 사진 판 14개와 테스트 한 줄). `release-official.sh`는 병합 뒤 개발 파일을 개발 내용으로 맞추고 개발 이력에서 지워진 파일을 지운다. 개발에 없는 공식 전용 파일(`404.html`, `deploy/`)은 둔다. 반영 뒤 `git diff <개발 main> <공식 main>`에서 도메인·robots·sitemap·공식 전용 파일 외 차이가 없는지 본다.
+- **스크립트 시험 실행 주의**: `release-official.sh`는 끝에 공식 저장소로 브랜치를 push한다. 시험으로 돌리면 `merge/official-*` 브랜치가 올라가므로 끝나면 지운다.
 - **공식 반영 때(2026-11-29)**: `release-official.sh`가 개발 main을 합친 뒤 `hymnal-web-exclude.js`로 공개 목록을 다시 만든다. 공식 `_config.yml`과 줄 단위로 합쳐지면 옛 값이 남아 `webExposure` 검사가 실패하기 때문이다(#1012).
 - **주보제작 때**: `book.json`을 만든 뒤 `node scripts/hymnal-web-exclude.js`를 실행한다. 안 하면 `npm test`가 실패한다(새로 쓰는 악보가 비공개 목록에 있으면 순서지에서 깨지기 때문).
 - 저장소 자체가 공개라 GitHub에서는 여전히 내려받을 수 있다. 이 조치는 두 홈페이지 주소에서의 노출만 줄인다.
