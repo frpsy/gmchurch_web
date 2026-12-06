@@ -11,28 +11,20 @@ const heroPages = readdirSync(root).filter(f => f.endsWith('.html') && /class="p
 const heroOf = html => html.slice(html.indexOf('class="page-hero'), html.search(/<(nav|section)\b[^>]*class="(gc-page-nav|section)/));
 
 describe('페이지 히어로', () => {
-    // AI 그림 대신 글판(사진 판·글자 판)을 둔다. 교회 건물 그림(about)만 그림으로 남긴다(2026-12-06 사용자 지시).
-    it.each(heroPages.filter(f => !textOnly.has(f)))('%s: 글판(또는 교회 건물 그림)과 한 줄 설명이 있다', file => {
+    it.each(heroPages.filter(f => !textOnly.has(f)))('%s: 그림과 한 줄 설명이 있다', file => {
         const hero = heroOf(read(file));
         expect(hero).toContain('page-hero--illustrated');
-        expect(hero).toContain('page-hero--plate');
-        if (file === 'about.html') expect(hero).toContain('hero-illustration');
-        else {
-            expect(hero).toContain('<div class="hero-plate" aria-hidden="true">');
-            expect(hero).not.toContain('images/hero/wide/');
-            const name = hero.match(/images\/hero-art\.svg#(?!arch)([\w-]+)/)?.[1];
-            expect(name, file).toBe(file.replace('.html', ''));
-        }
+        expect(hero).toContain('hero-illustration');
         expect(hero.match(/<p(?=[\s>])(?![^>]*section-eyebrow)[^>]*>/g)).toHaveLength(1);
         for (const [, src] of hero.matchAll(/(?:src|srcset)="(images\/[^" ]+)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
 
-    it('코드에서 그리는 어린이 예배·희망터 히어로도 글판이다', () => {
+    it('코드에서 그리는 어린이 예배·희망터 히어로도 그림형이다', () => {
         const app = read('app.js');
         for (const name of ['ChildrenRenderer', 'HopeCenterRenderer']) {
             const body = app.slice(app.indexOf(`const ${name}`)).split('</section>')[0];
-            expect(body, name).toContain('page-hero page-hero--illustrated page-hero--plate');
-            expect(body, name).toContain('<div class="hero-plate" aria-hidden="true">');
+            expect(body, name).toContain('page-hero page-hero--illustrated');
+            expect(body, name).toContain('hero-illustration');
         }
     });
 
@@ -99,34 +91,18 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
         expect(set).toContain(`.webp ${w}w`);
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
-    // AI 그림은 글판으로 바꾸고 교회 건물 그림 한 장만 남긴다(2026-12-06).
-    it('그림은 교회 소개의 건물 그림 한 장이다', () => expect(tags.map(([f]) => f)).toEqual(['about.html']));
-    it('홈 예배 시각은 라벨과 시각이 따로 있어 데스크톱에서 크게 세울 수 있다', () => expect(read('app.js')).toMatch(/home-hero-when-label[\s\S]*home-hero-when-time/));
-    it('홈 첫 화면에는 그림이 없다(실제 사진만)', () => expect(read('index.html')).not.toMatch(/<img[^>]*hero-illustration/));
+    it('홈을 포함해 22장이다', () => expect(tags).toHaveLength(22));
 });
 
 describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
-    it('첫 화면은 글판, 원본 사진은 본문과 갤러리에 둔다', () => {
-        expect(hero).toContain('images/hero-art.svg#hopecenter');
+    it('첫 화면은 일러스트, 원본 사진은 본문과 갤러리에 둔다', () => {
+        expect(hero).toContain('images/hero/wide/hopecenter.webp');
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');
         expect(data.hopeCenter.kitchenImage.src).toBe('kitchen');
         expect(data.photoGallery.photos.map(i => i.src)).toContain('images/hopecenter/kitchen.webp');
-    });
-});
-
-describe('글판 그림', () => {
-    const sprite = read('images/hero-art.svg');
-    const used = [...heroPages, 'app.js'].flatMap(f => [...read(f).matchAll(/images\/hero-art\.svg#([\w-]+)/g)].map(m => m[1]));
-    it('쓰는 그림은 모두 스프라이트에 있다', () => {
-        expect(used.length).toBeGreaterThan(20);
-        for (const id of new Set(used)) expect(sprite, id).toContain(`<symbol id="${id}"`);
-    });
-    it('아치 창과 절기색 점은 페이지 변수(--plate-window, --season)로 칠한다', () => {
-        expect(sprite).toContain('fill: var(--plate-window)');
-        expect(sprite).toContain('fill: var(--season');
     });
 });

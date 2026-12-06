@@ -525,12 +525,6 @@ const IndexRenderer = {
 
         if (title) title.textContent = slogan;
         if (sub)   sub.textContent   = vision;
-        // 사진 위 작은 머리말: 오늘의 절기와 그 뜻(교회력 계산값, 새 문구 없음)
-        const season = document.getElementById('hero-season');
-        if (season) {
-            const { name, note } = LiturgicalCalendar.compute(new Date());
-            season.textContent = `${name} · ${note}`;
-        }
         this._visit();
     },
 
@@ -542,7 +536,7 @@ const IndexRenderer = {
         const main = CHURCH_DATA.worship.main[0];
         el.innerHTML = `
             <p class="home-hero-when">
-                <span>${icon('calendar')}<span class="home-hero-when-text"><span class="home-hero-when-label">${home.heroWhen}</span> <b class="home-hero-when-time">${main.time.replace(/^일요일\s*/, '')}</b></span></span>
+                <span>${icon('calendar')}${home.heroWhen} ${main.time.replace(/^일요일\s*/, '')}</span>
             </p>
             <div class="home-actions">
                 <a class="btn-next" href="visit.html">${home.worship.visitLabel}</a>
@@ -647,14 +641,14 @@ const ChildrenRenderer = {
             ? `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 480w, images/children/${name}.webp 640w" sizes="(max-width: 768px) 50vw, 400px" alt="${alt}" width="640" height="914" loading="lazy" decoding="async">`
             : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="(max-width: 1040px) 50vw, 40vw" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
         el.innerHTML = `
-            <div class="page-hero page-hero--illustrated page-hero--plate">
+            <div class="page-hero page-hero--illustrated">
                 <div class="container page-hero-layout">
                     <div>
                         <p class="section-eyebrow">${d.heroEyebrow}</p>
                         <h1>${service.title}</h1>
                         <p>${d.heroLead}</p>
                     </div>
-                    <div class="hero-plate" aria-hidden="true"><span class="hero-plate-word">Children</span><svg class="hero-plate-art" viewBox="0 0 80 108" focusable="false"><use class="hero-plate-arch" href="images/hero-art.svg#arch"/><use href="images/hero-art.svg#children"/></svg></div>
+                    <img class="hero-illustration" src="images/hero/wide/children.webp" srcset="images/hero/wide/children-800.webp 800w, images/hero/wide/children.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <section class="section children-intro">
@@ -707,14 +701,14 @@ const HopeCenterRenderer = {
         const picture = (img, sizes, w = 1440, h = 960, eager = false) => `<img src="images/hopecenter/${img.src}.webp?v=${d.imageVersion}" srcset="images/hopecenter/${img.src}-sm.webp?v=${d.imageVersion} 720w, images/hopecenter/${img.src}.webp?v=${d.imageVersion} ${w}w" sizes="${sizes}" alt="${img.alt}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
         const stepSize = { prayer: [960, 640], dishes: [1440, 960], handoff: [1055, 703] };
         el.innerHTML = `
-            <div class="page-hero page-hero--illustrated page-hero--plate">
+            <div class="page-hero page-hero--illustrated">
                 <div class="container page-hero-layout">
                     <div>
                         <p class="section-eyebrow">${d.heroEyebrow}</p>
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <div class="hero-plate" aria-hidden="true"><span class="hero-plate-word">Hope<br>Center</span><svg class="hero-plate-art" viewBox="0 0 80 108" focusable="false"><use class="hero-plate-arch" href="images/hero-art.svg#arch"/><use href="images/hero-art.svg#hopecenter"/></svg></div>
+                    <img class="hero-illustration" src="images/hero/wide/hopecenter.webp" srcset="images/hero/wide/hopecenter-800.webp 800w, images/hero/wide/hopecenter.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
