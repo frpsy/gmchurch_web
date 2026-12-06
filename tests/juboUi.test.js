@@ -26,6 +26,8 @@ describe('순서지 화면 규칙', () => {
     it('여러 쪽 악보는 카드 하나로 합친다', () => {
         expect(html).toContain('scoreHtml(scores,');
         expect(html).not.toContain('scores.forEach');
+        expect(html).toContain('joinScore(c)');
+        expect(html).toContain('mix-blend-mode:darken');
     });
 
     it('크게 본 악보는 누르면 닫히고 읽던 자리로 돌아간다', () => {
