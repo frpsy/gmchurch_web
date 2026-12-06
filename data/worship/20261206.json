@@ -61,6 +61,12 @@
     {
       "stage": "모임",
       "kind": "title",
+      "label": "죄의 고백",
+      "text": "죄의 고백"
+    },
+    {
+      "stage": "모임",
+      "kind": "title",
       "label": "우리에게 오시어",
       "text": "성가 88장",
       "caption": "주여, 우리에게 오시어"
