@@ -385,7 +385,7 @@ details[open] .chev{transform:rotate(180deg)}
   // 여러 쪽 악보는 늘 카드 하나에 이어 붙인다(2026-12-06 사용자 지시)
   const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}" decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
 
-  // 여러 쪽 악보의 이음매: 오선 간격을 재서 쪽 경계도 본문 줄 간격과 같게 당긴다(2026-12-06). 오선을 못 찾으면 그대로 둔다
+  // 여러 쪽 악보의 이음매: 오선 간격을 재서 쪽 경계도 본문 줄 간격과 같게 당긴다(2026-12-06). 오선을 못 찾으면 당기지 않는다
   const SEAM_W = 600;
   const scanScore = img => {
     const h = Math.round(img.naturalHeight * SEAM_W / img.naturalWidth);
@@ -409,16 +409,33 @@ details[open] .chev{transform:rotate(180deg)}
     if (imgs.some(i => !i.naturalWidth)) return;
     const pages = imgs.map(scanScore);
     const gaps = pages.flatMap(p => p.staff.slice(1).map((y, i) => y - p.staff[i])).sort((a, b) => a - b);
-    if (!gaps.length) return;
     const pitch = gaps[gaps.length >> 1];
-    pages.slice(1).forEach((p, i) => {
-      const prev = pages[i];
-      if (!prev.staff.length || !p.staff.length) return;
+    // 쪽 경계마다 당길 수 있는 길이(SEAM_W 기준)
+    const cuts = pages.map((p, i) => {
+      const prev = pages[i - 1];
+      if (!pitch || !prev || !prev.staff.length || !p.staff.length) return 0;
       const now = prev.h - prev.staff[prev.staff.length - 1] + p.staff[0];
       // 글자·음표끼리는 닿지 않게, 실제 빈 여백 안에서만 당긴다
       const blank = prev.h - 1 - prev.last + p.first;
-      const cut = Math.min(now - pitch, blank - 4);
-      if (cut > 0) imgs[i + 1].style.marginTop = `-${(cut / SEAM_W * 100).toFixed(3)}%`;
+      return Math.max(0, Math.min(now - pitch, blank - 4));
+    });
+    // 휴대폰 한 화면(바로가기 탭 제외)에 들어오는 만큼만 한 카드에 잇고, 넘치면 쪽 경계에서 나눈다(2026-12-06)
+    const scale = (card.clientWidth || document.documentElement.clientWidth) / SEAM_W;
+    const room = window.innerHeight - 60;
+    let box = card, used = pages[0].h * scale;
+    imgs.slice(1).forEach((img, k) => {
+      const i = k + 1, add = (pages[i].h - cuts[i]) * scale;
+      if (used + add <= room) {
+        used += add;
+        if (cuts[i]) img.style.marginTop = `-${(cuts[i] / SEAM_W * 100).toFixed(3)}%`;
+        if (box !== card) box.insertBefore(img, box.querySelector('.zm'));
+        return;
+      }
+      const next = box.cloneNode(false);
+      img.alt = card.dataset.title;
+      next.append(img, card.querySelector('.zm').cloneNode(true));
+      box.after(next);
+      box = next; used = pages[i].h * scale;
     });
   }
 
