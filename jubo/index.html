@@ -173,6 +173,8 @@ details[open] .chev{transform:rotate(180deg)}
 /* 악보: 들여쓰기를 무시하고 글 폭 전체로, 가는 테두리로 종이 위에 얹는다 */
 .score{position:relative;display:block;width:calc(100% + 1.5rem);margin:14px 0 0 -1.5rem;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--score-bg);box-shadow:0 0 0 1px var(--line);cursor:zoom-in;font:inherit}
 .score img{display:block;width:100%;height:auto}
+/* 이어 붙인 쪽은 여백이 겹친다. darken은 겹친 흰 바탕이 앞 쪽 악보를 가리거나 어두워지지 않게 한다 */
+.score img+img,#viewerPages img+img{position:relative;mix-blend-mode:darken}
 .score .zm{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px 0 8px;border-radius:999px;background:rgba(20,24,22,.7);color:#ffffff;font-size:.8rem;font-weight:700;line-height:1;pointer-events:none}
 .score .zm svg{width:14px;height:14px}
 .score:active{opacity:.9}
@@ -381,7 +383,44 @@ details[open] .chev{transform:rotate(180deg)}
   const readingHtml = (it, p) => `<div class="reading"><p class="rt">${esc(it.ref)}</p><p>${p.verses.map(v => `<sup>${v.v}</sup>${esc(v.text)}`).join(' ')}</p></div>`;
   // 악보는 누르면 화면 가득 크게 본다. 미리 받아 두어(지연 로딩 안 함) 탭으로 건너뛸 때 위쪽 악보가 늦게 떠서 읽던 자리가 밀리지 않게 한다
   // 여러 쪽 악보는 늘 카드 하나에 이어 붙인다(2026-12-06 사용자 지시)
-  const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-src="${pages.map(p => ROOT + esc(p)).join(' ')}" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}" decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
+  const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}" decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
+
+  // 여러 쪽 악보의 이음매: 오선 간격을 재서 쪽 경계도 본문 줄 간격과 같게 당긴다(2026-12-06). 오선을 못 찾으면 그대로 둔다
+  const SEAM_W = 600;
+  const scanScore = img => {
+    const h = Math.round(img.naturalHeight * SEAM_W / img.naturalWidth);
+    const c = Object.assign(document.createElement('canvas'), { width: SEAM_W, height: h });
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#fff'; g.fillRect(0, 0, SEAM_W, h); g.drawImage(img, 0, 0, SEAM_W, h);
+    const px = g.getImageData(0, 0, SEAM_W, h).data;
+    const staff = []; let first = -1, last = -1, lineY = -99;
+    for (let y = 0; y < h; y++) {
+      let dark = 0;
+      for (let x = 0; x < SEAM_W; x++) if (px[(y * SEAM_W + x) * 4] < 170) dark++;
+      if (dark > 1) { if (first < 0) first = y; last = y; }
+      // 가로로 긴 줄 = 오선. 붙어 있는 줄들은 한 단으로 묶고 맨 윗줄 위치를 쓴다
+      if (dark > SEAM_W * .45) { if (y - lineY > 14) staff.push(y); lineY = y; }
+    }
+    return { h, first, last, staff };
+  };
+  async function joinScore(card) {
+    const imgs = [...card.querySelectorAll('img')];
+    await Promise.all(imgs.map(i => i.complete || new Promise(done => { i.addEventListener('load', done, { once: true }); i.addEventListener('error', done, { once: true }); })));
+    if (imgs.some(i => !i.naturalWidth)) return;
+    const pages = imgs.map(scanScore);
+    const gaps = pages.flatMap(p => p.staff.slice(1).map((y, i) => y - p.staff[i])).sort((a, b) => a - b);
+    if (!gaps.length) return;
+    const pitch = gaps[gaps.length >> 1];
+    pages.slice(1).forEach((p, i) => {
+      const prev = pages[i];
+      if (!prev.staff.length || !p.staff.length) return;
+      const now = prev.h - prev.staff[prev.staff.length - 1] + p.staff[0];
+      // 글자·음표끼리는 닿지 않게, 실제 빈 여백 안에서만 당긴다
+      const blank = prev.h - 1 - prev.last + p.first;
+      const cut = Math.min(now - pitch, blank - 4);
+      if (cut > 0) imgs[i + 1].style.marginTop = `-${(cut / SEAM_W * 100).toFixed(3)}%`;
+    });
+  }
 
   function itemBody(it, ctx) {
     let h = '';
@@ -565,6 +604,8 @@ details[open] .chev{transform:rotate(180deg)}
           <p>기도서: 대한성공회 기도서 — <a href="${BCP_URL}" target="_blank" rel="noopener">감사성찬례 1형식</a></p></div>
       </section>`;
 
+    app.querySelectorAll('.score').forEach(c => { if (c.querySelectorAll('img').length > 1) joinScore(c); });
+
     // 악보 크게 보기
     const viewer = document.getElementById('viewer'), vPages = document.getElementById('viewerPages'), vBody = document.getElementById('viewerBody'), vZoom = document.getElementById('viewerZoom');
     const setZoom = on => { vBody.classList.toggle('z', on); vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
@@ -575,7 +616,7 @@ details[open] .chev{transform:rotate(180deg)}
       const b = e.target.closest('.score');
       if (!b || !viewer.showModal) return;
       opener = b; savedY = window.scrollY;
-      vPages.replaceChildren(...b.dataset.src.split(' ').map((src, i) => Object.assign(new Image(), { src, alt: i ? '' : b.dataset.title })));
+      vPages.replaceChildren(...[...b.querySelectorAll('img')].map(i => i.cloneNode()));
       document.getElementById('viewerTitle').textContent = b.dataset.title.replace(/ 악보/, '');
       setZoom(false); vBody.scrollTo(0, 0); viewer.showModal();
     });
