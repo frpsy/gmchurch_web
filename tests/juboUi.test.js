@@ -23,10 +23,11 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('<dialog id="viewer"');
     });
 
-    it('여러 쪽 악보는 카드 하나로 합친다', () => {
+    it('여러 쪽 악보는 합치되 한 화면을 넘으면 나눈다', () => {
         expect(html).toContain('scoreHtml(scores,');
         expect(html).not.toContain('scores.forEach');
         expect(html).toContain('joinScore(c)');
+        expect(html).toContain('window.innerHeight');
         expect(html).toContain('mix-blend-mode:darken');
     });
 
