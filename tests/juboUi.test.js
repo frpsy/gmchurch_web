@@ -23,6 +23,11 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('<dialog id="viewer"');
     });
 
+    it('여러 쪽 악보는 카드 하나로 합친다', () => {
+        expect(html).toContain('scoreHtml(scores,');
+        expect(html).not.toContain('scores.forEach');
+    });
+
     it('크게 본 악보는 누르면 닫히고 읽던 자리로 돌아간다', () => {
         expect(html).toContain("vBody.addEventListener('click'");
         expect(html).toMatch(/savedY = window\.scrollY/);

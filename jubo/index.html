@@ -257,8 +257,9 @@ details[open] .chev{transform:rotate(180deg)}
 .vbtn.primary{background:#fff;color:#111;border-color:#fff}
 .vbtn[aria-pressed="true"]{background:rgba(255,255,255,.18)}
 .vbody{flex:1;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + var(--safe-b));background:#111;cursor:zoom-out}
-.vbody img{display:block;flex:none;width:100%;height:auto;margin:auto 0;background:#fff}
-.vbody.z img{width:200%;max-width:none}
+#viewerPages{flex:none;width:100%;margin:auto 0;background:#fff}
+#viewerPages img{display:block;width:100%;height:auto}
+.vbody.z #viewerPages{width:200%}
 
 @media (min-width:600px){
   .cover{margin:16px 0 0}.cover img{border-radius:18px}
@@ -313,7 +314,7 @@ details[open] .chev{transform:rotate(180deg)}
       <button type="button" class="vbtn" id="viewerZoom" aria-pressed="false">더 크게</button>
       <button type="button" class="vbtn primary" id="viewerClose">닫기</button>
     </div>
-    <div class="vbody" id="viewerBody"><img id="viewerImg" alt=""></div>
+    <div class="vbody" id="viewerBody"><div id="viewerPages"></div></div>
   </dialog>
   <script src="../data.js?v=5cf195c"></script>
   <script>
@@ -379,7 +380,8 @@ details[open] .chev{transform:rotate(180deg)}
   const refKey = ref => { const m = /^(.+?)\s+(\d+.*)$/.exec(String(ref || '').trim()); return m && BIBLE[m[1]] ? `${BIBLE[m[1]]} ${m[2]}` : ''; };
   const readingHtml = (it, p) => `<div class="reading"><p class="rt">${esc(it.ref)}</p><p>${p.verses.map(v => `<sup>${v.v}</sup>${esc(v.text)}`).join(' ')}</p></div>`;
   // 악보는 누르면 화면 가득 크게 본다. 미리 받아 두어(지연 로딩 안 함) 탭으로 건너뛸 때 위쪽 악보가 늦게 떠서 읽던 자리가 밀리지 않게 한다
-  const scoreHtml = (src, alt) => `<button type="button" class="score" data-src="${ROOT}${esc(src)}" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기"><img src="${ROOT}${esc(src)}" alt="${esc(alt)}" decoding="async"><span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`;
+  // 여러 쪽 악보는 늘 카드 하나에 이어 붙인다(2026-12-06 사용자 지시)
+  const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-src="${pages.map(p => ROOT + esc(p)).join(' ')}" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}" decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
 
   function itemBody(it, ctx) {
     let h = '';
@@ -398,7 +400,7 @@ details[open] .chev{transform:rotate(180deg)}
     if (it.label === '본기도' && ctx.jubo.collect) h += `<div class="prayer"><small>오늘의 본기도</small>${esc(ctx.jubo.collect)}</div>`;
     // 모바일 주보는 홈페이지에서 연결하지 않고 교우에게만 주소를 알린다(2026-11-01 사용자 결정) — 성가 악보도 화면 안에서 본다
     const scores = it.score ? [it.score] : (it.scores || []);
-    scores.forEach((s, i) => { h += scoreHtml(s, `${it.ref || it.label} 악보${scores.length > 1 ? ` ${i + 1}/${scores.length}` : ''}`); });
+    if (scores.length) h += scoreHtml(scores, `${it.ref || it.label} 악보`);
     // 노래 뒤에 이어지는 기도(거룩하시다 뒤 성찬기도 등)는 악보 아래에 보인다(2026-11-29)
     if (it.after?.length) h += `<div class="after">${linesHtml(it.after)}</div>`;
     // 예배 자료 누락을 외부 화면 이동으로 대체하지 않는다.
@@ -564,7 +566,7 @@ details[open] .chev{transform:rotate(180deg)}
       </section>`;
 
     // 악보 크게 보기
-    const viewer = document.getElementById('viewer'), vImg = document.getElementById('viewerImg'), vBody = document.getElementById('viewerBody'), vZoom = document.getElementById('viewerZoom');
+    const viewer = document.getElementById('viewer'), vPages = document.getElementById('viewerPages'), vBody = document.getElementById('viewerBody'), vZoom = document.getElementById('viewerZoom');
     const setZoom = on => { vBody.classList.toggle('z', on); vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
     // 열 때 읽던 자리를 기억하고, 닫을 때 그 자리로 돌아간다(2026-11-29 사용자 요청).
     // 악보나 빈 곳을 한 번 누르면 닫힌다. 확대한 악보를 끌어 옮길 때는 닫지 않는다(10px 넘게 움직이면 누름이 아니다)
@@ -573,7 +575,7 @@ details[open] .chev{transform:rotate(180deg)}
       const b = e.target.closest('.score');
       if (!b || !viewer.showModal) return;
       opener = b; savedY = window.scrollY;
-      vImg.src = b.dataset.src; vImg.alt = b.dataset.title;
+      vPages.replaceChildren(...b.dataset.src.split(' ').map((src, i) => Object.assign(new Image(), { src, alt: i ? '' : b.dataset.title })));
       document.getElementById('viewerTitle').textContent = b.dataset.title.replace(/ 악보/, '');
       setZoom(false); vBody.scrollTo(0, 0); viewer.showModal();
     });
@@ -587,7 +589,7 @@ details[open] .chev{transform:rotate(180deg)}
     vZoom.addEventListener('click', () => setZoom(!vBody.classList.contains('z')));
     document.getElementById('viewerClose').addEventListener('click', () => viewer.close());
     viewer.addEventListener('close', () => {
-      vImg.removeAttribute('src');
+      vPages.replaceChildren();
       // 브라우저가 단추로 초점을 돌리며 화면을 옮기지 않게 하고, 기억한 자리로 돌아간다
       if (opener) opener.focus({ preventScroll: true });
       window.scrollTo(0, savedY);
