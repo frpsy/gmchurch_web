@@ -1520,16 +1520,17 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-align: left;
 }
 /* 첫 화면은 그림 없이 글자와 큰 원 하나로 구성한다(2026-12-06 사용자 지시 「그림이 AI 같고 자리를 많이 차지한다」).
-   큰 제목은 왼쪽에 세우고, 연한 원은 오른쪽 아래에서 화면 밖으로 번진다. 원은 장식이라 글 뒤에 깔고 읽는 도구에는 없다.
+   큰 제목은 왼쪽에 세운다. 연한 원은 「광명(빛)」을 뜻하는 해로, 휴대폰에서는 오른쪽 위에서 떠오르고
+   데스크톱에서는 오른쪽 예배 시각 뒤에 놓인다(2026-12-06 2차). 원은 글 뒤에 깔며 장식이라 읽는 도구에는 없다.
    제목 첫 줄은 가늘고 흐리게, 둘째 줄은 굵게 두어 「환대하는 교회」에 무게를 싣는다. 글꼴은 그대로(Pretendard). */
 .home .hero { position: relative; overflow: hidden; }
-.home .hero::before {
+.home-hero-copy::before {
     content: '';
     position: absolute;
-    right: -7rem;
-    bottom: -6rem;
-    z-index: 0;
-    width: 23rem;
+    right: -5.5rem;
+    top: -4.5rem;
+    z-index: -1;
+    width: 15rem;
     aspect-ratio: 1;
     border-radius: 50%;
     background: color-mix(in srgb, var(--md-primary) 14%, var(--white));
@@ -1552,7 +1553,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-size: var(--fs-body);
     font-weight: 600;
 }
-.home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when > span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
 .home-hero-visit .home-actions { max-width: 22rem; margin-inline: 0; }
 .home .hero h1 {
@@ -1584,15 +1585,26 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 }
 @media (min-width: 800px) {
-    .home .hero::before {
-        top: 50%;
-        bottom: auto;
-        right: -8rem;
-        width: 40rem;
-        transform: translateY(-50%);
-    }
     .home .hero-content { max-width: 66rem; padding-block: clamp(3.5rem, 6vw, 5rem); }
     .home .hero h1 { font-size: clamp(3.4rem, 6vw, 5rem); }
+    /* 데스크톱: 왼쪽 제목·소개·버튼, 오른쪽 예배 시각을 큰 글자로(처음 오신 분이 가장 먼저 찾는 정보) */
+    .home-hero-copy {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 17rem;
+        column-gap: clamp(2rem, 6vw, 5rem);
+        align-items: center;
+    }
+    .home-hero-copy::before { top: 50%; right: -4rem; width: 24rem; transform: translateY(-50%); }
+    .home-hero-visit { display: contents; }
+    .home .hero h1 { grid-column: 1; grid-row: 1; }
+    .home .hero-sub { grid-column: 1; grid-row: 2; }
+    .home-hero-visit .home-actions { grid-column: 1; grid-row: 3; }
+    .home-hero-when { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+    .home-hero-when > span { display: block; }
+    .home-hero-when .ico { display: none; }
+    .home-hero-when-text { display: flex; flex-direction: column; gap: 0.35rem; }
+    .home-hero-when-label { color: var(--md-primary); font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.04em; }
+    .home-hero-when-time { color: var(--heading); font-size: clamp(2.75rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
 }
 
 

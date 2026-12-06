@@ -536,7 +536,7 @@ const IndexRenderer = {
         const main = CHURCH_DATA.worship.main[0];
         el.innerHTML = `
             <p class="home-hero-when">
-                <span>${icon('calendar')}${home.heroWhen} ${main.time.replace(/^일요일\s*/, '')}</span>
+                <span>${icon('calendar')}<span class="home-hero-when-text"><span class="home-hero-when-label">${home.heroWhen}</span> <b class="home-hero-when-time">${main.time.replace(/^일요일\s*/, '')}</b></span></span>
             </p>
             <div class="home-actions">
                 <a class="btn-next" href="visit.html">${home.worship.visitLabel}</a>

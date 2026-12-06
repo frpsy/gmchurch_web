@@ -93,6 +93,7 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
     });
     // 홈 첫 화면은 그림 없이 글자와 원으로 구성한다(2026-12-06). 하위 쪽 21장만 센다.
     it('하위 쪽 21장이다', () => expect(tags).toHaveLength(21));
+    it('홈 예배 시각은 라벨과 시각이 따로 있어 데스크톱에서 크게 세울 수 있다', () => expect(read('app.js')).toMatch(/home-hero-when-label[\s\S]*home-hero-when-time/));
     it('홈 첫 화면에는 그림이 없다', () => expect(read('index.html')).not.toMatch(/<img[^>]*hero-illustration/));
 });
 
