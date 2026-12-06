@@ -11,20 +11,26 @@ const heroPages = readdirSync(root).filter(f => f.endsWith('.html') && /class="p
 const heroOf = html => html.slice(html.indexOf('class="page-hero'), html.search(/<(nav|section)\b[^>]*class="(gc-page-nav|section)/));
 
 describe('페이지 히어로', () => {
-    it.each(heroPages.filter(f => !textOnly.has(f)))('%s: 그림과 한 줄 설명이 있다', file => {
+    // AI 그림 대신 글판(사진 판·글자 판)을 둔다. 교회 건물 그림(about)만 그림으로 남긴다(2026-12-06 사용자 지시).
+    it.each(heroPages.filter(f => !textOnly.has(f)))('%s: 글판(또는 교회 건물 그림)과 한 줄 설명이 있다', file => {
         const hero = heroOf(read(file));
         expect(hero).toContain('page-hero--illustrated');
-        expect(hero).toContain('hero-illustration');
+        expect(hero).toContain('page-hero--plate');
+        if (file === 'about.html') expect(hero).toContain('hero-illustration');
+        else {
+            expect(hero).toContain('class="hero-plate hero-plate--');
+            expect(hero).not.toContain('images/hero/wide/');
+        }
         expect(hero.match(/<p(?=[\s>])(?![^>]*section-eyebrow)[^>]*>/g)).toHaveLength(1);
         for (const [, src] of hero.matchAll(/(?:src|srcset)="(images\/[^" ]+)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
 
-    it('코드에서 그리는 어린이 예배·희망터 히어로도 그림형이다', () => {
+    it('코드에서 그리는 어린이 예배·희망터 히어로도 사진 판이다', () => {
         const app = read('app.js');
         for (const name of ['ChildrenRenderer', 'HopeCenterRenderer']) {
             const body = app.slice(app.indexOf(`const ${name}`)).split('</section>')[0];
-            expect(body, name).toContain('page-hero page-hero--illustrated');
-            expect(body, name).toContain('hero-illustration');
+            expect(body, name).toContain('page-hero page-hero--illustrated page-hero--plate');
+            expect(body, name).toContain('hero-plate hero-plate--photo');
         }
     });
 
@@ -91,21 +97,39 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
         expect(set).toContain(`.webp ${w}w`);
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
-    // 홈 첫 화면은 그림 없이 글자와 원으로 구성한다(2026-12-06). 하위 쪽 21장만 센다.
-    it('하위 쪽 21장이다', () => expect(tags).toHaveLength(21));
+    // AI 그림은 글판으로 바꾸고 교회 건물 그림 한 장만 남긴다(2026-12-06).
+    it('그림은 교회 소개의 건물 그림 한 장이다', () => expect(tags.map(([f]) => f)).toEqual(['about.html']));
+    const photos = sources.flatMap(f => (read(f).match(/<div class="hero-plate hero-plate--photo"[^>]*><img[^>]*>/g) || []).map(tag => [f, tag]));
+    it.each(photos)('%s: 사진 판은 3:2 원본과 720px 후보를 쓴다', (file, tag) => {
+        expect(tag).toContain(' width="1080" height="720"');
+        const set = tag.match(/ srcset="([^"]+)"/)[1];
+        expect(set).toContain('-720.webp 720w');
+        for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
+    });
     it('홈 예배 시각은 라벨과 시각이 따로 있어 데스크톱에서 크게 세울 수 있다', () => expect(read('app.js')).toMatch(/home-hero-when-label[\s\S]*home-hero-when-time/));
-    it('홈 첫 화면에는 그림이 없다', () => expect(read('index.html')).not.toMatch(/<img[^>]*hero-illustration/));
+    it('홈 첫 화면에는 그림이 없다(실제 사진만)', () => expect(read('index.html')).not.toMatch(/<img[^>]*hero-illustration/));
 });
 
 describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
-    it('첫 화면은 일러스트, 원본 사진은 본문과 갤러리에 둔다', () => {
-        expect(hero).toContain('images/hero/wide/hopecenter.webp');
+    it('첫 화면은 사진 판, 원본 사진은 본문과 갤러리에 둔다', () => {
+        expect(hero).toContain('images/hero/plate/hopecenter.webp');
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');
         expect(data.hopeCenter.kitchenImage.src).toBe('kitchen');
         expect(data.photoGallery.photos.map(i => i.src)).toContain('images/hopecenter/kitchen.webp');
+    });
+});
+
+describe('글자 판', () => {
+    const plates = heroPages.flatMap(f => [...read(f).matchAll(/<span class="hero-plate-word" style="--w: ([\d.]+)">([^<]+)<\/span>/g)].map(m => [f, +m[1], m[2]]));
+    it('글자 판의 낱말은 폭 값(--w)이 있고 영문 머리말에서 온다', () => {
+        expect(plates.length).toBeGreaterThan(10);
+        for (const [file, w, word] of plates) {
+            expect(w, file).toBeGreaterThan(1);
+            expect(heroOf(read(file)).toLowerCase(), file).toContain(word.toLowerCase());
+        }
     });
 });

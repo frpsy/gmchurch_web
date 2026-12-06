@@ -534,6 +534,15 @@ window DOMContentLoaded
 <footer id="main-footer">                   ← FooterRenderer
 ```
 
+### 하위 쪽 첫 화면 글판 (2026-12-06)
+```html
+<div class="page-hero page-hero--illustrated page-hero--plate">   ← 글이 주인공: 왼쪽 정렬, 머리말 앞 짧은 선
+  <div class="hero-plate hero-plate--photo"><img …></div>          ← 실제 사진 판(images/hero/plate/<쪽>.webp, -720 후보)
+  <div class="hero-plate hero-plate--type" data-disc="1~4">         ← 글자 판: 원 위치 4가지
+    <span class="hero-plate-word" style="--w: 낱말 폭(em)">영문 머리말 낱말</span>
+```
+교회 소개(about)만 `.hero-illustration`(교회 건물 그림)을 그대로 쓴다.
+
 ### about.html
 ```html
 <div class="page-hero">
