@@ -91,7 +91,8 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
         expect(set).toContain(`.webp ${w}w`);
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
-    it('홈을 포함해 22장이다', () => expect(tags).toHaveLength(22));
+    // 홈 첫 화면은 그림 대신 글자와 원으로 구성한다(2026-12-06 타이포그래피 시안). 나머지 페이지 21장은 그림을 쓴다.
+    it('홈을 뺀 페이지 히어로는 21장이다', () => expect(tags).toHaveLength(21));
 });
 
 describe('광명 희망터 그림과 사진', () => {
