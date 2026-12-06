@@ -127,7 +127,8 @@ const CHURCH_DATA = {
     name: "대한성공회 광명교회",
     subName: "성 디모테오 성당",
     slogan: "모든 생명을 환대하는 교회",
-    vision: "하느님 나라를 살아가는 사랑의 공동체",
+    vision: "하느님 나라를 살아가는 사랑의 공동체",   // 교구 표어
+    motto: "함께 배우고, 함께 돌보는 교회",         // 교회 표어
     established: "1990년 2월 11일",
     address: "경기도 광명시 아방리 2길 10",
     addressShort: "경기도 광명시 아방리 2길 10",
