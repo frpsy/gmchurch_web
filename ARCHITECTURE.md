@@ -693,6 +693,7 @@ window DOMContentLoaded
 | `.quote-block` | 골드 좌측 보더 인용 |
 | `.about-brief-*` | 메인 교회 소개 블록 |
 | `.clergy-card` | 사제 카드 (2단 그리드) |
+| `.clergy-link` | 사제 카드 연락처·저서·블로그 링크 (누름 영역만 넓힘) |
 | `.bio-timeline` / `.bio-milestone` | 사제 이력 타임라인 |
 | `.bio-first` | '최초' 배지 |
 | `.bio-roles` / `.bio-role-tag` | 소임 태그 그룹 |

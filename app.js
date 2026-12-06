@@ -1436,10 +1436,10 @@ const ClergyRenderer = {
                             <p class="clergy-desc">${c.desc}</p>
                             ${c.bio ? this._bioSection(c.bio) : ''}
                             ${c.contact ? (c.contact.includes('@')
-                                ? `<p style="margin-top:1rem; font-size:var(--fs-md); color:var(--green-mid);">${icon('mail')} <a href="mailto:${c.contact}" style="color:inherit;">${c.contact}</a></p>`
-                                : `<p style="margin-top:1rem; font-size:var(--fs-md); color:var(--green-mid);">${icon('phone')} <a href="tel:${c.contact}" style="color:inherit;">${c.contact}</a></p>`) : ''}
-                            ${c.kyoboUrl ? `<p style="margin-top:0.6rem; font-size:var(--fs-md);">${icon('books')} <a href="${c.kyoboUrl}" target="_blank" rel="noopener" style="color:var(--green-mid); font-weight:600;">저서 보기 (알라딘)</a></p>` : ''}
-                            ${c.blogUrl ? `<p style="margin-top:0.4rem; font-size:var(--fs-md);">${icon('pen')} <a href="${c.blogUrl}" target="_blank" rel="noopener" style="color:var(--green-mid); font-weight:600;">블로그 (네이버)</a></p>` : ''}
+                                ? `<p style="margin-top:1rem; font-size:var(--fs-md); color:var(--green-mid);">${icon('mail')} <a class="clergy-link" href="mailto:${c.contact}" style="color:inherit;">${c.contact}</a></p>`
+                                : `<p style="margin-top:1rem; font-size:var(--fs-md); color:var(--green-mid);">${icon('phone')} <a class="clergy-link" href="tel:${c.contact}" style="color:inherit;">${c.contact}</a></p>`) : ''}
+                            ${c.kyoboUrl ? `<p style="margin-top:0.6rem; font-size:var(--fs-md);">${icon('books')} <a class="clergy-link" href="${c.kyoboUrl}" target="_blank" rel="noopener" style="color:var(--green-mid); font-weight:600;">저서 보기 (알라딘)</a></p>` : ''}
+                            ${c.blogUrl ? `<p style="margin-top:0.4rem; font-size:var(--fs-md);">${icon('pen')} <a class="clergy-link" href="${c.blogUrl}" target="_blank" rel="noopener" style="color:var(--green-mid); font-weight:600;">블로그 (네이버)</a></p>` : ''}
                         </div>
                     </div>`;
                 }).join('')
