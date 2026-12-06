@@ -339,7 +339,7 @@ it('preloads the destination hero with the candidate the phone would pick', asyn
     ];
     const picture = { matches: selector => selector === 'picture', querySelectorAll: () => sources };
     const hero = { ...attrs({ src: 'images/hero/b.webp' }), parentElement: picture };
-    const doc = { querySelector: selector => selector === 'main :is(.hero-illustration, .hero-plate--photo img)' ? hero : null };
+    const doc = { querySelector: selector => selector === 'main .hero-illustration' ? hero : null };
     const page = runInContext('PageSwitch', context);
     const result = await page._preloadHero(doc);
     expect(created).toHaveLength(1);

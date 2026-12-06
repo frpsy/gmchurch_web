@@ -18,19 +18,21 @@ describe('페이지 히어로', () => {
         expect(hero).toContain('page-hero--plate');
         if (file === 'about.html') expect(hero).toContain('hero-illustration');
         else {
-            expect(hero).toContain('class="hero-plate hero-plate--');
+            expect(hero).toContain('<div class="hero-plate" aria-hidden="true">');
             expect(hero).not.toContain('images/hero/wide/');
+            const name = hero.match(/images\/hero-art\.svg#(?!arch)([\w-]+)/)?.[1];
+            expect(name, file).toBe(file.replace('.html', ''));
         }
         expect(hero.match(/<p(?=[\s>])(?![^>]*section-eyebrow)[^>]*>/g)).toHaveLength(1);
         for (const [, src] of hero.matchAll(/(?:src|srcset)="(images\/[^" ]+)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
 
-    it('코드에서 그리는 어린이 예배·희망터 히어로도 사진 판이다', () => {
+    it('코드에서 그리는 어린이 예배·희망터 히어로도 글판이다', () => {
         const app = read('app.js');
         for (const name of ['ChildrenRenderer', 'HopeCenterRenderer']) {
             const body = app.slice(app.indexOf(`const ${name}`)).split('</section>')[0];
             expect(body, name).toContain('page-hero page-hero--illustrated page-hero--plate');
-            expect(body, name).toContain('hero-plate hero-plate--photo');
+            expect(body, name).toContain('<div class="hero-plate" aria-hidden="true">');
         }
     });
 
@@ -99,13 +101,6 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
     });
     // AI 그림은 글판으로 바꾸고 교회 건물 그림 한 장만 남긴다(2026-12-06).
     it('그림은 교회 소개의 건물 그림 한 장이다', () => expect(tags.map(([f]) => f)).toEqual(['about.html']));
-    const photos = sources.flatMap(f => (read(f).match(/<div class="hero-plate hero-plate--photo"[^>]*><img[^>]*>/g) || []).map(tag => [f, tag]));
-    it.each(photos)('%s: 사진 판은 3:2 원본과 720px 후보를 쓴다', (file, tag) => {
-        expect(tag).toContain(' width="1080" height="720"');
-        const set = tag.match(/ srcset="([^"]+)"/)[1];
-        expect(set).toContain('-720.webp 720w');
-        for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
-    });
     it('홈 예배 시각은 라벨과 시각이 따로 있어 데스크톱에서 크게 세울 수 있다', () => expect(read('app.js')).toMatch(/home-hero-when-label[\s\S]*home-hero-when-time/));
     it('홈 첫 화면에는 그림이 없다(실제 사진만)', () => expect(read('index.html')).not.toMatch(/<img[^>]*hero-illustration/));
 });
@@ -113,8 +108,8 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
 describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
-    it('첫 화면은 사진 판, 원본 사진은 본문과 갤러리에 둔다', () => {
-        expect(hero).toContain('images/hero/plate/hopecenter.webp');
+    it('첫 화면은 글판, 원본 사진은 본문과 갤러리에 둔다', () => {
+        expect(hero).toContain('images/hero-art.svg#hopecenter');
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');
@@ -123,13 +118,15 @@ describe('광명 희망터 그림과 사진', () => {
     });
 });
 
-describe('글자 판', () => {
-    const plates = heroPages.flatMap(f => [...read(f).matchAll(/<span class="hero-plate-word" style="--w: ([\d.]+)">([^<]+)<\/span>/g)].map(m => [f, +m[1], m[2]]));
-    it('글자 판의 낱말은 폭 값(--w)이 있고 영문 머리말에서 온다', () => {
-        expect(plates.length).toBeGreaterThan(10);
-        for (const [file, w, word] of plates) {
-            expect(w, file).toBeGreaterThan(1);
-            expect(heroOf(read(file)).toLowerCase(), file).toContain(word.toLowerCase());
-        }
+describe('글판 그림', () => {
+    const sprite = read('images/hero-art.svg');
+    const used = [...heroPages, 'app.js'].flatMap(f => [...read(f).matchAll(/images\/hero-art\.svg#([\w-]+)/g)].map(m => m[1]));
+    it('쓰는 그림은 모두 스프라이트에 있다', () => {
+        expect(used.length).toBeGreaterThan(20);
+        for (const id of new Set(used)) expect(sprite, id).toContain(`<symbol id="${id}"`);
+    });
+    it('아치 창과 절기색 점은 페이지 변수(--plate-window, --season)로 칠한다', () => {
+        expect(sprite).toContain('fill: var(--plate-window)');
+        expect(sprite).toContain('fill: var(--season');
     });
 });
