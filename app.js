@@ -525,6 +525,12 @@ const IndexRenderer = {
 
         if (title) title.textContent = slogan;
         if (sub)   sub.textContent   = vision;
+        // 사진 위 작은 머리말: 오늘의 절기와 그 뜻(교회력 계산값, 새 문구 없음)
+        const season = document.getElementById('hero-season');
+        if (season) {
+            const { name, note } = LiturgicalCalendar.compute(new Date());
+            season.textContent = `${name} · ${note}`;
+        }
         this._visit();
     },
 

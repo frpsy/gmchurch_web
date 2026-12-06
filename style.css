@@ -1515,63 +1515,112 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     }
 }
 
+/* 첫 화면은 실제 사진 위에 큰 글자를 얹는다(2026-12-06 사용자 선택 「A 실제 사진」).
+   숲속 야외 감사성찬례 사진이 녹색교회를 바로 보여 준다. 글은 아래쪽 어두운 막 위에 두어
+   라이트·다크 어느 쪽에서도 흰 글자로 읽힌다(사진 위 글자라 모드와 무관하게 같은 색이다).
+   제목 첫 줄은 가늘게, 둘째 줄은 굵게 두어 「환대하는 교회」에 무게를 싣는다. 글꼴은 그대로(Pretendard). */
 .home .hero {
-    background: var(--white);
+    --hero-ink: #fff;
+    --hero-ink-soft: rgb(255 255 255 / 0.86);
+    --hero-line: rgb(255 255 255 / 0.3);
+    --hero-shade: 12 26 19;   /* 막 색(숲 그늘의 짙은 녹흑) */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(35rem, calc(100svh - 4rem));
+    overflow: hidden;
+    background: rgb(var(--hero-shade));
+    color: var(--hero-ink);
     text-align: left;
 }
-/* 첫 화면은 그림 없이 글자와 큰 원 하나로 구성한다(2026-12-06 사용자 지시 「그림이 AI 같고 자리를 많이 차지한다」).
-   큰 제목은 왼쪽에 세운다. 연한 원은 「광명(빛)」을 뜻하는 해로, 휴대폰에서는 오른쪽 위에서 떠오르고
-   데스크톱에서는 오른쪽 예배 시각 뒤에 놓인다(2026-12-06 2차). 원은 글 뒤에 깔며 장식이라 읽는 도구에는 없다.
-   제목 첫 줄은 가늘고 흐리게, 둘째 줄은 굵게 두어 「환대하는 교회」에 무게를 싣는다. 글꼴은 그대로(Pretendard). */
-.home .hero { position: relative; overflow: hidden; }
-.home-hero-copy::before {
+.home-hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 36% 30%;   /* 휴대폰: 들어 올린 성체가 글 오른쪽 위에 보인다 */
+}
+.home .hero::after {   /* 글이 놓이는 아래쪽을 어둡게. 위쪽은 메뉴와 맞닿는 곳만 살짝 */
     content: '';
     position: absolute;
-    right: -3.4rem;
-    top: -1.5rem;
-    z-index: -1;
-    width: 9.5rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--md-primary) 14%, var(--white));
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgb(var(--hero-shade) / 0.3) 0%,
+        rgb(var(--hero-shade) / 0) 16%,
+        rgb(var(--hero-shade) / 0.42) 36%,
+        rgb(var(--hero-shade) / 0.8) 58%,
+        rgb(var(--hero-shade) / 0.92) 100%);
     pointer-events: none;
 }
 .home .hero-content {
     position: relative;
+    z-index: 1;
+    width: 100%;
     max-width: 39rem;
-    padding-block: clamp(2.75rem, 9vw, 4rem) clamp(2.25rem, 6vw, 3rem);
+    padding-block: 7rem clamp(1.75rem, 6vw, 2.5rem);
 }
-.home-hero-copy { position: relative; z-index: 1; text-align: start; }
-/* 첫 화면의 예배 시각 한 줄과 두 버튼 */
-.home-hero-when {
+.home-hero-copy { text-align: start; }
+.home-hero-season {   /* 오늘의 절기 한 줄: 짧은 선 + 작은 글자 */
     display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    column-gap: 0.9rem;
-    margin: 1.6rem 0 0.9rem;
-    color: var(--heading);
-    font-size: var(--fs-body);
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+    color: var(--hero-ink-soft);
+    font-size: var(--fs-sm);
     font-weight: 600;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 12px rgb(var(--hero-shade) / 0.6);
 }
-.home-hero-when > span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
-.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
-.home-hero-visit .home-actions { max-width: 22rem; margin-inline: 0; }
+.home-hero-season::before { content: ''; flex: none; width: 1.1rem; height: 1px; background: currentColor; }
+.home-hero-season:empty { display: none; }
 .home .hero h1 {
     max-width: 7.2em;
-    margin: 0 0 0.9rem;
-    font-size: clamp(2.5rem, 12vw, 3.6rem);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.04em;
+    margin: 0 0 0.75rem;
+    color: var(--hero-ink);
+    font-size: clamp(2.5rem, 11.5vw, 3.6rem);
+    font-weight: 780;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
     text-wrap: balance;
+    text-shadow: 0 1px 24px rgb(var(--hero-shade) / 0.35);
 }
-.home .hero h1::first-line { font-weight: 250; color: var(--text-muted); }
-.home .hero h1::after { content: "."; color: var(--md-primary); }   /* 글 끝의 점 하나 */
+.home .hero h1::first-line { font-weight: 300; color: var(--hero-ink); }
 .home .hero-sub {
     margin: 0;
+    color: var(--hero-ink-soft);
     line-height: var(--lh-snug);
     word-break: keep-all;
 }
+/* 두 버튼, 그 아래 가는 선과 예배 시각 한 줄 */
+.home-hero-visit { display: flex; flex-direction: column; }
+.home-hero-visit .home-actions { order: 1; max-width: 24rem; margin: 1.5rem 0 0; }
+.home .hero .home-actions .btn-next {   /* 사진 위: 흰 테두리 버튼 하나, 흰 면 버튼 하나(누름 표시는 공통 상태 레이어) */
+    border-color: rgb(255 255 255 / 0.62);
+    background: transparent;
+    color: var(--hero-ink);
+}
+.home .hero .home-actions .btn-next--primary {
+    border-color: #fff;
+    background: #fff;
+    color: #1d4636;   /* 흰 면 위 진녹색 10:1 */
+}
+.home .hero a:focus-visible { outline-color: #fff; }
+.home-hero-when {
+    order: 2;
+    max-width: 24rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hero-line);
+    color: var(--hero-ink);
+    font-size: var(--fs-body);
+}
+.home-hero-when > span { display: block; }
+.home-hero-when .ico { display: none; }
+.home-hero-when-text { display: flex; justify-content: space-between; align-items: baseline; }
+.home-hero-when-label { color: var(--hero-ink-soft); font-weight: 500; }
+.home-hero-when-time { font-weight: 700; letter-spacing: -0.01em; }
 /* 첫 화면은 등장 효과 없이 바로 보인다. 투명에서 떠오르게 하면 열 때마다 번쩍이고,
    스와이프 전환과 겹쳐 버벅였다(2026-11-29 전면 개편). 움직임은 스크롤 등장(.reveal)만 쓴다. */
 .hero-illustration {
@@ -1585,27 +1634,20 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 }
 @media (min-width: 800px) {
-    .home .hero-content { max-width: 66rem; padding-block: clamp(3.5rem, 6vw, 5rem); }
-    .home .hero h1 { font-size: clamp(3.4rem, 6vw, 5rem); }
-    /* 데스크톱: 왼쪽 제목·소개·버튼, 오른쪽 예배 시각을 큰 글자로(처음 오신 분이 가장 먼저 찾는 정보) */
-    .home-hero-copy {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 17rem;
-        column-gap: clamp(2rem, 6vw, 5rem);
-        align-items: center;
+    .home .hero { min-height: min(40rem, calc(100svh - 4.5rem)); }
+    .home .hero::after {   /* 넓은 화면: 글이 놓인 왼쪽을 함께 어둡게, 오른쪽 사제와 제대는 밝게 둔다 */
+        background:
+            linear-gradient(90deg, rgb(var(--hero-shade) / 0.72) 0%, rgb(var(--hero-shade) / 0.35) 45%, rgb(var(--hero-shade) / 0) 70%),
+            linear-gradient(180deg, rgb(var(--hero-shade) / 0.25) 0%, rgb(var(--hero-shade) / 0) 30%, rgb(var(--hero-shade) / 0.55) 100%);
     }
-    .home-hero-copy::before { top: 50%; right: -2rem; width: 21rem; transform: translateY(-50%); }   /* 위아래에 숨 쉴 자리를 둔다 */
-    .home-hero-visit { display: contents; }
-    .home .hero h1 { grid-column: 1; grid-row: 1; }
-    .home .hero-sub { grid-column: 1; grid-row: 2; }
+    .home .hero-content { max-width: 66rem; padding-block: 9rem clamp(3rem, 5vw, 4rem); }
+    .home .hero h1 { font-size: clamp(3.6rem, 6.2vw, 5.25rem); }
     .home .hero-sub { font-size: 1.2rem; }
-    .home-hero-visit .home-actions { grid-column: 1; grid-row: 3; margin-top: 1.6rem; }
-    .home-hero-when { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; justify-self: center; }
-    .home-hero-when > span { display: block; }
-    .home-hero-when .ico { display: none; }
-    .home-hero-when-text { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }   /* 원의 한가운데에 놓는다 */
-    .home-hero-when-label { color: var(--md-primary); font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.04em; }
-    .home-hero-when-time { color: var(--heading); font-size: clamp(2.75rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+    .home-hero-visit .home-actions,
+    .home-hero-when { max-width: 30rem; }
+}
+@media (prefers-color-scheme: dark) {
+    .home-hero-photo { filter: brightness(0.88); }
 }
 
 
