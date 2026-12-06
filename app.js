@@ -1506,7 +1506,12 @@ const ClergyRenderer = {
         const el = document.getElementById('philosophy-full');
         if (!el) return;
         const { intro, closing } = CHURCH_DATA.philosophy;
+        const { vision, motto } = CHURCH_DATA.info;
         el.innerHTML = `
+            <dl class="church-mottoes">
+                <div><dt>교구 표어</dt><dd>${vision}</dd></div>
+                <div><dt>교회 표어</dt><dd>${motto}</dd></div>
+            </dl>
             <div class="philosophy-intro">
                 ${intro.map(p => `<p>${p}</p>`).join('')}
             </div>`;
