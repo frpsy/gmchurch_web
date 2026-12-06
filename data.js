@@ -125,7 +125,6 @@ const CHURCH_DATA = {
     childrenWorship: {
         "eyebrow": "광명교회 어린이 예배",
         "heroEyebrow": "Children's Worship",
-        "heroAlt": "푸른 하늘과 초록 들판 위에 그린 작은 교회 벽화",
         "welcomeLabel": "시간·장소 보기",
         "visitLabel": "오시는 길",
         "rhythmTitle": "예배에서 하는 일",

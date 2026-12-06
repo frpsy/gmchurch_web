@@ -654,7 +654,7 @@ const ChildrenRenderer = {
                         <h1>${service.title}</h1>
                         <p>${d.heroLead}</p>
                     </div>
-                    <div class="hero-plate hero-plate--photo"><img src="images/hero/plate/children.webp" srcset="images/hero/plate/children-720.webp 720w, images/hero/plate/children.webp 1080w" sizes="(max-width: 799px) calc(100vw - 2rem), 384px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async"></div>
+                    <div class="hero-plate" aria-hidden="true"><span class="hero-plate-word">Children</span><svg class="hero-plate-art" viewBox="0 0 80 108" focusable="false"><use class="hero-plate-arch" href="images/hero-art.svg#arch"/><use href="images/hero-art.svg#children"/></svg></div>
                 </div>
             </div>
             <section class="section children-intro">
@@ -714,7 +714,7 @@ const HopeCenterRenderer = {
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <div class="hero-plate hero-plate--photo" aria-hidden="true"><img src="images/hero/plate/hopecenter.webp" srcset="images/hero/plate/hopecenter-720.webp 720w, images/hero/plate/hopecenter.webp 1080w" sizes="(max-width: 799px) calc(100vw - 2rem), 384px" width="1080" height="720" alt="" fetchpriority="high" decoding="async"></div>
+                    <div class="hero-plate" aria-hidden="true"><span class="hero-plate-word">Hope<br>Center</span><svg class="hero-plate-art" viewBox="0 0 80 108" focusable="false"><use class="hero-plate-arch" href="images/hero-art.svg#arch"/><use href="images/hero-art.svg#hopecenter"/></svg></div>
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
@@ -2331,7 +2331,7 @@ const PageSwitch = {
     // 본문만 미리 받으면 전환 뒤에야 머리 그림을 받기 시작해 빈 자리가 잠시 보인다.
     // 새 페이지의 머리 그림을 같은 후보(picture source·srcset)로 미리 받아 해독해 둔다.
     _preloadHero(doc) {
-        const hero = doc.querySelector('main :is(.hero-illustration, .hero-plate--photo img)');
+        const hero = doc.querySelector('main .hero-illustration');
         if (!hero || typeof Image !== 'function') return null;
         const source = Array.from(hero.parentElement?.matches?.('picture') ? hero.parentElement.querySelectorAll('source') : [])
             .find(el => !el.getAttribute('media') || window.matchMedia(el.getAttribute('media')).matches);

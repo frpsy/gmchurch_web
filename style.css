@@ -673,79 +673,65 @@ main:has(.page-hero) {
 }
 
 /* ── 첫 화면 글판(hero-plate) ────────────────────────────────
-   AI 그림 대신 글판 하나를 둔다(2026-12-06 사용자 지시 「AI 히어로 그림을 타이포그래피로」).
-   모든 글판은 같은 언어를 쓴다: 둥근 판 + 「광명(빛)」을 뜻하는 원 하나.
-   - 사진 판(--photo): 교회의 실제 사진. 원은 아이보리.
-   - 글자 판(--type): 숲 녹색 판에 그 쪽의 영문 머리말을 아주 크고 가늘게 놓아 판 밖으로 잘리게 한다.
-     원은 오늘의 절기색(--season)이라 교회력에 따라 바뀐다. 장식이라 읽는 도구에는 숨긴다.
-   좁은 화면에서는 글이 주인공이 되도록 판을 낮고 넓게(16:7), 두 칸에서는 3:2로 둔다. */
+   AI 그림 대신 글판 하나를 둔다(2026-12-06 사용자 지시 「AI 히어로 그림은 타이포그래피로, 교회 건물 그림은 남긴다」).
+   틀은 로고의 아치 창(40:54)이다(레퍼런스: Hackney Church가 건물의 아치 창을 모든 그림의 틀로 쓴 방식).
+   숲 녹색 판 + 한 단계 밝은 아치 창 + 같은 굵기의 선 그림(images/hero-art.svg) + 가는 영문 낱말 하나.
+   아치 꼭대기의 작은 점은 오늘의 절기색(--season)이다. 모든 쪽이 같은 크기·같은 자리·같은 굵기를 쓴다.
+   좁은 화면은 글이 주인공이 되도록 낮고 넓게(16:7), 두 칸에서는 3:2. 장식이라 읽는 도구에는 숨긴다. */
 .hero-plate {
     --plate-bg: #21493b;
     --plate-ink: #f3efe6;
+    --plate-window: color-mix(in srgb, var(--plate-ink) 10%, var(--plate-bg));
     position: relative;
-    isolation: isolate;
     width: 100%;
     aspect-ratio: 16 / 7;
     overflow: hidden;
+    container-type: inline-size;
     border-radius: var(--radius-xl);
     background: var(--plate-bg);
+    color: var(--plate-ink);
 }
 @media (prefers-color-scheme: dark) {
     .hero-plate { --plate-bg: #183429; --plate-ink: #e6e1d6; }
 }
-.hero-plate--type::after {   /* 원 하나: 판과 같은 녹색 계열로 한 단계 밝게(빛) */
+.hero-plate::before {   /* 낱말이 앉는 가는 기준선. 아치 뒤로 지나간다 */
     content: '';
     position: absolute;
-    z-index: 1;
-    top: var(--disc-top, 12%);
-    right: var(--disc-right, 8%);
-    width: var(--disc-size, 32%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--plate-ink) 16%, var(--plate-bg));
-    pointer-events: none;
-}
-.hero-plate--type[data-disc="2"] { --disc-top: -22%; --disc-right: 22%; --disc-size: 44%; }
-.hero-plate--type[data-disc="3"] { --disc-top: 38%; --disc-right: -6%; --disc-size: 40%; }
-.hero-plate--type[data-disc="4"] { --disc-top: 8%; --disc-right: 34%; --disc-size: 24%; }
-.hero-plate--type::before {   /* 판을 가로지르는 가는 선 하나, 그 위에 오늘의 절기색 점(교회력에 따라 바뀐다) */
-    content: '';
-    position: absolute;
-    z-index: 3;
     left: 0;
     right: 0;
-    top: calc(30% - 4px);
-    height: 9px;
-    background:
-        radial-gradient(circle at calc(5% + 4.5px) 50%, var(--season, #6b4f8f) 4px, transparent 4.6px),
-        linear-gradient(transparent 4px, color-mix(in srgb, var(--plate-ink) 22%, transparent) 4px 5px, transparent 5px);
+    bottom: 12%;
+    border-top: 1px solid color-mix(in srgb, var(--plate-ink) 20%, transparent);
 }
-.hero-plate { container-type: inline-size; }
-.hero-plate-word {   /* 가로는 판 안에 꼭 맞추고 아래만 판 밖으로 잘린다. --w는 글자 크기 1em일 때 낱말 폭(em, 브라우저에서 잰 값) */
+.hero-plate-word {
     position: absolute;
-    z-index: 2;
-    left: 4.5%;
-    bottom: -0.19em;
-    color: var(--plate-ink);
-    font-size: min(calc(91cqw / var(--w, 3)), 32cqw);
-    font-weight: 200;
-    line-height: 1;
-    letter-spacing: -0.055em;
+    left: 7%;
+    bottom: calc(12% + 0.12em);
+    font-size: 11.2cqw;   /* 가장 긴 낱말(Directions·Questions·Community)이 아치 왼쪽 칸에 드는 한 가지 크기 */
+    font-weight: 250;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
     white-space: nowrap;
     user-select: none;
 }
-.hero-plate--photo img {
+.hero-plate-art {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    right: 7%;
+    bottom: 0;
+    height: 88%;
+    aspect-ratio: 80 / 108;
+    overflow: visible;
 }
-@media (prefers-color-scheme: dark) {
-    .hero-plate--photo img { filter: brightness(0.9); }
+.hero-plate-art use {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 @media (min-width: 800px) {
     .page-hero-layout .hero-plate { justify-self: end; max-width: 24rem; aspect-ratio: 3 / 2; }
+    .hero-plate-word { font-size: 8cqw; }
+    .hero-plate-art use { stroke-width: 3.4; }
 }
 
 /* 글판이 있는 첫 화면은 글이 주인공이다: 휴대폰에서도 왼쪽에 크게 세운다(홈 첫 화면과 같은 결) */
