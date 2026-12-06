@@ -672,6 +672,101 @@ main:has(.page-hero) {
     .page-hero-layout { gap: 1rem; }
 }
 
+/* ── 첫 화면 글판(hero-plate) ────────────────────────────────
+   AI 그림 대신 글판 하나를 둔다(2026-12-06 사용자 지시 「AI 히어로 그림을 타이포그래피로」).
+   모든 글판은 같은 언어를 쓴다: 둥근 판 + 「광명(빛)」을 뜻하는 원 하나.
+   - 사진 판(--photo): 교회의 실제 사진. 원은 아이보리.
+   - 글자 판(--type): 숲 녹색 판에 그 쪽의 영문 머리말을 아주 크고 가늘게 놓아 판 밖으로 잘리게 한다.
+     원은 오늘의 절기색(--season)이라 교회력에 따라 바뀐다. 장식이라 읽는 도구에는 숨긴다.
+   좁은 화면에서는 글이 주인공이 되도록 판을 낮고 넓게(16:7), 두 칸에서는 3:2로 둔다. */
+.hero-plate {
+    --plate-bg: #21493b;
+    --plate-ink: #f3efe6;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--plate-bg);
+}
+@media (prefers-color-scheme: dark) {
+    .hero-plate { --plate-bg: #183429; --plate-ink: #e6e1d6; }
+}
+.hero-plate--type::after {   /* 원 하나: 판과 같은 녹색 계열로 한 단계 밝게(빛) */
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: var(--disc-top, 12%);
+    right: var(--disc-right, 8%);
+    width: var(--disc-size, 32%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--plate-ink) 16%, var(--plate-bg));
+    pointer-events: none;
+}
+.hero-plate--type[data-disc="2"] { --disc-top: -22%; --disc-right: 22%; --disc-size: 44%; }
+.hero-plate--type[data-disc="3"] { --disc-top: 38%; --disc-right: -6%; --disc-size: 40%; }
+.hero-plate--type[data-disc="4"] { --disc-top: 8%; --disc-right: 34%; --disc-size: 24%; }
+.hero-plate--type::before {   /* 판을 가로지르는 가는 선 하나, 그 위에 오늘의 절기색 점(교회력에 따라 바뀐다) */
+    content: '';
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    top: calc(30% - 4px);
+    height: 9px;
+    background:
+        radial-gradient(circle at calc(5% + 4.5px) 50%, var(--season, #6b4f8f) 4px, transparent 4.6px),
+        linear-gradient(transparent 4px, color-mix(in srgb, var(--plate-ink) 22%, transparent) 4px 5px, transparent 5px);
+}
+.hero-plate { container-type: inline-size; }
+.hero-plate-word {   /* 가로는 판 안에 꼭 맞추고 아래만 판 밖으로 잘린다. --w는 글자 크기 1em일 때 낱말 폭(em, 브라우저에서 잰 값) */
+    position: absolute;
+    z-index: 2;
+    left: 4.5%;
+    bottom: -0.19em;
+    color: var(--plate-ink);
+    font-size: min(calc(91cqw / var(--w, 3)), 32cqw);
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+    user-select: none;
+}
+.hero-plate--photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media (prefers-color-scheme: dark) {
+    .hero-plate--photo img { filter: brightness(0.9); }
+}
+@media (min-width: 800px) {
+    .page-hero-layout .hero-plate { justify-self: end; max-width: 24rem; aspect-ratio: 3 / 2; }
+}
+
+/* 글판이 있는 첫 화면은 글이 주인공이다: 휴대폰에서도 왼쪽에 크게 세운다(홈 첫 화면과 같은 결) */
+.page-hero--plate .page-hero-layout > div { text-align: start; }
+.page-hero--plate .page-hero-layout > div :is(p, .section-eyebrow) { margin-inline: 0; }
+.page-hero--plate h1 {
+    font-size: clamp(2.4rem, 10.5vw, 3.6rem);
+    font-weight: 780;
+    letter-spacing: -0.045em;
+}
+.page-hero--plate .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.7rem;
+}
+.page-hero--plate .section-eyebrow::before { content: ''; flex: none; width: 1.1rem; height: 1px; background: currentColor; }
+@media (max-width: 799px) {
+    .page-hero--plate .page-hero-layout { gap: 1.4rem; }
+}
+
 /* ── Scroll Reveal ───────────────────────────────────────── */
 /* 스크롤 등장: 첫 화면 아래 블록이 화면에 들어올 때 스르륵 떠오른다(app.js ScrollReveal).
    끝까지 부드럽게 감속하는 곡선(easeOutQuint 근사)으로 0.7초·20px. 다 떠오르면 클래스를 뗀다. */

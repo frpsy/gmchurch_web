@@ -647,14 +647,14 @@ const ChildrenRenderer = {
             ? `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 480w, images/children/${name}.webp 640w" sizes="(max-width: 768px) 50vw, 400px" alt="${alt}" width="640" height="914" loading="lazy" decoding="async">`
             : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="(max-width: 1040px) 50vw, 40vw" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
         el.innerHTML = `
-            <div class="page-hero page-hero--illustrated">
+            <div class="page-hero page-hero--illustrated page-hero--plate">
                 <div class="container page-hero-layout">
                     <div>
                         <p class="section-eyebrow">${d.heroEyebrow}</p>
                         <h1>${service.title}</h1>
                         <p>${d.heroLead}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/children.webp" srcset="images/hero/wide/children-800.webp 800w, images/hero/wide/children.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
+                    <div class="hero-plate hero-plate--photo"><img src="images/hero/plate/children.webp" srcset="images/hero/plate/children-720.webp 720w, images/hero/plate/children.webp 1080w" sizes="(max-width: 799px) calc(100vw - 2rem), 384px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async"></div>
                 </div>
             </div>
             <section class="section children-intro">
@@ -707,14 +707,14 @@ const HopeCenterRenderer = {
         const picture = (img, sizes, w = 1440, h = 960, eager = false) => `<img src="images/hopecenter/${img.src}.webp?v=${d.imageVersion}" srcset="images/hopecenter/${img.src}-sm.webp?v=${d.imageVersion} 720w, images/hopecenter/${img.src}.webp?v=${d.imageVersion} ${w}w" sizes="${sizes}" alt="${img.alt}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
         const stepSize = { prayer: [960, 640], dishes: [1440, 960], handoff: [1055, 703] };
         el.innerHTML = `
-            <div class="page-hero page-hero--illustrated">
+            <div class="page-hero page-hero--illustrated page-hero--plate">
                 <div class="container page-hero-layout">
                     <div>
                         <p class="section-eyebrow">${d.heroEyebrow}</p>
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/hopecenter.webp" srcset="images/hero/wide/hopecenter-800.webp 800w, images/hero/wide/hopecenter.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
+                    <div class="hero-plate hero-plate--photo" aria-hidden="true"><img src="images/hero/plate/hopecenter.webp" srcset="images/hero/plate/hopecenter-720.webp 720w, images/hero/plate/hopecenter.webp 1080w" sizes="(max-width: 799px) calc(100vw - 2rem), 384px" width="1080" height="720" alt="" fetchpriority="high" decoding="async"></div>
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
@@ -2331,7 +2331,7 @@ const PageSwitch = {
     // 본문만 미리 받으면 전환 뒤에야 머리 그림을 받기 시작해 빈 자리가 잠시 보인다.
     // 새 페이지의 머리 그림을 같은 후보(picture source·srcset)로 미리 받아 해독해 둔다.
     _preloadHero(doc) {
-        const hero = doc.querySelector('main .hero-illustration');
+        const hero = doc.querySelector('main :is(.hero-illustration, .hero-plate--photo img)');
         if (!hero || typeof Image !== 'function') return null;
         const source = Array.from(hero.parentElement?.matches?.('picture') ? hero.parentElement.querySelectorAll('source') : [])
             .find(el => !el.getAttribute('media') || window.matchMedia(el.getAttribute('media')).matches);
