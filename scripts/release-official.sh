@@ -61,20 +61,6 @@ if [ -n "$CONFLICTS" ]; then
   done <<< "$CONFLICTS"
 fi
 
-# 공식 PR은 squash 머지라 병합 기준점이 오래전 개발 커밋에 머문다. 그래서 개발에서 되돌리거나
-# 지운 줄·파일이 「공식 쪽 변경」으로 오인돼 조용히 남는다(2026-12-06 #1185: 지운 사진 판 14개와
-# 테스트 한 줄이 남아 테스트 실패). 개발에 있는 파일은 모두 개발 쪽 내용으로 맞추고,
-# 개발 이력에서 지워진 파일은 지운다. 개발 이력에 없는 공식 전용 파일(404.html, deploy/ 등)은 둔다.
-say "개발 main과 내용 맞추기"
-git checkout FETCH_HEAD -- .
-STALE=0
-while IFS= read -r f; do
-  if ! git cat-file -e "FETCH_HEAD:$f" 2>/dev/null && [ -n "$(git log -1 --format=%H FETCH_HEAD -- "$f")" ]; then
-    git rm --quiet -- "$f"; STALE=$((STALE+1))
-  fi
-done < <(git ls-files)
-echo "개발에서 지워진 파일 $STALE개 정리"
-
 say "공식 robots.txt 적용 (개발 robots.txt는 검색 차단용이라 공식에는 쓰지 않는다)"
 cp scripts/robots.official.txt robots.txt
 
