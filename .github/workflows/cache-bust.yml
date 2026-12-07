@@ -7,6 +7,8 @@ on:
       - "**.js"
       - "**.css"
       - "**.svg"
+  # push 이벤트가 빠졌을 때 손으로 다시 돌린다(2026-12-07 #1196 병합 뒤 실행이 안 뜬 일)
+  workflow_dispatch:
 
 jobs:
   cache-bust:
