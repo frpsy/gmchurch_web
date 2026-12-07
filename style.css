@@ -1523,7 +1523,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
    그림이 밝은 종이색이라 다크 모드에서도 첫 화면 안의 글자·버튼은 밝은 화면 색을 쓴다(아래 dark 블록).
    제목 끝에는 녹색 마침표 점 하나를 찍는다. */
 .home .hero {
-    --hero-paper: #f3ede2;   /* 그림의 종이 바탕색. 그림이 라이트·다크 같으므로 다크 대응값도 같다 */
+    --hero-paper: #f0ebdf;   /* 그림의 종이 바탕색. 그림이 라이트·다크 같으므로 다크 대응값도 같다 */
     --hero-art-h: clamp(17.5rem, 78vw, 22rem);
     position: relative;
     overflow: hidden;
