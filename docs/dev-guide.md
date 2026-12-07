@@ -189,10 +189,10 @@ echo "Done: $TODAY"
 - 한국어 사용, 꼭 필요한 경우만 (WHY 중심, WHAT 설명 금지)
 
 ### 색상·다크모드 규칙 (모드·OS 무관 가독성 필수)
-> 사이트는 `@media (prefers-color-scheme: dark)`로 다크모드를 지원한다. **OS/브라우저 설정과 무관하게 모든 텍스트가 항상 읽혀야 한다.**
+> 사이트는 기본으로 늘 밝은 화면이다. 휴대폰·브라우저가 다크 모드여도 따라가지 않는다. 머리글의 화면 모드 단추(`#nav-theme-toggle`, 달·해 아이콘)를 누르면 `html[data-theme="dark"]`가 붙고, 고른 값은 `localStorage`의 `gm-theme`에 저장된다. 각 페이지 `<head>` 첫 스크립트가 그리기 전에 이 값을 다시 붙인다(2026-12-07 사용자 지시 「네이버 앱처럼 기본은 흰 화면, 다크는 단추로」, 검사 `tests/themeMode.test.js`). 다크 전용 규칙은 `@media (prefers-color-scheme: dark)` 대신 `html[data-theme="dark"] 선택자`로 쓴다. 순서지(`jubo/`)와 발표 화면(`presentation/`)은 따로 만든 화면이라 이 규칙 밖이다. **어느 모드에서든 모든 텍스트가 항상 읽혀야 한다.**
 
 - **색은 반드시 CSS 변수로** — 배경/텍스트 모두 `var(--white)`, `var(--cream)`, `var(--text)`, `var(--heading)`, `var(--green-light)` 등 다크모드에서 자동 전환되는 토큰을 쓴다. 이 변수들은 라이트/다크에서 짝을 이뤄 대비가 보장된다.
-- **하드코딩 색상(`#rrggbb`) 금지** — 특히 `background`에 밝은 hex(`#fff`, `#dce8dd`, 파스텔)를 직접 쓰면 다크모드에서 밝은 글자와 겹쳐 사라진다. 불가피하면 `@media (prefers-color-scheme: dark)` 블록에 다크 대응값을 **반드시 함께** 추가한다(예: `.btn-hero-primary`, `.page-hero`).
+- **하드코딩 색상(`#rrggbb`) 금지** — 특히 `background`에 밝은 hex(`#fff`, `#dce8dd`, 파스텔)를 직접 쓰면 다크모드에서 밝은 글자와 겹쳐 사라진다. 불가피하면 `html[data-theme="dark"]` 규칙으로 다크 대응값을 **반드시 함께** 추가한다(예: `.btn-hero-primary`, `.page-hero`).
 - **`:hover`/`:focus` 상태도 검사** — 호버 시 배경만 밝은 hex로 바꾸는 패턴(`.about-brief-award:hover`)도 다크모드에서 글자가 사라진다. 상태 색도 변수 또는 다크 오버라이드로.
 - **JS로 주입하는 색 주의** — `app.js`가 `--season`/`--season-light`(전례력 절기색, `data.js`의 하드코딩 hex)를 `:root` 인라인 스타일로 주입한다. 인라인 변수는 미디어쿼리로 못 덮으므로, 그 변수를 쓰는 요소는 다크 블록에서 `background`/`color` **속성 자체**를 재선언(`color-mix(in srgb, var(--season) N%, var(--white)/(--heading))`)해 덮는다.
 - **대비 검증** — 새 색 조합은 본문 텍스트 기준 WCAG AA(4.5:1) 지향. 라이트·다크 양쪽에서 실제로 확인할 것.

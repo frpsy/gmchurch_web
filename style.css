@@ -335,6 +335,11 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .nav-menu-trigger:hover,
 .nav-menu-trigger:focus-visible { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; }
 .nav-menu-trigger svg { display: block; }
+/* 화면 모드 단추: 밝은 화면에서는 달, 어두운 화면에서는 해를 보인다 */
+.nav-theme-toggle .icon-sun,
+html[data-theme="dark"] .nav-theme-toggle .icon-moon { display: none; }
+html[data-theme="dark"] .nav-theme-toggle .icon-sun { display: block; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 .nav-item { position: relative; height: 100%; display: flex; align-items: center; }
 
 .nav-link {
@@ -823,10 +828,8 @@ main:has(.page-hero) {
     padding: 1.75rem 2.25rem;
     margin-bottom: 0;
 }
-@media (prefers-color-scheme: dark) {
-    .sundays-season-hero {
-        background: color-mix(in srgb, var(--season) 12%, var(--white));
-    }
+html[data-theme="dark"] .sundays-season-hero {
+    background: color-mix(in srgb, var(--season) 12%, var(--white));
 }
 
 /* ── 전례력 색 리본 (절기 페이지 전용 강조) ───────────────
@@ -1123,11 +1126,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 /* 현재 절기 강조 텍스트 — 절기색 사용. 다크모드에선 밝게 보정해 가독 확보 */
 .sundays-season-hero .section-eyebrow { color: var(--season-ink, var(--season)); }
-@media (prefers-color-scheme: dark) {
-    .sundays-season-hero .section-eyebrow,
-    .lit-current-tag {
-        color: color-mix(in srgb, var(--season) 50%, var(--heading));
-    }
+html[data-theme="dark"] .sundays-season-hero .section-eyebrow,
+html[data-theme="dark"] .lit-current-tag {
+    color: color-mix(in srgb, var(--season) 50%, var(--heading));
 }
 
 /* 교회력 페이지 PC 정렬 — 다른 페이지처럼 제목은 왼쪽 정렬을 유지하되,
@@ -1572,18 +1573,16 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home .hero .home-hero-when { justify-content: flex-start; }
     .home-hero-visit .home-actions { margin-inline: 0; }
 }
-@media (prefers-color-scheme: dark) {
-    .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
-        --heading: #1b1d21;
-        --text-muted: #4a5159;
-        --white: #ffffff;
-        --md-primary: #285a47;
-        --md-on-primary: #ffffff;
-        border-bottom-color: transparent;
-        background: color-mix(in srgb, var(--hero-paper) 90%, black);   /* 그림 밝기 0.9와 같은 비율 */
-    }
-    .home-hero-bg { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
+html[data-theme="dark"] .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
+    --heading: #1b1d21;
+    --text-muted: #4a5159;
+    --white: #ffffff;
+    --md-primary: #285a47;
+    --md-on-primary: #ffffff;
+    border-bottom-color: transparent;
+    background: color-mix(in srgb, var(--hero-paper) 90%, black);   /* 그림 밝기 0.9와 같은 비율 */
 }
+html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 .home .hero h1::after {            /* 마침표 점 하나 */
     content: "";
     display: inline-block;
@@ -1633,9 +1632,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     object-fit: contain;
     border-radius: var(--radius-xl);
 }
-@media (prefers-color-scheme: dark) {
-    .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
-}
+html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 
 
 /* 홈 섹션은 연한 바탕 위의 흰 카드 하나씩으로 묶어 서로 또렷이 나눈다(2026-11-29 사용자 요청).
@@ -1644,9 +1641,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
     background: color-mix(in srgb, var(--md-primary) 8%, var(--white));   /* 옅은 세이지(2026-11-29) */
 }
-@media (prefers-color-scheme: dark) {
-    .home main { background: color-mix(in srgb, var(--md-primary) 6%, var(--cream)); }
-}
+html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-primary) 6%, var(--cream)); }
 .home main > .section {
     padding: clamp(0.5rem, 1.4vw, 0.875rem) clamp(0.75rem, 3vw, 1.5rem);
     background: transparent;
@@ -2979,9 +2974,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     box-shadow: var(--hover-shadow-sm);
 }
 /* 선택 상태의 트랙 원(흰 글자)은 밝은 틴트 대신 어둡게 — 라이트 전용(다크는 글자가 어두움) */
-@media (prefers-color-scheme: light) {
-    .lect-track-btn.is-active .lect-track-tag { background: rgba(0, 0, 0, 0.18); }
-}
+html:not([data-theme="dark"]) .lect-track-btn.is-active .lect-track-tag { background: rgba(0, 0, 0, 0.18); }
 .lect-track-tag {
     display: inline-flex;
     align-items: center;
@@ -3050,13 +3043,11 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 0;
     border-top: 1px solid var(--border);
 }
-@media (prefers-color-scheme: dark) {
-    .lectionary-card-head {
-        background: color-mix(in srgb, var(--season, var(--theme)) 18%, var(--white));
-    }
-    /* 금색 절기 틴트 위에서도 AA 유지 */
-    .lectionary-card-label { color: color-mix(in srgb, var(--green-mid) 60%, var(--heading)); }
+html[data-theme="dark"] .lectionary-card-head {
+    background: color-mix(in srgb, var(--season, var(--theme)) 18%, var(--white));
 }
+/* 금색 절기 틴트 위에서도 AA 유지 */
+html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(--green-mid) 60%, var(--heading)); }
 
 /* Worship Space (전례 공간 안내) */
 .space-grid {
@@ -4234,59 +4225,60 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 
 /* ── Dark Mode ────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --cream:        #151719;
-        --white:        #1d1f22;
-        --text:         #dfe1e4;
-        --text-muted:   #a9afb7;
-        --heading:      #f0f1f2;
-        /* Borders */
-        --border:       #373b40;
-        /* Green scale — 다크 배경에서 가독성 확보
-           green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
-        --green-deep:   #10241d;   /* 페이지 바탕(#0f1b16)과 구분되는 어두운 숲 녹 띠 */
-        --green-mid:    #66a284;
-        --green-light:  #1b3029;
-        --green-soft:   #3b5a48;
-        /* Theme — green-mid/green-light 값으로 자동 추종 */
-        --theme:        #66a284;
-        --theme-light:  #1b3029;
-        --theme-on:     #0f1b16;   /* 밝은 녹 위 어두운 글자 */
-        /* Gold — 다크 배경 대비 밝게 조정 */
-        --gold:         #b5c9b0;
-        --gold-bg:      #19221c;
-        --sage-ink:     #b5c9b0;
-        /* Nav */
-        --nav-glass:    rgba(9, 26, 20, 0.96);
-        /* Skeleton */
-        --skeleton-base: #1a2a23;
-        --skeleton-mid:  #22352d;
-        /* Shadows */
-        --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.40);
-        --shadow-md:    0 3px 14px rgba(0, 0, 0, 0.50);
-        --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
-        /* Material 3 역할 토큰 — 다크 */
-        --md-primary:                #66a284;  /* 카드 면 5.4:1 */
-        --md-on-primary:             #0f1b16;  /* 5.9:1 */
-        --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
-    }
-    /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
-    .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
-    .liturgy-season-badge .season-name,
-    .liturgy-guide:not(.liturgy-guide--brand) .resource-link,
-    .liturgy-guide .check-icon {
-        color: color-mix(in srgb, var(--season) 50%, var(--heading));
-    }
-    /* 로고 색 칩 — 숲 녹 칩이 어두운 바탕에 묻히지 않게 밝은 테두리 */
-    .logo-swatch-chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
-    /* 수상 배지 hover — 라이트 전용 하드코딩 배경 대신 어두운 톤으로 */
-    .about-brief-award:hover {
-        background: var(--green-light);
-    }
-    /* 버스 노선 칩 — 어두운 배경에서 칩 색이 묻히지 않도록 밝게 조정 */
-    .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }  /* 어두운 바탕과 칩 경계 */
+/* 기본은 늘 밝은 화면이다. 휴대폰이 다크 모드여도 따라가지 않고,
+   머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --cream:        #151719;
+    --white:        #1d1f22;
+    --text:         #dfe1e4;
+    --text-muted:   #a9afb7;
+    --heading:      #f0f1f2;
+    /* Borders */
+    --border:       #373b40;
+    /* Green scale — 다크 배경에서 가독성 확보
+       green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
+    --green-deep:   #10241d;   /* 페이지 바탕(#0f1b16)과 구분되는 어두운 숲 녹 띠 */
+    --green-mid:    #66a284;
+    --green-light:  #1b3029;
+    --green-soft:   #3b5a48;
+    /* Theme — green-mid/green-light 값으로 자동 추종 */
+    --theme:        #66a284;
+    --theme-light:  #1b3029;
+    --theme-on:     #0f1b16;   /* 밝은 녹 위 어두운 글자 */
+    /* Gold — 다크 배경 대비 밝게 조정 */
+    --gold:         #b5c9b0;
+    --gold-bg:      #19221c;
+    --sage-ink:     #b5c9b0;
+    /* Nav */
+    --nav-glass:    rgba(9, 26, 20, 0.96);
+    /* Skeleton */
+    --skeleton-base: #1a2a23;
+    --skeleton-mid:  #22352d;
+    /* Shadows */
+    --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.40);
+    --shadow-md:    0 3px 14px rgba(0, 0, 0, 0.50);
+    --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
+    /* Material 3 역할 토큰 — 다크 */
+    --md-primary:                #66a284;  /* 카드 면 5.4:1 */
+    --md-on-primary:             #0f1b16;  /* 5.9:1 */
+    --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
 }
+/* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
+html[data-theme="dark"] .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
+html[data-theme="dark"] .liturgy-season-badge .season-name,
+html[data-theme="dark"] .liturgy-guide:not(.liturgy-guide--brand) .resource-link,
+html[data-theme="dark"] .liturgy-guide .check-icon {
+    color: color-mix(in srgb, var(--season) 50%, var(--heading));
+}
+/* 로고 색 칩 — 숲 녹 칩이 어두운 바탕에 묻히지 않게 밝은 테두리 */
+html[data-theme="dark"] .logo-swatch-chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+/* 수상 배지 hover — 라이트 전용 하드코딩 배경 대신 어두운 톤으로 */
+html[data-theme="dark"] .about-brief-award:hover {
+    background: var(--green-light);
+}
+/* 버스 노선 칩 — 어두운 배경에서 칩 색이 묻히지 않도록 밝게 조정 */
+html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }  /* 어두운 바탕과 칩 경계 */
 
 /* ── Back To Top 버튼 (반투명 표면, 녹색 아이콘) ─────────────────── */
 #back-to-top {
@@ -5105,14 +5097,12 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     padding: 3rem 0;
 }
 
-@media (prefers-color-scheme: dark) {
-    .bulletin-list { background: var(--white); }
-    .bulletin-drawer { background: var(--cream); }
-    .bulletin-page { border-color: var(--border); }
-    .bulletin-row-count { background: var(--green-light); }
-    .bulletin-pdf-btn { background: var(--white); color: var(--text); }
-    .bulletin-pag-btn { background: var(--white); color: var(--text); }
-}
+html[data-theme="dark"] .bulletin-list { background: var(--white); }
+html[data-theme="dark"] .bulletin-drawer { background: var(--cream); }
+html[data-theme="dark"] .bulletin-page { border-color: var(--border); }
+html[data-theme="dark"] .bulletin-row-count { background: var(--green-light); }
+html[data-theme="dark"] .bulletin-pdf-btn { background: var(--white); color: var(--text); }
+html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
     .bulletin-row,
     .bulletin-row-chevron,
@@ -5532,14 +5522,12 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 .sermon-card-ref { white-space: nowrap; }
 /* 어두운 화면에서는 밝은 초록 덩어리가 무겁다. 옅게 물든 바탕에 밝은 글자를 쓴다 */
-@media (prefers-color-scheme: dark) {
-    .sermon-card--feature .sermon-card-link { background: color-mix(in srgb, var(--md-primary) 22%, var(--white)); border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white)); color: var(--text); }
-    .sermon-card--feature :is(.sermon-card-title, .sermon-kind) { color: var(--heading); }
-    .sermon-card--feature :is(.sermon-card-quote, .sermon-card-scripture, .sermon-byline) { color: var(--text); }
-    .sermon-card--feature .sermon-card-quote { border-left-color: var(--md-primary); }
-}
-@media (prefers-color-scheme: dark) and (hover: hover) {
-    .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 30%, var(--white)); }
+html[data-theme="dark"] .sermon-card--feature .sermon-card-link { background: color-mix(in srgb, var(--md-primary) 22%, var(--white)); border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white)); color: var(--text); }
+html[data-theme="dark"] .sermon-card--feature :is(.sermon-card-title, .sermon-kind) { color: var(--heading); }
+html[data-theme="dark"] .sermon-card--feature :is(.sermon-card-quote, .sermon-card-scripture, .sermon-byline) { color: var(--text); }
+html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-color: var(--md-primary); }
+@media (hover: hover) {
+    html[data-theme="dark"] .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 30%, var(--white)); }
 }
 /* 설교 줄은 펼치지 않고 새 페이지로 가므로 화살표가 오른쪽을 향한다 */
 .sermon-item .bulletin-row-chevron { transform: rotate(-90deg); }
@@ -6032,10 +6020,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 
 /* ── 2026-11-27 화면 점검 보완 ─────────────────────────── */
 /* 다크모드 강조 띠는 옅게 깔아 본문 대비 4.5:1을 지킨다 */
-@media (prefers-color-scheme: dark) {
-    .sermon-em { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 35%, transparent) 58%); }
-    .children-rhythm-grid .section-eyebrow { color: var(--heading); }
-}
+html[data-theme="dark"] .sermon-em { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 35%, transparent) 58%); }
+html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--heading); }
 .guide-banner + .faq-lead { margin-top: 1.5rem; }
 /* 머리글 버튼 터치 영역 */
 .nav-menu-trigger { width: 44px; height: 44px; }

@@ -355,6 +355,8 @@ window DOMContentLoaded
 └── App.init()
       ├── NavRenderer.render()        → #main-nav (모든 페이지)
       │     로고: 투명 배경 + 흰색 캔터베리 십자가 SVG + 교회명
+      │     _bindTheme()  화면 모드 단추 #nav-theme-toggle → html[data-theme="dark"], localStorage gm-theme
+      │                   (기본은 밝은 화면, 시스템 다크 설정은 따르지 않음 2026-12-07)
       │     _bindEvents()
       │       • scroll → .nav-header.scrolled
       │       • hamburger toggle → .nav-menu.open
@@ -681,6 +683,7 @@ window DOMContentLoaded
 |--------|------|
 | `.skip-link` | 접근성 건너뛰기 링크 (포커스 시 노출) |
 | `.nav-header` | 고정 헤더 (--nav-glass), scroll 시 `.scrolled` |
+| `.nav-theme-toggle` | 머리글 화면 모드 단추(달·해 아이콘). 모양은 `.nav-menu-trigger`를 같이 쓴다 |
 | `.nav-chevron` | 모바일 드롭다운 토글 화살표 버튼 (desktop: hidden) |
 | `.nav-item.mobile-open` | 모바일 드롭다운 열림 상태 |
 | `.hero` | 이미지 없는 홈 소개와 방문 바로가기 |
