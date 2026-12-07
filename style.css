@@ -1521,20 +1521,36 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     background: var(--white);
     text-align: center;
 }
-/* 첫 화면은 그림 없이 글자만으로 연다(2026-12-07 사용자 지시). 큰 제목·가는 녹색 선·예배 시각·두 버튼. */
+/* 첫 화면은 그림 없이 글자와 도형으로 연다(2026-12-07 사용자 지시, 「② 아치 배경」안).
+   연한 아치 면 하나(로고의 아치) 위에 작은 십자가·큰 제목·예배 시각·두 버튼을 얹는다. */
+.home .hero { overflow: hidden; }
 .home .hero-content {
+    position: relative;
     max-width: 40rem;
-    padding-block: clamp(2.75rem, 9vw, 5.5rem) clamp(2.25rem, 7vw, 4.5rem);
+    padding-block: clamp(2.25rem, 7vw, 3.5rem) clamp(2.5rem, 8vw, 3.75rem);
 }
-.home-hero-copy { text-align: center; }
-.home-hero-copy::before {
+.home .hero-content::before {      /* 아치 면: 위 모서리는 반원, 아래는 hero 끝까지 */
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: clamp(1.5rem, 5vw, 2.25rem);
+    bottom: 0;
+    left: 50%;
+    width: min(20.6rem, calc(100% - 1rem));
+    transform: translateX(-50%);
+    border-radius: 10.3rem 10.3rem 0 0;
+    background: color-mix(in srgb, var(--md-primary) 11%, var(--white));
+}
+.home-hero-copy { position: relative; z-index: 1; text-align: center; }
+.home-hero-copy::before {          /* 작은 십자가 */
     content: "";
     display: block;
-    width: 2.5rem;
-    height: 3px;
-    margin: 0 auto clamp(1.25rem, 4vw, 1.75rem);
-    border-radius: 2px;
-    background: var(--md-primary);
+    width: 1.875rem;
+    height: 2.5rem;
+    margin: clamp(0.5rem, 2vw, 1rem) auto clamp(1rem, 3.5vw, 1.375rem);
+    background:
+        linear-gradient(var(--md-primary), var(--md-primary)) center / 4px 100% no-repeat,
+        linear-gradient(var(--md-primary), var(--md-primary)) center 22% / 100% 4px no-repeat;
 }
 /* 첫 화면의 예배 시각 한 줄과 두 버튼 */
 .home-hero-when {
@@ -1549,14 +1565,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
-.home-hero-visit { margin-top: clamp(1.5rem, 5vw, 2.25rem); }
+.home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
 .home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
 .home .hero h1 {
     max-width: 8em;
     margin: 0 auto clamp(0.9rem, 3vw, 1.25rem);
-    font-size: clamp(2.5rem, 12vw, 4.25rem);
+    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
     font-weight: 800;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.05em;
     line-height: 1.12;
     text-wrap: balance;
 }
