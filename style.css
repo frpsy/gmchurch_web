@@ -1522,24 +1522,24 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-align: center;
 }
 /* 첫 화면은 그림 없이 글자와 도형 둘로 연다(2026-12-07 사용자 지시).
-   연한 원 하나를 제목의 오른쪽 위에 걸치고(2026-12-07 사용자 지시 「원은 측면에」),
-   제목 끝에는 녹색 마침표 점 하나를 찍는다. 원 위치는 가운데 기준이라 어느 폭에서도 제목 옆에 붙는다. */
-.home .hero { overflow: hidden; }
+   큰 원 하나를 오른쪽 가장자리에 60%만 보이게 걸치고(2026-12-07 사용자 지시 「큰 원의 일부만, 우측부터 60%」),
+   제목 끝에는 녹색 마침표 점 하나를 찍는다. 원은 화면 가장자리 기준이라 어느 폭에서도 오른쪽에서 잘려 보인다. */
+.home .hero { position: relative; overflow: hidden; --hero-circle: clamp(12rem, 46vw, 21rem); }
 .home .hero-content {
     position: relative;
     max-width: 40rem;
     padding-block: clamp(3.25rem, 10vw, 4.5rem) clamp(2.5rem, 8vw, 3.75rem);
 }
-.home .hero-content::before {      /* 원 하나: 제목 오른쪽 위에 걸치는 연한 면 */
+.home .hero::before {              /* 큰 원: 오른쪽 가장자리에서 60%만 보이게 걸친다 */
     content: "";
     position: absolute;
     z-index: 0;
-    top: clamp(1.25rem, 4vw, 2rem);
-    left: calc(50% + 4.7rem);
-    width: min(9.5rem, calc(50% - 3rem));
+    top: clamp(0.5rem, 3vw, 1.5rem);
+    right: calc(var(--hero-circle) * -0.4);
+    width: var(--hero-circle);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--md-primary) 16%, var(--white));
+    background: color-mix(in srgb, var(--md-primary) 14%, var(--white));
 }
 .home-hero-copy { position: relative; z-index: 1; text-align: center; }
 .home .hero h1::after {            /* 마침표 점 하나 */
