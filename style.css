@@ -1521,36 +1521,39 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     background: var(--white);
     text-align: center;
 }
-/* 첫 화면은 그림 없이 글자와 도형으로 연다(2026-12-07 사용자 지시, 「② 아치 배경」안).
-   연한 아치 면 하나(로고의 아치) 위에 작은 십자가·큰 제목·예배 시각·두 버튼을 얹는다. */
+/* 첫 화면은 그림 없이 글자와 도형 둘로 연다(2026-12-07 사용자 지시).
+   연한 원 하나를 제목 뒤에 깔고, 제목 끝에 녹색 마침표 점 하나를 찍는다. */
 .home .hero { overflow: hidden; }
 .home .hero-content {
     position: relative;
     max-width: 40rem;
-    padding-block: clamp(2.25rem, 7vw, 3.5rem) clamp(2.5rem, 8vw, 3.75rem);
+    padding-block: clamp(3.25rem, 10vw, 4.75rem) clamp(2.5rem, 8vw, 3.75rem);
 }
-.home .hero-content::before {      /* 아치 면: 위 모서리는 반원, 아래는 hero 끝까지 */
+.home .hero-content::before {      /* 원 하나: 제목·부제 뒤에 깔리는 연한 면 */
     content: "";
     position: absolute;
     z-index: 0;
-    top: clamp(1.5rem, 5vw, 2.25rem);
-    bottom: 0;
+    top: clamp(1.25rem, 4vw, 2rem);
     left: 50%;
-    width: min(20.6rem, calc(100% - 1rem));
+    width: min(21rem, calc(100% - 1rem));
+    aspect-ratio: 1;
     transform: translateX(-50%);
-    border-radius: 10.3rem 10.3rem 0 0;
+    border-radius: 50%;
     background: color-mix(in srgb, var(--md-primary) 11%, var(--white));
 }
+@media (min-width: 800px) {        /* 넓은 화면: 제목이 커지므로 원도 키워 버튼까지 감싼다 */
+    .home .hero-content::before { width: 24rem; top: 1.5rem; }
+    .home .hero-content { padding-block: 5rem 4.5rem; }
+}
 .home-hero-copy { position: relative; z-index: 1; text-align: center; }
-.home-hero-copy::before {          /* 작은 십자가 */
+.home .hero h1::after {            /* 마침표 점 하나 */
     content: "";
-    display: block;
-    width: 1.875rem;
-    height: 2.5rem;
-    margin: clamp(0.5rem, 2vw, 1rem) auto clamp(1rem, 3.5vw, 1.375rem);
-    background:
-        linear-gradient(var(--md-primary), var(--md-primary)) center / 4px 100% no-repeat,
-        linear-gradient(var(--md-primary), var(--md-primary)) center 22% / 100% 4px no-repeat;
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.07em;
+    border-radius: 50%;
+    background: var(--md-primary);
 }
 /* 첫 화면의 예배 시각 한 줄과 두 버튼 */
 .home-hero-when {
