@@ -1517,31 +1517,73 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     }
 }
 
+/* 첫 화면 배경은 숲속 야외 감사성찬례를 종이 공예풍으로 그린 그림이다(2026-12-07 사용자 확정, 시안 L5).
+   그림을 덜 자르도록 휴대폰은 글자 아래쪽에, PC는 오른쪽에 높이를 맞춰 통째로 두고,
+   맞닿는 가장자리는 종이 바탕색으로 녹인다(성체를 드는 손부터 제대까지 보이게).
+   그림이 밝은 종이색이라 다크 모드에서도 첫 화면 안의 글자·버튼은 밝은 화면 색을 쓴다(아래 dark 블록).
+   제목 끝에는 녹색 마침표 점 하나를 찍는다. */
 .home .hero {
-    background: var(--white);
+    --hero-paper: #f0ebdf;   /* 그림의 종이 바탕색. 그림이 라이트·다크 같으므로 다크 대응값도 같다 */
+    --hero-art-h: clamp(17.5rem, 78vw, 22rem);
+    position: relative;
+    overflow: hidden;
+    background: var(--hero-paper);
     text-align: center;
 }
-/* 첫 화면은 그림 없이 글자와 도형 둘로 연다(2026-12-07 사용자 지시).
-   큰 원 하나를 오른쪽 가장자리에 60%만 보이게 걸치고(2026-12-07 사용자 지시 「큰 원의 일부만, 우측부터 60%」),
-   제목 끝에는 녹색 마침표 점 하나를 찍는다. 원은 화면 가장자리 기준이라 어느 폭에서도 오른쪽에서 잘려 보인다. */
-.home .hero { position: relative; overflow: hidden; --hero-circle: clamp(12rem, 46vw, 21rem); }
-.home .hero-content {
-    position: relative;
-    max-width: 40rem;
-    padding-block: clamp(3.25rem, 10vw, 4.5rem) clamp(2.5rem, 8vw, 3.75rem);
-}
-.home .hero::before {              /* 큰 원: 오른쪽 가장자리에서 60%만 보이게 걸친다 */
-    content: "";
+.home-hero-bg {
     position: absolute;
     z-index: 0;
-    top: clamp(0.5rem, 3vw, 1.5rem);
-    right: calc(var(--hero-circle) * -0.4);
-    width: var(--hero-circle);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--md-primary) 14%, var(--white));
+    inset: auto 0 0 0;
+    width: 100%;
+    height: var(--hero-art-h);
+    object-fit: cover;
+    object-position: 64% 0;          /* 휴대폰: 사제·성작·십자고상이 가운데 오게 */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+}
+.home .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+    padding-block: clamp(2.5rem, 9vw, 3.5rem) calc(var(--hero-art-h) * 0.74);   /* 그림 윗부분 26%만 글자와 겹친다 */
 }
 .home-hero-copy { position: relative; z-index: 1; text-align: center; }
+@media (min-width: 800px) {
+    .home .hero { min-height: calc(var(--nav-h) + clamp(28rem, 40vw, 36rem)); display: flex; }
+    .home-hero-bg {
+        inset: var(--nav-h) 0 0 auto;
+        width: auto;
+        max-width: 70%;
+        height: calc(100% - var(--nav-h));
+        aspect-ratio: 3 / 2;
+        object-position: 60% 100%;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 26%);
+    }
+    .home .hero-content {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: var(--content-max);
+        padding-block: clamp(2.5rem, 5vw, 4rem);
+    }
+    .home-hero-copy { text-align: start; max-width: 26rem; }
+    .home .hero .home-hero-copy :is(h1, .hero-sub) { margin-inline: 0; }
+    .home .hero .home-hero-when { justify-content: flex-start; }
+    .home-hero-visit .home-actions { margin-inline: 0; }
+}
+@media (prefers-color-scheme: dark) {
+    .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
+        --heading: #1b1d21;
+        --text-muted: #4a5159;
+        --white: #ffffff;
+        --md-primary: #285a47;
+        --md-on-primary: #ffffff;
+        border-bottom-color: transparent;
+        background: color-mix(in srgb, var(--hero-paper) 90%, black);   /* 그림 밝기 0.9와 같은 비율 */
+    }
+    .home-hero-bg { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
+}
 .home .hero h1::after {            /* 마침표 점 하나 */
     content: "";
     display: inline-block;
