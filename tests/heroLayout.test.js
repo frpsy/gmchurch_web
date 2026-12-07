@@ -91,7 +91,11 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
         expect(set).toContain(`.webp ${w}w`);
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
-    it('홈을 포함해 22장이다', () => expect(tags).toHaveLength(22));
+    // 홈은 2026-12-07 사용자 지시로 그림 없이 글자만 쓴다. 하위 쪽 21장만 센다.
+    it('하위 쪽 21장이고 홈에는 그림이 없다', () => {
+        expect(tags).toHaveLength(21);
+        expect(read('index.html')).not.toContain('hero-illustration');
+    });
 });
 
 describe('광명 희망터 그림과 사진', () => {
