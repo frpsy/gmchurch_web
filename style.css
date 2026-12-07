@@ -1522,28 +1522,24 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-align: center;
 }
 /* 첫 화면은 그림 없이 글자와 도형 둘로 연다(2026-12-07 사용자 지시).
-   연한 원 하나를 제목 뒤에 깔고, 제목 끝에 녹색 마침표 점 하나를 찍는다. */
+   연한 원 하나를 제목의 오른쪽 위에 걸치고(2026-12-07 사용자 지시 「원은 측면에」),
+   제목 끝에는 녹색 마침표 점 하나를 찍는다. 원 위치는 가운데 기준이라 어느 폭에서도 제목 옆에 붙는다. */
 .home .hero { overflow: hidden; }
 .home .hero-content {
     position: relative;
     max-width: 40rem;
-    padding-block: clamp(3.25rem, 10vw, 4.75rem) clamp(2.5rem, 8vw, 3.75rem);
+    padding-block: clamp(3.25rem, 10vw, 4.5rem) clamp(2.5rem, 8vw, 3.75rem);
 }
-.home .hero-content::before {      /* 원 하나: 제목·부제 뒤에 깔리는 연한 면 */
+.home .hero-content::before {      /* 원 하나: 제목 오른쪽 위에 걸치는 연한 면 */
     content: "";
     position: absolute;
     z-index: 0;
     top: clamp(1.25rem, 4vw, 2rem);
-    left: 50%;
-    width: min(21rem, calc(100% - 1rem));
+    left: calc(50% + 4.7rem);
+    width: min(9.5rem, calc(50% - 3rem));
     aspect-ratio: 1;
-    transform: translateX(-50%);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--md-primary) 11%, var(--white));
-}
-@media (min-width: 800px) {        /* 넓은 화면: 제목이 커지므로 원도 키워 버튼까지 감싼다 */
-    .home .hero-content::before { width: 24rem; top: 1.5rem; }
-    .home .hero-content { padding-block: 5rem 4.5rem; }
+    background: color-mix(in srgb, var(--md-primary) 16%, var(--white));
 }
 .home-hero-copy { position: relative; z-index: 1; text-align: center; }
 .home .hero h1::after {            /* 마침표 점 하나 */
