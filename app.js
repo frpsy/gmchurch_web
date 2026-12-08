@@ -512,25 +512,30 @@ const IndexRenderer = {
         `).join('');
     },
 
-    // 강연(kind)을 뺀 가장 최근 주일 설교. data.js의 순서에 기대지 않는다
+    // 강연(kind)을 뺀 최근 주일 설교 n편(날짜 늦은 순). data.js의 순서에 기대지 않는다
+    _latestSermons(items, n) {
+        return items.filter(item => !item.kind).sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+    },
     _latestSermon(items) {
-        return items.filter(item => !item.kind).sort((a, b) => b.date.localeCompare(a.date))[0];
+        return this._latestSermons(items, 1)[0];
     },
 
+    // 두 편을 그리고, 좁은 화면은 CSS로 첫 편만 보인다. 넓은 화면(960px~)은 두 편을 나란히(2026-12-08 사용자 지시)
     _sermon() {
         const el = document.getElementById('recent-sermon-content');
         if (!el) return;
         const text = CHURCH_DATA.home.sermon;
-        const item = this._latestSermon(CHURCH_DATA.sermons.items);
-        el.closest('section').hidden = !item;
-        if (!item) return;
+        const items = this._latestSermons(CHURCH_DATA.sermons.items, 2);
+        el.closest('section').hidden = !items.length;
+        if (!items.length) return;
         this._header('recent-sermon-header', text);
         el.innerHTML = `
-            <ul class="home-worship-list">
+            <ul class="home-worship-list home-sermon-list">
+                ${items.map(item => `
                 <li><a href="sermon-${item.pageId}.html">
                     <span class="home-worship-row"><strong>${item.title}</strong></span>
                     <span class="home-worship-summary">${SermonsRenderer._dateLabel(item.date)} · ${item.preacher}</span>
-                </a></li>
+                </a></li>`).join('')}
             </ul>
             <div class="home-about-more">
                 <a href="sermons.html" class="home-detail-link">${text.more}</a>
