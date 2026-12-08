@@ -2970,6 +2970,7 @@ const BulletinRenderer = {
     _createLightbox() {
         const dlg = document.createElement('dialog');
         dlg.id = 'bulletin-lb';
+        dlg.setAttribute('aria-label', '주보 크게 보기');   // 낭독기가 창의 용도를 알린다(사진 확대창과 같은 이름 꼴)
         dlg.innerHTML = `
             <div class="bulletin-lb-wrap">
                 <button class="bulletin-lb-close" aria-label="닫기">✕</button>
