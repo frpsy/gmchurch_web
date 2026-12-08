@@ -51,4 +51,13 @@ describe('다음 걸음 영역', () => {
         for (const [k, p] of Object.entries(nextStep.pages))
             for (const a of p.actions) expect(nextStep.links[a].href.split('#')[0], `${k}:${a}`).not.toBe(`${k}.html`);
     });
+
+    it('첫 버튼만 따라가도 모든 안내 페이지를 한 번씩 돌아 제자리로 온다', () => {
+        const pageOf = key => nextStep.links[key].href.split('#')[0].replace('.html', '');
+        const seen = [];
+        for (let page = 'newcomer'; !seen.includes(page); page = pageOf(nextStep.pages[page].actions[0])) seen.push(page);
+        // 헌금 안내는 둘러보기에 넣지 않는다
+        expect([...seen].sort()).toEqual(Object.keys(nextStep.pages).filter(k => k !== 'giving').sort());
+        expect(pageOf(nextStep.pages[seen.at(-1)].actions[0])).toBe('newcomer');
+    });
 });

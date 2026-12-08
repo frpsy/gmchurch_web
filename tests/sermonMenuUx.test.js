@@ -49,8 +49,8 @@ describe('설교와 강연 목록', () => {
         expect(css).toMatch(/\.sermon-card-ref\s*\{[^}]*white-space:\s*nowrap/);
     });
 
-    it('다음 걸음은 주일 주보와 예배 안내다', () => {
-        expect([...CHURCH_DATA.nextStep.pages.sermons.actions]).toEqual(['bulletin', 'worship']);
+    it('다음 걸음은 영상 갤러리와 주보·소식이다', () => {
+        expect([...CHURCH_DATA.nextStep.pages.sermons.actions]).toEqual(['videos', 'bulletin']);
     });
 });
 
