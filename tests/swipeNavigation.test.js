@@ -362,11 +362,3 @@ it('예배와 기도에서 밀면 주일 주보가 나온다', () => {
     expect(go('bulletin.html', -1)).toBe('sundays.html');
     expect(go('bulletin.html', 1)).toBe('worship.html');
 });
-
-it('교회 소식은 하위 페이지라 밀리지 않는다', () => {
-    const { links, homeLink, touch } = setup({ reduced: true, page: 'news.html' });
-    touch('touchstart', 240);
-    touch('touchmove', 120);
-    touch('touchend', 120);
-    [...links, homeLink].forEach(link => expect(link.click).not.toHaveBeenCalled());
-});

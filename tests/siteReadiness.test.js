@@ -75,10 +75,14 @@ describe('주보 핵심구절', () => {
 });
 
 describe('교회 소식', () => {
-    it('소식이 있는 주보만 최신 순으로 나열한다', () => {
-        const { NewsRenderer, CHURCH_DATA } = loadRenderers();
-        const expected = CHURCH_DATA.bulletins.items.filter(item => item.news && item.news.length);
-        expect(NewsRenderer._weeks().map(item => item.date)).toEqual(expected.map(item => item.date));
+    it('주보를 펼치면 이미지 보기 버튼, 교회 소식, 주보 이미지 순서로 보인다', () => {
+        const { BulletinRenderer, CHURCH_DATA } = loadRenderers();
+        const item = CHURCH_DATA.bulletins.items.find(i => i.news?.length && i.images?.length);
+        const html = BulletinRenderer._drawerHtml(item, false);
+        const at = ['bulletin-jump', 'news-grid', `id="bulletin-pages-${item.date}"`].map(k => html.indexOf(k));
+        expect(at.every(i => i >= 0)).toBe(true);
+        expect(at).toEqual([...at].sort((a, b) => a - b));
+        expect(BulletinRenderer._drawerHtml({ ...item, news: [] }, false)).not.toContain('bulletin-jump');
     });
 
     it('요일이 없는 날짜에 요일을 붙이고, 있는 요일은 그대로 둔다', () => {

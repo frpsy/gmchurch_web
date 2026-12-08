@@ -2311,15 +2311,15 @@ const SwipePageTransition = {
 
 SwipePageTransition.init();
 
-/* ── PageSwitch (주보 ↔ 교회 소식, 전체 새로고침 없이 본문만 전환) ─────── */
-// 같은 메뉴 묶음의 두 페이지를 상단 버튼으로 오갈 때 쓴다. 링크의 새 페이지를 받아
+/* ── PageSwitch (전체 새로고침 없이 본문만 전환) ─────────────── */
+// 화면을 밀어 메뉴를 오갈 때 쓴다. 링크의 새 페이지를 받아
 // <main>만 바꿔 끼우고, 그 페이지의 렌더러를 다시 돌린다. 주소와 뒤로 가기도 따라간다.
 const PageSwitch = {
     _request: null,
     _currentFile: null,
     _preloaded: new Map(),
     _routes: new Set([
-        'index.html', 'about.html', 'worship.html', 'bulletin.html', 'news.html',
+        'index.html', 'about.html', 'worship.html', 'bulletin.html',
         'sundays.html', 'newcomer.html', 'community.html', 'media.html', 'visit.html',
         'gallery.html', 'links.html', 'videos.html', 'press.html', 'sermons.html',
     ]),
@@ -2397,21 +2397,6 @@ const PageSwitch = {
 
     init() {
         this._currentFile = this._file(location.pathname);
-        document.addEventListener('click', e => {
-            const a = e.target.closest('a[data-switch]');
-            if (!a || e.defaultPrevented || e.button !== 0) return;
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            const url = new URL(a.href, location.href);
-            if (url.origin !== location.origin) return;
-            const file = this._file(url.pathname);
-            if (file !== 'bulletin.html' && file !== 'news.html') return;
-            e.preventDefault();
-            if (file === this._file(location.pathname)) {
-                this.cancel();
-                return;
-            }
-            this.go(file + url.hash, true);
-        });
         window.addEventListener('popstate', event => {
             // 뒤로 가면 열려 있던 확대창과 메뉴를 먼저 닫는다
             document.getElementById('bulletin-lb')?.close();
@@ -2890,13 +2875,18 @@ const BulletinRenderer = {
             ? `<a href="${item.pdf}" class="bulletin-pdf-btn" download>${pdfSvg} PDF 내려받기</a>`
             : '';
         const verse = showVerse ? this._verseHtml(item) : '';
+        const news = item.news && item.news.length ? NewsRenderer._gridHtml(item.news, item.date) : '';
         if (!item.images || item.images.length === 0) {
-            return verse + (pdfBtn || `<p class="bulletin-empty-inner">주보가 준비 중입니다.</p>`);
+            return verse + news + (pdfBtn || `<p class="bulletin-empty-inner">주보가 준비 중입니다.</p>`);
         }
+        // 소식이 위에 있으니 주보 이미지만 보려는 사람은 버튼으로 바로 내려간다
+        const jump = news
+            ? `<button type="button" class="bulletin-pdf-btn bulletin-jump" data-jump="bulletin-pages-${item.date}">주보 이미지 보기</button>`
+            : '';
         const imgs = item.images.map((src, i) =>
             `<img src="${src}" alt="${item.label} 주보 ${i + 1}쪽" loading="lazy" class="bulletin-page" tabindex="0" role="button">`
         ).join('');
-        return `${verse}<div class="bulletin-pages">${imgs}</div>${pdfBtn}`;
+        return `${verse}${jump}${news}<div class="bulletin-pages" id="bulletin-pages-${item.date}">${imgs}</div>${pdfBtn}`;
     },
 
     _renderPage(el, items, page, selectedDate) {
@@ -3004,6 +2994,8 @@ const BulletinRenderer = {
             dlg.showModal();
         };
         el.addEventListener('click', e => {
+            const jump = e.target.closest('.bulletin-jump');
+            if (jump) App._scrollToHash('#' + jump.dataset.jump, { focus: true });
             const img = e.target.closest('.bulletin-page');
             if (img) open(img);
         });
@@ -3144,7 +3136,7 @@ const NextStepRenderer = {
     }
 };
 
-/* ── NewsRenderer ────────────────────────────────────────── */
+/* ── NewsRenderer — 주보·소식 화면의 교회소식 모양 ─────────── */
 const NewsRenderer = {
     // "일시 : …"처럼 라벨이 짧은 줄은 항목표로 보여 일정·장소를 한눈에 찾게 한다
     _META_LINE: /^([가-힣]{1,4}) : (.+)$/,
@@ -3257,74 +3249,6 @@ const NewsRenderer = {
         });
         flush();
         return `<article class="news-post${width ? ` news-post--${width}` : ''}"><h2 class="news-post-title">${this._escape(post.title)}</h2>${blocks.join('')}</article>`;
-    },
-
-    _weeks() {
-        return CHURCH_DATA.bulletins.items.filter(item => item.news && item.news.length);
-    },
-
-    _rowHtml(item, isLatest, isOpen) {
-        const badge = BulletinRenderer._badge(item.date, isLatest);
-        return `
-            <button class="bulletin-row" type="button" id="news-btn-${item.date}"
-                    aria-expanded="${isOpen}" aria-controls="news-${item.date}">
-                <div class="bulletin-row-info">
-                    <div class="bulletin-row-top">
-                        <time class="bulletin-row-date" datetime="${item.date}">${item.label}(${this._weekdayOf(item.date)})</time>
-                        ${badge ? `<span class="bulletin-badge-new">${badge}</span>` : ''}
-                    </div>
-                    <div class="bulletin-row-meta">
-                        <span class="bulletin-row-season">${item.season}</span>
-                        <span class="bulletin-row-count">${item.news.length}건</span>
-                    </div>
-                </div>
-                <svg class="bulletin-row-chevron" viewBox="0 0 10 6" width="12" height="12" aria-hidden="true">
-                    <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>`;
-    },
-
-    render(hash = location.hash) {
-        const el = document.getElementById('news-full');
-        if (!el) return;
-        const weeks = this._weeks();
-        if (weeks.length === 0) {
-            el.innerHTML = `<p class="news-empty">${CHURCH_DATA.bulletins.newsEmpty}</p>`;
-            return;
-        }
-        // 기본은 모두 접어 둔다. 공유한 링크(#news-날짜)로 들어온 경우에만 그 주를 펼친다.
-        const openIdx = weeks.findIndex(item => `#news-${item.date}` === hash);
-
-        el.innerHTML = `
-            <div class="bulletin-list">${weeks.map((item, i) => `
-                <div class="bulletin-item" id="news-item-${item.date}">
-                    ${this._rowHtml(item, i === 0, i === openIdx)}
-                    <div class="bulletin-drawer" id="news-${item.date}" role="region"
-                         aria-labelledby="news-btn-${item.date}"${i === openIdx ? '' : ' hidden'}>
-                        ${this._gridHtml(item.news, item.date)}
-                    </div>
-                </div>`).join('')}
-            </div>`;
-
-        el.querySelectorAll('.bulletin-row').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const drawer = btn.nextElementSibling;
-                const isOpen = btn.getAttribute('aria-expanded') === 'true';
-                // 위쪽 주가 닫히며 누른 줄이 밀려 사라지지 않게 제자리에 고정한다
-                const before = btn.getBoundingClientRect().top;
-                el.querySelectorAll('.bulletin-row[aria-expanded="true"]').forEach(other => {
-                    if (other !== btn) {
-                        other.setAttribute('aria-expanded', 'false');
-                        other.nextElementSibling.hidden = true;
-                    }
-                });
-                btn.setAttribute('aria-expanded', String(!isOpen));
-                drawer.hidden = isOpen;
-                const shift = btn.getBoundingClientRect().top - before;
-                if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
-                history.replaceState(history.state, '', isOpen ? location.pathname + location.search : `#${drawer.id}`);
-            });
-        });
     }
 };
 
@@ -4103,7 +4027,6 @@ const App = {
         run('PhotoGalleryRenderer', () => PhotoGalleryRenderer.render(signal));
         run('LinksRenderer', () => LinksRenderer.render());
         run('BulletinRenderer', () => BulletinRenderer.render());
-        run('NewsRenderer', () => NewsRenderer.render());
         run('SermonsRenderer', () => SermonsRenderer.render(signal));
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
         run('NewcomerSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-newcomer-section]'), 'newcomerSection', signal));
@@ -4117,8 +4040,6 @@ const App = {
     },
 
     _scrollToHash(hash, { focus = false, instant = false } = {}) {
-        // 교회소식 공유 주소는 펼친 본문이 아니라 날짜 줄로 가야 머리가 메뉴에 가리지 않는다
-        hash = hash?.replace(/^#news-(\d{4}-\d{2}-\d{2})$/, '#news-item-$1');
         // '#'만 있거나 선택자로 쓸 수 없는 해시(텍스트 조각 등)는 무시
         let el = null;
         try { el = hash && hash.length > 1 ? document.querySelector(hash) : null; } catch (e) { return; }
