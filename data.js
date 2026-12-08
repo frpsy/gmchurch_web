@@ -247,14 +247,12 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            { label: "주보·소식", href: "bulletin.html", icon: "pen" },
-            { label: "설교와 강연", href: "sermons.html", icon: "book" },
-            { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "공동체", href: "community.html", icon: "people" },
-            { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
+            { label: "설교와 강연", href: "sermons.html", icon: "book" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
-            { label: "미디어", href: "media.html", icon: "film" },
-            { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" }
+            { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
+            { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
+            { label: "주보·소식", href: "bulletin.html", icon: "pen" }
         ],
         newcomerLabel: "처음 오신 분",
         heroWhen: "주일 예배",
