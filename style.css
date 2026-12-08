@@ -1575,7 +1575,7 @@ html[data-theme="dark"] .lit-current-tag {
     .home-hero-copy { text-align: start; max-width: 26rem; }
     .home .hero .home-hero-copy :is(h1, .hero-sub) { margin-inline: 0; }
     .home .hero .home-hero-when { justify-content: flex-start; }
-    .home-hero-visit .home-actions { margin-inline: 0; }
+    .home .hero .home-hero-visit .home-actions { margin-inline: 0; }   /* 뒤쪽 공용 규칙(auto)보다 우선해야 버튼이 제목 왼쪽 선에 맞는다 */
 }
 html[data-theme="dark"] .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
     --heading: #1b1d21;
