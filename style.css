@@ -3214,9 +3214,15 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
         height: 100lvh;
         z-index: 999;
         background: rgba(13, 33, 26, 0.55);
+        /* 검색 창 막과 같은 흐림. 열려 있는 동안 스크롤을 멈추므로 다시 그리는 부담이 없다. */
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
         animation: mobile-scrim-in 0.25s var(--md-ease-standard) both;
     }
     html:has(.nav-menu.open) { overflow: hidden; }
+    /* 막보다 위(z-index 1050)에 뜨는 「맨 위로」 단추와 설교 읽기 도구는 메뉴가 열린 동안 숨긴다 */
+    body:has(.nav-menu.open) #back-to-top,
+    body:has(.nav-menu.open) .reading-tools { visibility: hidden; }
     @media (prefers-reduced-motion: reduce) {
         .nav-menu.open,
         body:has(.nav-menu.open)::after { animation: none; }
@@ -4662,6 +4668,7 @@ html:has(.gc-page-nav) .sermon-heading { scroll-margin-top: 0; }
     height: 100lvh;
     background: rgba(13, 33, 26, 0.55);
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .menu-overlay-panel {
