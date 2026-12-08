@@ -247,8 +247,7 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            { label: "주일 주보", href: "bulletin.html", icon: "pen" },
-            { label: "교회 소식", href: "news.html", icon: "mail" },
+            { label: "주보·소식", href: "bulletin.html", icon: "pen" },
             { label: "설교와 강연", href: "sermons.html", icon: "book" },
             { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "공동체", href: "community.html", icon: "people" },
@@ -951,8 +950,7 @@ const CHURCH_DATA = {
     nextStep: {
         eyebrow: "다음 걸음",
         links: {
-            bulletin:    { label: "주일 주보",       icon: "book",        href: "bulletin.html" },
-            news:        { label: "교회 소식",       icon: "book",        href: "news.html" },
+            bulletin:    { label: "주보·소식",       icon: "book",        href: "bulletin.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
             newcomer:    { label: "처음 오신 분",        icon: "dove",        href: "newcomer.html" },
@@ -969,7 +967,7 @@ const CHURCH_DATA = {
             smallgroup:  { label: "소그룹 모임",     icon: "footsteps",   href: "smallgroup.html" }
         },
         pages: {
-            bulletin:    { actions: ["news", "eucharist"] },
+            bulletin:    { actions: ["eucharist", "calendar"] },
             about:       { actions: ["worship", "newcomer"] },
             community:   { actions: ["smallgroup", "greenchurch"] },
             emmaus:      { actions: ["smallgroup", "community"] },
@@ -979,7 +977,6 @@ const CHURCH_DATA = {
             greenchurch: { actions: ["community", "worship"] },
             links:       { actions: ["about", "greenchurch"] },
             media:       { actions: ["community", "newcomer"] },
-            news:        { actions: ["bulletin", "calendar"] },
             newcomer:    { actions: ["visit", "worship"] },
             press:       { actions: ["about", "media"] },
             sermons:     { actions: ["bulletin", "worship"] },
@@ -2016,10 +2013,7 @@ const CHURCH_DATA = {
         {
             label: "주보·소식",
             href: "bulletin.html",
-            items: [
-                { label: "주일 주보", href: "bulletin.html" },
-                { label: "교회 소식", href: "news.html" }
-            ]
+            items: []
         },
         {
             label: "교회력",

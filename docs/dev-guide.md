@@ -23,7 +23,7 @@
 | `faq.html` | 자주 묻는 질문 (성공회 오해·궁금증) | FaqRenderer |
 | `worship.html` | 예배 | WorshipRenderer |
 | `bulletin.html` | 주일 주보 (noindex, 미디어 메뉴) | BulletinRenderer |
-| `news.html` | 교회 소식 — 주보 교회소식 날짜별 목록 (noindex, 미디어 메뉴) | NewsRenderer |
+| `news.html` | 옛 주소 — `bulletin.html`로 이동(2026-12-08 통합) | — |
 | `sermons.html` | 설교 말씀 — `CHURCH_DATA.sermons` 목록(날짜·제목·설교자), 제목을 누르면 독립 읽기 페이지로 이동하며 최신순·오래된순·제목순으로 정렬 (noindex, 미디어 메뉴) | SermonsRenderer |
 | `newcomer.html` | 처음 오신 분 | NewcomerRenderer |
 | `community.html` | 공동체 | CommunityRenderer |
@@ -59,7 +59,7 @@
   주일 감사성찬례 / 어린이 예배 / 감사성찬례 순서 / 성무일과 / 예배 자료 / 공동기도서와 성가
 
 주보·소식 (bulletin.html)
-  주일 주보(bulletin.html) / 교회 소식(news.html)
+  주보·소식(bulletin.html) — 하위 메뉴 없음
 
 교회력 (sundays.html)
   이달의 교회력 / 전례독서(sundays.html#lectionary) / 절기 안내(sundays.html#seasons) / 특별 주일(sundays.html#special)
@@ -82,7 +82,7 @@ Footer 전용 링크: `giving.html`(헌금 안내), `privacy.html`
 ### 모바일 스와이프 (`app.js` `SwipeNavigation`, 검사 `tests/swipeNavigation.test.js`, 2026-11-28)
 - **첫 화면(히어로, `.hero`·`.page-hero`)에서 시작한 밀기만** 페이지를 넘긴다. 본문·탭에서는 밀리지 않는다(2026-12-05 사용자 지시).
 - **상위 메뉴 사이만** 오간다. 왼쪽으로 밀면 다음, 오른쪽으로 밀면 앞으로 간다. 홈이 양 끝을 잇는다. 탭 사이 이동과 하위 페이지의 스와이프는 없다.
-- 「주보·소식」 메뉴(주일 주보)도 순서에 든다. 교회 소식(`news.html`)은 하위 페이지라 밀리지 않고, 주보와 교회 소식 사이는 탭을 눌러 오간다.
+- 「주보·소식」 메뉴도 순서에 든다. 교회 소식은 2026-12-08에 주보 화면으로 합쳤다. 날짜를 펼치면 소식, 주보 이미지, PDF 순이다.
 - 42px 이상 밀거나, 20px 이상 빠르게 튕기면 넘어간다. 시작점 쪽으로 되돌리며 놓으면 취소한다. 두 번째 손가락이 닿으면 확대로 보고 멈춘다.
 - 화면 양끝 12px는 브라우저 뒤로 가기 몸짓에 남긴다(#804에서 좁힌 값, 실기기 확인 전에는 넓히지 않는다).
 

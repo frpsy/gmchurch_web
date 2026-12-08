@@ -5083,6 +5083,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     text-decoration: none;
     transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
 }
+.bulletin-drawer .bulletin-jump { margin: 0 0 1rem; cursor: pointer; font-family: inherit; }
+.bulletin-drawer .news-grid { margin-bottom: 1.5rem; }
 .bulletin-pdf-btn:hover {
     background: var(--theme);
     border-color: var(--theme);

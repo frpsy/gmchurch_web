@@ -327,7 +327,7 @@ function readingsBlock(key, resolved, standardYear, withNote) {
     }
     const newsGaps = newItems.filter(it => it.news.length === 0);
     if (newsGaps.length) {
-        console.log('\nℹ️  교회소식 미기록 (교회 소식 페이지에 표시되지 않음):');
+        console.log('\nℹ️  교회소식 미기록 (주보·소식 화면에 표시되지 않음):');
         newsGaps.forEach(it => console.log(
             `   - ${it.date}  → 주보 '교회소식' 란을 data/bulletin-news.json에 추가`));
     }

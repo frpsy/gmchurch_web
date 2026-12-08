@@ -2,84 +2,15 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000);try{if(localStorage.getItem('gm-theme')==='dark')h.dataset.theme='dark'}catch{}})();</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>교회 소식 — 대한성공회 광명교회</title>
-    <meta name="description" content="주일 주보에 실린 교회 소식을 날짜별로 모았습니다.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주보·소식 — 대한성공회 광명교회</title>
     <meta name="robots" content="noindex">
-    <link rel="canonical" href="https://frpsy.github.io/gmchurch_web/news.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="대한성공회 광명교회">
-    <meta property="og:locale" content="ko_KR">
-    <meta property="og:title" content="교회 소식 — 대한성공회 광명교회">
-    <meta property="og:description" content="주일 주보에 실린 교회 소식을 날짜별로 모았습니다.">
-    <meta property="og:url" content="https://frpsy.github.io/gmchurch_web/news.html">
-    <meta property="og:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v3.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="교회 소식 — 대한성공회 광명교회">
-    <meta name="twitter:description" content="주일 주보에 실린 교회 소식을 날짜별로 모았습니다.">
-    <meta name="twitter:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v3.png">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preload" href="fonts/pretendard/pretendardvariable-dynamic-subset.css" as="style">
-    <link rel="stylesheet" href="fonts/pretendard/pretendardvariable-dynamic-subset.css">
-    <!-- 첫 화면 글자의 98%가 든 조각 3개(91·90·89, 78KB)를 일찍 받는다. 낮은 우선순위라 CSS·첫 그림을 늦추지 않는다 -->
-    <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.91.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-    <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-    <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-    <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=c2b3901">
-    <script>
-        try {
-            if (sessionStorage.getItem('menu-swipe-transition')) {
-                const ready = document.createElement('link');
-                ready.rel = 'expect';
-                ready.href = '#swipe-ready';
-                ready.setAttribute('blocking', 'render');
-                document.head.append(ready);
-            }
-        } catch {}
-    </script>
+    <link rel="canonical" href="https://frpsy.github.io/gmchurch_web/bulletin.html">
+    <!-- 옛 주소(2026-12-08에 bulletin.html로 합침). 공유한 #news-날짜 링크는 그 주 주보를 펼친다 -->
+    <script>location.replace('bulletin.html' + location.search + location.hash.replace(/^#news-(?=\d)/, '#bulletin-'));</script>
+    <noscript><meta http-equiv="refresh" content="0; url=bulletin.html"></noscript>
 </head>
 <body>
-    <a href="#main-content" class="skip-link">본문으로 바로가기</a>
-    <nav id="main-nav" class="nav-header"></nav>
-
-    <main id="main-content">
-    <div class="page-hero page-hero--illustrated">
-        <div class="container page-hero-layout">
-            <div>
-                <p class="section-eyebrow">Church News</p>
-                <h1>교회 소식</h1>
-                <p>주보에 실린 교회 소식을 날짜별로 모았습니다.</p>
-            </div>
-            <img class="hero-illustration" src="images/hero/wide/news.webp" srcset="images/hero/wide/news-800.webp 800w, images/hero/wide/news.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
-        </div>
-    </div>
-
-    <nav class="gc-page-nav" aria-label="주보·소식 페이지 이동" data-swipe-tabs>
-        <div class="container">
-            <a href="bulletin.html" class="gc-nav-link">주일 주보</a>
-            <a href="news.html" class="gc-nav-link is-active" aria-current="page">교회 소식</a>
-        </div>
-    </nav>
-
-    <section class="section">
-        <div class="container">
-            <div id="news-full"></div>
-        </div>
-    </section>
-
-    <section class="section next-step-cta" data-next-step="news" aria-labelledby="next-step-title"></section>
-    </main>
-
-    <footer id="main-footer"></footer>
-
-    <script src="data.js?v=c2b3901" defer></script>
-    <script src="app.js?v=c2b3901" defer></script>
-    <span id="swipe-ready" hidden></span>
+    <p><a href="bulletin.html">주보·소식 페이지로 이동</a></p>
 </body>
 </html>
