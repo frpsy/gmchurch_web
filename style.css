@@ -3207,7 +3207,11 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     body:has(.nav-menu.open)::after {
         content: "";
         position: fixed;
-        inset: var(--nav-h) 0 0 0;
+        top: var(--nav-h); left: 0; right: 0;
+        /* 아이폰 사파리는 아래 주소창 뒤에도 본문을 그린다. bottom:0은 주소창 위에서 끝나
+           밝은 띠가 남으므로 큰 화면 높이(lvh)만큼 내려 덮는다(2026-12-08 실기기 확인). */
+        height: 100vh;
+        height: 100lvh;
         z-index: 999;
         background: rgba(13, 33, 26, 0.55);
         animation: mobile-scrim-in 0.25s var(--md-ease-standard) both;
@@ -4652,6 +4656,10 @@ html:has(.gc-page-nav) .sermon-heading { scroll-margin-top: 0; }
 .menu-overlay-backdrop {
     position: absolute;
     inset: 0;
+    /* 아이폰 사파리 아래 주소창 뒤까지 덮는다(위 모바일 메뉴 막과 같은 이유) */
+    bottom: auto;
+    min-height: 100%;
+    height: 100lvh;
     background: rgba(13, 33, 26, 0.55);
     backdrop-filter: blur(2px);
 }
