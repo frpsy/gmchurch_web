@@ -9,6 +9,8 @@
  *   node scripts/site-check.mjs compare <기준> <비교> [차이폴더]   픽셀 비교, 다르면 종료 코드 1
  *   node scripts/site-check.mjs perf [md 파일]      휴대폰 조건 실측(LCP·CLS·TBT·전송량·미사용 CSS/JS)
  *                                                   TBT는 근사값: 불러온 뒤 1.5초까지 모든 긴 작업의 50ms 초과분 합
+ *   node scripts/site-check.mjs layout             배치 버그(390·1024·1280·1920): 히어로 그림 가로 잘림, PC 히어로 그림이 본문 선 밖으로 넘침,
+ *                                                 히어로 제목·버튼 왼쪽 선 어긋남(실패) + 격자 마지막 줄 빈칸(후보, 판단 필요). 2026-12-08
  *   node scripts/site-check.mjs why                전송량 종류별 분해·큰 파일·흔들림 원인·LCP 요소·첫 화면 밖 즉시 로딩 이미지
  *
  * 옵션: --pages index.html,worship.html  (일부 페이지만)
@@ -455,6 +457,62 @@ async function why(browser, base) {
     }
 }
 
+/* ---------- layout ---------- */
+/* 2026-12-08 PC 화면 버그 세 건(#1214 버튼 32px 어긋남, #1215 그림 잘림·창 끝까지 넘침, #1216 4+2 빈칸)이
+   smoke(넘침·오류)에는 안 잡혀 만든 검사. 같은 유형을 숫자로 잡는다. */
+async function layout(browser, base) {
+    const problems = [], hints = [];
+    for (const width of [390, 1024, 1280, 1920]) {
+        const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+        await blockExternal(ctx, base);
+        const page = await ctx.newPage();
+        for (const p of listPages().filter(p => !p.startsWith('jubo/'))) {
+            await page.goto(base + p, { waitUntil: 'load' });
+            await page.addStyleTag({ content: FREEZE_CSS });
+            await settle(page);
+            const r = await page.evaluate(() => {
+                const out = { bad: [], hint: [] };
+                const box = e => e.getBoundingClientRect();
+                const hero = document.querySelector('.home .hero, .page-hero');
+                const img = hero?.querySelector('img');
+                if (img?.naturalWidth) {
+                    const b = box(img), s = getComputedStyle(img);
+                    const shown = s.objectFit === 'cover' ? Math.min(1, (b.width / b.height) / (img.naturalWidth / img.naturalHeight)) : 1;
+                    if (shown < 0.98) out.bad.push(`히어로 그림 가로 ${Math.round(shown * 100)}%만 보임`);
+                    // 본문 선 = 쪽에서 가장 넓은 본문 칸의 오른쪽(읽기용으로 좁힌 칸은 기준이 아니다)
+                    const lines = [...document.querySelectorAll('main .section .container')].map(c => box(c).right).filter(x => x > 0);
+                    const line = lines.length ? Math.max(...lines) : 0;
+                    if (innerWidth >= 800 && line && b.right > line + 2)
+                        out.bad.push(`히어로 그림 오른쪽 ${Math.round(b.right)} > 본문 선 ${Math.round(line)}`);
+                }
+                const h1 = hero?.querySelector('h1'), btn = hero?.querySelector('.home-actions a, .btn-next');
+                if (innerWidth >= 800 && h1 && btn && getComputedStyle(h1).textAlign !== 'center') {
+                    const d = Math.round(box(btn).left - box(h1).left);
+                    if (Math.abs(d) > 2) out.bad.push(`히어로 제목과 버튼 왼쪽 선 ${d}px 차이`);
+                }
+                for (const g of document.querySelectorAll('main *')) {
+                    const s = getComputedStyle(g);
+                    if (!s.display.includes('grid')) continue;
+                    const kids = [...g.children].filter(k => box(k).height > 2 && getComputedStyle(k).position === 'static');
+                    if (kids.length < 3) continue;
+                    const rows = new Map();
+                    kids.forEach(k => { const t = Math.round(box(k).top); rows.set(t, (rows.get(t) || 0) + 1); });
+                    const n = [...rows.values()];
+                    if (n.length > 1 && n[0] >= 3 && n.at(-1) <= n[0] / 2)
+                        out.hint.push(`격자 ${g.id ? '#' + g.id : g.className.split(' ')[0]} 줄당 ${n.join('+')}`);
+                }
+                return out;
+            });
+            r.bad.forEach(m => problems.push(`${width} ${p}: ${m}`));
+            r.hint.forEach(m => hints.push(`${width} ${p}: ${m}`));
+        }
+        await ctx.close();
+    }
+    problems.forEach(m => console.log('✗ ' + m));
+    [...new Set(hints)].forEach(m => console.log('? ' + m));
+    return problems;
+}
+
 /* ---------- main ---------- */
 const server = await startServer();
 const base = `http://127.0.0.1:${server.address().port}/`;
@@ -471,12 +529,16 @@ try {
     } else if (cmd === 'compare') {
         if (!rest[1]) throw new Error('기준 폴더와 비교 폴더를 주세요');
         code = (await compare(browser, path.resolve(rest[0]), path.resolve(rest[1]), rest[2] && path.resolve(rest[2]))) ? 1 : 0;
+    } else if (cmd === 'layout') {
+        const problems = await layout(browser, base);
+        console.log(problems.length ? `배치 문제 ${problems.length}건` : '배치 문제 없음(? 후보는 화면을 보고 판단)');
+        code = problems.length ? 1 : 0;
     } else if (cmd === 'why') {
         await why(browser, base);
     } else if (cmd === 'perf') {
         await perf(browser, base, rest[0] && path.resolve(rest[0]));
     } else {
-        console.log('사용법: node scripts/site-check.mjs smoke | shots <폴더> | compare <기준> <비교> [차이폴더] | perf [md]');
+        console.log('사용법: node scripts/site-check.mjs smoke | layout | shots <폴더> | compare <기준> <비교> [차이폴더] | perf [md]');
         code = 2;
     }
 } finally {
