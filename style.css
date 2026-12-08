@@ -265,6 +265,10 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 /* ── Navigation ──────────────────────────────────────────── */
+@keyframes mobile-scrim-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
 @keyframes mobile-menu-open {
     from { opacity: 0; transform: translateY(-6px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -3198,8 +3202,20 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
         display: flex;
         animation: mobile-menu-open 0.25s var(--md-ease-emphasized-decel) both;
     }
+    /* 메뉴가 열리면 아래 본문을 검색 창과 같은 막으로 어둡게 덮고 스크롤을 멈춘다(2026-12-08).
+       막을 누르면 body가 눌린 것이라 기존 바깥 누름 처리가 메뉴를 닫는다. */
+    body:has(.nav-menu.open)::after {
+        content: "";
+        position: fixed;
+        inset: var(--nav-h) 0 0 0;
+        z-index: 999;
+        background: rgba(13, 33, 26, 0.55);
+        animation: mobile-scrim-in 0.25s var(--md-ease-standard) both;
+    }
+    html:has(.nav-menu.open) { overflow: hidden; }
     @media (prefers-reduced-motion: reduce) {
-        .nav-menu.open { animation: none; }
+        .nav-menu.open,
+        body:has(.nav-menu.open)::after { animation: none; }
     }
     .nav-item {
         height: auto;
