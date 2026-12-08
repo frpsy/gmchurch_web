@@ -535,6 +535,7 @@ const IndexRenderer = {
                 <li><a href="sermon-${item.pageId}.html">
                     <span class="home-worship-row"><strong>${item.title}</strong></span>
                     <span class="home-worship-summary">${SermonsRenderer._dateLabel(item.date)} · ${item.preacher}</span>
+                    ${item.scripture ? `<span class="home-sermon-refs">${SermonsRenderer._refsHtml(item.scripture)}</span>` : ''}
                 </a></li>`).join('')}
             </ul>
             <div class="home-about-more">

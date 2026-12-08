@@ -41,3 +41,7 @@ it('첫 화면 바로 아래 첫 구역은 최근 설교다', () => {
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     expect(html.match(/<section class="section[^"]*" (?:id="([^"]+)")?/)[1]).toBe('recent-sermon');
 });
+
+it('최근 설교 카드는 봉독 구절을 설교 목록과 같은 방식(_refsHtml)으로 보여 준다(2026-12-08)', () => {
+    expect(source).toMatch(/home-sermon-refs">\$\{SermonsRenderer\._refsHtml\(item\.scripture\)\}/);
+});
