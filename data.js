@@ -253,7 +253,8 @@ const CHURCH_DATA = {
             { label: "공동체", href: "community.html", icon: "people" },
             { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
-            { label: "미디어", href: "media.html", icon: "film" }
+            { label: "미디어", href: "media.html", icon: "film" },
+            { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" }
         ],
         newcomerLabel: "처음 오신 분",
         heroWhen: "주일 예배",
