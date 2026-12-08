@@ -1574,7 +1574,7 @@ html[data-theme="dark"] .lit-current-tag {
         align-items: center;
         column-gap: clamp(1.5rem, 4vw, 3.5rem);
         max-width: none;
-        padding: clamp(1.5rem, 4vw, 3rem) max(1rem, calc((100% - 61rem) / 2));   /* 아래 홈 카드의 바깥 선과 같다 */
+        padding: clamp(1.5rem, 4vw, 3rem) max(2.5rem, calc((100% - 61rem) / 2));   /* 아래 홈 카드의 바깥 선과 같다(800~1056px은 2.5rem) */
     }
     .home-hero-bg {
         position: static;
