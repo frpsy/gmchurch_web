@@ -2012,17 +2012,13 @@ const CHURCH_DATA = {
             href: "worship.html",
             items: [
                 { label: "주일 감사성찬례",  href: "worship.html#main" },
+                { label: "주보·소식",       href: "bulletin.html" },
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "예배 자료",       href: "worship.html#resources" },
                 { label: "성무일과", href: "worship.html#daily-office" }
             ]
-        },
-        {
-            label: "주보·소식",
-            href: "bulletin.html",
-            items: []
         },
         {
             label: "교회력",
