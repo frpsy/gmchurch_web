@@ -375,11 +375,12 @@ const ContactBinder = {
             const kind = el.dataset.contact;
             if (kind === 'email') el.setAttribute('href', `mailto:${info.email}`);
             if (kind === 'phone') el.setAttribute('href', `tel:${info.phone}`);
-            const text = kind === 'email' ? info.email
-                : kind === 'phone' ? info.phone
-                : `${info.phone} / ${info.email}`;
             const target = el.querySelector('[data-contact-text]') || el;
-            target.textContent = text;
+            if (kind === 'both') {   // 전화·이메일을 함께 적는 자리도 각각 눌러 걸고 보낼 수 있게(2026-12-08)
+                target.innerHTML = `<a href="tel:${info.phone}" class="link-plain">${info.phone}</a> / <a href="mailto:${info.email}" class="link-plain">${info.email}</a>`;
+                return;
+            }
+            target.textContent = kind === 'email' ? info.email : info.phone;
         });
     }
 };
@@ -776,7 +777,7 @@ const HopeCenterRenderer = {
             </div></section>
             <section class="section hope-join" id="join"><div class="container children-join">
                 <div><p class="section-eyebrow">${d.joinEyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
-                <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd>${CHURCH_DATA.info.phone}</dd></div></dl></div>
+                <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd><a href="tel:${CHURCH_DATA.info.phone}" class="link-plain">${CHURCH_DATA.info.phone}</a></dd></div></dl></div>
                 <div class="next-step-cta-actions">
                     <a class="btn-next" href="giving.html">${d.givingLabel}</a>
                     <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
