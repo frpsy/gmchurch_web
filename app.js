@@ -654,7 +654,8 @@ const BcpRenderer = {
                     <h3 class="bcp-section-title">${sec.title}</h3>
                     ${sec.body.map(p => `<p class="anglican-para">${p}</p>`).join('')}
                 `).join('')}
-            </div>`;
+            </div>
+            ${WorshipRenderer._resources(CHURCH_DATA.worship)}`;
     }
 };
 
@@ -785,17 +786,31 @@ const HopeCenterRenderer = {
     }
 };
 
+/* 주일 예배 카드 — 예배와 기도·참여 안내가 같은 카드를 쓴다(시간·소요 시간·어린이 예배) */
+function sundayServiceCard(main) {
+    const f = CHURCH_DATA.worship.firstVisit;
+    const sunday = main.find(service => service.id === 'main');
+    const children = main.find(service => service.id === 'children');
+    const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
+    return `
+        <div class="info-card" id="${sunday.id}">
+            <h3>${sunday.title}</h3>
+            ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
+            ${row(f.durationLabel, f.duration)}
+            ${children ? row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${children.place}`) : ''}
+            ${children ? `<a class="btn-next" href="${children.href}">${children.linkLabel}</a>` : ''}
+        </div>`;
+}
+
 const WorshipRenderer = {
     render() {
         const servicesEl  = document.getElementById('worship-services');
         const eucharistEl = document.getElementById('worship-eucharist');
-        const resourcesEl = document.getElementById('worship-resources');
         const prayerEl    = document.getElementById('worship-prayer');
-        if (!servicesEl && !eucharistEl && !resourcesEl && !prayerEl) return;
+        if (!servicesEl && !eucharistEl && !prayerEl) return;
         const w = CHURCH_DATA.worship;
         if (servicesEl)  servicesEl.innerHTML  = this._services(w);
         if (eucharistEl) eucharistEl.innerHTML = this._eucharist(w);
-        if (resourcesEl) resourcesEl.innerHTML = this._resources(w);
         if (prayerEl)    prayerEl.innerHTML    = this._prayer(w);
     },
 
@@ -803,27 +818,7 @@ const WorshipRenderer = {
         return `
             <h2 class="sr-only">예배 안내</h2>
             <div class="worship-services-grid grid">
-                ${main.map(w => `
-                    <div class="info-card" id="${w.id}">
-                        <h3>${w.title}</h3>
-                        <div class="info-row">
-                            <strong>시간</strong>
-                            <span class="worship-time">${w.time}</span>
-                        </div>
-                        ${w.place ? `
-                        <div class="info-row">
-                            <strong>장소</strong>
-                            <span>${w.place}</span>
-                        </div>` : ''}
-                        ${w.href ? `<a class="btn-next" href="${w.href}">${w.linkLabel}</a>` : ''}
-                        ${w.verse ? `
-                        <blockquote class="liturgy-inner-quote worship-card-quote">
-                            "${w.verse}"<br><cite class="worship-card-cite">— ${w.verseRef}</cite>
-                        </blockquote>
-                        <p class="worship-card-detail">${w.detail}</p>
-                        ` : ''}
-                    </div>
-                `).join('')}
+                ${sundayServiceCard(main)}
             </div>
             ${guide ? `<div class="guide-banner"><p>${guide}</p></div>` : ''}
             <div class="worship-season">
@@ -872,23 +867,21 @@ const WorshipRenderer = {
         `;
     },
 
+    // 예배 자료(기도서·성가집·성서 바로가기)는 「공동기도서와 성가」 구역 안에 둔다
     _resources({ resources }) {
         if (!resources || !resources.length) return '';
         return `
-            <div class="liturgy-guide liturgy-guide--brand">
-                <div class="liturgy-section">
-                    <p class="section-eyebrow">Worship Resources</p>
-                    <h2 class="section-title">예배 자료</h2>
-                    <div class="resource-grid">
-                        ${resources.map(r => `
-                            <a class="resource-card" href="${r.url}" target="_blank" rel="noopener noreferrer">
-                                <span class="resource-icon" aria-hidden="true">${icon(r.icon)}</span>
-                                <h3 class="resource-title">${r.title}</h3>
-                                <p class="resource-desc">${r.desc}</p>
-                                <span class="resource-link">바로가기</span>
-                            </a>
-                        `).join('')}
-                    </div>
+            <div class="worship-resources liturgy-guide--brand" id="resources">
+                <h3 class="bcp-section-title">예배 자료</h3>
+                <div class="resource-grid">
+                    ${resources.map(r => `
+                        <a class="resource-card" href="${r.url}" target="_blank" rel="noopener noreferrer">
+                            <span class="resource-icon" aria-hidden="true">${icon(r.icon)}</span>
+                            <h4 class="resource-title">${r.title}</h4>
+                            <p class="resource-desc">${r.desc}</p>
+                            <span class="resource-link">바로가기</span>
+                        </a>
+                    `).join('')}
                 </div>
             </div>
         `;
@@ -940,9 +933,7 @@ const NewcomerRenderer = {
         const el = document.getElementById('newcomer-full');
         if (!el) return;
         const { firstVisit: f, communion, spaceGuide, main } = CHURCH_DATA.worship;
-        const { info, clergy, visit, childrenWorship } = CHURCH_DATA;
-        const sunday = main.find(service => service.id === 'main');
-        const children = main.find(service => service.id === 'children');
+        const { info, clergy, visit } = CHURCH_DATA;
         const primary = clergy[0] || {};
         const L = visit.labels;
         const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
@@ -960,13 +951,7 @@ const NewcomerRenderer = {
                 <div class="container">
                     <h2 class="sr-only" id="newcomer-visit-title">${f.title}</h2>
                     <div class="grid newcomer-visit">
-                        <div class="info-card">
-                            <h3>${sunday.title}</h3>
-                            ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
-                            ${row(f.durationLabel, f.duration)}
-                            ${row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${childrenWorship.place}`)}
-                            <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
-                        </div>
+                        ${sundayServiceCard(main)}
                         <div class="info-card">
                             <h3>${f.travelHeading}</h3>
                             ${row(f.addressLabel, info.addressShort)}

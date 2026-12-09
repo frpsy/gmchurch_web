@@ -654,7 +654,7 @@ const CHURCH_DATA = {
                 { icon: "paw", title: "반려동물", text: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다." }
             ],
             orderLink: "감사성찬례 순서",
-            contactTitle: "예배 문의",
+            contactTitle: "문의하기",
             mailLabel: "이메일 문의"
         },
         communion: {
@@ -666,13 +666,13 @@ const CHURCH_DATA = {
                     items: [
                         "제대 앞으로 나와 두 손을 펴고 빵을 받으십시오.",
                         "받은 빵은 포도주에 찍어 <strong>영하십시오</strong>.<span class=\"liturgy-gloss\">영하다: 성체를 받아 모시다</span>",
-                        "빵과 포도주를 받을 때 \"아멘\"으로 응답합니다.",
+                        "빵과 포도주를 받을 때 \"아멘\"으로 응답하십시오.",
                         "성찬 받는 방법이 궁금하시면 안내위원에게 문의해 주세요."
                     ]
                 },
                 {
                     title: "아직 세례를 받지 않으신 분",
-                    lead: "<strong>제대 앞으로 나오시면 강복(축복)을 받으실 수 있습니다.</strong>",
+                    lead: "<strong>제대 앞으로 나오시면 강복(축복 기도)을 받으실 수 있습니다.</strong>",
                     items: [
                         "두 손을 가슴에 X자로 모으시면 집전자가 머리에 손을 얹고 강복해 드립니다.",
                         "이때 하느님께서 여러분을 맞이하십니다."
@@ -772,7 +772,7 @@ const CHURCH_DATA = {
         ],
         prayer: {
             dailyOfficeIntro: [
-                "성무일과(매일기도)는 정해진 시간에 드리는 교회의 공적 기도입니다. \"늘 기도하십시오\"(1데살 5:17)라는 말씀을 따라 초대교회와 수도원 전통에서 이어져 온 기도의 리듬입니다.",
+                "성무일과는 정해진 시간에 드리는 교회의 공적 기도입니다. \"늘 기도하십시오\"(1데살 5:17)라는 말씀을 따라 초대교회와 수도원 전통에서 이어져 온 기도의 리듬입니다.",
                 "성공회 기도서에는 하루의 흐름을 따르는 네 가지 기도가 있습니다. 시편과 성서 봉독, 송가와 기도로 이루어집니다.",
                 "날마다 같은 기도문을 되풀이하는 이유는 같은 말씀을 거듭 새기며 하루의 때를 거룩하게 구별하기 위해서입니다. 아래 기도서를 따라 함께 기도할 수 있습니다."
             ],
@@ -781,7 +781,7 @@ const CHURCH_DATA = {
                     icon: "sunrise",
                     title: "아침기도",
                     en: "Morning Prayer",
-                    desc: "하루를 시작하며 드리는 기도입니다. 송가·시편·성서 봉독·기도로 구성됩니다.",
+                    desc: "하루를 시작하며 드리는 기도입니다.",
                     url: "https://dulkuka12.github.io/kbcp/morning-prayer.html"
                 },
                 {
@@ -814,9 +814,9 @@ const CHURCH_DATA = {
                         title: "공동기도서(Book of Common Prayer)란?",
                         body: [
                             "토마스 크랜머 캔터베리 대주교가 1549년에 첫 공동기도서를 펴냈습니다. 회중이 자기 나라 말로 예배에 참여할 수 있게 했습니다.",
-                            "성공회는 동방정교회나 로마가톨릭교회처럼 하나의 전례서(예배예식서)로 예배하는 '기도서의 교회'입니다. 성서, 기도서, 성가는 성공회 신앙생활의 세 기둥입니다.",
-                            "잉글랜드 종교개혁기에 크랜머 대주교가 성서와 개신교 교리를 바탕으로 동서고금의 훌륭한 기도문과 예식문을 참고해 영국의 보통 사람들이 가정에서도 쓸 수 있도록 엮었습니다. 영문학에서도 중요한 자료로 꼽힙니다.",
-                            "전례력(교회력), 성찬예배, 세례와 병자·혼인·상장례 같은 성사 예식, 성무일과(매일기도), 각종 기도문, 시편집으로 이뤄져 있습니다.",
+                            "크랜머는 성서와 개신교 교리를 바탕으로 동서고금의 훌륭한 기도문과 예식문을 참고했습니다. 평범한 영국 사람도 가정에서 쓸 수 있게 엮은 이 책은 영문학의 중요한 자료로도 꼽힙니다.",
+                            "성공회는 동방정교회나 로마가톨릭교회처럼 하나의 전례서(예배예식서)로 예배하는 '기도서의 교회'입니다. 성서와 기도서, 성가는 성공회 신앙생활의 세 기둥입니다.",
+                            "기도서에는 전례력(교회력)과 성찬예배, 세례와 병자·혼인·상장례 같은 성사 예식이 실려 있습니다. 성무일과(매일기도)와 여러 기도문, 시편집도 담겨 있습니다.",
                             "세계성공회는 이를 바탕으로 나라별 특성과 시대 변화를 반영한 공동기도서를 계속 만들어 가고 있습니다. 뉴질랜드 기도서는 마오리 원주민의 신앙을 잘 담아낸 예로 꼽힙니다."
                         ]
                     },
@@ -834,7 +834,7 @@ const CHURCH_DATA = {
                 icon: "globe",
                 title: "세계성공회 중보기도 목록",
                 en: "Anglican Cycle of Prayer",
-                desc: "전 세계 성공회 교구와 교회를 날마다 기억하며 기도합니다. 세계성공회가 공식 발행한 2023–2026년 기도 목록입니다.",
+                desc: "세계성공회가 공식 발행한 2023–2026년 기도 목록입니다.",
                 url: "https://www.anglicancommunion.org/wp-content/uploads/2026/02/acp_from-aba-to-divine-hope-via-zululand-2023-to-2026_webpdf.pdf"
             }
         }
@@ -1985,11 +1985,11 @@ const CHURCH_DATA = {
             href: "newcomer.html",
             items: [
                 { label: "방문 전 확인",    href: "newcomer.html#newcomer" },
-                { label: "예배 참여 방법", href: "newcomer.html#firsttime" },
-                { label: "영성체 안내",    href: "newcomer.html#communion" },
-                { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
+                { label: "예배 참여 방법", short: "참여 방법", href: "newcomer.html#firsttime" },
+                { label: "영성체 안내", short: "영성체",    href: "newcomer.html#communion" },
+                { label: "전례 공간 안내", short: "전례 공간", href: "newcomer.html#worship-space" },
                 { label: "자주 묻는 질문", href: "faq.html" },
-                { label: "문의하기",       href: "newcomer.html#contact" }
+                { label: "문의하기", short: "문의",       href: "newcomer.html#contact" }
             ]
         },
         {
@@ -2014,7 +2014,6 @@ const CHURCH_DATA = {
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
-                { label: "예배 자료",       href: "worship.html#resources" },
                 { label: "성무일과", href: "worship.html#daily-office" }
             ]
         },

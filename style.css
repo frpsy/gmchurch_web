@@ -2536,7 +2536,8 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 }
 /* 공동기도서와 성가: 제목도 다른 예배 단락처럼 본문과 같은 760px 칼럼에 맞춘다 */
 #worship-services, #worship-bcp { max-width: 760px; margin: 0 auto; }
-#worship-resources .section-title { margin-bottom: var(--space-6); }
+/* 예배 자료: 공동기도서 글 아래, 같은 칼럼 안의 소제목 + 바로가기 카드 */
+.worship-resources .bcp-section-title { margin-bottom: var(--space-5); }
 .liturgy-season-badge {
     display: inline-flex;
     flex-wrap: wrap;   /* 좁은 화면: '성령강림 후'가 글자 중간에서 끊기지 않고 항목 단위로 줄바꿈 */
@@ -2775,8 +2776,9 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .worship-card-quote    { margin-top: 1.25rem; font-size: var(--fs-sm); }
 .worship-card-cite     { font-size: var(--fs-label); font-style: normal; color: var(--text-muted); }
 .worship-card-detail   { margin-top: 1rem; font-size: var(--fs-desc); color: var(--text-muted); line-height: 1.9; }
-/* 두 시간 카드의 버튼은 카드 바닥에 나란히 둔다 */
+/* 주일 예배 카드(참여 안내와 같은 모양): 버튼은 카드 바닥에 둔다 */
 .worship-services-grid .info-card { display: flex; flex-direction: column; }
+.worship-services-grid .info-row strong { min-width: 4.75rem; }
 .worship-services-grid .info-row:last-of-type { margin-bottom: var(--space-5); }
 .worship-services-grid .btn-next { margin-top: auto; }
 @media (min-width: 600px) { .worship-services-grid .btn-next { align-self: flex-start; } }
