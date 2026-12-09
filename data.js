@@ -401,6 +401,7 @@ const CHURCH_DATA = {
                 milestones: [
                     { year: "1988", text: "성공회대학교 신학과 입학" },
                     { year: "1998", text: "서울교구 신학대학원 성직과정 입학 — 교구 여성 성직 과정생", first: true },
+                    { year: "2002", text: "부제 서품" },
                     { year: "2005", text: "사제 서품" },
                     { year: "2006", text: "동두천교회 보좌사제 — 서울교구 여성 사목자 일반교회 단독 사목", first: true },
                     { year: "—", text: "동두천·성북 나눔의집 원장 역임 — 서울교구 첫 여성 원장", first: true },
