@@ -409,7 +409,7 @@ const CHURCH_DATA = {
                     { year: "—", text: "동두천·성북 나눔의집 원장 역임 — 서울교구 첫 여성 원장", first: true },
                     { year: "2014", text: "강화 송산교회 관할사제 부임 — 서울교구 첫 여성 관할사제", first: true },
                     { year: "2025", text: "서울교구 서부교무구 총사제 임명 — 교구 여성 총사제", first: true },
-                    { year: "2026", text: "서울교구 첫 여성 성직자원 의장 선출(인준)", first: true }
+                    { year: "2026", text: "서울교구 첫 여성 성직자원 의장 선출", first: true }
                 ],
                 roles: [
                     "서울교구 청년연합회장(전, 1996)",
