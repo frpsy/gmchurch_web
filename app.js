@@ -3532,7 +3532,7 @@ const SundaysRenderer = {
             <div class="section-header">
                 <p class="section-eyebrow">Monthly Calendar</p>
                 <h2 class="section-title">이달의 교회력</h2>
-                <p class="section-sub">이달의 주일과 특별 절기입니다. 날짜의 배경 색은 그날의 전례색입니다.</p>
+                <p class="section-sub">이달의 주일과 특별 절기입니다. 날짜 배경색은 그날의 전례색입니다.</p>
             </div>
             <div class="lit-cal-wrap">${this._monthlyGrid(year, month, specialMap)}</div>`;
     },
