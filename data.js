@@ -254,7 +254,7 @@ const CHURCH_DATA = {
             { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
             { label: "주보·소식", href: "bulletin.html", icon: "pen" }
         ],
-        newcomerLabel: "처음 오신 분",
+        newcomerLabel: "참여 안내",
         heroWhen: "주일 예배",
         about: {
             title: "광명교회",
@@ -646,7 +646,7 @@ const CHURCH_DATA = {
             sameTimeLabel: "같은 시간",
             addressLabel: "주소",
             mapLink: "지도·길찾기",
-            joinTitle: "참여 안내",
+            joinTitle: "예배 참여 방법",
             welcome: "교회가 처음이신 분도, 세례를 받지 않으신 분도 함께 예배하실 수 있습니다.",
             tips: [
                 { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>일어서거나 앉는</strong> 때가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
@@ -952,7 +952,7 @@ const CHURCH_DATA = {
             bulletin:    { label: "주보·소식",       icon: "book",        href: "bulletin.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
-            newcomer:    { label: "처음 오신 분",        icon: "dove",        href: "newcomer.html" },
+            newcomer:    { label: "참여 안내",        icon: "dove",        href: "newcomer.html" },
             visit:       { label: "오시는 길",       icon: "map",         href: "visit.html" },
             community:   { label: "공동체 소개",     icon: "people",      href: "community.html" },
             greenchurch: { label: "녹색교회",        icon: "leaf",        href: "greenchurch.html" },
@@ -972,7 +972,7 @@ const CHURCH_DATA = {
             gallery:     { label: "사진 갤러리",     icon: "camera",      href: "gallery.html" },
             press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
-        // 첫 버튼은 처음 오신 분 → … → 교회력 → 처음 오신 분으로 한 바퀴 돈다(2026-12-08). 새 페이지는 이 줄에 끼워 넣는다
+        // 첫 버튼은 참여 안내 → … → 교회력 → 참여 안내로 한 바퀴 돈다(2026-12-08). 새 페이지는 이 줄에 끼워 넣는다
         pages: {
             newcomer:    { actions: ["faq", "worship"] },
             faq:         { actions: ["visit", "contact"] },
@@ -1983,11 +1983,11 @@ const CHURCH_DATA = {
 
     navigation: [
         {
-            label: "처음 오신 분",
+            label: "참여 안내",
             href: "newcomer.html",
             items: [
                 { label: "방문 전 확인",    href: "newcomer.html#newcomer" },
-                { label: "참여 안내",      href: "newcomer.html#firsttime" },
+                { label: "예배 참여 방법", href: "newcomer.html#firsttime" },
                 { label: "영성체 안내",    href: "newcomer.html#communion" },
                 { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
                 { label: "자주 묻는 질문", href: "faq.html" },

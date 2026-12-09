@@ -20,7 +20,7 @@ gmchurch_web/
 ├── about.html       교회 소개 (성공회·사제·철학·교회 이야기·연혁·로고·언론)
 ├── faq.html          자주 묻는 질문 (성공회 오해·궁금증 FAQ)
 ├── worship.html      예배 안내 (예배 카드·감사성찬례란·순서·예배 자료)
-├── newcomer.html     처음 오신 분 (환영·참여 안내·전례·전례 공간·영성체·문의)
+├── newcomer.html     참여 안내 (환영·참여 안내·전례·전례 공간·영성체·문의)
 ├── community.html    공동체 (희망터·엠마우스·소그룹·녹색교회)
 ├── sundays.html      교회력 허브 (이달의 교회력·전례독서·절기·특별 주일)
 ├── bulletin.html     주일 주보 (noindex, 이미지·PDF 목록)
@@ -313,9 +313,9 @@ const CHURCH_DATA = {
   └ 절기 안내          sundays.html#seasons             (JS)
   └ 특별 주일          sundays.html#special             (JS)
 
-처음 오신 분  newcomer.html
+참여 안내  newcomer.html
   └ 방문 전 확인       newcomer.html#newcomer           (JS)
-  └ 참여 안내          newcomer.html#firsttime          (JS)
+  └ 예배 참여 방법     newcomer.html#firsttime          (JS)
   └ 전례 공간 안내     newcomer.html#worship-space      (JS)  성수대·독서대·제대·성막·부활초
   └ 영성체 안내        newcomer.html#communion          (JS)
   └ 자주 묻는 질문     faq.html
@@ -593,7 +593,7 @@ window DOMContentLoaded
     (감사성찬례란?)         감사성찬례 소개
     #eucharist-order        감사성찬례 순서
     #resources              예배 자료 (외부 앱 링크)
-<section class="next-step-cta">           처음 오신 분으로 유도 CTA
+<section class="next-step-cta">           참여 안내로 유도 CTA
 ```
 
 ### newcomer.html
@@ -712,7 +712,7 @@ window DOMContentLoaded
 | `.sundays-page` | `sundays.html`의 `<main>` 클래스 — PC(769px~)에서 달력·전례독서 섹션을 560px 가운데 칼럼(제목·본문 같은 왼쪽선)으로, 현재 절기 카드를 760px 가운데로 배치. 제목은 좌측 정렬 유지, 모바일 변경 없음 |
 | `.liturgy-season-badge` | 현재 절기 배지 (색·심볼·절기명) |
 | `.liturgy-steps` / `.liturgy-step` | 감사성찬례 4단계 |
-| `.newcomer-visit` / `.newcomer-communion` / `.newcomer-tips` | 처음 오신 분 카드·타일 배치 (모양은 `.info-card`·`.space-item`) |
+| `.newcomer-visit` / `.newcomer-communion` / `.newcomer-tips` | 참여 안내 카드·타일 배치 (모양은 `.info-card`·`.space-item`) |
 | `.space-grid` / `.space-item` | 전례 공간 안내 카드 (아이콘 + 국문/영문명 + 설명) |
 | `.resource-grid` / `.resource-card` | 예배 자료 외부 링크 카드 (hover lift) |
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
