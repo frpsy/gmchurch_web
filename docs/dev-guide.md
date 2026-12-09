@@ -56,7 +56,7 @@
   성공회란? / 대한성공회 / 섬기는 이들 / 교회 이야기(about.html#philosophy — 철학·이야기 두 섹션을 하나로) / 교회 연혁(about.html#history) / 녹색교회(greenchurch.html)
 
 예배와 기도 (worship.html)
-  주일 감사성찬례 / 주보·소식(bulletin.html) / 어린이 예배 / 감사성찬례 순서 / 성무일과 / 예배 자료 / 공동기도서와 성가
+  주일 감사성찬례 / 주보·소식(bulletin.html) / 어린이 예배 / 감사성찬례 순서 / 공동기도서와 성가(예배 자료 포함, #resources) / 성무일과
 
 교회력 (sundays.html)
   이달의 교회력 / 전례독서(sundays.html#lectionary) / 절기 안내(sundays.html#seasons) / 특별 주일(sundays.html#special)

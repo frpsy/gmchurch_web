@@ -19,7 +19,7 @@ gmchurch_web/
 ├── index.html        메인 페이지
 ├── about.html       교회 소개 (성공회·사제·철학·교회 이야기·연혁·로고·언론)
 ├── faq.html          자주 묻는 질문 (성공회 오해·궁금증 FAQ)
-├── worship.html      예배 안내 (예배 카드·감사성찬례란·순서·예배 자료)
+├── worship.html      예배 안내 (주일 예배 카드·감사성찬례란·순서·공동기도서와 성가·예배 자료·성무일과)
 ├── newcomer.html     참여 안내 (환영·참여 안내·전례·전례 공간·영성체·문의)
 ├── community.html    공동체 (희망터·엠마우스·소그룹·녹색교회)
 ├── sundays.html      교회력 허브 (이달의 교회력·전례독서·절기·특별 주일)
@@ -239,7 +239,7 @@ const CHURCH_DATA = {
       intro: String,
       items: [{ icon, name, en, desc }]  // 성수대·독서대·제대·성막·부활초 5개
     },
-    resources: [          // 예배 자료 — 외부 앱 링크 카드 (worship.html#resources)
+    resources: [          // 예배 자료 — 외부 앱 링크 카드. 「공동기도서와 성가」 구역 안에 그린다 (worship.html#resources)
       { icon, title, desc, url }   // 기도서·성가·공동번역 성서
     ]
   },
@@ -301,10 +301,9 @@ const CHURCH_DATA = {
 예배와 기도  worship.html
   └ 주일 감사성찬례    worship.html#main                (JS)
   └ 주보·소식          bulletin.html                    (상세 페이지로 직접 이동)
-  └ 어린이 예배        worship.html#children            (JS)
+  └ 어린이 예배        children.html                    (상세 페이지로 직접 이동)
   └ 감사성찬례 순서    worship.html#eucharist-order     (JS)
   └ 공동기도서와 성가  worship.html#bcp-hymnal          (JS)
-  └ 예배 자료          worship.html#resources           (JS)
   └ 성무일과 worship.html#daily-office        (JS)
 
 교회력  sundays.html
@@ -712,7 +711,8 @@ window DOMContentLoaded
 | `.sundays-page` | `sundays.html`의 `<main>` 클래스 — PC(769px~)에서 달력·전례독서 섹션을 560px 가운데 칼럼(제목·본문 같은 왼쪽선)으로, 현재 절기 카드를 760px 가운데로 배치. 제목은 좌측 정렬 유지, 모바일 변경 없음 |
 | `.liturgy-season-badge` | 현재 절기 배지 (색·심볼·절기명) |
 | `.liturgy-steps` / `.liturgy-step` | 감사성찬례 4단계 |
-| `.newcomer-visit` / `.newcomer-communion` / `.newcomer-tips` | 참여 안내 카드·타일 배치 (모양은 `.info-card`·`.space-item`) |
+| `.newcomer-visit` / `.newcomer-communion` / `.newcomer-tips` | 참여 안내 카드·타일 배치 (모양은 `.info-card`·`.space-item`). 주일 예배 카드는 `sundayServiceCard()`로 예배와 기도와 함께 쓴다 |
+| `.worship-resources` | 예배와 기도 「공동기도서와 성가」 안의 예배 자료 묶음(소제목 + `.resource-grid`) |
 | `.space-grid` / `.space-item` | 전례 공간 안내 카드 (아이콘 + 국문/영문명 + 설명) |
 | `.resource-grid` / `.resource-card` | 예배 자료 외부 링크 카드 (hover lift) |
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
