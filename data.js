@@ -1723,36 +1723,6 @@ const CHURCH_DATA = {
                 alt: "2023년 녹색교회 선정 상패"
             },
             {
-                id: "p14",
-                title: "희망터 봉사자들의 기도",
-                desc: "희망터 주방에서 봉사자들이 두 손을 모으고 기도합니다.",
-                category: "공동체",
-                date: "",
-                src: "images/gallery/community/hopecenter-prayer.webp",
-                thumb: "images/gallery/community/hopecenter-prayer-thumb.webp",
-                alt: "주방 조리대 앞에서 두 손을 모으고 기도하는 봉사자들"
-            },
-            {
-                id: "p15",
-                title: "이웃에게 드릴 반찬",
-                desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.",
-                category: "공동체",
-                date: "",
-                src: "images/gallery/community/hopecenter-dishes.webp",
-                thumb: "images/gallery/community/hopecenter-dishes-thumb.webp",
-                alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀"
-            },
-            {
-                id: "p16",
-                title: "나눔 물품을 싣고",
-                desc: "나눔 물품을 가득 실은 차량 앞에 선 광명 희망터 봉사자들.",
-                category: "공동체",
-                date: "",
-                src: "images/gallery/community/hopecenter-delivery.webp",
-                thumb: "images/gallery/community/hopecenter-delivery-thumb.webp",
-                alt: "나눔 물품 상자를 가득 실은 차량 앞에 선 봉사자 세 사람"
-            },
-            {
                 id: "p17",
                 title: "하늘과 들판 위의 교회",
                 desc: "",
@@ -1821,26 +1791,6 @@ const CHURCH_DATA = {
                 "src": "images/children/card-note.webp",
                 "thumb": "images/children/card-note-sm.webp",
                 "alt": "손글씨와 교회 그림으로 채운 분홍색 카드"
-            },
-            {
-                "id": "hope-kitchen",
-                "title": "희망터 주방",
-                "desc": "",
-                "category": "공동체",
-                "date": "",
-                "src": "images/hopecenter/kitchen.webp",
-                "thumb": "images/hopecenter/kitchen-sm.webp",
-                "alt": "희망터 주방에서 고개 숙여 기도하는 봉사자 세 사람"
-            },
-            {
-                "id": "hope-handoff",
-                "title": "가정에 전합니다",
-                "desc": "",
-                "category": "공동체",
-                "date": "",
-                "src": "images/hopecenter/handoff.webp",
-                "thumb": "images/hopecenter/handoff-sm.webp",
-                "alt": "봉사자가 이웃에게 반찬 봉투를 건네는 모습"
             }
         ]
     },

@@ -101,12 +101,12 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
 describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
-    it('첫 화면은 일러스트, 원본 사진은 본문과 갤러리에 둔다', () => {
+    it('첫 화면은 일러스트, 원본 사진은 본문에 두고 갤러리에는 희망터 사진을 두지 않는다', () => {
         expect(hero).toContain('images/hero/wide/hopecenter.webp');
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');
         expect(data.hopeCenter.kitchenImage.src).toBe('kitchen');
-        expect(data.photoGallery.photos.map(i => i.src)).toContain('images/hopecenter/kitchen.webp');
+        expect(data.photoGallery.photos.some(i => /hopecenter/.test(i.src))).toBe(false);
     });
 });
