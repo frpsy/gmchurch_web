@@ -20,7 +20,7 @@ gmchurch_web/
 ├── about.html       교회 소개 (성공회·사제·철학·교회 이야기·연혁·로고·언론)
 ├── faq.html          자주 묻는 질문 (성공회 오해·궁금증 FAQ)
 ├── worship.html      예배 안내 (주일 예배 카드·감사성찬례란·순서·공동기도서와 성가·예배 자료·성무일과)
-├── newcomer.html     참여 안내 (환영·참여 안내·전례·전례 공간·영성체·문의)
+├── newcomer.html     옛 참여 안내 주소(예배 안내·오시는 길로 이동만 함, 2026-12-09)
 ├── community.html    공동체 (희망터·엠마우스·소그룹·녹색교회)
 ├── sundays.html      교회력 허브 (이달의 교회력·전례독서·절기·특별 주일)
 ├── bulletin.html     주일 주보 (noindex, 이미지·PDF 목록)
@@ -312,13 +312,12 @@ const CHURCH_DATA = {
   └ 절기 안내          sundays.html#seasons             (JS)
   └ 특별 주일          sundays.html#special             (JS)
 
-참여 안내  newcomer.html
-  └ 방문 전 확인       newcomer.html#newcomer           (JS)
-  └ 예배 참여 방법     newcomer.html#firsttime          (JS)
-  └ 전례 공간 안내     newcomer.html#worship-space      (JS)  성수대·독서대·제대·성막·부활초
-  └ 영성체 안내        newcomer.html#communion          (JS)
-  └ 자주 묻는 질문     faq.html
-  └ 문의하기           newcomer.html#contact            (JS)
+(참여 안내는 2026-12-09에 폐지: 예배 안내로 합침. 옛 newcomer.html 주소와 앵커는 worship.html·visit.html로 이동한다)
+예배와 기도 하위: 예배 안내(worship.html#guide) · 자주 묻는 질문(faq.html) · 어린이 예배 · 주보·소식 · 감사성찬례 순서 · 공동기도서와 성가 · 성무일과
+  └ 예배 참여 방법     worship.html#firsttime           (JS)
+  └ 영성체 안내        worship.html#communion           (JS)
+  └ 전례 공간 안내     worship.html#worship-space       (JS)  성수대·독서대·제대·성막·부활초
+오시는 길 하위: 주소·교통 · 주차 안내 · 문의하기(visit.html#contact, JS)
 
 공동체  community.html
   └ 광명 희망터        hopecenter.html                  (상세 페이지로 직접 이동)
@@ -382,13 +381,13 @@ window DOMContentLoaded
       │       id="resources"        예배 자료 (기도서·성가·성서 외부 링크 카드)
       │     ※ liturgicalSeason(s).color / s.colorLight 인라인 style 적용
       │
-      ├── NewcomerRenderer.render()   → #newcomer-full (newcomer.html)
+      ├── WorshipRenderer._services()  → #worship-services (worship.html, 예배 안내)
       │     구역(.section)을 흰색·연회색으로 번갈아 놓는다. 부품은 사이트 공통(.info-card·.info-row·.bus-chip·.space-item)
-      │       id="newcomer"         방문 전 확인 (예배 카드 · 오시는 길 카드)
-      │       id="firsttime"        참여 안내 (타일 4개 + 감사성찬례 순서)
+      │       id="guide"            예배 안내 (예배 카드 · 오시는 길 카드 · 전례 절기)
+      │       id="firsttime"        예배 참여 방법 (타일 4개 + 감사성찬례 순서)
       │       id="communion"        영성체 안내 (카드 2개)
       │       id="worship-space"    전례 공간 안내 (성수대·독서대·제대·성막·부활초, 모두 펼침)
-      │       id="contact"          예배 문의
+      │     문의는 VisitRenderer가 #visit-contact(visit.html)에 그린다
       │     ※ 데이터 출처: CHURCH_DATA.worship.firstVisit / communion / spaceGuide, visit
       │
       ├── CommunityRenderer.render()  → #community-full (community.html)
@@ -592,21 +591,11 @@ window DOMContentLoaded
     (감사성찬례란?)         감사성찬례 소개
     #eucharist-order        감사성찬례 순서
     #resources              예배 자료 (외부 앱 링크)
-<section class="next-step-cta">           참여 안내로 유도 CTA
+<section class="next-step-cta">           다음 걸음(어린이 예배·주보)
 ```
 
 ### newcomer.html
-```html
-<div class="page-hero">
-<nav class="gc-page-nav">
-  #newcomer-full                            ← NewcomerRenderer (구역마다 <section class="section">)
-    #newcomer               방문 전 확인 (예배 · 오시는 길 카드)
-    #firsttime              참여 안내 (타일 4개)
-    #communion              영성체 안내
-    #worship-space          전례 공간 안내 (성수대·독서대·제대·성막·부활초)
-    #contact                예배 문의
-<section class="next-step-cta">           예배 안내로 유도 CTA
-```
+옛 참여 안내 주소. 렌더러 없이 `worship.html`(#guide·#firsttime·#communion·#worship-space)과 `visit.html#contact`로 보내는 이동 페이지다(noindex, 사이트맵에서 뺌).
 
 ### community.html / giving.html / visit.html
 ```html

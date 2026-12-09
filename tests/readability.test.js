@@ -10,7 +10,7 @@ const renderer = name => app.slice(app.indexOf(`const ${name} = {`)).split('\n};
 describe('읽기와 누르기', () => {
     it.each(['CommunityRenderer', 'GivingRenderer', 'VisitRenderer', 'MediaRenderer', 'WorshipRenderer'])(
         '%s는 h1과 h3 사이에 화면 낭독기용 h2를 둔다', name => {
-            expect(renderer(name)).toContain('<h2 class="sr-only">');
+            expect(renderer(name)).toMatch(/<h2 class="sr-only"[ >]/);
         });
 
     it.each(['.faq-cat-title', '.links-group-title', '.sermon-archive-header h2', '.privacy-h2', '.section-title--sub'])(

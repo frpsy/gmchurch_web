@@ -16,7 +16,7 @@ describe('홈 첫 화면을 HTML에 미리 넣기', () => {
         expect(hero).toMatch(/<p class="hero-sub" id="hero-sub">[^<]+<\/p>/);
         expect(hero).toContain('href="visit.html"');
         expect(hero).toContain('href="bulletin.html#bulletin-');
-        expect(hero).toContain('href="worship.html#main"');
+        expect(hero).toContain('href="worship.html#guide"');
         expect(hero).toMatch(/오전 \d+:\d\d/);
     });
 });

@@ -55,10 +55,10 @@ describe('다음 걸음 영역', () => {
     it('첫 버튼만 따라가도 모든 안내 페이지를 한 번씩 돌아 제자리로 온다', () => {
         const pageOf = key => nextStep.links[key].href.split('#')[0].replace('.html', '');
         const seen = [];
-        for (let page = 'newcomer'; !seen.includes(page); page = pageOf(nextStep.pages[page].actions[0])) seen.push(page);
+        for (let page = 'faq'; !seen.includes(page); page = pageOf(nextStep.pages[page].actions[0])) seen.push(page);
         // 헌금 안내는 둘러보기에 넣지 않는다
         expect([...seen].sort()).toEqual(Object.keys(nextStep.pages).filter(k => k !== 'giving').sort());
-        expect(pageOf(nextStep.pages[seen.at(-1)].actions[0])).toBe('newcomer');
+        expect(pageOf(nextStep.pages[seen.at(-1)].actions[0])).toBe('faq');
     });
 
     it('본문 끝에 녹색 주 버튼이 이미 있는 페이지는 quiet로 두어 진한 버튼이 연달아 보이지 않게 한다(2026-12-09)', () => {
