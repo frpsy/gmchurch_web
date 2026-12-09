@@ -228,7 +228,7 @@ async function juboSmoke(browser, base) {
 
 /* 홈에서 출발해 전환 가능한 페이지를 두 바퀴 돌며 document·window 리스너 수를 센다 */
 async function pageSwitchListeners(browser, base) {
-    const ROUTE = ['worship.html', 'newcomer.html', 'about.html', 'community.html', 'sundays.html',
+    const ROUTE = ['worship.html', 'about.html', 'community.html', 'sundays.html',
         'media.html', 'visit.html', 'bulletin.html', 'index.html'];
     const ctx = await browser.newContext({ viewport: VIEWPORTS.d });
     await blockExternal(ctx, base);

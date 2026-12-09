@@ -951,12 +951,11 @@ const CHURCH_DATA = {
             bulletin:    { label: "주보·소식",       icon: "book",        href: "bulletin.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
-            newcomer:    { label: "참여 안내",        icon: "dove",        href: "newcomer.html" },
             visit:       { label: "오시는 길",       icon: "map",         href: "visit.html" },
             community:   { label: "공동체 소개",     icon: "people",      href: "community.html" },
             greenchurch: { label: "녹색교회",        icon: "leaf",        href: "greenchurch.html" },
             giving:      { label: "헌금 안내",       icon: "hands-heart", href: "giving.html" },
-            contact:     { label: "문의하기",        icon: "mail",        href: "newcomer.html#contact" },
+            contact:     { label: "문의하기",        icon: "mail",        href: "visit.html#contact" },
             calendar:    { label: "교회력",          icon: "calendar",    href: "sundays.html" },
             about:       { label: "교회 소개",       icon: "pillar",      href: "about.html" },
             media:       { label: "미디어",          icon: "film",        href: "media.html" },
@@ -971,28 +970,27 @@ const CHURCH_DATA = {
             gallery:     { label: "사진 갤러리",     icon: "camera",      href: "gallery.html" },
             press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
-        // 첫 버튼은 참여 안내 → … → 교회력 → 참여 안내로 한 바퀴 돈다(2026-12-08). 새 페이지는 이 줄에 끼워 넣는다
+        // 첫 버튼은 자주 묻는 질문 → … → 교회력 → 자주 묻는 질문으로 한 바퀴 돈다(2026-12-08, 참여 안내를 예배 안내로 합친 뒤 시작점은 자주 묻는 질문). 새 페이지는 이 줄에 끼워 넣는다
         // quiet: true는 바로 위 본문에 이미 녹색 주 버튼이 있는 페이지다. 진한 버튼이 연달아 둘 보이지 않게 두 버튼 모두 보조 모양으로 둔다(2026-12-09)
         pages: {
-            newcomer:    { actions: ["faq", "worship"] },
             faq:         { actions: ["visit", "contact"] },
-            visit:       { actions: ["worship", "newcomer"] },
+            visit:       { actions: ["worship", "faq"] },
             worship:     { actions: ["children", "bulletin"] },
             children:    { actions: ["about", "worship"] },
-            about:       { actions: ["greenchurch", "newcomer"] },
+            about:       { actions: ["greenchurch", "worship"] },
             greenchurch: { actions: ["links", "worship"] },
             links:       { actions: ["community", "about"] },
             community:   { actions: ["hopecenter", "smallgroup"] },
             hopecenter:  { actions: ["smallgroup", "community"], quiet: true },
             smallgroup:  { actions: ["emmaus", "contact"] },
             emmaus:      { actions: ["media", "community"] },
-            media:       { actions: ["sermons", "newcomer"] },
+            media:       { actions: ["sermons", "worship"] },
             sermons:     { actions: ["videos", "bulletin"] },
             videos:      { actions: ["gallery", "media"], quiet: true },
             gallery:     { actions: ["press", "media"] },
             press:       { actions: ["bulletin", "about"] },
             bulletin:    { actions: ["calendar", "eucharist"] },
-            sundays:     { actions: ["newcomer", "worship"] },
+            sundays:     { actions: ["faq", "worship"] },
             giving:      { actions: ["community", "worship"] }
         }
     },
@@ -1983,18 +1981,6 @@ const CHURCH_DATA = {
 
     navigation: [
         {
-            label: "참여 안내",
-            href: "newcomer.html",
-            items: [
-                { label: "방문 전 확인",    href: "newcomer.html#newcomer" },
-                { label: "예배 참여 방법", short: "참여 방법", href: "newcomer.html#firsttime" },
-                { label: "영성체 안내", short: "영성체",    href: "newcomer.html#communion" },
-                { label: "전례 공간 안내", short: "전례 공간", href: "newcomer.html#worship-space" },
-                { label: "자주 묻는 질문", href: "faq.html" },
-                { label: "문의하기", short: "문의",       href: "newcomer.html#contact" }
-            ]
-        },
-        {
             label: "교회 소개",
             href: "about.html",
             items: [
@@ -2011,9 +1997,10 @@ const CHURCH_DATA = {
             label: "예배와 기도",
             href: "worship.html",
             items: [
-                { label: "주일 감사성찬례",  href: "worship.html#main" },
-                { label: "주보·소식",       href: "bulletin.html" },
+                { label: "예배 안내",       href: "worship.html#guide" },
+                { label: "자주 묻는 질문",   short: "질문", href: "faq.html" },
                 { label: "어린이 예배",     href: "children.html" },
+                { label: "주보·소식",       href: "bulletin.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "성무일과", href: "worship.html#daily-office" }
@@ -2054,7 +2041,8 @@ const CHURCH_DATA = {
             href: "visit.html",
             items: [
                 { label: "주소·교통", href: "visit.html#location" },
-                { label: "주차 안내", href: "visit.html#parking" }
+                { label: "주차 안내", href: "visit.html#parking" },
+                { label: "문의하기", short: "문의", href: "visit.html#contact" }
             ]
         }
     ]

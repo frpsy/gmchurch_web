@@ -5,21 +5,21 @@
     <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000);try{if(localStorage.getItem('gm-theme')==='dark')h.dataset.theme='dark'}catch{}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>예배와 기도 — 대한성공회 광명교회</title>
-    <meta name="description" content="성공회 전례 안에서 드리는 주일 감사성찬례, 어린이 예배, 성무일과, 세계성공회 중보기도 안내.">
+    <meta name="description" content="주일 예배 시간과 처음 참여하는 방법, 영성체, 전례 공간, 감사성찬례 순서, 성무일과를 안내합니다.">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://frpsy.github.io/gmchurch_web/worship.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="대한성공회 광명교회">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:title" content="예배와 기도 — 대한성공회 광명교회">
-    <meta property="og:description" content="성공회 전례 안에서 드리는 주일 감사성찬례, 어린이 예배, 성무일과, 세계성공회 중보기도 안내.">
+    <meta property="og:description" content="주일 예배 시간과 처음 참여하는 방법, 영성체, 전례 공간, 감사성찬례 순서, 성무일과를 안내합니다.">
     <meta property="og:url" content="https://frpsy.github.io/gmchurch_web/worship.html">
     <meta property="og:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v3.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="예배와 기도 — 대한성공회 광명교회">
-    <meta name="twitter:description" content="성공회 전례 안에서 드리는 주일 감사성찬례, 어린이 예배, 성무일과, 세계성공회 중보기도 안내.">
+    <meta name="twitter:description" content="주일 예배 시간과 처음 참여하는 방법, 영성체, 전례 공간, 감사성찬례 순서, 성무일과를 안내합니다.">
     <meta name="twitter:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v3.png">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -62,19 +62,17 @@
     <!-- ── 섹션 내비게이션 (sticky) ──────────────────────── -->
     <nav class="gc-page-nav" aria-label="예배 섹션 이동">
         <div class="container">
+            <a href="#guide" class="gc-nav-link" data-worship-section="guide">예배 안내</a>
+            <a href="#communion" class="gc-nav-link" data-worship-section="communion">영성체</a>
+            <a href="#worship-space" class="gc-nav-link" data-worship-section="worship-space">전례 공간</a>
             <a href="#eucharist-order" class="gc-nav-link" data-worship-section="eucharist-order">감사성찬례 순서</a>
             <a href="#bcp-hymnal" class="gc-nav-link" data-worship-section="bcp-hymnal">공동기도서와 성가</a>
             <a href="#daily-office" class="gc-nav-link" data-worship-section="daily-office">성무일과</a>
         </div>
     </nav>
 
-    <!-- ── 예배 안내 ────────────────────────────────────────── -->
-    <section class="section" id="services-section">
-        <div class="container">
-            <h2 class="sr-only">예배 시간 안내</h2>
-            <div id="worship-services"></div>
-        </div>
-    </section>
+    <!-- ── 예배 안내(시간·교통·처음 참여·영성체·전례 공간) ───────── -->
+    <div id="worship-services"></div>
 
     <!-- ── 감사성찬례 순서 ──────────────────────────────────── -->
     <section class="section gc-section-alt" id="eucharist">
