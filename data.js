@@ -254,7 +254,7 @@ const CHURCH_DATA = {
             { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
             { label: "주보·소식", href: "bulletin.html", icon: "pen" }
         ],
-        newcomerLabel: "참여 안내",
+        bulletinLabel: "주보 보기",
         heroWhen: "주일 예배",
         about: {
             title: "광명교회",
