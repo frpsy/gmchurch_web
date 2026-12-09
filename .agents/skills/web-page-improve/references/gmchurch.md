@@ -48,11 +48,10 @@
 ## 검증 명령
 ```bash
 npm test
-python3 -m http.server 8000
 PW_MODULE=<playwright 경로> node scripts/site-check.mjs smoke          # 오류·404·가로 넘침
 PW_MODULE=<playwright 경로> node scripts/site-check.mjs shots <폴더>   # 390·1280 × 라이트·다크
 PW_MODULE=<playwright 경로> node scripts/site-check.mjs compare <전> <후>
-PLAYWRIGHT_MODULE=<playwright 경로> node scripts/audit-alignment.js --list   # 「세 줄+」 0건
+PW_MODULE=<playwright 경로> node scripts/audit-alignment.js --list   # 「세 줄+」 0건(서버 불필요)
 ```
 - 화면이 바뀌면 안 되는 성능·리팩토링은 `compare` 차이 0.
 - 스크린샷 두 세트를 동시에 찍지 않는다.
