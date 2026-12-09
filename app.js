@@ -722,7 +722,7 @@ const ChildrenRenderer = {
                     <div><dt>${d.parentsAudienceLabel}</dt><dd>${d.parentsAudience}</dd></div>
                 </dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next btn-next--primary" href="smallgroup.html#${parents.id}">${d.parentsLinkLabel}</a>
+                    <a class="btn-next" href="smallgroup.html#${parents.id}">${d.parentsLinkLabel}</a>
                 </div>
             </div></section>` : ''}`;
     }
