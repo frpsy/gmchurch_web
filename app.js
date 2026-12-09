@@ -2871,14 +2871,17 @@ const BulletinRenderer = {
         if (!item.images || item.images.length === 0) {
             return verse + news + (pdfBtn || `<p class="bulletin-empty-inner">주보가 준비 중입니다.</p>`);
         }
-        // 소식이 위에 있으니 주보 이미지만 보려는 사람은 버튼으로 바로 내려간다
-        const jump = news
-            ? `<button type="button" class="bulletin-pdf-btn bulletin-jump" data-jump="bulletin-pages-${item.date}">주보 이미지 보기</button>`
-            : '';
+        // 주보 이미지를 먼저 펼쳐 두고, 교회 소식은 아래 버튼으로 연다(2026-12-09 사용자 지시)
         const imgs = item.images.map((src, i) =>
             `<img src="${src}" alt="${item.label} 주보 ${i + 1}쪽" loading="lazy" class="bulletin-page" tabindex="0" role="button">`
         ).join('');
-        return `${verse}${jump}${news}<div class="bulletin-pages" id="bulletin-pages-${item.date}">${imgs}</div>${pdfBtn}`;
+        const newsId = `bulletin-news-${item.date}`;
+        const toggle = news
+            ? `<button type="button" class="bulletin-pdf-btn bulletin-news-toggle" aria-expanded="false" aria-controls="${newsId}">${icon('pen')} 교회 소식 보기</button>`
+            : '';
+        const actions = toggle || pdfBtn ? `<div class="bulletin-actions">${toggle}${pdfBtn}</div>` : '';
+        const newsBox = news ? `<div class="bulletin-news" id="${newsId}" hidden>${news}</div>` : '';
+        return `${verse}<div class="bulletin-pages" id="bulletin-pages-${item.date}">${imgs}</div>${actions}${newsBox}`;
     },
 
     _renderPage(el, items, page, selectedDate) {
@@ -2987,8 +2990,14 @@ const BulletinRenderer = {
             dlg.showModal();
         };
         el.addEventListener('click', e => {
-            const jump = e.target.closest('.bulletin-jump');
-            if (jump) App._scrollToHash('#' + jump.dataset.jump, { focus: true });
+            const toggle = e.target.closest('.bulletin-news-toggle');
+            if (toggle) {
+                const box = document.getElementById(toggle.getAttribute('aria-controls'));
+                const open = toggle.getAttribute('aria-expanded') !== 'true';
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.lastChild.textContent = open ? ' 교회 소식 접기' : ' 교회 소식 보기';
+                if (box) box.hidden = !open;
+            }
             const img = e.target.closest('.bulletin-page');
             if (img) open(img);
         });
