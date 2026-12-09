@@ -1773,7 +1773,10 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 @media (min-width: 960px) {
     .home main > :is(#about-brief, #worship) > .container { display: flex; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { display: flex; flex: 1; flex-direction: column; }
-    .home :is(#about-brief-content, #worship-grid) { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
+    /* 내용은 위에서부터 놓아 두 카드의 제목·정보 줄 간격을 맞추고, 남는 높이는 항목과 버튼 사이로 보낸다.
+       가운데에 두면 짧은 쪽 카드의 제목과 정보 줄이 벌어졌다(2026-12-09) */
+    .home :is(#about-brief-content, #worship-grid) { justify-content: flex-start; }
+    .home #about-brief-content > .home-about-more { margin-top: auto; }
 }
 /* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다.
    면을 칠한 알약은 버튼처럼 보여, 아이콘과 글만 둔다(2026-12-05) */
