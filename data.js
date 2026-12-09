@@ -250,9 +250,9 @@ const CHURCH_DATA = {
             { label: "공동체", href: "community.html", icon: "people" },
             { label: "설교와 강연", href: "sermons.html", icon: "book" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
-            { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
+            { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
-            { label: "주보·소식", href: "bulletin.html", icon: "pen" }
+            { label: "자주 묻는 질문", href: "faq.html", icon: "question" }
         ],
         bulletinLabel: "주보 보기",
         heroWhen: "주일 예배",
@@ -267,7 +267,9 @@ const CHURCH_DATA = {
         worship: {
             title: "예배 안내",
             visitLabel: "오시는 길",
-            more: "예배 안내 보기",
+            more: "예배와 기도 보기",
+            // 예배 목록 아래 셋째 줄: 처음 오는 사람을 예배 안내의 참여 방법으로 보낸다(2026-12-09)
+            firstTime: { title: "처음 예배에 참여할 때", summary: "예배 순서와 영성체를 미리 알아보세요.", href: "worship.html#firsttime" },
             phoneLabel: "전화하기"
         },
         sermon: { title: "최근 설교", more: "설교와 강연 보기" }
@@ -1419,12 +1421,12 @@ const CHURCH_DATA = {
                 items: [
                     {
                         q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='newcomer.html'>참여 안내</a>를 참고해 주세요.",
+                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>참여 안내</a>를 참고해 주세요.",
                         refs: []
                     },
                     {
                         q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
-                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='newcomer.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
+                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
                         refs: []
                     }
                 ]
