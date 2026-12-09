@@ -971,6 +971,7 @@ const CHURCH_DATA = {
             press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
         // 첫 버튼은 참여 안내 → … → 교회력 → 참여 안내로 한 바퀴 돈다(2026-12-08). 새 페이지는 이 줄에 끼워 넣는다
+        // quiet: true는 바로 위 본문에 이미 녹색 주 버튼이 있는 페이지다. 진한 버튼이 연달아 둘 보이지 않게 두 버튼 모두 보조 모양으로 둔다(2026-12-09)
         pages: {
             newcomer:    { actions: ["faq", "worship"] },
             faq:         { actions: ["visit", "contact"] },
@@ -981,12 +982,12 @@ const CHURCH_DATA = {
             greenchurch: { actions: ["links", "worship"] },
             links:       { actions: ["community", "about"] },
             community:   { actions: ["hopecenter", "smallgroup"] },
-            hopecenter:  { actions: ["smallgroup", "community"] },
+            hopecenter:  { actions: ["smallgroup", "community"], quiet: true },
             smallgroup:  { actions: ["emmaus", "contact"] },
             emmaus:      { actions: ["media", "community"] },
             media:       { actions: ["sermons", "newcomer"] },
             sermons:     { actions: ["videos", "bulletin"] },
-            videos:      { actions: ["gallery", "media"] },
+            videos:      { actions: ["gallery", "media"], quiet: true },
             gallery:     { actions: ["press", "media"] },
             press:       { actions: ["bulletin", "about"] },
             bulletin:    { actions: ["calendar", "eucharist"] },
