@@ -983,7 +983,6 @@ const NewcomerRenderer = {
                 <div class="container">
                     <div class="section-header">
                         <h2 class="section-title">${f.joinTitle}</h2>
-                        <p class="section-sub section-sub--read">${f.welcome}</p>
                     </div>
                     <div class="space-grid newcomer-tips">
                         ${f.tips.map(t => tile(t.icon, t.title, t.text)).join('')}
@@ -1011,7 +1010,6 @@ const NewcomerRenderer = {
                 <div class="container">
                     <div class="section-header">
                         <h2 class="section-title">${spaceGuide.title}</h2>
-                        <p class="section-sub section-sub--read">${spaceGuide.intro}</p>
                     </div>
                     <div class="space-grid">
                         ${spaceGuide.items.map(item => tile(item.icon, `${item.name} <span class="space-en">${item.en}</span>`, item.desc)).join('')}
