@@ -42,6 +42,8 @@ it('첫 화면 바로 아래 첫 구역은 최근 설교다', () => {
     expect(html.match(/<section class="section[^"]*" (?:id="([^"]+)")?/)[1]).toBe('recent-sermon');
 });
 
-it('최근 설교 카드는 봉독 구절을 설교 목록과 같은 방식(_refsHtml)으로 보여 준다(2026-12-08)', () => {
-    expect(source).toMatch(/home-sermon-refs">\$\{SermonsRenderer\._refsHtml\(item\.scripture\)\}/);
+// 봉독 구절은 홈 카드에서 지저분해 보여 뺐다(2026-12-09 사용자 지시, #1219 되돌림). 설교 목록·본문 쪽에는 있다
+it('홈 최근 설교 카드에는 봉독 구절을 두지 않는다', () => {
+    const body = source.slice(source.indexOf('    _sermon() {'), source.indexOf('    _header(id'));
+    expect(body).not.toContain('scripture');
 });
