@@ -112,10 +112,22 @@ async function settle(page) {
 const FREEZE_CSS = `*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}
 .reveal,[data-reveal]{opacity:1!important;transform:none!important}`;
 
+/* 페이지마다 따로 여는 점검을 n개씩 동시에 돌린다. 결과는 원래 순서대로 돌려준다.
+ * 한 개씩 돌리면 CI에서 2분 넘게 걸렸다(48곳 × 약 2.5초, 2026-12-09). SMOKE_CONCURRENCY로 조절한다. */
+const CONCURRENCY = Math.max(1, Number(process.env.SMOKE_CONCURRENCY) || 4);
+async function pool(items, fn, n = CONCURRENCY) {
+    const out = new Array(items.length);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+        while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); }
+    }));
+    return out;
+}
+
 /* ---------- smoke ---------- */
 async function smoke(browser, base) {
     const problems = [];
-    for (const p of listPages()) {
+    const pageResults = await pool(listPages(), async p => {
         const ctx = await browser.newContext({ viewport: VIEWPORTS.m });
         await blockExternal(ctx, base);
         const page = await ctx.newPage();
@@ -133,9 +145,12 @@ async function smoke(browser, base) {
         await page.waitForTimeout(200);
         overflow = await overflowAt();
         if (overflow > 1) issues.push(`가로 넘침(1280px) ${overflow}px`);
-        if (issues.length) problems.push({ page: p, issues: [...new Set(issues)] });
-        console.log(`${issues.length ? '✗' : '✓'} ${p}${issues.length ? '\n    ' + [...new Set(issues)].join('\n    ') : ''}`);
         await ctx.close();
+        return { page: p, issues: [...new Set(issues)] };
+    });
+    for (const r of pageResults) {
+        if (r.issues.length) problems.push(r);
+        console.log(`${r.issues.length ? '✗' : '✓'} ${r.page}${r.issues.length ? '\n    ' + r.issues.join('\n    ') : ''}`);
     }
     // 공통 푸터: 휴대폰·태블릿·PC와 라이트/다크 모드에서 링크·그리드 검증.
     const footerIssues = [];
@@ -182,7 +197,7 @@ async function smoke(browser, base) {
 async function juboSmoke(browser, base) {
     const dates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/jubo/index.json'), 'utf8')).dates;
     const problems = [];
-    for (const d of dates) {
+    const results = await pool(dates, async d => {
         const ctx = await browser.newContext({ viewport: VIEWPORTS.m });
         await blockExternal(ctx, base);
         const page = await ctx.newPage();
@@ -218,10 +233,12 @@ async function juboSmoke(browser, base) {
             return out;
         });
         issues.push(...found);
-        const label = `jubo/index.html?date=${d}`;
-        if (issues.length) problems.push({ page: label, issues: [...new Set(issues)] });
-        console.log(`${issues.length ? '✗' : '✓'} ${label}${issues.length ? '\n    ' + [...new Set(issues)].join('\n    ') : ''}`);
         await ctx.close();
+        return { page: `jubo/index.html?date=${d}`, issues: [...new Set(issues)] };
+    });
+    for (const r of results) {
+        if (r.issues.length) problems.push(r);
+        console.log(`${r.issues.length ? '✗' : '✓'} ${r.page}${r.issues.length ? '\n    ' + r.issues.join('\n    ') : ''}`);
     }
     return problems;
 }
