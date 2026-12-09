@@ -5234,6 +5234,10 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 .more-body[hidden] { margin: 0; padding: 0; border: 0; }
 .more-body[hidden]:not([hidden="until-found"]) { display: none; }
 .more-body > :first-child { margin-top: 0; }
+/* 특별 주일은 모두 10개라 3열에서 마지막 줄에 한 장만 남는다. 가운데에 둔다(2026-12-09) */
+@media (min-width: 1024px) {
+    #sundays-special .more-body.grid > :last-child:nth-child(3n + 1) { grid-column: 2; }
+}
 @media (prefers-reduced-motion: reduce) {
     .more-toggle, .more-toggle-icon { transition: none; }
 }
