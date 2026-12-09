@@ -618,11 +618,11 @@ const IndexRenderer = {
         el.innerHTML = `
             ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
             <ul class="home-worship-list">
-                ${main.map(w => `
-                        <li><a href="worship.html#${w.id}">
+                ${[...main.map(w => ({ ...w, href: 'worship.html#main' })), ...(home.firstTime ? [home.firstTime] : [])].map(w => `
+                        <li><a href="${w.href}">
                             <span class="home-worship-row">
                                 <strong>${w.title}</strong>
-                                ${sharedTime ? '' : `<span class="home-worship-meta">${w.time}</span>`}
+                                ${sharedTime || !w.time ? '' : `<span class="home-worship-meta">${w.time}</span>`}
                             </span>
                             ${w.summary ? `<span class="home-worship-summary">${w.summary}</span>` : ''}
                         </a></li>
