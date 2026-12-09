@@ -4906,7 +4906,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     text-align: left;
     transition: background var(--dur-fast);
 }
-.bulletin-row:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+/* 주보 보기로 들어오면 그 줄에 포커스가 간다. 둥근 상자 안 테두리는 모서리가 잘려 보여 바탕색으로만 표시한다(2026-12-09 사용자 지적) */
+.bulletin-row:focus-visible { outline: none; background: var(--md-secondary-container); }
 .bulletin-row:active { background: var(--md-secondary-container); }
 @media (hover: hover) {
     .bulletin-row:hover { background: var(--md-secondary-container); }
@@ -5690,7 +5691,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-item .news-post { margin-inline: auto; }
 /* 펼친 항목: 왼쪽에 금색 띠를 둬 지금 읽는 설교가 어느 것인지 보이게 한다 */
 .sermon-item .bulletin-row[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--gold); }
-.sermon-item .bulletin-row:focus-visible { outline: 2px solid var(--green-mid); outline-offset: -2px; }
+.sermon-item .bulletin-row:focus-visible { outline: none; background: var(--md-secondary-container); }
 /* 성경 봉독: 어절 중간에서 끊기지 않게 하고 라벨은 위쪽에 맞춘다 */
 .sermon-meta .news-post-meta div { align-items: baseline; }
 .sermon-meta dd { word-break: keep-all; line-height: 1.6; }
