@@ -1163,9 +1163,14 @@ html[data-theme="dark"] .lit-current-tag {
     overflow-wrap: break-word;
 }
 
-.church-mottoes { display: grid; gap: 1.25rem; margin: 0 auto 2.5rem; text-align: center; }
-.church-mottoes dt { margin-bottom: 0.25rem; color: var(--text-muted); font-size: 0.875rem; font-weight: 700; }
-.church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 600; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
+.church-mottoes { display: grid; gap: 0.75rem; max-width: 860px; margin: 0 auto 2.5rem; text-align: center; }
+.church-mottoes > div { padding: 1.25rem 1rem; background: var(--md-secondary-container); border-radius: var(--radius-md); }
+.church-mottoes dt { margin-bottom: 0.4rem; color: var(--md-primary); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; }
+.church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 650; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
+@media (min-width: 640px) {
+    .church-mottoes { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .church-mottoes > div { padding: 1.5rem 1.25rem; }
+}
 
 .philosophy-intro {
     max-width: 740px;
