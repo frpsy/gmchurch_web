@@ -16,20 +16,17 @@
  * 옵션: --pages index.html,worship.html  (일부 페이지만)
  * 환경변수 SITE_ROOT=<폴더>: 그 폴더의 사이트를 대상으로 한다(변경 전 main을 같은 도구로 찍을 때)
  * Playwright는 package.json에 두지 않는다. CI는 `npm i --no-save playwright`로 받고,
- * 로컬은 설치된 playwright를 PW_MODULE=<경로>로 가리킬 수 있다.
+ * 로컬은 PW_MODULE=<경로>(source ~/.claude/tools/pw/env.sh) 또는 영구 설치 경로를 쓴다(scripts/lib/pw-harness.mjs).
  * 서버는 이 스크립트가 직접 띄운다(빈 포트). 외부 요청은 모두 막는다.
  */
-import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { loadPlaywright, launchBrowser, listPages as listSitePages, startServer, blockExternal as block, pool as runPool } from './lib/pw-harness.mjs';
 
 // SITE_ROOT로 다른 폴더(예: main 체크아웃)를 같은 방식으로 찍어 비교할 수 있다
 const ROOT = path.resolve(process.env.SITE_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW_MODULE || 'playwright');
+const pw = loadPlaywright();
 
 const FIXED_NOW = new Date('2026-11-28T10:00:00+09:00');   // 교회력·주보 표시를 고정
 // 글꼴도 자체 제공(fonts/pretendard)이라 외부 요청은 모두 막는다
@@ -41,49 +38,8 @@ const opt = name => { const i = args.indexOf(name); return i >= 0 ? args.splice(
 const onlyPages = opt('--pages');
 const [cmd, ...rest] = args;
 
-function listPages() {
-    const all = fs.readdirSync(ROOT)
-        .filter(f => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f))
-        .sort();
-    all.push('jubo/index.html');
-    return onlyPages ? all.filter(p => onlyPages.split(',').includes(p)) : all;
-}
-
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-    '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
-    '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
-    '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
-
-function startServer() {
-    const server = http.createServer((req, res) => {
-        let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-        if (p.endsWith('/')) p += 'index.html';
-        const file = path.resolve(ROOT, '.' + p);
-        const rel = path.relative(ROOT, file);
-        if (rel.startsWith('..') || path.isAbsolute(rel)) { res.writeHead(403).end(); return; }
-        fs.readFile(file, (err, buf) => {
-            if (err) { res.writeHead(404).end('not found'); return; }
-            const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
-            // GitHub Pages처럼 글자 파일은 gzip으로 보낸다(전송량을 배포 조건에 맞춘다)
-            if (/text|javascript|json|svg|xml/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) {
-                res.writeHead(200, { 'content-type': type, 'content-encoding': 'gzip', vary: 'Accept-Encoding' });
-                res.end(zlib.gzipSync(buf, { level: 6 }));
-                return;
-            }
-            res.writeHead(200, { 'content-type': type });
-            res.end(buf);
-        });
-    });
-    return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
-}
-
-async function blockExternal(ctx, base) {
-    await ctx.route('**/*', route => {
-        const u = route.request().url();
-        if (u.startsWith(base) || ALLOWED_EXTERNAL.test(u) || u.startsWith('data:')) return route.continue();
-        return route.abort('blockedbyclient');
-    });
-}
+const listPages = () => listSitePages(ROOT, { only: onlyPages });
+const blockExternal = (ctx, base) => block(ctx, base, ALLOWED_EXTERNAL);
 
 /* 지연 이미지·등장 효과까지 그려지도록 끝까지 내렸다가 맨 위로 */
 async function settle(page) {
@@ -115,14 +71,7 @@ const FREEZE_CSS = `*,*::before,*::after{animation:none!important;transition:non
 /* 페이지마다 따로 여는 점검을 n개씩 동시에 돌린다. 결과는 원래 순서대로 돌려준다.
  * 한 개씩 돌리면 CI에서 2분 넘게 걸렸다(48곳 × 약 2.5초, 2026-12-09). SMOKE_CONCURRENCY로 조절한다. */
 const CONCURRENCY = Math.max(1, Number(process.env.SMOKE_CONCURRENCY) || 4);
-async function pool(items, fn, n = CONCURRENCY) {
-    const out = new Array(items.length);
-    let next = 0;
-    await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
-        while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); }
-    }));
-    return out;
-}
+const pool = (items, fn, n = CONCURRENCY) => runPool(items, fn, n);
 
 /* ---------- smoke ---------- */
 async function smoke(browser, base) {
@@ -479,7 +428,10 @@ async function why(browser, base) {
    smoke(넘침·오류)에는 안 잡혀 만든 검사. 같은 유형을 숫자로 잡는다. */
 async function layout(browser, base) {
     const problems = [], hints = [];
-    for (const width of [390, 1024, 1280, 1920]) {
+    // 폭마다 따로 문맥을 열어 네 폭을 동시에 잰다. 한 폭씩 돌리면 약 250초 걸렸다(2026-12-10).
+    // 결과는 폭 순서대로 모아 출력 순서를 예전과 같게 둔다.
+    const perWidth = await pool([390, 1024, 1280, 1920], async width => {
+        const bad = [], hint = [];
         const ctx = await browser.newContext({ viewport: { width, height: 900 } });
         await blockExternal(ctx, base);
         const page = await ctx.newPage();
@@ -520,20 +472,22 @@ async function layout(browser, base) {
                 }
                 return out;
             });
-            r.bad.forEach(m => problems.push(`${width} ${p}: ${m}`));
-            r.hint.forEach(m => hints.push(`${width} ${p}: ${m}`));
+            r.bad.forEach(m => bad.push(`${width} ${p}: ${m}`));
+            r.hint.forEach(m => hint.push(`${width} ${p}: ${m}`));
         }
         await ctx.close();
-    }
+        return { bad, hint };
+    }, 4);
+    for (const w of perWidth) { problems.push(...w.bad); hints.push(...w.hint); }
     problems.forEach(m => console.log('✗ ' + m));
     [...new Set(hints)].forEach(m => console.log('? ' + m));
     return problems;
 }
 
 /* ---------- main ---------- */
-const server = await startServer();
+const server = await startServer(ROOT);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
+const browser = await launchBrowser(pw);
 let code = 0;
 try {
     if (cmd === 'smoke') {
@@ -555,7 +509,7 @@ try {
     } else if (cmd === 'perf') {
         await perf(browser, base, rest[0] && path.resolve(rest[0]));
     } else {
-        console.log('사용법: node scripts/site-check.mjs smoke | layout | shots <폴더> | compare <기준> <비교> [차이폴더] | perf [md]');
+        console.log('사용법: node scripts/site-check.mjs smoke | layout | why | shots <폴더> | compare <기준> <비교> [차이폴더] | perf [md]');
         code = 2;
     }
 } finally {

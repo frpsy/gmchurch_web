@@ -6,6 +6,12 @@
 # 사용:  scripts/release-official.sh [작업폴더]
 #   작업폴더 기본값: 임시 폴더. 끝나거나 실패하면 자동으로 지운다(용량 누적 방지, 2026-11-22).
 #   작업폴더를 직접 준 경우는 남겨 둔다.
+#   DRY_RUN=1  커밋까지만 하고 push하지 않는다(스크립트를 시험할 때).
+#   OFFICIAL_REF=<공식 저장소 로컬 복제>  있으면 그 객체를 빌려 받는다(기본 ~/Claude/gmskh_homepage).
+#
+# 속도와 용량(2026-12-10)
+#   - 공식 저장소 복제는 로컬 복제의 객체를 빌려(--reference-if-able) 바뀐 것만 받는다.
+#   - 개발 저장소 package-lock.json이 같으면 개발 폴더의 node_modules를 링크해 쓴다. 다를 때만 npm ci.
 #
 # 모든 홈페이지 작업(주보·교회소식 포함)은 개발 저장소에 머지한 뒤 같은 작업 안에서 이 스크립트로 공식에도 반영합니다(2026-11-05).
 
@@ -14,6 +20,9 @@ set -euo pipefail
 DEV_URL="${DEV_URL:-https://github.com/frpsy/gmchurch_web}"
 OFFICIAL_URL="${OFFICIAL_URL:-https://github.com/lmkhkm/GMSKH_Homepage}"
 OFFICIAL_SITE="https://gmskh.or.kr"
+DEV_LOCAL="$(cd "$(dirname "$0")/.." && pwd)"
+OFFICIAL_REF="${OFFICIAL_REF:-$HOME/Claude/gmskh_homepage}"
+DRY_RUN="${DRY_RUN:-0}"
 DEV_SITE="https://frpsy.github.io/gmchurch_web"
 
 if [ -n "${1:-}" ]; then
@@ -31,9 +40,17 @@ say "공식 저장소 받기 → $WORK/official"
 if [ -d "$WORK/official/.git" ]; then
   git -C "$WORK/official" fetch --quiet origin main
 else
-  git clone --quiet "$OFFICIAL_URL" "$WORK/official"
+  if [ -d "$OFFICIAL_REF/.git" ]; then
+    git clone --quiet --reference-if-able "$OFFICIAL_REF" "$OFFICIAL_URL" "$WORK/official"
+  else
+    git clone --quiet "$OFFICIAL_URL" "$WORK/official"
+  fi
 fi
 cd "$WORK/official"
+# 임시 폴더일 때만 개발 로컬 저장소의 객체도 빌린다(지울 폴더라 빌린 객체에 오래 묶이지 않는다)
+if [ -z "${1:-}" ] && [ -d "$DEV_LOCAL/.git/objects" ]; then
+  echo "$DEV_LOCAL/.git/objects" >> .git/objects/info/alternates
+fi
 git fetch --quiet "$DEV_URL" main
 DEV_SHA="$(git rev-parse --short FETCH_HEAD)"
 git checkout --quiet -B "$BRANCH" origin/main
@@ -48,7 +65,7 @@ git merge --no-ff --no-commit FETCH_HEAD >/dev/null 2>&1 || true
 
 # 원본은 개발 저장소이므로 충돌은 모두 개발 쪽을 채택한다.
 # (?v= 값·도메인·주보 자동 커밋 차이 — 아래에서 도메인을 다시 입힌다)
-CONFLICTS="$(git diff --name-only --diff-filter=U)"
+CONFLICTS="$(git -c core.quotepath=off diff --name-only --diff-filter=U)"
 if [ -n "$CONFLICTS" ]; then
   echo "충돌 $(echo "$CONFLICTS" | wc -l)개 → 개발 쪽 채택"
   while IFS= read -r f; do
@@ -67,12 +84,19 @@ fi
 # 개발 이력에서 지워진 파일은 지운다. 개발 이력에 없는 공식 전용 파일(404.html, deploy/ 등)은 둔다.
 say "개발 main과 내용 맞추기"
 git checkout FETCH_HEAD -- .
+# 「개발 끝 커밋에는 없고 개발 이력에는 있던 파일」을 한 번에 구한다(파일마다 git을 부르지 않는다).
+# 이력에 있었는데 끝에 없다면 어느 커밋에선가 지워졌다는 뜻이다(이름 바꾸기도 지움으로 센다).
+# 한글 파일 이름이 \354… 꼴로 바뀌지 않게 core.quotepath=off로 읽는다.
+OFFICIAL_ONLY="$(LC_ALL=C comm -23 <(git -c core.quotepath=off ls-files | LC_ALL=C sort -u) <(git -c core.quotepath=off ls-tree -r --name-only FETCH_HEAD | LC_ALL=C sort -u))"
+DELETED_IN_DEV="$(git -c core.quotepath=off log --no-renames --diff-filter=D --format= --name-only FETCH_HEAD | LC_ALL=C sort -u)"
+STALE_LIST="$(LC_ALL=C comm -12 <(printf '%s\n' "$OFFICIAL_ONLY") <(printf '%s\n' "$DELETED_IN_DEV"))"
 STALE=0
-while IFS= read -r f; do
-  if ! git cat-file -e "FETCH_HEAD:$f" 2>/dev/null && [ -n "$(git log -1 --format=%H FETCH_HEAD -- "$f")" ]; then
+if [ -n "$STALE_LIST" ]; then
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
     git rm --quiet -- "$f"; STALE=$((STALE+1))
-  fi
-done < <(git ls-files)
+  done <<< "$STALE_LIST"
+fi
 echo "개발에서 지워진 파일 $STALE개 정리"
 
 say "공식 robots.txt 적용 (개발 robots.txt는 검색 차단용이라 공식에는 쓰지 않는다)"
@@ -100,7 +124,13 @@ if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
   echo "해결되지 않은 충돌이 있습니다." >&2
   exit 1
 fi
-npm ci --silent
+# 같은 의존성이면 개발 폴더의 node_modules를 링크해 쓴다(npm ci 한 번에 수백 MB·수십 초, 2026-12-10)
+if [ -d "$DEV_LOCAL/node_modules" ] && cmp -s package-lock.json "$DEV_LOCAL/package-lock.json"; then
+  ln -sfn "$DEV_LOCAL/node_modules" node_modules
+  echo "node_modules: 개발 폴더 것을 링크($DEV_LOCAL)"
+else
+  npm ci --silent
+fi
 # 성가 웹 공개 목록(_config.yml exclude)은 생성 파일이다. 공식 쪽 목록과 줄 단위로 합쳐지면 옛 값이 남으므로
 # 머지 뒤 생성기로 다시 만든다(2026-11-29, 순서지 성가를 단성판으로 바꾼 뒤 webExposure 검사가 실패한 사례)
 node scripts/hymnal-web-exclude.js
@@ -112,6 +142,12 @@ git commit --quiet -m "chore: 개발 저장소 main($DEV_SHA) 공식 반영
 - 충돌은 개발 저장소 쪽 채택 (?v= 값·도메인·주보 자동 커밋 차이)
 - 절대주소를 $OFFICIAL_SITE 로 재적용
 - npm test 통과"
+
+if [ "$DRY_RUN" = "1" ]; then
+  echo
+  echo "DRY_RUN: 커밋까지 했고 push하지 않았습니다($BRANCH, $(git rev-parse --short HEAD))."
+  exit 0
+fi
 
 say "push"
 git push --quiet -u origin "$BRANCH"

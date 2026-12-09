@@ -8,22 +8,46 @@ import { resolveReadings, isToggleWeek, nextSundayKey, koreanDate, STANDARD_FILE
 
 
 // ── PDF 생성 ──────────────────────────────────────────────────
+// 임시 파일에 쓴 뒤 다 끝나면 이름을 바꾼다. 중간에 실패하면 임시 파일을 지운다.
+// (전에는 실패해도 반쯤 쓴 PDF가 남아, 다음 실행이 「이미 있음」으로 보고 깨진 파일을 계속 두었다.)
 async function generatePdf(imageFiles, outputPath) {
+    const tmp = `${outputPath}.tmp`;
+    try {
+        await writePdf(imageFiles, tmp);
+        fs.renameSync(tmp, outputPath);
+    } catch (err) {
+        fs.rmSync(tmp, { force: true });
+        throw err;
+    }
+}
+
+function writePdf(imageFiles, outputPath) {
     return new Promise((resolve, reject) => {
         const doc    = new PDFDocument({ autoFirstPage: false, margin: 0 });
         const stream = fs.createWriteStream(outputPath);
-        doc.pipe(stream);
-        for (const imgPath of imageFiles) {
-            doc.addPage({ size: 'A4' });
-            doc.image(imgPath, 0, 0, {
-                fit: [doc.page.width, doc.page.height],
-                align: 'center',
-                valign: 'center'
-            });
-        }
-        doc.end();
+        // 실패하면 파일을 닫은 뒤에 알린다. 닫기 전에 지우면 늦게 열린 파일이 다시 생긴다.
+        const fail = err => {
+            if (stream.closed) return reject(err);
+            stream.once('close', () => reject(err));
+            stream.destroy();
+        };
         stream.on('finish', resolve);
         stream.on('error', reject);
+        doc.on('error', fail);
+        doc.pipe(stream);
+        try {
+            for (const imgPath of imageFiles) {
+                doc.addPage({ size: 'A4' });
+                doc.image(imgPath, 0, 0, {
+                    fit: [doc.page.width, doc.page.height],
+                    align: 'center',
+                    valign: 'center'
+                });
+            }
+            doc.end();
+        } catch (err) {
+            fail(err);
+        }
     });
 }
 
@@ -81,6 +105,23 @@ function readingsBlock(key, resolved, standardYear, withNote) {
         const ds = file.slice(0, 8);
         if (!groups.has(ds)) groups.set(ds, []);
         groups.get(ds).push(file);
+    }
+
+    // data.js 구간을 찾지 못하면 아무것도 지우기 전에 멈춘다(전에는 파일을 지운 뒤 실패했다)
+    const SECTION_OPEN  = '    bulletins: {\n';
+    const SECTION_CLOSE = '    navigation: [\n';
+    const ITEMS_OPEN  = '        items: [\n';
+    const ITEMS_CLOSE = '\n        ]';
+    {
+        const pre = fs.readFileSync(DATA_JS, 'utf8');
+        const bs = pre.indexOf(SECTION_OPEN), be = pre.indexOf(SECTION_CLOSE);
+        const sec = bs === -1 || be === -1 ? '' : pre.slice(bs, be);
+        const io = sec.indexOf(ITEMS_OPEN);
+        const ic = io === -1 ? -1 : sec.indexOf(ITEMS_CLOSE, io + ITEMS_OPEN.length);
+        if (bs === -1 || be === -1 || io === -1 || ic === -1) {
+            console.error('data.js에서 bulletins.items 구간을 찾을 수 없습니다. 파일을 지우지 않고 멈춥니다.');
+            process.exit(1);
+        }
     }
 
     // ── 2. 보관 규칙을 넘긴 주보 삭제 (이미지 + PDF) ─────────────
@@ -206,8 +247,6 @@ function readingsBlock(key, resolved, standardYear, withNote) {
     // ── 5. data.js items 배열 교체 ───────────────────────────────
     const src = fs.readFileSync(DATA_JS, 'utf8');
 
-    const SECTION_OPEN  = '    bulletins: {\n';
-    const SECTION_CLOSE = '    navigation: [\n';
     const bStart = src.indexOf(SECTION_OPEN);
     const bEnd   = src.indexOf(SECTION_CLOSE);
 
@@ -217,8 +256,6 @@ function readingsBlock(key, resolved, standardYear, withNote) {
     }
 
     const section = src.slice(bStart, bEnd);
-    const ITEMS_OPEN  = '        items: [\n';
-    const ITEMS_CLOSE = '\n        ]';
     const iOpen  = section.indexOf(ITEMS_OPEN);
     const iClose = section.indexOf(ITEMS_CLOSE, iOpen + ITEMS_OPEN.length);
 
@@ -240,8 +277,8 @@ function readingsBlock(key, resolved, standardYear, withNote) {
             return [
                 '            {',
                 `                date: "${it.date}",`,
-                `                label: "${it.label}",`,
-                `                season: "${it.season}",`,
+                `                label: ${JSON.stringify(it.label)},`,
+                `                season: ${JSON.stringify(it.season)},`,
                 `                images: [${imagesStr}]${pdfLine}${newsLine}${verseLine}`,
                 '            }'
             ].join('\n');

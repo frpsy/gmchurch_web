@@ -4,7 +4,7 @@ name: Sync Sunday Bulletins
 # 실행 시점
 # - bulletins/ 에 이미지가 push될 때: 새 주보 등록(PDF 생성, 절기명·전례독서 자동 계산)
 # - 매일 03:00(한국시간): 목록·절기 정보를 다시 계산해 맞춤
-# 보관 규칙: 최근 8개 주보만 유지, 기간 제한 없음 (scripts/sync-bulletins.js)
+# 보관 규칙: 최근 5개 주보만 유지, 기간 제한 없음 (scripts/sync-bulletins.js)
 # 파일명 형식: YYYYMMDD_1.jpg, YYYYMMDD_2.jpg ... (주보 페이지 순서대로)
 
 on:
