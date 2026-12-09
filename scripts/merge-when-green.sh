@@ -43,10 +43,24 @@ state_of_test() { # PR 머리 커밋의 test 검사 결과(pass/fail/pending)를
            elif (.conclusion == \"cancelled\" or .conclusion == \"skipped\") then \"cancel\" else \"fail\" end" 2>/dev/null
 }
 
+conflict_exit() {
+    echo "  충돌(CONFLICTING). 충돌한 PR에는 GitHub가 검사를 돌리지 않습니다. 머지하지 않습니다."
+    if [ "$REPO" = "frpsy/gmchurch_web" ]; then
+        echo "  해결: 브랜치에서 git merge origin/main → 생성 HTML은 main 쪽을 받아 생성기로 다시 만든 뒤 push"
+    else
+        echo "  공식 반영 PR이면: gh pr close $PR -R $REPO --delete-branch 후 scripts/release-official.sh 다시 실행"
+    fi
+    exit 3
+}
+
 echo "[$REPO #$PR] '$CHECK' 검사를 기다립니다."
 bucket=""
-for _ in $(seq 1 60); do            # 최대 약 10분
+for n in $(seq 1 60); do            # 최대 약 10분
     bucket=$(state_of_test || true)
+    # 검사가 아직 없으면 충돌 여부를 먼저 본다. 충돌이면 검사가 끝내 뜨지 않으니 10분을 기다리지 않는다(2026-12-09, #1237)
+    if [ -z "$bucket" ] && [ $((n % 3)) -eq 1 ]; then
+        [ "$(retry gh pr view "$PR" -R "$REPO" --json mergeable --jq .mergeable || true)" = "CONFLICTING" ] && conflict_exit
+    fi
     case "$bucket" in
         pass) break ;;
         fail|cancel) echo "  '$CHECK' 검사가 실패했습니다. 머지하지 않습니다."; \
@@ -66,12 +80,7 @@ for _ in $(seq 1 12); do
     [ "$mergeable" != "UNKNOWN" ] && [ -n "$mergeable" ] && break
     sleep 5
 done
-if [ "$mergeable" = "CONFLICTING" ]; then
-    echo "  충돌(CONFLICTING). 머지하지 않습니다."
-    [ "$REPO" != "frpsy/gmchurch_web" ] && \
-        echo "  공식 반영 PR이면: gh pr close $PR -R $REPO --delete-branch 후 scripts/release-official.sh 다시 실행"
-    exit 3
-fi
+[ "$mergeable" = "CONFLICTING" ] && conflict_exit
 if [ "$mergeable" != "MERGEABLE" ]; then
     echo "  머지 가능 여부를 확인하지 못했습니다($mergeable)."; exit 4
 fi
