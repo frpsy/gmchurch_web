@@ -1730,6 +1730,11 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     background: var(--white);
     border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
 }
+/* 어린이 예배 쪽 「양육자모임 안내 보기」는 보조 버튼이다. 바로 아래 「다음 걸음」의 녹색 주 버튼과 겹쳐 진하게 두 개가 보이지 않게 한다(2026-12-09) */
+.children-parents .btn-next {
+    background: var(--white);
+    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+}
 /* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
 .home-about-more { margin-top: 1.5rem; text-align: center; }
 /* 「교회 소개 보기」「예배 안내 보기」: 세이지 면의 둥근 버튼. 히어로·오시는 길 버튼과 같은 알약 모양으로 맞춘다 */
