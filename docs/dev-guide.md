@@ -25,7 +25,7 @@
 | `bulletin.html` | 주일 주보 (noindex, 미디어 메뉴) | BulletinRenderer |
 | `news.html` | 옛 주소 — `bulletin.html`로 이동(2026-12-08 통합) | — |
 | `sermons.html` | 설교 말씀 — `CHURCH_DATA.sermons` 목록(날짜·제목·설교자), 제목을 누르면 독립 읽기 페이지로 이동하며 최신순·오래된순·제목순으로 정렬 (noindex, 미디어 메뉴) | SermonsRenderer |
-| `newcomer.html` | 처음 오신 분 | NewcomerRenderer |
+| `newcomer.html` | 참여 안내 | NewcomerRenderer |
 | `community.html` | 공동체 | CommunityRenderer |
 | `giving.html` | 헌금 | GivingRenderer |
 | `media.html` | 미디어 허브 (카드 링크) | MediaHubRenderer |
@@ -61,8 +61,8 @@
 교회력 (sundays.html)
   이달의 교회력 / 전례독서(sundays.html#lectionary) / 절기 안내(sundays.html#seasons) / 특별 주일(sundays.html#special)
 
-처음 오신 분 (newcomer.html)
-  인사말 / 참여 안내 / 성공회 전례란? / 전례 공간 안내 / 영성체 안내 / 자주 묻는 질문(faq.html) / 문의하기
+참여 안내 (newcomer.html)
+  인사말 / 예배 참여 방법 / 성공회 전례란? / 전례 공간 안내 / 영성체 안내 / 자주 묻는 질문(faq.html) / 문의하기
 
 공동체 (community.html)
   광명 희망터 / 엠마우스 코스 / 소그룹 모임

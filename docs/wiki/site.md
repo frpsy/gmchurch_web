@@ -14,7 +14,7 @@
 | worship | 예배 안내·감사성찬례 순서·성무일과·기도서와 성가 | |
 | bulletin | 주일 주보(이미지·PDF) | noindex |
 | news | 교회 소식(주보 교회소식, 날짜별 목록) | noindex |
-| newcomer | 처음 오신 분: 참여 안내, 전례, 공간, 영성체, 문의 | |
+| newcomer | 참여 안내: 예배 참여 방법, 전례, 공간, 영성체, 문의 | |
 | community | 공동체 허브 | |
 | hopecenter / emmaus / smallgroup | 사역 상세 | 엠마우스 가안 |
 | greenchurch | 녹색교회 | |
