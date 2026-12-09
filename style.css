@@ -1625,7 +1625,9 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
     font-size: var(--fs-body);
     font-weight: 600;
 }
-.home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when span, .home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--md-primary) 45%, transparent); text-underline-offset: 0.25em; }
+.home-hero-when-link:hover { text-decoration-color: var(--md-primary); }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
 .home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
 .home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
@@ -1734,6 +1736,13 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .home-actions .btn-next:not(.btn-next--primary) {
     background: var(--white);
     border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+}
+/* 첫 화면 보조 버튼: 연한 녹색 면. 주 버튼(오시는 길)과 크기·높이는 같다 */
+.home-actions .btn-next.btn-next--tonal {
+    background: color-mix(in srgb, var(--md-primary) 14%, var(--white));
+    border-color: transparent;
+    color: var(--md-primary);
+    white-space: nowrap;
 }
 /* 어린이 예배 쪽 「양육자모임 안내 보기」는 보조 버튼이다. 바로 아래 「다음 걸음」의 녹색 주 버튼과 겹쳐 진하게 두 개가 보이지 않게 한다(2026-12-09) */
 .children-parents .btn-next {
