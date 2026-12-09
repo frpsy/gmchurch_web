@@ -934,7 +934,7 @@ const WorshipRenderer = {
     }
 };
 
-/* ── NewcomerRenderer (처음 오신 분 — newcomer.html) ─────────── */
+/* ── NewcomerRenderer (참여 안내 — newcomer.html) ─────────── */
 const NewcomerRenderer = {
     render() {
         const el = document.getElementById('newcomer-full');
