@@ -105,6 +105,21 @@ const MapHelper = {
         }
     },
 
+    // 네이버·카카오 길찾기 버튼 — 오시는 길 첫 화면과 지도 카드가 함께 쓴다
+    actionsHtml() {
+        return `
+                <div class="map-actions">
+                    <a href="${this.naverUrl}" target="_blank" rel="noopener" class="map-btn map-btn--naver">
+                        <span class="map-btn-mark">N</span>
+                        <span class="map-btn-label">네이버 길찾기</span>
+                    </a>
+                    <a href="${this.kakaoUrl}" target="_blank" rel="noopener" class="map-btn map-btn--kakao">
+                        <span class="map-btn-mark map-btn-mark--kakao">K</span>
+                        <span class="map-btn-label">카카오 길찾기</span>
+                    </a>
+                </div>`;
+    },
+
     html() {
         const addr = CHURCH_DATA.info.address;
         const jibun = CHURCH_DATA.info.addressJibun;
@@ -120,16 +135,7 @@ const MapHelper = {
                         <span class="map-addr-text">${jibun}</span>
                     </div>
                 </div>
-                <div class="map-actions">
-                    <a href="${this.naverUrl}" target="_blank" rel="noopener" class="map-btn map-btn--naver">
-                        <span class="map-btn-mark">N</span>
-                        <span class="map-btn-label">네이버 길찾기</span>
-                    </a>
-                    <a href="${this.kakaoUrl}" target="_blank" rel="noopener" class="map-btn map-btn--kakao">
-                        <span class="map-btn-mark map-btn-mark--kakao">K</span>
-                        <span class="map-btn-label">카카오 길찾기</span>
-                    </a>
-                </div>
+                ${this.actionsHtml()}
                 <div class="map-preview">
                     <iframe class="map-embed" src="${this._embedSrc()}" title="대한성공회 광명교회 위치 — Google 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                 </div>
@@ -1082,6 +1088,14 @@ const VisitRenderer = {
         const v = CHURCH_DATA.visit;
         const L = v.labels;
         const tel = `<a href="tel:${phone}" class="link-plain">${phone}</a>`;
+
+        // 첫 화면에서 주소와 길찾기를 바로 본다. 그림 아래 지도 카드의 자세한 안내와 같은 값(data.js)을 쓴다.
+        const quick = document.querySelector('.visit-hero-quick');
+        if (quick) {
+            quick.innerHTML = `
+                <address class="visit-hero-address">${icon('map')}<span>${CHURCH_DATA.info.address}</span></address>
+                <div class="visit-hero-actions">${MapHelper.actionsHtml()}</div>`;
+        }
 
         const contactEl = document.getElementById('visit-contact');
         if (contactEl) {

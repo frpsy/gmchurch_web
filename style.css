@@ -3839,6 +3839,27 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     .map-btn-label { font-size: var(--fs-md); }
 }
 
+/* 오시는 길 첫 화면 빠른 안내 — 주소와 길찾기 버튼을 그림보다 먼저 본다 */
+.visit-hero-quick { margin-top: 1.1rem; }
+.visit-hero-address {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    font-style: normal;
+    font-weight: 650;
+    color: var(--heading);
+    word-break: keep-all;
+}
+.visit-hero-address .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); flex-shrink: 0; }
+.visit-hero-actions { max-width: 26rem; margin: 0.8rem auto 0; }
+.visit-hero-actions .map-actions { flex-direction: row; padding: 0; }
+.visit-hero-actions .map-btn { flex: 1; padding: 0.8rem 0.5rem; }
+@media (min-width: 800px) {
+    .visit-hero-address { justify-content: flex-start; }
+    .visit-hero-actions { margin-inline: 0; }
+}
+
 /* ── Visit page utilities ────────────────────────────────── */
 .info-card--wide { max-width: 760px; margin-left: auto; margin-right: auto; }
 .info-card--wide + .info-card--wide { margin-top: 1.5rem; }
