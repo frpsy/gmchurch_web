@@ -124,7 +124,6 @@ const CHURCH_DATA = {
 
     childrenWorship: {
         "eyebrow": "광명교회 어린이 예배",
-        "heroEyebrow": "Children's Worship",
         "heroAlt": "팔을 벌린 예수님 곁에 모인 어린이들을 그린 그림",
         "welcomeLabel": "시간·장소 보기",
         "visitLabel": "오시는 길",
@@ -202,7 +201,6 @@ const CHURCH_DATA = {
     hopeCenter: {
         // 사진을 같은 이름으로 교체하면 값을 바꿔 브라우저 캐시를 무효화한다
         imageVersion: "20261128",
-        heroEyebrow: "Community Ministry",
         title: "광명 희망터",
         summary: "지역의 소외된 이웃과 나눔을 이어 갑니다.",
         intro: "광명교회는 2004년 3월 부설기관 광명 희망터를 세웠습니다. 하느님의 사랑을 실천하고 이웃의 필요에 귀 기울이려는 뜻이었습니다.",
@@ -212,7 +210,6 @@ const CHURCH_DATA = {
             { label: "지원", value: "10가정" },
             { label: "활동", value: "매주 토요일" }
         ],
-        weeklyEyebrow: "Every Saturday",
         weeklyTitle: "토요일의 나눔",
         weeklyIntro: "광명 희망터는 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다. 매주 토요일 봉사자들이 모여 반찬을 만들고 각 가정에 직접 배달합니다.",
         steps: [
@@ -220,7 +217,6 @@ const CHURCH_DATA = {
             { title: "반찬을 만듭니다", desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
             { title: "가정에 전합니다", desc: "만든 반찬을 각 가정에 직접 배달합니다.", image: { src: "handoff", alt: "봉사자가 이웃에게 반찬 봉투를 건네는 모습" } }
         ],
-        historyEyebrow: "Our Journey",
         historyTitle: "걸어온 길",
         historyIntro: "광명 희망터가 그동안 해 온 일입니다.",
         historyImage: { src: "delivery", alt: "나눔 물품 상자를 가득 실은 차량 앞에 선 봉사자 세 사람", caption: "나눔 물품을 싣고" },
@@ -230,7 +226,6 @@ const CHURCH_DATA = {
             { title: "독거노인 반찬 지원 사업", icon: "dish" }
         ],
         vision: "광명 희망터는 앞으로도 이웃의 이야기에 귀 기울이고 필요한 도움을 나누겠습니다.",
-        joinEyebrow: "Join Us",
         joinTitle: "함께하기",
         joinIntro: "희망터 활동은 교우 여러분의 봉사와 봉헌으로 이어집니다. 기도로도 함께해 주세요.",
         officerRole: "희망터 총무",
@@ -277,7 +272,6 @@ const CHURCH_DATA = {
 
     anglican: {
         what: {
-            eyebrow: "Anglican Church",
             title: "성공회란?",
             paras: [
                 "성공회(聖公會)는 '거룩하고 공번된 교회'라는 뜻입니다. 16세기 잉글랜드 종교개혁에 뿌리를 둡니다. 가톨릭의 전례 전통과 개신교의 성서 중심 신앙을 함께 품는 <strong>'중도의 길(Via Media)'</strong>을 걸어왔습니다.",
@@ -290,7 +284,6 @@ const CHURCH_DATA = {
             ],
             pillarNote: "흔히 16세기 신학자 리처드 후커(Richard Hooker, 1554~1600)에게서 비롯되었다고 설명하는 '세 기둥'입니다. 후커는 성서를 첫째로, 이성을 둘째로, 교회의 목소리(전통)를 셋째로 따라야 한다고 가르쳤습니다.",
             mission: {
-                eyebrow: "Five Marks of Mission",
                 title: "성공회 선교정신",
                 intro: "성공회는 그리스도를 따르는 선교 공동체로서, ‘교회의 선교는 그리스도의 선교(The Mission of the Church is the Mission of Christ)’라는 고백 위에 서 있습니다.",
                 marks: [
@@ -304,7 +297,6 @@ const CHURCH_DATA = {
             }
         },
         korea: {
-            eyebrow: "Anglican Church of Korea",
             title: "대한성공회",
             founded: "1890",
             paras: [
@@ -336,7 +328,6 @@ const CHURCH_DATA = {
     },
 
     logo: {
-        eyebrow: "Our Symbol",
         title: "교회 로고",
         // 광명교회 로고 '열린 빛' — 마크는 app.js ARCH_MARK_PATH
         church: {
@@ -540,7 +531,6 @@ const CHURCH_DATA = {
 
     // 교회 연혁 — 출처: 교회 제공 「대한성공회 광명교회 연혁」 PDF(2026-10-21). 인쇄된 문구 그대로(띄어쓰기만 교정)
     history: {
-        eyebrow: "Our History",
         title: "교회 연혁",
         sub: "1989년 교회 개척을 다짐한 때부터 오늘까지 광명교회가 걸어온 길입니다.",
         // key: true 항목만 먼저 보이고, 버튼으로 전체 연혁을 펼친다
@@ -834,7 +824,6 @@ const CHURCH_DATA = {
                 }
             ],
             bcp: {
-                eyebrow: "Book of Common Prayer & Hymnal",
                 title: "공동기도서와 성가",
                 sections: [
                     {
@@ -1311,7 +1300,6 @@ const CHURCH_DATA = {
     // 성공회에 대한 오해·궁금증 FAQ (faq.html, FaqRenderer)
     // 답변은 대한성공회 공식 자료·세계성공회 문헌을 근거로 광명교회가 정리. refs는 출처 링크.
     faq: {
-        eyebrow: "Frequently Asked Questions",
         title: "자주 묻는 질문",
         lead: "답변마다 확인할 수 있는 출처를 달았습니다.",
         note: "아래 답변은 대한성공회의 공식 자료와 세계성공회 문헌을 바탕으로 광명교회가 정리했습니다. 신학의 세부 내용과 공식 입장은 교단 문헌을 따릅니다.",
