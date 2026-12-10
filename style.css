@@ -2598,19 +2598,15 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
 /* 타일도 같은 페이지의 카드처럼 얇은 테두리만 둔다(윗선 장식·전례색 없음) */
 #newcomer-full .space-item { border-top: 1px solid var(--border); border-radius: var(--radius-lg); }
-@media (min-width: 600px) and (max-width: 899px) {
+/* 전례 공간 다섯 칸: 600px 이상은 2+2+1, 아랫줄은 가운데로 모은다.
+   3열이면 PC에서 설명이 한 줄에 대여섯 자로 끊겨 읽기 어려워 2열로 둔다(2026-12-10) */
+@media (min-width: 600px) {
     #worship-space .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #worship-space .space-item:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.625rem); }
 }
 /* 참여 안내 네 칸은 2×2 (3+1로 한 장만 남지 않게) */
 .newcomer-tips { max-width: 900px; margin-inline: auto; }
 @media (min-width: 720px) { .space-grid.newcomer-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* 전례 공간 다섯 칸: 넓은 화면에서 3+2, 아랫줄은 가운데로 모은다 */
-@media (min-width: 900px) {
-    #worship-space .space-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    #worship-space .space-item { grid-column: span 2; }
-    #worship-space .space-item:nth-child(4) { grid-column: 2 / span 2; }
-}
 /* 휴대폰: 카드 여러 장을 구분선으로 나눈 한 묶음으로 줄인다. 아이콘은 이름 옆에, 설명은 폭을 모두 쓴다 */
 @media (max-width: 480px) {
     #newcomer-full .space-grid { gap: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
