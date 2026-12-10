@@ -101,7 +101,7 @@ export function renderSermon(item, { prev, next } = {}) {
     <main id="main-content" class="sermon-reading">
         <article aria-labelledby="sermon-title">
             <header class="sermon-reading-header">
-                <a class="sermon-archive-link" href="sermons.html">설교와 강연 목록</a>
+                <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
                 <h1 id="sermon-title">${titleText}</h1>
                 <div class="sermon-reading-byline">
                     <span>${escape(item.preacher)}</span>
@@ -131,7 +131,7 @@ ${body}
                         ${pagerLink(prev, 'prev')}
                         ${pagerLink(next, 'next')}
                         </nav>` : ''}
-                        <a class="sermon-archive-link" href="sermons.html">설교와 강연 목록</a>
+                        <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
                     </div>
                 </div>
             </div>
