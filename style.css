@@ -5542,7 +5542,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     font-weight: 650;
     cursor: pointer;
 }
-.sermon-toc ul { list-style: none; margin: 0; padding: 0 0.9rem 0.6rem; }
 .sermon-toc a { display: block; padding: 0.45rem 0; color: var(--text); line-height: 1.5; }
 .sermon-toc a:hover { color: var(--md-primary); text-decoration: underline; }
 .sermon-toc-sub { padding-left: 1rem; }
@@ -5656,18 +5655,6 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
     word-break: keep-all;
     overflow-wrap: anywhere;
 }
-/* 줄을 가로로 꽉 채운다: keep-all과 text-wrap: pretty는 어절을 통째로 넘겨 줄이 일찍 끊기므로 쓰지 않는다 */
-/* 설교 본문: 낱말(어절) 단위로 줄을 바꾸고 왼쪽 정렬한다. 양쪽 정렬+글자 단위 줄바꿈은 휴대폰에서
-   「정직/해지고」처럼 낱말을 잘랐다(2026-12-10). 긴 주소만 아무 데서나 끊는다. pretty는 쓰지 않는다(#1122). */
-.sermon-body p { margin: 0 0 1.1em; font-size: 1rem; line-height: 1.8; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; text-align: start; }
-.sermon-body p:last-child { margin-bottom: 0; }
-/* 성경 봉독: 상자 대신 위아래 가는 선으로 구분해 카드 안의 겹 상자를 없앤다 */
-.sermon-meta { margin: 0; padding: 0.8rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: none; }
-.sermon-meta .news-post-meta div { grid-template-columns: 5.5rem 1fr; }
-.sermon-meta dt { font-size: var(--fs-label); font-weight: 600; color: var(--heading); }
-.sermon-meta dd { font-size: var(--fs-label); color: var(--heading); font-weight: 600; }
-/* 설교문 시작 표지: 본문 글자 크기로 키우고 봉독 선과 본문 사이를 넓힌다 */
-.sermon-text-label { margin: 2.25rem 0 1.25rem; padding-top: 0.75rem; border-top: 2px solid var(--heading); font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.04em; color: var(--heading); }
 /* 편집자 강조: 글자색은 제목 색 그대로, 아래쪽에 옅은 색 띠를 깐다(글자 대비 유지) */
 .sermon-em { font-weight: 600; color: var(--heading); background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 55%, transparent) 58%); padding: 0 0.1em; }
 /* 강연 표시: 목록 줄의 날짜 앞에 둔다 */
@@ -5679,51 +5666,30 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 /* 절 번호 제목(1. 2. …) */
 .sermon-section { display: flex; align-items: center; gap: 0.6rem; margin: 2rem 0 0.9rem; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.08em; color: var(--heading); font-variant-numeric: tabular-nums; }
 .sermon-section::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-/* 각주 번호 위치 */
-.sermon-fn-ref { font-size: 0.7em; line-height: 0; vertical-align: super; }
-.sermon-fn-ref a { color: var(--text-muted); text-decoration: none; padding: 0 0.1em; }
+/* 각주 번호: 위첨자로 두되 손가락으로 누를 만한 크기 */
+.sermon-fn-ref { font-size: 0.75em; line-height: 0; vertical-align: super; }
+.sermon-fn-ref a { display: inline-block; min-width: 24px; line-height: 24px; text-align: left; color: var(--heading); font-weight: 600; text-decoration: none; padding: 0 0.25em; margin: -8px -0.2em; }
 .sermon-fn-ref a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 편집자 주석 목록 */
 .sermon-notes { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: var(--fs-label); color: var(--text-muted); line-height: 1.7; }
-.sermon-notes-head { margin: 0; font-weight: 600; color: var(--text); }
-.sermon-notes-intro { margin: 0.2rem 0 0.4rem; }
 .sermon-notes ol { margin: 0; padding-left: 1.25rem; }
 .sermon-notes li + li { margin-top: 0.4rem; }
-.sermon-notes li a { color: var(--text-muted); text-decoration: none; }
+.sermon-notes li a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; vertical-align: middle; color: var(--heading); text-decoration: none; }
+.sermon-notes li a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 본문으로 돌아가기: 글자 링크로 두어 이모지처럼 보이지 않게 한다 */
 .sermon-backref { margin-left: 0.25rem; font-size: 0.85em; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 /* 제목 줄 헤딩은 목록 버튼의 모양을 그대로 쓰고, 스크롤 시 고정 머리글에 가리지 않게 여백을 준다 */
 .sermon-heading { margin: 0; font: inherit; font-size: inherit; font-weight: inherit; scroll-margin-top: 5rem; }
 
-/* ── 설교 화면 다듬기: 공유 목록(.bulletin-*)은 건드리지 않고 .sermon-item 안에서만 바꾼다 ── */
-/* 펼친 본문은 카드 가운데에 둔다(.news-post는 40rem 폭 제한만 있어 PC에서 왼쪽으로 쏠린다) */
-.sermon-item .news-post { margin-inline: auto; }
-/* 펼친 항목: 왼쪽에 금색 띠를 둬 지금 읽는 설교가 어느 것인지 보이게 한다 */
-.sermon-item .bulletin-row[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--gold); }
+/* ── 설교 목록 줄: 공유 목록(.bulletin-*)은 건드리지 않고 .sermon-item 안에서만 바꾼다 ── */
 .sermon-item .bulletin-row:focus-visible { outline: none; background: var(--md-secondary-container); }
-/* 성경 봉독: 어절 중간에서 끊기지 않게 하고 라벨은 위쪽에 맞춘다 */
-.sermon-meta .news-post-meta div { align-items: baseline; }
-.sermon-meta dd { word-break: keep-all; line-height: 1.6; }
-/* 각주 번호와 되돌아가기 링크: 눈에 띄고 손가락으로 누를 만한 크기 */
-.sermon-fn-ref { font-size: 0.75em; }
-.sermon-fn-ref a { display: inline-block; min-width: 24px; line-height: 24px; text-align: left; color: var(--heading); font-weight: 600; padding: 0 0.25em; margin: -8px -0.2em; }
-.sermon-notes li a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; vertical-align: middle; color: var(--heading); }
-.sermon-notes li a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
-/* 휴대폰: 카드 안쪽 여백을 줄여 글 폭을 넓히고, 봉독 상자 라벨 칸을 좁힌다 */
 @media (max-width: 480px) {
     .sermon-list .bulletin-row { padding: 0.85rem 1rem; }
-    .sermon-item .bulletin-drawer { padding: 1.1rem 1.1rem 1.4rem; }
-    .sermon-meta { padding: 0.7rem 0; }
-    .sermon-meta .news-post-meta div { grid-template-columns: 4.25rem 1fr; gap: 0.4rem; }
     .sermon-section { margin-top: 1.6rem; }
 }
-/* PC: 글자를 키우고 줄 간격을 넓혀 긴 글을 편하게 읽게 한다(줄 길이는 40rem 그대로) */
 @media (min-width: 769px) {
     .sermon-list .bulletin-row { padding: 1rem 1.5rem; }
-    .sermon-item .bulletin-drawer { padding: 2rem 1.75rem 2.25rem; }
     .sermon-row-title { font-size: 1.1875rem; }
-    .sermon-body p { font-size: 1.0625rem; line-height: 1.9; }
-    .sermon-meta { padding: 0.9rem 0; }
 }
 /* 교회 소식: 한 주의 소식을 카드 그리드로. 짧은 글 둘은 나란히, 긴 글은 한 줄 전체(_gridHtml) */
 /* 한 열 그리드는 가장 넓은 카드(긴 줌 주소 등)의 최소 폭에 맞춰 늘어나므로 열 폭을 0부터 잡는다 */
@@ -6025,11 +5991,17 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-reading .sermon-toc ol { list-style: none; padding: 0 0.8rem 0.45rem; margin: 0; max-block-size: min(55dvh, 30rem); overflow-y: auto; overscroll-behavior: contain; }
 .sermon-reading .sermon-toc a { min-block-size: 44px; font-size: 0.9rem; overflow-wrap: anywhere; }
 .sermon-reading-text { min-inline-size: 0; }
-/* 한겨레·연합뉴스 휴대폰 본문(18px, 줄간격 1.7, 문단 32~40px)을 참고해 줄은 조금 좁히고 문단 사이를 넓혔다 */
+/* 설교 본문: 낱말(어절) 단위로 줄을 바꾸고 왼쪽 정렬한다. 양쪽 정렬+글자 단위 줄바꿈은 휴대폰에서
+   「정직/해지고」처럼 낱말을 잘랐다(#1250). 긴 주소만 아무 데서나 끊는다. pretty는 쓰지 않는다(#1122).
+   크기·간격은 한겨레·연합뉴스 휴대폰 본문(18px, 줄간격 1.7, 문단 32~40px)을 참고했다. */
 .sermon-reading .sermon-body p {
+    margin: 0 0 1.5em;
     font-size: clamp(1.0625rem, 1rem + 0.24vw, 1.1875rem);
     line-height: 1.82;
-    margin-block-end: 1.5em;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-align: start;
 }
 .sermon-reading .sermon-body :is(h2, h3) { color: var(--heading); }
 .sermon-reading .sermon-body .sermon-chapter { font-size: clamp(1.25rem, 3vw, 1.6rem); }
