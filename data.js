@@ -1950,6 +1950,7 @@ const CHURCH_DATA = {
             href: "worship.html",
             items: [
                 { label: "예배 안내",       href: "worship.html#guide" },
+                { label: "예배 참여 방법",   href: "worship.html#firsttime" },
                 { label: "자주 묻는 질문",   short: "질문", href: "faq.html" },
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "주보·소식",       href: "bulletin.html" },
