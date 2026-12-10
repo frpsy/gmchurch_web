@@ -1515,6 +1515,28 @@ const ClergyRenderer = {
     }
 };
 
+/* ── PageGlanceRenderer — 긴 소개 쪽 맨 위 「한눈에 보기」(요약 + 목차) ── */
+const PageGlanceRenderer = {
+    render() {
+        document.querySelectorAll('[data-page-glance]').forEach(host => {
+            const g = (CHURCH_DATA.pageGlance || {})[host.dataset.pageGlance];
+            if (!g) return;
+            const id = `glance-${host.dataset.pageGlance}`;
+            host.innerHTML = `
+                <nav class="info-card page-glance" aria-labelledby="${id}">
+                    <h2 class="page-glance-title" id="${id}">${g.title}</h2>
+                    <ul class="home-worship-list">
+                        ${g.items.map(it => `
+                            <li><a href="${it.href}">
+                                <span class="home-worship-row"><strong>${it.label}</strong></span>
+                                <span class="home-worship-summary">${it.summary}</span>
+                            </a></li>`).join('')}
+                    </ul>
+                </nav>`;
+        });
+    }
+};
+
 /* ── AboutNavRenderer — 교회 소개 섹션 둘러보기 ───────────────── */
 const AboutNavRenderer = {
     render(signal) {
@@ -3998,6 +4020,7 @@ const App = {
         run('ClergyRenderer', () => ClergyRenderer.render());
         run('HistoryRenderer', () => HistoryRenderer.render(signal));
         run('AboutNavRenderer', () => AboutNavRenderer.render(signal));
+        run('PageGlanceRenderer', () => PageGlanceRenderer.render());
         run('PressRenderer', () => PressRenderer.render());
         run('FaqRenderer', () => FaqRenderer.render());
         run('MediaRenderer', () => MediaRenderer.render());

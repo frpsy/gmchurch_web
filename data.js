@@ -579,6 +579,30 @@ const CHURCH_DATA = {
         navLabel: "교회 소개 목차"
     },
 
+    // 긴 소개 쪽 맨 위 「한눈에 보기」: 섹션마다 한 줄 요약 + 바로가기(2026-12-10 사용자 요청).
+    // 요약은 각 섹션 본문에 이미 있는 내용만 줄여 쓴다. 섹션을 고치면 여기도 함께 본다.
+    pageGlance: {
+        about: {
+            title: "한눈에 보기",
+            items: [
+                { label: "교회 이야기", href: "#philosophy", summary: "모든 생명을 환대하는 평등한 교회를 지향합니다." },
+                { label: "섬기는 이들", href: "#priest-section", summary: "서울교구 주교와 광명교회 사제·사역자를 소개합니다." },
+                { label: "성공회", href: "#what-is-anglican", summary: "가톨릭의 전례 전통과 개신교의 성서 중심 신앙을 함께 품습니다." },
+                { label: "대한성공회", href: "#ack", summary: "1890년에 시작해 선교 초기부터 병원과 학교를 세웠습니다." },
+                { label: "교회 연혁", href: "#history", summary: "1989년 교회 개척을 다짐한 때부터 오늘까지 걸어온 길입니다." }
+            ]
+        },
+        greenchurch: {
+            title: "한눈에 보기",
+            items: [
+                { label: "기후위기", href: "#climate", summary: "기후정의를 예배와 행동으로 실천합니다." },
+                { label: "비건 식탁", href: "#vegan", summary: "주일 애찬은 비건 지향 공동 식사입니다." },
+                { label: "동물복지", href: "#animals", summary: "모든 피조물을 존중하며 반려동물 축복식을 드립니다." },
+                { label: "언론보도", href: "#press", summary: "2023년 녹색교회 선정 당시의 기사입니다." }
+            ]
+        }
+    },
+
     worship: {
         lectionaryError: {
             description: "전례독서를 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.",
