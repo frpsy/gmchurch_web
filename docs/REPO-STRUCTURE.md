@@ -50,10 +50,26 @@ lmkhkm/GMSKH_Homepage  main
 
 디자인·기능 변경은 개발홈에서 병합 및 검수까지 하고, **공식 반영은 사용자 별도 요청 시 권한이 있는 환경에서** 합니다(2026-11-30). 주보 운영은 별도 규칙을 따릅니다. 개발 저장소 `main`이 frpsy.github.io에서 문제없는지 먼저 확인합니다.
 
+**기본은 `scripts/ship.sh`로 한 번에 한다(2026-12-10).** 단계를 손으로 이어 붙이다 cache-bust를 헛기다리거나 화면 출력에서 브랜치 이름을 잘못 뽑은 일이 있었다.
+
+```bash
+scripts/ship.sh <개발 PR 번호>     # 개발 머지 → ?v= 갱신 대기 → 공식 반영 PR → 머지 → 공식 파일 비교
+scripts/ship.sh --official         # 개발은 이미 머지됨, 공식 반영만
+scripts/ship.sh --dev-only <번호>   # 개발 머지와 ?v= 대기까지만
+```
+
+- cache-bust 대기는 개발 `index.html`의 `?v=` 커밋이 기준 커밋을 포함하는지 git 조상 관계로 본다. js·css·svg를 안 바꿨으면 기다리지 않는다. 3분 넘게 실행이 없으면 한 번 손으로 돌리고, 12분이면 멈춘다(종료 코드 5).
+- 브랜치 이름은 `release-official.sh`의 결과 파일(`RELEASE_RESULT_FILE`)에서 읽는다. 공식 main과 `?v=`만 다르면 반영하지 않는다.
+- 끝에 공식 main의 `style.css`·`app.js`·`data.js`가 반영한 개발 커밋과 같은지 본다(다르면 종료 코드 6).
+- 시험: `bash scripts/test-ship-lib.sh`, `bash scripts/test-ship-flow.sh`(가짜 gh, `npm test`에 포함).
+- 오래 걸리므로(5~10분) 도구 호출 제한이 있는 환경에서는 백그라운드로 돌린다.
+
+손으로 할 때:
+
 ```bash
 # 개발 저장소 클론 안에서 (공식 저장소 push 권한 필요)
 scripts/release-official.sh
-# → 공식 저장소에 merge/official-YYYYMMDD-HHMM 브랜치를 올림
+# → 공식 저장소에 merge/official-YYYYMMDD-HHMMSS 브랜치를 올림
 # → 안내되는 주소에서 PR을 만든 뒤 아래로 머지(test 통과·충돌 없음 확인 후에만 머지)
 scripts/merge-when-green.sh <PR번호> lmkhkm/GMSKH_Homepage
 ```

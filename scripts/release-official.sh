@@ -8,6 +8,9 @@
 #   작업폴더를 직접 준 경우는 남겨 둔다.
 #   DRY_RUN=1  커밋까지만 하고 push하지 않는다(스크립트를 시험할 때).
 #   OFFICIAL_REF=<공식 저장소 로컬 복제>  있으면 그 객체를 빌려 받는다(기본 ~/Claude/gmskh_homepage).
+#   RELEASE_RESULT_FILE=<파일>  결과를 KEY=값 줄로 남긴다(STATUS=pushed|noop|dry, BRANCH, DEV_SHA).
+#     다른 스크립트(scripts/ship.sh)는 화면 출력을 grep 하지 말고 이 파일을 읽는다(2026-12-10: 「완료: 」를
+#     grep 하다 「생성 완료: 비공개」 줄이 걸려 PR 만들기가 실패했다).
 #
 # 속도와 용량(2026-12-10)
 #   - 공식 저장소 복제는 로컬 복제의 객체를 빌려(--reference-if-able) 바뀐 것만 받는다.
@@ -32,7 +35,11 @@ else
   # 기본 임시 폴더는 성공·실패와 관계없이 종료 때 지운다. npm ci 한 번에 수백 MB가 든다.
   trap 'rm -rf "$WORK"' EXIT
 fi
-BRANCH="merge/official-$(date +%Y%m%d-%H%M)"
+# 초까지 넣는다. 같은 분에 두 번 돌리면 이미 있는 원격 브랜치에 push가 거절됐다.
+BRANCH="merge/official-$(date +%Y%m%d-%H%M%S)"
+RESULT="${RELEASE_RESULT_FILE:-}"
+result() { [ -z "$RESULT" ] || printf '%s=%s\n' "$1" "$2" >> "$RESULT"; }
+[ -z "$RESULT" ] || : > "$RESULT"
 
 say() { printf '\n== %s\n' "$*"; }
 
@@ -53,10 +60,12 @@ if [ -z "${1:-}" ] && [ -d "$DEV_LOCAL/.git/objects" ]; then
 fi
 git fetch --quiet "$DEV_URL" main
 DEV_SHA="$(git rev-parse --short FETCH_HEAD)"
+result DEV_SHA "$(git rev-parse FETCH_HEAD)"
 git checkout --quiet -B "$BRANCH" origin/main
 
 if git merge-base --is-ancestor FETCH_HEAD HEAD; then
   echo "공식 저장소에 이미 개발 main($DEV_SHA)이 들어 있습니다. 할 일이 없습니다."
+  result STATUS noop
   exit 0
 fi
 
@@ -135,6 +144,24 @@ fi
 # 머지 뒤 생성기로 다시 만든다(2026-11-29, 순서지 성가를 단성판으로 바꾼 뒤 webExposure 검사가 실패한 사례)
 node scripts/hymnal-web-exclude.js
 git add _config.yml scripts/hymnal-web-exclude.txt
+
+# 공식 main과 ?v= 번호만 다르면 반영할 것이 없다. 공식 저장소는 자기 커밋 번호로 ?v=를 따로 갱신하므로
+# 그대로 올리면 내용이 같은데도 PR이 생긴다(2026-12-10 공식 #354: HTML 34개 ?v=만 바뀜).
+# 파일 추가·삭제·이름 바꾸기·종류 바뀜이 없고, 실행 권한 변경(:100644 100755)도 없을 때만 내용을 견준다.
+if [ -z "$(git diff --cached --name-only --diff-filter=ADRT origin/main)" ] \
+   && [ -z "$(git diff --cached --raw origin/main | awk '{ sub(/^:/, "", $1); if ($1 != $2) print }')" ]; then
+  ONLY_VERSION=1
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    if ! cmp -s <(git show "origin/main:$f" | sed -E 's/\?v=[A-Za-z0-9_-]+/?v=_/g') \
+                <(git show ":$f" | sed -E 's/\?v=[A-Za-z0-9_-]+/?v=_/g'); then ONLY_VERSION=0; break; fi
+  done <<< "$(git -c core.quotepath=off diff --cached --name-only origin/main)"
+  if [ "$ONLY_VERSION" = "1" ]; then
+    echo "공식 main과 ?v= 번호 말고는 같습니다. 반영할 것이 없습니다(개발 $DEV_SHA)."
+    result STATUS noop
+    exit 0
+  fi
+fi
 npm test
 
 git commit --quiet -m "chore: 개발 저장소 main($DEV_SHA) 공식 반영
@@ -146,11 +173,15 @@ git commit --quiet -m "chore: 개발 저장소 main($DEV_SHA) 공식 반영
 if [ "$DRY_RUN" = "1" ]; then
   echo
   echo "DRY_RUN: 커밋까지 했고 push하지 않았습니다($BRANCH, $(git rev-parse --short HEAD))."
+  result BRANCH "$BRANCH"
+  result STATUS dry
   exit 0
 fi
 
 say "push"
 git push --quiet -u origin "$BRANCH"
+result BRANCH "$BRANCH"
+result STATUS pushed
 
 echo
 echo "완료: $BRANCH"
