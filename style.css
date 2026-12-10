@@ -2593,7 +2593,9 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 /* 카드 제목과 첫 내용 사이를 예배 시간 카드와 같은 간격으로 */
 .newcomer-visit .info-card h3, .newcomer-communion .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
 .newcomer-visit .info-row strong { min-width: 4.75rem; }
-.newcomer-visit .btn-next { align-self: flex-start; margin-top: auto; }
+.newcomer-visit .btn-next { align-self: flex-start; }
+.newcomer-visit .newcomer-actions { justify-content: flex-start; margin-top: var(--space-5); }
+@media (max-width: 599px) { .newcomer-visit .newcomer-actions { flex-direction: column; align-items: stretch; } }
 .newcomer-visit .info-row:last-of-type { margin-bottom: var(--space-5); }
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
 /* 전례 공간 다섯 칸: 600px 이상은 2+2+1, 아랫줄은 가운데로 모은다.

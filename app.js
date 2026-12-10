@@ -801,7 +801,11 @@ function sundayServiceCard(main) {
             ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
             ${row(f.durationLabel, f.duration)}
             ${children ? row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${children.place}`) : ''}
-            ${children ? `<a class="btn-next" href="${children.href}">${children.linkLabel}</a>` : ''}
+            ${row(f.addressLabel, CHURCH_DATA.info.addressShort)}
+            <div class="newcomer-actions">
+                ${children ? `<a class="btn-next" href="${children.href}">${children.linkLabel}</a>` : ''}
+                <a class="btn-next" href="visit.html#location">${f.mapLink}</a>
+            </div>
         </div>`;
 }
 
@@ -817,12 +821,9 @@ const WorshipRenderer = {
         if (prayerEl)    prayerEl.innerHTML    = this._prayer(w);
     },
 
-    // 예배 안내: 시간·교통, 처음 참여할 때, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09).
+    // 예배 안내: 시간·장소, 처음 참여할 때, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09). 교통·주차·전화는 오시는 길 페이지에만 둔다(2026-12-10 사용자 지적: 예배 페이지에 오시는 길 카드가 따로 나오는 것이 어색함)
     // 영성체 안내는 감사성찬례 순서 바로 뒤(_eucharist)에 둔다. 처음 온 사람이 순서를 읽고 이어서 성찬 받는 법을 보게 한다(2026-12-10)
     _services({ main, guide, liturgicalSeason: s, firstVisit: f, spaceGuide }) {
-        const { info, visit } = CHURCH_DATA;
-        const L = visit.labels;
-        const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
         const tile = (iconName, name, desc) => `
             <div class="space-item">
                 <span class="space-icon" aria-hidden="true">${icon(iconName)}</span>
@@ -837,15 +838,6 @@ const WorshipRenderer = {
                     <h2 class="sr-only" id="guide-title">예배 안내</h2>
                     <div class="grid newcomer-visit">
                         ${sundayServiceCard(main)}
-                        <div class="info-card">
-                            <h3>${f.travelHeading}</h3>
-                            ${row(f.addressLabel, info.addressShort)}
-                            ${row(L.bus, `${visit.bus.stop}
-                                <span class="bus-list">${visit.bus.routes.map(r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`).join('')}</span>`)}
-                            ${row(L.parking, visit.parking)}
-                            ${row(L.phone, `<a href="tel:${info.phone}" class="link-plain">${info.phone}</a>`)}
-                            <a class="btn-next" href="visit.html#location">${f.mapLink}</a>
-                        </div>
                     </div>
                     ${guide ? `<div class="guide-banner"><p>${guide}</p></div>` : ''}
                     <div class="worship-season">
