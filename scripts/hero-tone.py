@@ -6,13 +6,13 @@
 
 종이 바탕 = 밝고(최댓값 150 초과) 채도 낮은(0.16 미만) 화소의 채널별 중앙값.
 기준색은 세트 중앙값 (235,230,222). R·G는 ±8, B는 ±12 안이어야 한다(크림빛 따뜻함은 화풍이라 B를 조금 더 허용).
-fix는 원본(이전 판이 아닌 처음 그림)에 쓴다. 2026-12-10 첫 판은 종이 화소만 골라 옮겨서 명암이 눌리고 물 빠진 듯 보였다.
+fix는 원본(이전 판이 아닌 처음 그림)에 쓰고, 1080과 -800을 각자의 원본에서 따로 만든다(1080을 줄이면 결이 거칠어진다). 2026-12-10 첫 판은 종이 화소만 골라 옮겨서 명암이 눌리고 물 빠진 듯 보였다.
 지금은 선형광에서 모든 화소에 같은 배율을 곱해 명암 비율·빛 줄기·질감을 지키고, 맨 위만 부드럽게 눌러 흰 부분이 날아가지 않게 한다.
 홈 그림(home-forest)은 세이지 바탕(#f3f4ed)으로 정한 것이라 「어둡지 않은지」만 본다.
 """
 import glob, statistics, sys
 import math
-from PIL import Image
+from PIL import Image, ImageFilter, ImageStat
 
 TARGET = (235, 230, 222)
 TOL = (8, 8, 12)
@@ -57,7 +57,15 @@ def fix(src, dst, wb=0.5):
     sh = lambda x: x if x <= k else k + (1 - k) * (1 - math.exp(-(x - k) / (1 - k)))
     lut = [_enc(sh(_lin(v) * g[i])) for i in range(3) for v in range(256)]
     o = im.point(lut)
-    o.save(dst, **(dict(quality=92, method=6) if dst.endswith('.webp') else {}))
+    # 밝히면 종이 결이 함께 커져 거칠어 보인다. 결의 세기(경계 평균)를 원본과 같게 되돌린다.
+    hf = lambda x: ImageStat.Stat(x.convert('L').filter(ImageFilter.FIND_EDGES)).mean[0]
+    low = o.filter(ImageFilter.GaussianBlur(0.8)); a = 1.0; base = hf(im)
+    for _ in range(12):
+        r = hf(Image.blend(low, o, a)) / base
+        if abs(r - 1) < 0.01: break
+        a = min(1.0, a / r)
+    o = Image.blend(low, o, a)
+    o.save(dst, **(dict(quality=94, method=6) if dst.endswith('.webp') else {}))
     print(f'{src} 종이{pm} → {paper(o)}')
 
 if __name__ == '__main__':
