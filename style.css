@@ -1686,10 +1686,12 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
         grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 30.5rem) minmax(0, 30.5rem) minmax(2.5rem, 1fr);
     }
     .home main > * { grid-column: 1 / -1; }
-    /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다(2026-12-05) */
-    .home main > #about-brief { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
-    .home main > #worship { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
+    /* 두 카드(예배 안내·광명교회)가 첫 화면 바로 아래 나란히 서고, 「최근 설교」는 그 아래 가로로 꽉 찬다(2026-12-10, 예배 안내를 먼저) */
+    .home main > #worship { grid-column: 2; grid-row: 2; padding-left: 0; padding-right: 0.5rem; }
+    .home main > #about-brief { grid-column: 3; grid-row: 2; padding-left: 0.5rem; padding-right: 0; }
+    .home main > #recent-sermon { grid-row: 3; }
     .home main > :is(#about-brief, #worship) { display: flex; }
+    .home main > #about-brief { padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }   /* 첫 화면 바로 아래 줄: 예배 안내(.hero + .section)와 윗선을 맞춘다 */
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
     #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
     /* 넓은 화면은 최근 설교 두 편을 나란히, 사이는 세로 줄 하나(2026-12-08 사용자 지시) */
