@@ -16,6 +16,11 @@ jobs:
           node-version: '20'
       - run: npm ci
       - run: npm test
+      # 첫 화면 그림의 종이 바탕이 세트(235,230,222)보다 어둡거나 누렇게 튀지 않게 막는다(2026-12-10, scripts/hero-tone.py)
+      - name: Hero image tone
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/hero-tone.py check
       # 모든 페이지를 브라우저로 열어 콘솔 오류·404·가로 넘침·페이지 전환 리스너 누적을 막는다
       # (scripts/site-check.mjs, docs/perf-refactor-plan.md 0단계). Playwright는 package.json에 넣지 않는다.
       - name: Browser smoke
