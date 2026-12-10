@@ -5741,6 +5741,24 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 
 /* ── 공용 보조 클래스 (인라인 style 대체) ───────────────────── */
 .section--tight-bottom { padding-bottom: var(--space-8); }
+/* 긴 소개 쪽 맨 위 「한눈에 보기」: 홈 카드의 항목 줄을 그대로 쓰고, 읽는 폭(760px) 안에 둔다(2026-12-10) */
+.page-glance { max-width: 760px; margin-inline: auto; padding: 1.75rem 2.25rem 1rem; }
+.story-lead + [data-page-glance] { margin-top: var(--space-6); }
+.page-glance-title {
+    text-align: center;
+    font-size: var(--md-title-l);
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: var(--space-2);
+}
+.page-glance .home-worship-list { max-width: none; }
+.page-glance .home-worship-list a:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+@media (hover: hover) {
+    .page-glance .home-worship-list a:hover strong { color: var(--md-primary); }
+}
+@media (max-width: 768px) {
+    .page-glance { padding: 1.5rem 1.25rem 0.5rem; }
+}
 .text-note { font-size: var(--fs-md); color: var(--text-muted); }
 .prose-list { margin: 0.75rem 0 0.75rem 1.2rem; font-size: var(--fs-desc); line-height: var(--lh-relaxed); color: var(--text); }
 
