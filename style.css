@@ -2595,6 +2595,29 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .newcomer-visit .info-row strong { min-width: 4.75rem; }
 .newcomer-visit .btn-next { align-self: flex-start; margin-top: auto; }
 .newcomer-visit .info-row:last-of-type { margin-bottom: var(--space-5); }
+/* 예배와 기도 「예배 안내」: 카드가 하나뿐이라 PC에서는 가로 요약으로 둔다.
+   제목·버튼이 한 줄, 시간·소요 시간·어린이 예배가 세 칸(2026-12-10, 오시는 길 카드를 뺀 뒤 한쪽이 비어 보였다) */
+@media (min-width: 700px) {
+    .newcomer-visit .info-card {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        row-gap: var(--space-5);
+        padding: 2rem 2.25rem;
+    }
+    .newcomer-visit .info-card h3 { grid-column: 1 / 3; grid-row: 1; margin: 0; }
+    .newcomer-visit .btn-next { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+    .newcomer-visit .info-row {
+        grid-row: 2;
+        flex-direction: column;
+        gap: var(--space-1);
+        align-self: stretch;
+        margin: 0;
+    }
+    .newcomer-visit .info-row:last-of-type { margin-bottom: 0; }
+    .newcomer-visit .info-row + .info-row { border-left: 1px solid var(--border); padding-left: var(--space-5); }
+    .newcomer-visit .info-row strong { min-width: 0; }
+}
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
 /* 전례 공간 다섯 칸: 600px 이상은 2+2+1, 아랫줄은 가운데로 모은다.
    3열이면 PC에서 설명이 한 줄에 대여섯 자로 끊겨 읽기 어려워 2열로 둔다(2026-12-10) */
@@ -2782,7 +2805,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 
 /* Worship page components */
 .worship-services-grid { margin-bottom: 2rem; }
-.worship-season { text-align: center; }
+.worship-season { text-align: center; margin-top: var(--space-4); }   /* 카드 테두리에 붙지 않게 */
 .worship-season .liturgy-season-badge { margin-bottom: 0; }   /* 단락 끝이라 아래 여백은 섹션 여백에 맡긴다 */
 .worship-time          { color: var(--green-mid); font-weight: 700; }
 .worship-services-grid .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
