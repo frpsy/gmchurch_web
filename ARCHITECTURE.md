@@ -383,10 +383,10 @@ window DOMContentLoaded
       │
       ├── WorshipRenderer._services()  → #worship-services (worship.html, 예배 안내)
       │     구역(.section)을 흰색·연회색으로 번갈아 놓는다. 부품은 사이트 공통(.info-card·.info-row·.bus-chip·.space-item)
-      │       id="guide"            예배 안내 (예배 카드 · 오시는 길 카드 · 전례 절기)
+      │       id="guide"            예배 안내 (예배 카드(시간·소요·어린이 예배·주소, 지도·길찾기 버튼) · 전례 절기. 오시는 길 카드는 없음)
       │       id="firsttime"        예배 참여 방법 (타일 4개 + 감사성찬례 순서)
-      │       id="communion"        영성체 안내 (카드 2개)
       │       id="worship-space"    전례 공간 안내 (성수대·독서대·제대·성막·부활초, 모두 펼침)
+      │     ※ 영성체 안내(id="communion", 카드 2개)는 _eucharist()가 감사성찬례 순서 바로 뒤에 그린다(2026-12-10)
       │     문의는 VisitRenderer가 #visit-contact(visit.html)에 그린다
       │     ※ 데이터 출처: CHURCH_DATA.worship.firstVisit / communion / spaceGuide, visit
       │
