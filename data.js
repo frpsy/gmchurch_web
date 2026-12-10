@@ -1293,6 +1293,23 @@ const CHURCH_DATA = {
         note: "아래 답변은 대한성공회의 공식 자료와 세계성공회 문헌을 바탕으로 광명교회가 정리했습니다. 신학의 세부 내용과 공식 입장은 교단 문헌을 따릅니다.",
         categories: [
             {
+                id: "join",
+                title: "첫 방문과 예배",
+                icon: "people",
+                items: [
+                    {
+                        q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
+                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>예배 안내</a>를 참고해 주세요.",
+                        refs: []
+                    },
+                    {
+                        q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
+                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
+                        refs: []
+                    }
+                ]
+            },
+            {
                 id: "identity",
                 title: "정체성과 뿌리",
                 icon: "cross",
@@ -1411,23 +1428,6 @@ const CHURCH_DATA = {
                             { label: "람베스 회의 1998 결의문 (I.10 포함, 세계성공회)", url: "https://www.anglicancommunion.org/lambeth-conference-1998-resolutions/" },
                             { label: "대한성공회 정의평화사제단·나눔의집협의회 성명 (뉴시스, 2021)", url: "https://mobile.newsis.com/view/NISX20210305_0001361022" }
                         ]
-                    }
-                ]
-            },
-            {
-                id: "join",
-                title: "첫 방문과 예배",
-                icon: "people",
-                items: [
-                    {
-                        q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>참여 안내</a>를 참고해 주세요.",
-                        refs: []
-                    },
-                    {
-                        q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
-                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
-                        refs: []
                     }
                 ]
             }
