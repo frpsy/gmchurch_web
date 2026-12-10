@@ -817,8 +817,9 @@ const WorshipRenderer = {
         if (prayerEl)    prayerEl.innerHTML    = this._prayer(w);
     },
 
-    // 예배 안내: 시간·교통, 처음 참여할 때, 영성체, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09)
-    _services({ main, guide, liturgicalSeason: s, firstVisit: f, communion, spaceGuide }) {
+    // 예배 안내: 시간·교통, 처음 참여할 때, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09).
+    // 영성체 안내는 감사성찬례 순서 바로 뒤(_eucharist)에 둔다. 처음 온 사람이 순서를 읽고 이어서 성찬 받는 법을 보게 한다(2026-12-10)
+    _services({ main, guide, liturgicalSeason: s, firstVisit: f, spaceGuide }) {
         const { info, visit } = CHURCH_DATA;
         const L = visit.labels;
         const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
@@ -868,22 +869,7 @@ const WorshipRenderer = {
                 </div>
             </section>
 
-            <section class="section" id="communion">
-                <div class="container">
-                    <div class="section-header"><h2 class="section-title">${communion.title}</h2></div>
-                    <div class="grid newcomer-communion">
-                        ${communion.groups.map(g => `
-                            <div class="info-card">
-                                <h3>${g.title}</h3>
-                                <p class="liturgy-body">${g.lead}</p>
-                                <ul class="liturgy-list">${g.items.map(item => `<li>${item}</li>`).join('')}</ul>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            </section>
-
-            <section class="section gc-section-alt" id="worship-space">
+            <section class="section" id="worship-space">
                 <div class="container">
                     <div class="section-header">
                         <h2 class="section-title">${spaceGuide.title}</h2>
@@ -896,7 +882,7 @@ const WorshipRenderer = {
         `;
     },
 
-    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, liturgy }) {
+    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, communion, liturgy }) {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
@@ -919,6 +905,18 @@ const WorshipRenderer = {
                                         ${step.items.map(item => `<li>${item}</li>`).join('')}
                                     </ul>
                                 </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="liturgy-section" id="communion">
+                    <h2 class="section-title">${communion.title}</h2>
+                    <div class="grid newcomer-communion">
+                        ${communion.groups.map(g => `
+                            <div class="info-card">
+                                <h3>${g.title}</h3>
+                                <p class="liturgy-body">${g.lead}</p>
+                                <ul class="liturgy-list">${g.items.map(item => `<li>${item}</li>`).join('')}</ul>
                             </div>
                         `).join('')}
                     </div>
