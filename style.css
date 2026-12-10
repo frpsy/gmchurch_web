@@ -1546,7 +1546,7 @@ html[data-theme="dark"] .lit-current-tag {
 .home .hero-content {
     position: static;   /* 휴대폰에서 그림이 히어로 전체 폭을 기준으로 깔리게 한다 */
     max-width: 40rem;
-    padding-block: clamp(1.75rem, 7vw, 2.75rem) calc(var(--hero-art-h) * 0.74);   /* 그림 윗부분 26%만 글자와 겹친다 */
+    padding-block: clamp(1.5rem, 5.5vw, 2.5rem) calc(var(--hero-art-h) * 0.74);   /* 그림 윗부분 26%만 글자와 겹친다 */
 }
 .home-hero-bg {
     position: absolute;
@@ -1620,7 +1620,7 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
     flex-wrap: wrap;
     justify-content: center;
     column-gap: 0.9rem;
-    margin: 1rem 0 0.75rem;
+    margin: 0.75rem 0;
     color: var(--heading);
     font-size: var(--fs-body);
     font-weight: 600;
@@ -1633,8 +1633,8 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
 .home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
 .home .hero h1 {
     max-width: 8em;
-    margin: 0 auto clamp(0.9rem, 3vw, 1.25rem);
-    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
+    margin: 0 auto clamp(0.75rem, 2.5vw, 1.1rem);
+    font-size: clamp(2.25rem, 10.35vw, 3.15rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 1.12;
