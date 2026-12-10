@@ -5657,7 +5657,9 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
     overflow-wrap: anywhere;
 }
 /* 줄을 가로로 꽉 채운다: keep-all과 text-wrap: pretty는 어절을 통째로 넘겨 줄이 일찍 끊기므로 쓰지 않는다 */
-.sermon-body p { margin: 0 0 1.1em; font-size: 1rem; line-height: 1.8; letter-spacing: -0.01em; word-break: normal; overflow-wrap: break-word; text-align: justify; text-justify: inter-character; }
+/* 설교 본문: 낱말(어절) 단위로 줄을 바꾸고 왼쪽 정렬한다. 양쪽 정렬+글자 단위 줄바꿈은 휴대폰에서
+   「정직/해지고」처럼 낱말을 잘랐다(2026-12-10). 긴 주소만 아무 데서나 끊는다. pretty는 쓰지 않는다(#1122). */
+.sermon-body p { margin: 0 0 1.1em; font-size: 1rem; line-height: 1.8; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; text-align: start; }
 .sermon-body p:last-child { margin-bottom: 0; }
 /* 성경 봉독: 상자 대신 위아래 가는 선으로 구분해 카드 안의 겹 상자를 없앤다 */
 .sermon-meta { margin: 0; padding: 0.8rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: none; }
@@ -6023,10 +6025,11 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-reading .sermon-toc ol { list-style: none; padding: 0 0.8rem 0.45rem; margin: 0; max-block-size: min(55dvh, 30rem); overflow-y: auto; overscroll-behavior: contain; }
 .sermon-reading .sermon-toc a { min-block-size: 44px; font-size: 0.9rem; overflow-wrap: anywhere; }
 .sermon-reading-text { min-inline-size: 0; }
+/* 한겨레·연합뉴스 휴대폰 본문(18px, 줄간격 1.7, 문단 32~40px)을 참고해 줄은 조금 좁히고 문단 사이를 넓혔다 */
 .sermon-reading .sermon-body p {
     font-size: clamp(1.0625rem, 1rem + 0.24vw, 1.1875rem);
-    line-height: 1.92;
-    margin-block-end: 1.28em;
+    line-height: 1.82;
+    margin-block-end: 1.5em;
 }
 .sermon-reading .sermon-body :is(h2, h3) { color: var(--heading); }
 .sermon-reading .sermon-body .sermon-chapter { font-size: clamp(1.25rem, 3vw, 1.6rem); }
