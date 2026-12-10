@@ -659,11 +659,12 @@ main:has(.page-hero) {
     gap: clamp(1.25rem, 4vw, 3.5rem);
 }
 /* 히어로 그림은 홈을 포함해 모두 3:2 원본이다(images/hero/wide). 자르지 않고 줄인다.
-   좁은 화면은 글 아래 최대 400px, 두 칸 화면은 최대 384×256px로 어느 페이지나 높이가 같다. */
+   좁은 화면은 글 아래 최대 304×203px, 두 칸 화면은 최대 336×224px로 어느 페이지나 높이가 같다.
+   2026-12-10 사용자 지시 「살짝만 줄여」로 400→304, 384→336px(첫 화면이 본문을 너무 많이 차지했다). */
 .page-hero-layout .hero-illustration {
     display: block;
     width: 100%;
-    max-width: 25rem;
+    max-width: 19rem;
     height: auto;
     aspect-ratio: 3 / 2;
     object-fit: contain;
@@ -675,7 +676,7 @@ main:has(.page-hero) {
     .page-hero-layout > div { text-align: start; }
     .page-hero-layout > div :is(p, .section-eyebrow) { margin-inline: 0; }
     .page-hero-layout > picture { justify-self: end; }
-    .page-hero-layout .hero-illustration { justify-self: end; max-width: 24rem; margin: 0 0 0 auto; }
+    .page-hero-layout .hero-illustration { justify-self: end; max-width: 21rem; margin: 0 0 0 auto; }
 }
 @media (max-width: 799px) {
     .page-hero-layout { gap: 1rem; }
@@ -1574,7 +1575,7 @@ html[data-theme="dark"] .lit-current-tag {
     .home .hero-content {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(20rem, 26rem) minmax(0, 30rem);
+        grid-template-columns: minmax(20rem, 26rem) minmax(0, 27.5rem);   /* 그림 480→440px(2026-12-10 「살짝만 줄여」) */
         justify-content: space-between;
         align-items: center;
         column-gap: clamp(1.5rem, 4vw, 3.5rem);

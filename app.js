@@ -649,7 +649,7 @@ const BcpRenderer = {
         if (!bcp) return;
         el.innerHTML = `
             <div class="section-header">
-                <p class="section-eyebrow">${bcp.eyebrow}</p>
+                ${bcp.eyebrow ? `<p class="section-eyebrow">${bcp.eyebrow}</p>` : ''}
                 <h2 class="section-title">${bcp.title}</h2>
             </div>
             <div class="anglican-body">
@@ -684,11 +684,11 @@ const ChildrenRenderer = {
             <div class="page-hero page-hero--illustrated">
                 <div class="container page-hero-layout">
                     <div>
-                        <p class="section-eyebrow">${d.heroEyebrow}</p>
+                        ${d.heroEyebrow ? `<p class="section-eyebrow">${d.heroEyebrow}</p>` : ''}
                         <h1>${service.title}</h1>
                         <p>${d.heroLead}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/children.webp" srcset="images/hero/wide/children-800.webp 800w, images/hero/wide/children.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
+                    <img class="hero-illustration" src="images/hero/wide/children.webp" srcset="images/hero/wide/children-800.webp 800w, images/hero/wide/children.webp 1080w" sizes="(max-width: 799px) 304px, 336px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <section class="section children-intro">
@@ -704,13 +704,13 @@ const ChildrenRenderer = {
                 <div class="children-rhythm-grid">${d.rhythm.map((r,i) => `<article><div><span class="section-eyebrow" aria-hidden="true">0${i+1}</span><h3>${r.title}</h3></div><p>${r.desc}</p></article>`).join('')}</div>
             </div></section>
             <section class="section gc-section-alt children-story"><div class="container">
-                <div class="children-story-heading"><p class="section-eyebrow">${d.storyEyebrow}</p><h2 class="section-title">${d.storyTitle}</h2><p class="children-lead">${d.storyIntro}</p></div>
+                <div class="children-story-heading">${d.storyEyebrow ? `<p class="section-eyebrow">${d.storyEyebrow}</p>` : ''}<h2 class="section-title">${d.storyTitle}</h2><p class="children-lead">${d.storyIntro}</p></div>
                 <div class="children-photo-grid">${d.photos.map(p => `<figure>${picture(p.src, p.alt)}</figure>`).join('')}</div>
                 <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.cardTitle}</h2><p class="children-lead">${d.cardIntro}</p></div>
                 <div class="children-photo-grid children-photo-grid--portrait">${d.cardPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}</figure>`).join('')}</div>
             </div></section>
             <section class="section" id="join"><div class="container children-join">
-                <div><p class="section-eyebrow">${d.eyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
+                <div>${d.eyebrow ? `<p class="section-eyebrow">${d.eyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 <div class="children-service"><dl><div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div><div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div></dl>${service.detail ? `<p>${service.detail}</p>` : ''}</div>
                 <div class="next-step-cta-actions">
                     <a class="btn-next" href="visit.html">${d.visitLabel}</a>
@@ -718,7 +718,7 @@ const ChildrenRenderer = {
                 </div>
             </div></section>
             ${parents ? `<section class="section gc-section-alt children-parents"><div class="container children-join">
-                <div><p class="section-eyebrow">${parents.en}</p><h2 class="section-title">${parents.title}</h2><p class="children-lead">${d.parentsIntro}</p></div>
+                <div><h2 class="section-title">${parents.title}</h2><p class="children-lead">${d.parentsIntro}</p></div>
                 <div class="children-service"><dl>
                     <div><dt>${d.parentsScheduleLabel}</dt><dd>${parents.schedule}</dd></div>
                     <div><dt>${d.parentsPlaceLabel}</dt><dd>${d.parentsPlace}</dd></div>
@@ -744,11 +744,11 @@ const HopeCenterRenderer = {
             <div class="page-hero page-hero--illustrated">
                 <div class="container page-hero-layout">
                     <div>
-                        <p class="section-eyebrow">${d.heroEyebrow}</p>
+                        ${d.heroEyebrow ? `<p class="section-eyebrow">${d.heroEyebrow}</p>` : ''}
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/hopecenter.webp" srcset="images/hero/wide/hopecenter-800.webp 800w, images/hero/wide/hopecenter.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
+                    <img class="hero-illustration" src="images/hero/wide/hopecenter.webp" srcset="images/hero/wide/hopecenter-800.webp 800w, images/hero/wide/hopecenter.webp 1080w" sizes="(max-width: 799px) 304px, 336px" width="1080" height="720" alt="" fetchpriority="high">
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
@@ -760,7 +760,7 @@ const HopeCenterRenderer = {
                 <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height)}</figure>
             </div></section>
             <section class="section gc-section-alt hope-weekly" id="weekly"><div class="container">
-                <div class="children-story-heading"><p class="section-eyebrow">${d.weeklyEyebrow}</p><h2 class="section-title">${d.weeklyTitle}</h2><p class="children-lead">${d.weeklyIntro}</p></div>
+                <div class="children-story-heading">${d.weeklyEyebrow ? `<p class="section-eyebrow">${d.weeklyEyebrow}</p>` : ''}<h2 class="section-title">${d.weeklyTitle}</h2><p class="children-lead">${d.weeklyIntro}</p></div>
                 <ol class="hope-steps">${d.steps.map((st, i) => {
                     const [w, h] = stepSize[st.image.src] || [1440, 960];
                     return `<li class="hope-step"><figure>${picture(st.image, '(max-width: 1040px) calc(100vw - 2rem), 33vw', w, h)}</figure><div class="hope-step-body"><span class="hope-step-num" aria-hidden="true">0${i + 1}</span><h3>${st.title}</h3><p>${st.desc}</p></div></li>`;
@@ -769,7 +769,7 @@ const HopeCenterRenderer = {
             <section class="section hope-history" id="history"><div class="container hope-history-inner">
                 <figure class="hope-history-photo">${picture(d.historyImage, '(max-width: 768px) calc(100vw - 2rem), 50vw', 1280, 853)}<figcaption>${d.historyImage.caption}</figcaption></figure>
                 <div class="hope-history-body">
-                    <p class="section-eyebrow">${d.historyEyebrow}</p>
+                    ${d.historyEyebrow ? `<p class="section-eyebrow">${d.historyEyebrow}</p>` : ''}
                     <h2 class="section-title">${d.historyTitle}</h2>
                     <p class="hope-history-text">${d.historyIntro}</p>
                     <ul class="hope-programs">${d.programs.map(pr => `<li><span class="hope-program-icon" aria-hidden="true">${icon(pr.icon)}</span>${pr.title}</li>`).join('')}</ul>
@@ -779,7 +779,7 @@ const HopeCenterRenderer = {
                 <blockquote class="hope-vision-quote"><p>${d.vision}</p></blockquote>
             </div></section>
             <section class="section hope-join" id="join"><div class="container children-join">
-                <div><p class="section-eyebrow">${d.joinEyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
+                <div>${d.joinEyebrow ? `<p class="section-eyebrow">${d.joinEyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd><a href="tel:${CHURCH_DATA.info.phone}" class="link-plain">${CHURCH_DATA.info.phone}</a></dd></div></dl></div>
                 <div class="next-step-cta-actions">
                     <a class="btn-next" href="giving.html">${d.givingLabel}</a>
@@ -864,7 +864,7 @@ const WorshipRenderer = {
                         <h2 class="section-title">${spaceGuide.title}</h2>
                     </div>
                     <div class="space-grid">
-                        ${spaceGuide.items.map(item => tile(item.icon, `${item.name} <span class="space-en">${item.en}</span>`, item.desc)).join('')}
+                        ${spaceGuide.items.map(item => tile(item.icon, item.name, item.desc)).join('')}
                     </div>
                 </div>
             </section>
@@ -875,13 +875,11 @@ const WorshipRenderer = {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
-                    <p class="section-eyebrow">Eucharist</p>
                     <h2 class="section-title">감사성찬례란?</h2>
                     <p class="liturgy-body">${eucharistIntro}</p>
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
                 </div>
                 <div class="liturgy-section" id="eucharist-order">
-                    <p class="section-eyebrow">Order of Service</p>
                     <h2 class="section-title">감사성찬례 순서</h2>
                     <p class="liturgy-body liturgy-body--lead">감사성찬례는 성공회 기도서에 따라 <strong>네&nbsp;부분</strong>으로 이루어집니다.</p>
                     <div class="liturgy-steps">
@@ -911,7 +909,6 @@ const WorshipRenderer = {
                     </div>
                 </div>
                 <div class="liturgy-section" id="liturgy">
-                    <p class="section-eyebrow">Liturgy</p>
                     <h2 class="section-title">${liturgy.title}</h2>
                     ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                 </div>
@@ -944,7 +941,6 @@ const WorshipRenderer = {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
-                    <p class="section-eyebrow">DIVINE OFFICE</p>
                     <h2 class="section-title">성무일과(매일기도)</h2>
                     <div class="office-intro">
                         ${(prayer.dailyOfficeIntro || []).map(p => `<p class="liturgy-body">${p}</p>`).join('')}
@@ -954,7 +950,6 @@ const WorshipRenderer = {
                             <a class="resource-card" href="${o.url}" target="_blank" rel="noopener noreferrer">
                                 <span class="resource-icon" aria-hidden="true">${icon(o.icon)}</span>
                                 <h3 class="resource-title">${o.title}</h3>
-                                <p class="resource-desc resource-en">${o.en}</p>
                                 <p class="resource-desc">${o.desc}</p>
                                 <span class="resource-link">기도서 열기</span>
                             </a>
@@ -962,7 +957,6 @@ const WorshipRenderer = {
                     </div>
                 </div>
                 <div class="liturgy-section" id="intercession">
-                    <p class="section-eyebrow">Anglican Cycle of Prayer</p>
                     <h2 class="section-title">세계성공회 중보기도</h2>
                     <p class="liturgy-body liturgy-body--lead">세계성공회(Anglican Communion)는 기도 달력을 펴냅니다. 날마다 정해진 교구와 지역 교회를 함께 기억하며 기도합니다. 이 기도로 165개 이상의 나라에 있는 성공회 공동체와 하나로 이어집니다.</p>
                     <div class="resource-grid resource-grid--single">
@@ -1028,7 +1022,6 @@ const SmallGroupRenderer = {
                         <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
                             <span style="font-size:2rem;" aria-hidden="true">${icon(g.icon)}</span>
                             <div>
-                                <p class="section-eyebrow" style="margin-bottom:0.2rem;">${g.en}</p>
                                 <h2 class="section-title--sub">${g.title}</h2>
                             </div>
                         </div>
@@ -1186,7 +1179,7 @@ const AnglicanRenderer = {
         const m = what.mission;
         el.innerHTML = `
             <div class="section-header">
-                <p class="section-eyebrow">${what.eyebrow}</p>
+                ${what.eyebrow ? `<p class="section-eyebrow">${what.eyebrow}</p>` : ''}
                 <h2 class="section-title">${what.title}</h2>
             </div>
             <div class="anglican-body">
@@ -1206,7 +1199,7 @@ const AnglicanRenderer = {
             ${m ? `
             <div style="margin-top:3rem; padding-top:2.5rem; border-top:1px solid var(--border);">
                 <div class="section-header" style="margin-bottom:1.5rem;">
-                    <p class="section-eyebrow">${m.eyebrow}</p>
+                    ${m.eyebrow ? `<p class="section-eyebrow">${m.eyebrow}</p>` : ''}
                     <h2 class="section-title section-title--sub">${m.title}</h2>
                     <p class="section-sub section-sub--read" style="font-style:italic; color:var(--text-muted);">${m.intro}</p>
                 </div>
@@ -1216,7 +1209,6 @@ const AnglicanRenderer = {
                             <span class="mission-mark__num">${mk.num}</span>
                             <div class="mission-mark__body">
                                 <h3 class="mission-mark__title">${mk.ko}</h3>
-                                <p class="mission-mark__en">${mk.en}</p>
                             </div>
                         </div>
                     `).join('')}
@@ -1236,7 +1228,7 @@ const AnglicanRenderer = {
             <div class="anglican-korea-inner">
                 <div class="anglican-korea-text">
                     <div class="section-header" style="margin-bottom:2rem;">
-                        <p class="section-eyebrow">${korea.eyebrow}</p>
+                        ${korea.eyebrow ? `<p class="section-eyebrow">${korea.eyebrow}</p>` : ''}
                         <h2 class="section-title">${korea.title}</h2>
                     </div>
                     ${korea.paras.map(p => `<p class="anglican-para">${p}</p>`).join('')}
@@ -1334,7 +1326,7 @@ const ClergyRenderer = {
 
         el.innerHTML = `
             <div class="section-header logo-head">
-                <p class="section-eyebrow">${eyebrow}</p>
+                ${eyebrow ? `<p class="section-eyebrow">${eyebrow}</p>` : ''}
                 <h2 class="section-title">${title}</h2>
             </div>
             ${churchHtml}
@@ -1355,7 +1347,7 @@ const ClergyRenderer = {
                         </svg>
                     </div>
                     <div>
-                        <p class="section-eyebrow">${a.lead}</p>
+                        ${a.lead ? `<p class="section-eyebrow">${a.lead}</p>` : ''}
                         <h3 class="logo-anglican-title">${a.title}</h3>
                     </div>
                 </div>
@@ -1388,7 +1380,6 @@ const ClergyRenderer = {
         const bishop = CHURCH_DATA.bishop;
         const bishopHtml = bishop ? `
             <div class="bishop-card">
-                <p class="bishop-eyebrow">Diocese of Seoul</p>
                 <div class="bishop-card-inner">
                     ${bishop.photo
                         ? `<div class="bishop-portrait-wrap"><img src="${bishop.photoThumb || bishop.photo}" data-full="${bishop.photo}" alt="${bishop.name} 주교 초상" class="bishop-portrait" tabindex="0" role="button" aria-label="${bishop.name} 주교 초상 확대 보기" width="450" height="450" loading="lazy" decoding="async"></div>`
@@ -1834,7 +1825,7 @@ const HistoryRenderer = {
         const keyItems = h.items.filter(m => m.key);
         el.innerHTML = `
             <div class="section-header">
-                <p class="section-eyebrow">${h.eyebrow}</p>
+                ${h.eyebrow ? `<p class="section-eyebrow">${h.eyebrow}</p>` : ''}
                 <h2 class="section-title">${h.title}</h2>
                 <p class="section-sub">${h.sub}</p>
             </div>
@@ -3306,7 +3297,6 @@ const SundaysRenderer = {
     async _lectionaryAsync(el, readings = this._loadSundays()) {
         const header = `
             <div class="section-header">
-                <p class="section-eyebrow">Lectionary</p>
                 <h2 class="section-title">전례독서</h2>
                 <p class="section-sub">교회력에 따라 정해진 주일 본문입니다. 제1독서·제2독서·복음을 봉독합니다.</p>
             </div>`;
@@ -3541,7 +3531,6 @@ const SundaysRenderer = {
     _monthlyFull(year, month, specialMap) {
         return `
             <div class="section-header">
-                <p class="section-eyebrow">Monthly Calendar</p>
                 <h2 class="section-title">이달의 교회력</h2>
                 <p class="section-sub">이달의 주일과 특별 절기입니다. 날짜 배경색은 그날의 전례색입니다.</p>
             </div>
@@ -3669,7 +3658,7 @@ const SundaysRenderer = {
             btn.setAttribute('aria-expanded', 'true');
             pop.innerHTML = `
                 <div class="season-pop-bar" style="background:${s.color};"></div>
-                <p class="season-pop-title">${icon(s.symbol)} ${s.name}<span class="season-pop-en">${s.en}</span></p>
+                <p class="season-pop-title">${icon(s.symbol)} ${s.name}</p>
                 <p class="season-pop-meta">전례색 · ${s.colorName}</p>
                 <p class="season-pop-period">${icon('calendar')} ${s.period}</p>
                 <p class="season-pop-desc">${s.desc}</p>`;
@@ -3684,7 +3673,6 @@ const SundaysRenderer = {
     _monthly(year, month, specialMap) {
         return `
             <div class="section-header">
-                <p class="section-eyebrow">Monthly Calendar</p>
                 <h2 class="section-title">이달의 교회력</h2>
                 <p class="section-sub">이달의 주일과 특별 절기입니다. 날짜의 배경 색은 그날의 전례색이며, 절기가 바뀌는 날부터 색이 달라집니다.</p>
             </div>
@@ -3813,7 +3801,7 @@ const SundaysRenderer = {
                 <div class="resource-card" style="border-top-color:${s.color};${isCurrent ? ' box-shadow:0 0 0 2px ' + s.color + ';' : ''}">
                     <span class="lit-seq" style="border-color:${s.color};" aria-hidden="true">${i + 1}</span>
                     <span class="resource-icon" aria-hidden="true">${icon(s.symbol)}</span>
-                    <p class="resource-title">${s.name}<span class="resource-desc" style="font-weight:400; margin:0 0 0 0.4em;">${s.en}</span></p>
+                    <p class="resource-title">${s.name}</p>
                     <p class="resource-desc" style="margin-bottom:0.35rem;">전례색 · ${s.colorName}</p>
                     ${range ? `<p class="resource-desc" style="font-weight:600; color:var(--text); margin-bottom:0.4rem;">${icon('calendar')} ${range}</p>` : ''}
                     <p class="resource-desc">${s.desc}</p>
@@ -3822,7 +3810,6 @@ const SundaysRenderer = {
         }).join('');
         return `
             <div class="section-header">
-                <p class="section-eyebrow">Liturgical Year</p>
                 <h2 class="section-title">교회력 절기</h2>
                 <p class="section-sub section-sub--read">성공회는 교회력에 따라 그리스도의 생애를 한 해 동안 함께 기억합니다. 교회력의 새해는 1월이 아니라 대림절에 시작합니다. 아래 ①~⑧의 순서로 이어집니다. 각 절기의 색은 기도서 전례색입니다.</p>
             </div>
@@ -3835,12 +3822,11 @@ const SundaysRenderer = {
             <div class="info-card">
                 <p style="font-size:var(--fs-label); font-weight:700; letter-spacing:0.05em; color:var(--green-mid); text-transform:uppercase; margin-bottom:0.35rem;">${s.origin}</p>
                 <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.2rem;">${s.name}</h3>
-                <p style="font-size:var(--fs-md); color:var(--text-muted); margin-bottom:0.75rem;">${s.en} &middot; ${s.date}</p>
+                <p style="font-size:var(--fs-md); color:var(--text-muted); margin-bottom:0.75rem;">${s.date}</p>
                 <p style="font-size:var(--fs-desc); color:var(--text); line-height:1.7;">${s.desc}</p>
             </div>`).join('');
         return `
             <div class="section-header">
-                <p class="section-eyebrow">Special Sundays</p>
                 <h2 class="section-title">특별 주일</h2>
                 <p class="section-sub">대한성공회와 세계교회가 함께 지키는 주요 주일과 절기입니다.</p>
             </div>
