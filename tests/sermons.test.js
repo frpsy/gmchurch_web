@@ -168,7 +168,7 @@ describe('설교 읽기 도구', () => {
   it('하단 도구에서 설교 목록으로 이동할 수 있다', () => {
     const app = read('app.js');
     const source = app.slice(app.indexOf('const ReadingTools = {'), app.indexOf("window.addEventListener('DOMContentLoaded'", app.indexOf('const ReadingTools = {')));
-    expect(source).toMatch(/href="sermons\.html"[^>]*>[^<]*<svg/);
+    expect(source).toMatch(/href="sermons\.html#sermons-full"[^>]*>[^<]*<svg/);   // 히어로를 건너뛰고 목록으로(2026-12-10)
     expect(source).toContain('<span>설교</span>');
   });
 
