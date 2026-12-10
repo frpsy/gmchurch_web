@@ -37,11 +37,11 @@ describe('홈 최근 설교', () => {
     });
 });
 
-// 처음 오는 사람이 예배 시간과 참여 방법을 바로 찾게 예배 안내를 맨 먼저, 최근 설교를 그다음에 둔다(2026-12-10 사용자 승인)
-it('첫 화면 바로 아래는 예배 안내, 그다음이 최근 설교다', () => {
+// 첫 화면에 예배 시각이 이미 있어, 예배 안내 카드를 바로 붙이면 시간이 연달아 두 번 나온다. 최근 설교 → 예배 안내 → 광명교회 순서(2026-12-10 사용자 지적)
+it('첫 화면 바로 아래는 최근 설교, 그다음이 예배 안내다', () => {
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const ids = [...html.matchAll(/<section class="section[^"]*" id="([^"]+)"/g)].map(m => m[1]);
-    expect(ids.slice(0, 2)).toEqual(['worship', 'recent-sermon']);
+    expect(ids.slice(0, 3)).toEqual(['recent-sermon', 'worship', 'about-brief']);
 });
 
 // 봉독 구절은 홈 카드에서 지저분해 보여 뺐다(2026-12-09 사용자 지시, #1219 되돌림). 설교 목록·본문 쪽에는 있다
