@@ -843,6 +843,7 @@ const WorshipRenderer = {
                             ${row(L.bus, `${visit.bus.stop}
                                 <span class="bus-list">${visit.bus.routes.map(r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`).join('')}</span>`)}
                             ${row(L.parking, visit.parking)}
+                            ${row(L.phone, `<a href="tel:${info.phone}" class="link-plain">${info.phone}</a>`)}
                             <a class="btn-next" href="visit.html#location">${f.mapLink}</a>
                         </div>
                     </div>
