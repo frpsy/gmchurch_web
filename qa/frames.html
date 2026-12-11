@@ -16,7 +16,7 @@ iframe{border:0;background:#fff;display:block}
 const q=new URLSearchParams(location.search);
 const p=q.get('p')||'index.html';
 const ws=(q.get('w')||'320,390').split(',').map(Number);
-const h=+(q.get('h')||900);
+const h=+(q.get("h")||920);
 const ss=(q.get('s')||'').split(',').filter(Boolean);
 try{q.get('dark')==='1'?localStorage.setItem('gm-theme','dark'):localStorage.removeItem('gm-theme')}catch(e){}
 const row=document.getElementById('row');

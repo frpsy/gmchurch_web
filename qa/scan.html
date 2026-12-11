@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>QA scan</title><meta name="robots" content="noindex">
+<style>body{font:13px/1.4 sans-serif;margin:8px}iframe{border:1px solid #999}pre{white-space:pre-wrap}</style></head><body>
+<pre id="out">running…</pre><div id="box"></div>
+<script>
+{
+const q=new URLSearchParams(location.search);
+const sha=q.get('sha');const ws=(q.get('w')||'320,390').split(',').map(Number);
+const pages=(q.get('p')||'').split(',').filter(Boolean);
+try{q.get('dark')==='1'?localStorage.setItem('gm-theme','dark'):localStorage.removeItem('gm-theme')}catch(e){}
+const out=document.getElementById('out');const lines=[];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const inScroller=el=>{for(let p=el.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX))return true}return false};
+(async()=>{
+for(const pg of pages)for(const w of ws){
+ const f=document.createElement('iframe');f.width=w;f.height=800;document.getElementById('box').replaceChildren(f);
+ await new Promise(r=>{f.onload=r;f.src='https://raw.githack.com/frpsy/gmchurch_web/'+sha+'/'+pg});
+ await wait(1500);
+ const win=f.contentWindow,doc=f.contentDocument;
+ for(let y=0;y<doc.documentElement.scrollHeight;y+=600){win.scrollTo(0,y);await wait(120)}
+ await wait(800);
+ const vw=doc.documentElement.clientWidth;const sw=doc.documentElement.scrollWidth;
+ const bad=[];
+ for(const el of doc.body.querySelectorAll('*')){const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
+  const cs=win.getComputedStyle(el);if(cs.position==='fixed'||cs.visibility==='hidden')continue;
+  if(r.right>vw+1||r.left<-1){if(!inScroller(el)){bad.push((el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.trim().split(/\s+/).join('.'):'')).slice(0,60)+' L'+Math.round(r.left)+' R'+Math.round(r.right))}}
+  // text overflow of own box
+  if(el.children.length===0&&el.scrollWidth>el.clientWidth+1&&cs.overflow==='visible'&&cs.display!=='inline'&&el.textContent.trim())bad.push('textclip '+el.tagName.toLowerCase()+'.'+(typeof el.className==='string'?el.className:'')+' "'+el.textContent.trim().slice(0,20)+'" sw'+el.scrollWidth+'>cw'+el.clientWidth);
+ }
+ lines.push(pg+' @'+w+' vw'+vw+' sw'+sw+' h'+doc.documentElement.scrollHeight+(bad.length?'\n   '+[...new Set(bad)].slice(0,12).join('\n   '):' OK'));
+ out.textContent=lines.join('\n')+'\n…';
+}
+out.textContent=lines.join('\n')+'\nDONE';
+})();
+}
+</script></body></html>
