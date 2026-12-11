@@ -1201,7 +1201,7 @@ const AnglicanRenderer = {
                 <div class="section-header" style="margin-bottom:1.5rem;">
                     ${m.eyebrow ? `<p class="section-eyebrow">${m.eyebrow}</p>` : ''}
                     <h2 class="section-title section-title--sub">${m.title}</h2>
-                    <p class="section-sub section-sub--read" style="font-style:italic; color:var(--text-muted);">${m.intro}</p>
+                    <p class="section-sub section-sub--read" style="color:var(--text-muted);">${m.intro}</p>
                 </div>
                 <div class="mission-marks">
                     ${m.marks.map(mk => `
