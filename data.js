@@ -1984,8 +1984,8 @@ const CHURCH_DATA = {
                 { label: "감사성찬례 순서",  short: "성찬례 순서", href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", short: "기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "성무일과", href: "worship.html#daily-office" },
-                { label: "주보·소식",       href: "bulletin.html" },
                 { label: "어린이 예배",     href: "children.html" },
+                { label: "주보·소식",       href: "bulletin.html" },
                 { label: "자주 묻는 질문",   short: "질문", href: "faq.html" }
             ]
         },
