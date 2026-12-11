@@ -14,7 +14,7 @@ iframe{border:0;background:#fff;display:block}
 <script>
 {
 const q=new URLSearchParams(location.search);
-const p=q.get('p')||'index.html';
+const ps=(q.get('ps')||q.get('p')||'index.html').split(',');let pi=0;let p=ps[0];const z=+(q.get('z')||1);
 const ws=(q.get('w')||'320,390').split(',').map(Number);
 const h=+(q.get("h")||920);
 const ss=(q.get('s')||'').split(',').filter(Boolean);
@@ -25,12 +25,13 @@ for(const s of ss){const [label,sha]=s.split(':');for(const w of ws){
  const c=document.createElement('div');c.className='c';
  const b=document.createElement('b');b.textContent=label+' '+w+'px';c.append(b);
  const f=document.createElement('iframe');f.width=w;f.height=h;
- f.src='https://raw.githack.com/frpsy/gmchurch_web/'+sha+'/'+p;c.append(f);row.append(c);frames.push(f);}}
+ f.dataset.sha=sha;f.src='https://raw.githack.com/frpsy/gmchurch_web/'+sha+'/'+p;if(z!==1){f.style.transform='scale('+z+')';f.style.transformOrigin='0 0';const wr=document.createElement('div');wr.style.width=(w*z)+'px';wr.style.height=(h*z)+'px';wr.style.overflow='hidden';wr.append(f);c.append(wr);}else c.append(f);row.append(c);frames.push(f);}}
+const load=()=>{p=ps[pi];for(const f of frames)f.src='https://raw.githack.com/frpsy/gmchurch_web/'+f.dataset.sha+'/'+p;};
 const step=+(q.get('step')||Math.round(h*0.8));
 const sc=d=>{for(const f of frames){try{d===null?f.contentWindow.scrollTo(0,0):f.contentWindow.scrollBy(0,d)}catch(e){}}show()};
 const show=()=>{document.getElementById('info').textContent=p+' y='+frames.map(f=>{try{return Math.round(f.contentWindow.scrollY)+'/'+f.contentDocument.documentElement.scrollHeight+(f.contentDocument.documentElement.scrollWidth>f.width?' OVERFLOW'+f.contentDocument.documentElement.scrollWidth:'')}catch(e){return '?'}}).join(' | ')};
 document.getElementById('up').onclick=()=>sc(-step);document.getElementById('dn').onclick=()=>sc(step);document.getElementById('top').onclick=()=>sc(null);
-addEventListener('keydown',e=>{if(e.key==='j')sc(step);if(e.key==='k')sc(-step)});
+addEventListener('keydown',e=>{if(e.key==='j')sc(step);if(e.key==='k')sc(-step);if(e.key==='n'){pi=(pi+1)%ps.length;load()}if(e.key==='b'){pi=(pi-1+ps.length)%ps.length;load()}if(e.key==='d'){try{localStorage.getItem('gm-theme')==='dark'?localStorage.removeItem('gm-theme'):localStorage.setItem('gm-theme','dark')}catch(x){}load()}});
 setInterval(show,1000);
 }
 </script></body></html>
