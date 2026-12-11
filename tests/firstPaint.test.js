@@ -23,8 +23,8 @@ describe('홈 첫 화면을 HTML에 미리 넣기', () => {
 
 describe('자바스크립트가 넣는 첫 그림은 미리 받는다', () => {
     const app = read('app.js');
-    const heroes = [...app.matchAll(/<img class="hero-illustration" src="(images\/hero\/wide\/([a-z-]+)\.webp)" srcset="([^"]+)" sizes="([^"]+)"/g)];
-    it.each(heroes.map(m => [m[2], m[1], m[3], m[4]]))('%s.html', (page, src, srcset, sizes) => {
+    const heroes = [...app.matchAll(/<img class="hero-illustration" src="(images\/hero\/wide\/([a-z0-9-]+)\.webp)" srcset="([^"]+)" sizes="([^"]+)"/g)];
+    it.each(heroes.map(m => [m[2].replace(/-v\d+$/, ''), m[1], m[3], m[4]]))('%s.html', (page, src, srcset, sizes) => {
         expect(read(`${page}.html`)).toContain(`<link rel="preload" as="image" fetchpriority="high" href="${src}" imagesrcset="${srcset}" imagesizes="${sizes}">`);
     });
     it('대상이 있다', () => expect(heroes.length).toBeGreaterThanOrEqual(2));
