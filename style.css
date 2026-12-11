@@ -6181,5 +6181,9 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .season-cards .resource-title { margin-top: 0; padding-right: 2.5rem; }
 }
 
+/* 녹색교회: 구역 끝 참고 자료를 위 카드(.story-values, 860px)와 같은 폭에.
+   900px이라 카드보다 양옆이 20px씩 튀어나와 보였다(2026-12-11 PC 점검) */
+.story-values ~ .refs-wrap > .logo-refs { max-width: 860px; }
+
 .refs-wrap > .more-toggle:first-child,
 .bishop-more > .more-toggle:first-child { margin-top: var(--space-4); }
