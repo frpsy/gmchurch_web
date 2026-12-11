@@ -3588,7 +3588,10 @@ const SundaysRenderer = {
 
         set(new Date(year, 0, 6),   '공현일');                             // 1/6
         set(nthWd(year, 2, 5, 1),   '세계기도일');                         // 3월 첫째 금요일
+        set(add(easter, -46),        '재의 수요일');                        // 사순절 시작
         set(add(easter, -7),         '고난주일(성지주일)');                 // 성주간 시작
+        set(add(easter, -3),         '성목요일');
+        set(add(easter, -2),         '성금요일');
         set(easter,                  '부활주일');
         set(add(easter, 42),         '승천일(옮겨 지킴)');                  // easter+39=목요일, 기도서: 부활 7주일로 옮길 수 있음
         set(add(pentecost, 7),       '삼위일체 주일');                      // 성령강림 다음 주일
@@ -3599,6 +3602,7 @@ const SundaysRenderer = {
         set(sunOnAfter(new Date(year, 9, 30)), '모든 성인의 날');          // 10/30~11/5 사이 주일
         set(add(advent, -7),         '왕이신 그리스도 주일');               // 대림절 직전 주일
         set(nearSun(new Date(year, 11, 1)), '에이즈 추모 주일');            // 12/1 인근 주일
+        set(new Date(year, 11, 25), '성탄일');                             // 12/25, 주일이면 주일명이 먼저 보임
 
         return map;
     },
