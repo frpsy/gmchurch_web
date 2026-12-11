@@ -45,6 +45,9 @@
     --nav-glass:    rgba(23, 58, 46, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
+    /* 하위 쪽 첫 화면·쪽 안 메뉴 바탕 — 그림 종이색에 맞춰 그림이 상자처럼 뜨지 않게(2026-12-11) */
+    --hero-paper:   #ebe7df;
+    --surface-subnav: color-mix(in srgb, var(--hero-paper) 96%, transparent);
     /* Layout */
     --nav-h:        68px;
     --section-pad:  6rem;
@@ -622,7 +625,7 @@ main:has(.page-hero) {
 .page-hero {
     padding: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) 1rem clamp(1.5rem, 4vw, 3rem);
     text-align: center;
-    background: var(--cream);
+    background: var(--hero-paper);
     border-bottom: 1px solid var(--border);
 }
 .page-hero h1 {
@@ -4322,6 +4325,8 @@ html[data-theme="dark"] {
     color-scheme: dark;
     --cream:        #151719;
     --white:        #1d1f22;
+    --hero-paper:   var(--cream);
+    --surface-subnav: var(--surface-nav);
     --text:         #dfe1e4;
     --text-muted:   #a9afb7;
     --heading:      #f0f1f2;
@@ -4641,7 +4646,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     position: sticky;
     top: var(--nav-h);
     z-index: 900;
-    background: var(--surface-nav);
+    background: var(--surface-subnav);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
