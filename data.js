@@ -1981,12 +1981,12 @@ const CHURCH_DATA = {
             items: [
                 { label: "예배 안내",       href: "worship.html#guide" },
                 { label: "예배 참여 방법",   href: "worship.html#firsttime" },
-                { label: "자주 묻는 질문",   short: "질문", href: "faq.html" },
-                { label: "어린이 예배",     href: "children.html" },
-                { label: "주보·소식",       href: "bulletin.html" },
                 { label: "감사성찬례 순서",  short: "성찬례 순서", href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", short: "기도서와 성가", href: "worship.html#bcp-hymnal" },
-                { label: "성무일과", href: "worship.html#daily-office" }
+                { label: "성무일과", href: "worship.html#daily-office" },
+                { label: "어린이 예배",     href: "children.html" },
+                { label: "주보·소식",       href: "bulletin.html" },
+                { label: "자주 묻는 질문",   short: "질문", href: "faq.html" }
             ]
         },
         {
