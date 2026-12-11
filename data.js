@@ -1220,24 +1220,6 @@ const CHURCH_DATA = {
         },
         videos: [
             {
-                id: "wX9U84RugWI",
-                title: "우린 믿네 The God We Love (Nicene Creed)",
-                desc: "니케아 신경을 노랫말로 옮긴 찬양 'The God We Love'를 우리말로 부른 영상입니다.",
-                category: "신앙 이야기"
-            },
-            {
-                id: "1hl9w4I6DR0",
-                title: "가엾은 아이를 안으시고(성공회 성가 355)",
-                desc: "성찬례 영성체 때 부른 성공회 성가 355장 '가엾은 아이를 안으시고' 영상입니다.",
-                category: "공동체"
-            },
-            {
-                id: "5cRVLyfL45o",
-                title: "대연도(The Great Litany)",
-                desc: "사순절 둘째 주일 성찬례를 대연도로 시작한 모습을 담은 영상입니다.",
-                category: "성공회 소개"
-            },
-            {
                 id: "wc8ZUO_7EI0",
                 title: "누가 거룩한 사람인가?",
                 desc: "광명교회 설교 말씀 가운데 '누가 거룩한 사람인가?'라는 물음을 다룬 짧은 영상(쇼츠)입니다.",
@@ -1272,6 +1254,24 @@ const CHURCH_DATA = {
                 title: "예수님의 승천이 우리에게 미치는 영향",
                 desc: "성공회 교회력을 바탕으로 예수님의 부활에 이어 '승천'이 우리 신앙과 삶에 어떤 뜻이 있는지 짧게 설명합니다.",
                 category: "신앙 이야기"
+            },
+            {
+                id: "wX9U84RugWI",
+                title: "우린 믿네 The God We Love (Nicene Creed)",
+                desc: "니케아 신경을 노랫말로 옮긴 찬양 'The God We Love'를 우리말로 부른 영상입니다.",
+                category: "신앙 이야기"
+            },
+            {
+                id: "1hl9w4I6DR0",
+                title: "가엾은 아이를 안으시고(성공회 성가 355)",
+                desc: "성찬례 영성체 때 부른 성공회 성가 355장 '가엾은 아이를 안으시고' 영상입니다.",
+                category: "공동체"
+            },
+            {
+                id: "5cRVLyfL45o",
+                title: "대연도(The Great Litany)",
+                desc: "사순절 둘째 주일 성찬례를 대연도로 시작한 모습을 담은 영상입니다.",
+                category: "성공회 소개"
             }
         ]
     },
