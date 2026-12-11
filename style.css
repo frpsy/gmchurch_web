@@ -1150,9 +1150,13 @@ html[data-theme="dark"] .lit-current-tag {
    '가운데 칼럼 안에서 제목과 본문이 같은 왼쪽선'으로 해결한다(예배 페이지 단락과 같은 방식).
    절기·특별 주일처럼 전체 폭 그리드는 제목이 컨테이너 왼쪽선과 같아 그대로 둔다.
    PC(769px~)에서만 적용하고 모바일은 변경 없다. */
-@media (min-width: 769px) {
+/* 달력·독서 카드는 560px까지라, 그보다 넓은 태블릿(600~768px)에서도 같은 가운데 칼럼에 둔다.
+   769px부터만 걸었을 때 태블릿에서 카드가 왼쪽에 붙고 제목만 가운데였다(2026-12-12). */
+@media (min-width: 600px) {
     .sundays-page #sundays-monthly,
     .sundays-page #sundays-lectionary { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 769px) {
     .sundays-page .sundays-season-hero { max-width: var(--content-read); margin-left: auto; margin-right: auto; }
 }
 
