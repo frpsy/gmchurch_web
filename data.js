@@ -1232,9 +1232,21 @@ const CHURCH_DATA = {
                 category: "성공회 소개"
             },
             {
+                id: "5cRVLyfL45o",
+                title: "대연도(The Great Litany)",
+                desc: "사순절 둘째 주일 성찬례를 대연도로 시작한 모습을 담은 영상입니다.",
+                category: "성공회 소개"
+            },
+            {
                 id: "9gah5PrWiWk",
                 title: "광명교회 주일 애찬 풍경",
                 desc: "주일 감사성찬례가 끝난 뒤 교우들이 함께 모여 밥을 나누는 애찬 시간을 담은 영상입니다.",
+                category: "공동체"
+            },
+            {
+                id: "1hl9w4I6DR0",
+                title: "가엾은 아이를 안으시고(성공회 성가 355)",
+                desc: "성찬례 영성체 때 부른 성공회 성가 355장 '가엾은 아이를 안으시고' 영상입니다.",
                 category: "공동체"
             },
             {
@@ -1260,18 +1272,6 @@ const CHURCH_DATA = {
                 title: "우린 믿네 The God We Love (Nicene Creed)",
                 desc: "니케아 신경을 노랫말로 옮긴 찬양 'The God We Love'를 우리말로 부른 영상입니다.",
                 category: "신앙 이야기"
-            },
-            {
-                id: "1hl9w4I6DR0",
-                title: "가엾은 아이를 안으시고(성공회 성가 355)",
-                desc: "성찬례 영성체 때 부른 성공회 성가 355장 '가엾은 아이를 안으시고' 영상입니다.",
-                category: "공동체"
-            },
-            {
-                id: "5cRVLyfL45o",
-                title: "대연도(The Great Litany)",
-                desc: "사순절 둘째 주일 성찬례를 대연도로 시작한 모습을 담은 영상입니다.",
-                category: "성공회 소개"
             }
         ]
     },
