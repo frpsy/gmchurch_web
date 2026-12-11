@@ -618,7 +618,7 @@ const IndexRenderer = {
         el.innerHTML = `
             ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
             <ul class="home-worship-list">
-                ${[...main.map(w => ({ ...w, href: 'worship.html#main' })), ...(home.firstTime ? [home.firstTime] : [])].map(w => `
+                ${[...main.map(w => ({ ...w, href: /^[\w-]+\.html/.test(w.href || '') ? w.href : 'worship.html#main' })), ...(home.firstTime ? [home.firstTime] : [])].map(w => `
                         <li><a href="${w.href}">
                             <span class="home-worship-row">
                                 <strong>${w.title}</strong>
@@ -709,9 +709,10 @@ const ChildrenRenderer = {
                 <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.cardTitle}</h2><p class="children-lead">${d.cardIntro}</p></div>
                 <div class="children-photo-grid children-photo-grid--portrait">${d.cardPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}</figure>`).join('')}</div>
             </div></section>
+            <!-- 시간·장소는 첫 화면 바로 아래 요약에 있으니 참여 안내에서는 되풀이하지 않는다 -->
             <section class="section" id="join"><div class="container children-join">
                 <div>${d.eyebrow ? `<p class="section-eyebrow">${d.eyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
-                <div class="children-service"><dl><div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div><div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div></dl>${service.detail ? `<p>${service.detail}</p>` : ''}</div>
+                ${service.detail ? `<div class="children-service"><p>${service.detail}</p></div>` : ''}
                 <div class="next-step-cta-actions">
                     <a class="btn-next" href="visit.html">${d.visitLabel}</a>
                     <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
