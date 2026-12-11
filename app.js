@@ -1957,9 +1957,7 @@ const MoreToggle = {
         { sel: '#anglican-symbol .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
         { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
-        // 휴대폰 폭의 예배와 기도 쪽이 8,600px로 길어, 보조 안내만 앞의 둘을 남기고 접는다(2026-12-09)
-        { sel: '#worship-space .space-grid', items: 2, label: '전례 공간 더 보기', narrow: true },
-        { sel: '#worship-eucharist .liturgy-steps', items: 2, label: '순서 더 보기', narrow: true },
+        // 전례 공간과 감사성찬례 순서는 흐름이 끊기지 않게 접지 않고 쭉 보여 준다(상열님 요청, 2026-12-11)
         { sel: '#worship-prayer .liturgy-section:first-child .resource-grid', items: 2, label: '성무일과 더 보기', narrow: true },
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
         // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
