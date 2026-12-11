@@ -3397,6 +3397,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     /* Anglican intro */
     .anglican-pillars { grid-template-columns: 1fr; }
     .anglican-korea-inner { grid-template-columns: 1fr; gap: 2rem; }
+    /* 한 칸이 되면 칸 머리를 다른 구역 제목처럼 가운데로 */
+    .anglican-korea-text .section-header { text-align: center; }
     .anglican-korea-side { display: flex; flex-direction: column; align-items: flex-start; }
     .founded-badge { padding: 1rem 1.5rem; align-self: flex-start; }
     .korea-highlights { min-width: unset; width: 100%; }
