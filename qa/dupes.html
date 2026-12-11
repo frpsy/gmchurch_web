@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>QA dupes</title><meta name="robots" content="noindex">
+<style>body{font:13px/1.4 sans-serif;margin:8px}iframe{border:1px solid #999}pre{white-space:pre-wrap}</style></head><body>
+<pre id="out">running…</pre><div id="box"></div>
+<script>
+{
+// 페이지 안에서 겹치는 요소(같은 제목·같은 글·같은 곳으로 가는 링크) 찾기. 배포 안 함.
+const q=new URLSearchParams(location.search);
+const sha=q.get('sha');const ws=(q.get('w')||'390').split(',').map(Number);
+const pages=(q.get('p')||'').split(',').filter(Boolean);
+try{localStorage.removeItem('gm-theme')}catch(e){}
+const out=document.getElementById('out');const lines=[];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=s=>s.replace(/\s+/g,' ').trim();
+(async()=>{
+for(const pg of pages)for(const w of ws){
+ const f=document.createElement('iframe');f.width=w;f.height=900;document.getElementById('box').replaceChildren(f);
+ await new Promise(r=>{f.onload=r;f.src='https://raw.githack.com/frpsy/gmchurch_web/'+sha+'/'+pg});
+ await wait(1500);
+ const win=f.contentWindow,doc=f.contentDocument;
+ for(let y=0;y<doc.documentElement.scrollHeight;y+=700){win.scrollTo(0,y);await wait(100)}
+ await wait(700);
+ const vis=el=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=win.getComputedStyle(el);if(cs.visibility==='hidden')return false;
+   if(el.closest('.sr-only,.visually-hidden,[hidden],[aria-hidden="true"]'))return false;return true};
+ const main=doc.querySelector('main')||doc.body;
+ const res=[];
+ // 1 제목
+ const hs={};for(const h of main.querySelectorAll('h1,h2,h3,h4')){if(!vis(h))continue;const t=norm(h.textContent);(hs[t]=hs[t]||[]).push(h.tagName)}
+ for(const[t,a]of Object.entries(hs))if(a.length>1)res.push('제목 x'+a.length+' '+a.join('/')+' "'+t.slice(0,40)+'"');
+ // 2 글 덩어리
+ const blocks=[...main.querySelectorAll('p,li,dd,dt,figcaption,blockquote,td')].filter(vis).filter(e=>norm(e.textContent).length>=12);
+ const leaf=blocks.filter(e=>!blocks.some(o=>o!==e&&e.contains(o)&&norm(o.textContent)===norm(e.textContent)));
+ const ts={};for(const e of leaf){const t=norm(e.textContent);(ts[t]=ts[t]||[]).push(e)}
+ for(const[t,a]of Object.entries(ts))if(a.length>1)res.push('글 x'+a.length+' "'+t.slice(0,50)+'"');
+ // 3 링크
+ const here=new URL(f.src);const ls={};
+ for(const a of main.querySelectorAll('a[href]')){if(!vis(a))continue;let u;try{u=new URL(a.getAttribute('href'),here)}catch(e){continue}
+   const key=(u.origin===here.origin?u.pathname.split('/').pop():u.host+u.pathname)+u.hash;
+   if(u.origin===here.origin&&u.pathname===here.pathname&&!u.hash)res.push('자기 페이지 링크 "'+norm(a.textContent).slice(0,30)+'"');
+   (ls[key]=ls[key]||[]).push(norm(a.textContent).slice(0,24))}
+ for(const[k,a]of Object.entries(ls))if(a.length>1)res.push('링크 x'+a.length+' '+k+' ← '+a.map(x=>'"'+x+'"').join(', '));
+ lines.push('■ '+pg+' @'+w+(res.length?'\n   '+res.join('\n   '):' 겹침 없음'));
+ out.textContent=lines.join('\n')+'\n…';
+}
+document.getElementById('box').remove();
+out.textContent=lines.join('\n')+'\nDONE';
+})();
+}
+</script></body></html>
