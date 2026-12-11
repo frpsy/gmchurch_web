@@ -5849,6 +5849,22 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .children-service dl > div:first-child { border-top: 1px solid var(--border); }
 .children-service dt { color: var(--text-muted); font-size: var(--fs-sm); }
 .children-service dd { margin: 0; font-weight: 600; color: var(--heading); }
+/* 어린이 예배: 가는 줄로 나눈 표 모양 대신 사이트 공통의 둥근 흰 카드로 묶는다(2026-12-11 사용자 지적 「아마추어 같다」).
+   희망터(hope-facts)도 같은 클래스를 쓰므로 #children-full 안에서만 바꾼다. */
+#children-full .children-intro { padding-block: 1.25rem 0; }
+#children-full .page-hero { border-bottom: 0; }
+#children-full .children-service-summary { border: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: .9rem 1.5rem; margin: 0 auto; width: fit-content; max-width: 100%; }
+#children-full .children-rhythm { padding-block: clamp(2.75rem, 5vw, 3.75rem) clamp(3rem, 5vw, 4rem); }
+#children-full .children-rhythm-grid { gap: .75rem; margin-top: 1.5rem; }
+#children-full .children-rhythm-grid article { border: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 1.15rem 1.25rem 1.25rem; }
+#children-full .children-rhythm-grid article > div { flex-direction: row; align-items: center; gap: .7rem; margin-bottom: .5rem; }
+#children-full .children-rhythm-grid .section-eyebrow { width: 2rem; height: 2rem; font-size: .8rem; }
+#children-full .children-rhythm-grid h3 { font-size: 1.1rem; }
+#children-full .children-rhythm-grid article > p:last-child { margin: 0; line-height: 1.65; }
+#children-full .children-service { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: .25rem 1.25rem; }
+#children-full .children-service dl > div:first-child { border-top: 0; }
+#children-full .children-service dl > div:last-child { border-bottom: 0; }
+#children-full .children-parents .children-service { background: var(--cream); box-shadow: none; }
 .children-service > p { line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); text-align: center; }
 /* 광명 희망터 (hopecenter.html) — 어린이 예배 페이지의 lead·요약·참여 블록을 재사용 */
 .hope-intro { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
