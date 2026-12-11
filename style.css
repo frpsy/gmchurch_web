@@ -733,6 +733,9 @@ main:has(.page-hero) {
 /* 세 문장 이상 설명을 담은 구역 소개: 한 줄이면 가운데, 여러 줄이면 왼쪽(docs/dev-guide.md 정렬 규칙 3) */
 .section-header .section-sub--read { width: fit-content; max-width: var(--content-read); text-align: start; }
 .liturgy-section > :is(.section-eyebrow, .section-title) { text-align: center; }
+/* 예배 페이지 전례 단락 제목과 본문 사이: 다른 구역 머리(.section-header, 제목 아래 2rem)와 같은 간격.
+   1rem이면 「영성체 안내」 카드·「감사성찬례란?」 글이 큰 제목에 붙어 보였다(2026-12-11 PC 점검) */
+.liturgy-section > .section-title { margin-bottom: var(--space-6); }
 /* 서브 문구가 없는 헤더는 본문과의 간격을 줄여 리듬 정돈 */
 .section-header:not(:has(.section-sub)) { margin-bottom: var(--space-6); }
 /* 페이지 히어로가 이미 제목을 보여 주는 페이지(영상·사진 갤러리): 제목을 되풀이하지 않고 소개 문장만 둔다 */
@@ -2625,6 +2628,8 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     .newcomer-visit .info-row + .info-row { border-left: 1px solid var(--border); padding-left: var(--space-5); }
     .newcomer-visit .info-row strong { min-width: 0; }
 }
+/* 영성체 안내 카드 글 줄간격은 같은 쪽 다른 카드 설명(1.75)에 맞춘다. 장문용 1.9는 카드 안에서 성겨 보였다(2026-12-11) */
+.newcomer-communion :is(.liturgy-body, .liturgy-list li) { line-height: var(--lh-body); }
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
 /* 전례 공간 다섯 칸: 600px 이상은 2+2+1, 아랫줄은 가운데로 모은다.
    3열이면 PC에서 설명이 한 줄에 대여섯 자로 끊겨 읽기 어려워 2열로 둔다(2026-12-10) */
