@@ -85,7 +85,9 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
     it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
         const w = Number(tag.match(/ width="(\d+)"/)[1]);
         const h = Number(tag.match(/ height="(\d+)"/)[1]);
-        expect(w * 2).toBe(h * 3);
+        // 어린이 예배만 2:1(허벅지 위로 자른 그림, 2026-12-11 사용자 지시). 나머지는 3:2.
+        if (tag.includes('hero/wide/children-')) expect(w).toBe(h * 2);
+        else expect(w * 2).toBe(h * 3);
         const set = tag.match(/ srcset="([^"]+)"/)[1];
         expect(set).toContain('-800.webp 800w');
         expect(set).toContain(`.webp ${w}w`);
