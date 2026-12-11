@@ -2560,7 +2560,11 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     margin: 4rem auto 0;
 }
 /* 공동기도서와 성가: 제목도 다른 예배 단락처럼 본문과 같은 760px 칼럼에 맞춘다 */
-#worship-services, #worship-bcp { max-width: 760px; margin: 0 auto; }
+#worship-bcp { max-width: 760px; margin: 0 auto; }
+/* 예배 안내 세 구역(#guide·#firsttime·#worship-space): 구역 배경은 창 폭 가득, 내용만 760px 칼럼.
+   감싸는 칸에 760px을 주면 「예배 참여 방법」 흰 배경이 모서리 각진 상자로 잘리고, 안쪽 여백만큼
+   내용이 680px로 줄어 아래 감사성찬례·성무일과(760px)와 좌우 선이 어긋났다(2026-12-11 PC 여백 점검) */
+#worship-services > .section > .container { max-width: calc(var(--content-read) + 5rem); }
 /* 예배 자료: 공동기도서 글 아래, 같은 칼럼 안의 소제목 + 바로가기 카드 */
 .worship-resources .bcp-section-title { margin-bottom: var(--space-5); }
 .liturgy-season-badge {
