@@ -2136,7 +2136,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .anglican-body { margin: 0 auto 2.5rem; max-width: 760px; }
 /* 「성공회란?」 구역: 세 기둥·안내·선교 표지도 제목·본문과 같은 칼럼(760px)에 둔다.
    본문은 760px인데 카드는 950px로 넓어 한 구역 안에서 칼럼이 두 개로 보였다(2026-12-11 PC 점검) */
-#anglican-what :is(.anglican-pillars, .anglican-pillar-note, .mission-marks) { max-width: var(--content-read); margin-inline: auto; }
+#anglican-what :is(.anglican-pillars, .anglican-pillar-note, .mission-marks, .logo-anglican) { max-width: var(--content-read); margin-inline: auto; }
 /* 「대한성공회」는 글·배지 두 칸 배치라 칸 머리를 왼쪽에 (dev-guide 정렬 규칙 5) */
 .anglican-korea-text .section-header { text-align: start; }
 .anglican-korea-text .section-header .section-sub { margin-inline: 0; }

@@ -1197,7 +1197,7 @@ const AnglicanRenderer = {
             <p class="anglican-pillar-note">${what.pillarNote}</p>
 
             ${m ? `
-            <div style="margin-top:3rem; padding-top:2.5rem; border-top:1px solid var(--border);">
+            <div style="max-width:var(--content-read); margin:3rem auto 0; padding-top:2.5rem; border-top:1px solid var(--border);">
                 <div class="section-header" style="margin-bottom:1.5rem;">
                     ${m.eyebrow ? `<p class="section-eyebrow">${m.eyebrow}</p>` : ''}
                     <h2 class="section-title section-title--sub">${m.title}</h2>
