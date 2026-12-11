@@ -863,6 +863,9 @@ const WorshipRenderer = {
                     <div class="section-header">
                         <h2 class="section-title">${spaceGuide.title}</h2>
                     </div>
+                    <figure class="space-illust">
+                        <img src="images/worship/space-v1.webp" srcset="images/worship/space-v1-sm.webp 720w, images/worship/space-v1.webp 1440w" sizes="(max-width: 900px) 92vw, 860px" alt="왼쪽부터 성수대, 독서대, 제대, 성막, 부활초를 그린 종이 공예 그림" width="1440" height="480" loading="lazy" decoding="async">
+                    </figure>
                     <div class="space-grid">
                         ${spaceGuide.items.map(item => tile(item.icon, item.name, item.desc)).join('')}
                     </div>

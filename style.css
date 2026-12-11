@@ -3133,6 +3133,9 @@ html[data-theme="dark"] .lectionary-card-head {
 html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(--green-mid) 60%, var(--heading)); }
 
 /* Worship Space (전례 공간 안내) */
+/* 다섯 물건을 카드 순서대로 그린 그림(2026-12-11). 접힌 카드 위에서 전체를 한눈에 보인다 */
+.space-illust { max-width: 860px; margin: 0 auto clamp(1.25rem, 3vw, 2rem); }
+.space-illust img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
 .space-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
