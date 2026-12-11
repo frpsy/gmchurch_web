@@ -782,6 +782,10 @@ main:has(.page-hero) {
     transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* 한글에는 기울임꼴이 없어 브라우저가 글자를 비틀어 만든다. 강조는 굵기로 하고, 영어 제목만 기울인다 */
+em { font-style: normal; font-weight: 600; }
+em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-weight: inherit; }
+
 /* Info Card */
 .info-card {
     background: var(--white);
@@ -2485,7 +2489,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     word-break: keep-all;
 }
 .faq-a-lead a, .faq-a-lead strong { color: inherit; }
-.faq-a-lead em { font-style: normal; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
+.faq-a-lead em { font-style: normal; font-weight: inherit; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
 .faq-a-text {
     margin: 0.55rem 0 0;
     font-size: var(--fs-body);
@@ -2500,7 +2504,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     text-underline-offset: 2px;
 }
 .faq-a-text strong { color: var(--heading); }
-.faq-a-text em { font-style: normal; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
+.faq-a-text em { font-style: normal; font-weight: inherit; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
 
 .faq-refs {
     display: flex;
@@ -2553,7 +2557,6 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
 .liturgy-guide .step-num               { background: var(--season); color: var(--season-on, #fff); }
-.liturgy-guide:not(.liturgy-guide--brand) .resource-card { border-top: 3px solid var(--season); }
 .liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .space-item             { border-top-color: var(--season); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
@@ -3507,7 +3510,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .emmaus-stage-en {
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--text-muted);
     margin-bottom: 0.25rem;
@@ -3594,6 +3597,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 @media (max-width: 768px) { .emmaus-join-grid { grid-template-columns: 1fr; } }
 
 .emmaus-join-icon { font-size: 2rem; margin-bottom: 1rem; }
+/* 카드 제목과 설명 사이를 예배 시간 카드와 같은 간격으로 */
+.emmaus-join-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
+
 .emmaus-contact-link {
     display: block;
     color: var(--theme);
@@ -5547,9 +5553,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     margin-bottom: 0.75rem;
 }
 .sermon-feature h2 {
-    margin: 0 0 0.6rem;
-    color: var(--text-muted);
-    font-size: var(--fs-label);
+    margin: 0 0 var(--space-3);
+    color: var(--heading);
+    font-size: var(--fs-sub);
 }
 .sermon-toc {
     margin: 0.75rem 0 1.5rem;
@@ -5651,7 +5657,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
     align-items: center;
     justify-content: space-between;
     gap: 0 var(--space-4);
-    margin: clamp(1.25rem, 4vw, 2rem) 0 var(--space-1);
+    margin: clamp(1.25rem, 4vw, 2rem) 0 var(--space-3);
 }
 .sermon-archive-header h2 {
     margin: 0;
@@ -5885,7 +5891,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .hope-step h3 { margin: 0 0 .5rem; font-size: 1.15rem; line-height: 1.35; color: var(--heading); }
 .hope-step p { margin: 0; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
 .hope-history { padding-block: clamp(3rem, 6vw, 5rem); }
-.hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; max-width: 1080px; }
+.hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
 .hope-history-photo { margin: 0; min-width: 0; }
 .hope-history-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
 .hope-history-photo figcaption { padding-top: .8rem; color: color-mix(in srgb, var(--text) 72%, var(--white)); font-size: var(--fs-sm); text-align: center; }
