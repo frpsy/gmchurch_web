@@ -3798,7 +3798,7 @@ const SundaysRenderer = {
             const isCurrent = cs && cs.key === s.key;
             const range = dates[s.key];
             return `
-                <div class="resource-card" style="border-top-color:${s.color};${isCurrent ? ' box-shadow:0 0 0 2px ' + s.color + ';' : ''}">
+                <div class="resource-card" style="${isCurrent ? ' box-shadow:0 0 0 2px ' + s.color + ';' : ''}">
                     <span class="lit-seq" style="border-color:${s.color};" aria-hidden="true">${i + 1}</span>
                     <span class="resource-icon" aria-hidden="true">${icon(s.symbol)}</span>
                     <p class="resource-title">${s.name}</p>
