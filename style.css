@@ -681,6 +681,8 @@ main:has(.page-hero) {
 @media (max-width: 799px) {
     .page-hero-layout { gap: 1rem; }
 }
+/* 어린이 예배만 2:1. 전신을 빼고 허벅지 위로 잘라 인물을 크게 보인다(2026-12-11 사용자 지시, docs/dev-guide.md 「첫 화면 그림」). */
+#children-full .page-hero-layout .hero-illustration { aspect-ratio: 2 / 1; }
 
 /* ── Scroll Reveal ───────────────────────────────────────── */
 /* 스크롤 등장: 첫 화면 아래 블록이 화면에 들어올 때 스르륵 떠오른다(app.js ScrollReveal).

@@ -688,7 +688,7 @@ const ChildrenRenderer = {
                         <h1>${service.title}</h1>
                         <p>${d.heroLead}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/children-v2.webp" srcset="images/hero/wide/children-v2-800.webp 800w, images/hero/wide/children-v2.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
+                    <img class="hero-illustration" src="images/hero/wide/children-v3.webp" srcset="images/hero/wide/children-v3-800.webp 800w, images/hero/wide/children-v3.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="540" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <section class="section children-intro">
