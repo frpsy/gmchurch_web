@@ -990,7 +990,7 @@ const CHURCH_DATA = {
         pages: {
             faq:         { actions: ["visit", "contact"] },
             visit:       { actions: ["worship", "faq"] },
-            worship:     { actions: ["children", "bulletin"] },
+            worship:     { actions: ["children", "visit"] },
             children:    { actions: ["about", "worship"] },
             about:       { actions: ["greenchurch", "worship"] },
             greenchurch: { actions: ["links", "worship"] },
