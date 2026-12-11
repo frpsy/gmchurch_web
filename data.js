@@ -2023,8 +2023,8 @@ const CHURCH_DATA = {
             label: "오시는 길",
             href: "visit.html",
             items: [
-                { label: "주소·교통", href: "visit.html#location" },
-                { label: "주차 안내", href: "visit.html#parking" },
+                { label: "주소·연락처", href: "visit.html#location" },
+                { label: "교통·주차", href: "visit.html#parking" },
                 { label: "문의하기", short: "문의", href: "visit.html#contact" }
             ]
         }
