@@ -1215,8 +1215,6 @@ html[data-theme="dark"] .lit-current-tag {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin: 0 0 1.25rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 2px solid var(--green-soft);
 }
 .minister-category:first-child .minister-cat-title { margin-top: 0; }
 .minister-cat-note {
@@ -1312,7 +1310,7 @@ html[data-theme="dark"] .lit-current-tag {
 }
 .clergy-name { font-size: 1.2rem; font-weight: 700; color: var(--heading); letter-spacing: -0.01em; }
 .clergy-title { font-size: var(--fs-md); color: var(--theme); font-weight: 600; margin-top: 0.25rem; letter-spacing: 0.02em; word-break: keep-all; overflow-wrap: break-word; }
-.clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin-top: 1rem; opacity: 0.85; }
+.clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: var(--lh-body); margin-top: 1rem; opacity: 0.85; }
 /* 사제 카드의 연락처·저서·블로그 링크: 레이아웃은 그대로, 누름 영역만 24px 이상으로 */
 .clergy-link { display: inline-block; padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
 
@@ -2136,6 +2134,12 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 }
 .anglican-para:last-child { margin-bottom: 0; }
 .anglican-body { margin: 0 auto 2.5rem; max-width: 760px; }
+/* 「성공회란?」 구역: 세 기둥·안내·선교 표지도 제목·본문과 같은 칼럼(760px)에 둔다.
+   본문은 760px인데 카드는 950px로 넓어 한 구역 안에서 칼럼이 두 개로 보였다(2026-12-11 PC 점검) */
+#anglican-what :is(.anglican-pillars, .anglican-pillar-note, .mission-marks) { max-width: var(--content-read); margin-inline: auto; }
+/* 「대한성공회」는 글·배지 두 칸 배치라 칸 머리를 왼쪽에 (dev-guide 정렬 규칙 5) */
+.anglican-korea-text .section-header { text-align: start; }
+.anglican-korea-text .section-header .section-sub { margin-inline: 0; }
 .bcp-section-title {
     font-size: var(--fs-body);
     font-weight: 700;
@@ -4584,7 +4588,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 }
 .bishop-desc {
     font-size: var(--fs-desc);
-    line-height: 1.9;
+    line-height: var(--lh-body);
     color: var(--text);
     opacity: 0.85;
 }
