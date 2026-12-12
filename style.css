@@ -1675,6 +1675,16 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     .home-hero-image { align-self: center; justify-self: end; max-width: 27rem; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
+/* 휴대폰 홈은 제목·소개·그림을 하위 쪽 첫 화면과 같은 높이에 둔다. 스와이프로 넘겨도 그림이 오르내리지 않는다.
+   그래서 제목은 한 줄, 예배 시각과 버튼은 그림 아래다(2026-12-12 사용자 지시). */
+@media (max-width: 799px) {
+    .home .hero-content { display: flex; flex-direction: column; gap: 0; }
+    .home-hero-copy { display: contents; }
+    .home .hero h1 { max-width: none; margin: 0; font-size: min(2rem, 8.2vw); line-height: calc(2rem * var(--lh-tight)); white-space: nowrap; }
+    .home .hero-sub { margin-top: 0.65rem; line-height: var(--lh-body); }
+    .home-hero-image { margin-top: 1rem; max-width: 25rem; align-self: center; }
+    .home-hero-visit { order: 1; margin-top: 1.1rem; text-align: center; }
+}
 
 
 /* 홈 섹션은 연한 바탕 위의 흰 카드 하나씩으로 묶어 서로 또렷이 나눈다(2026-11-29 사용자 요청).
