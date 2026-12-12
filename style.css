@@ -398,6 +398,60 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .dropdown li a:active { background-color: color-mix(in srgb, var(--md-primary) 10%, transparent); }
 .dropdown li a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
 
+/* PC 전체 메뉴(2026-12-12): 상위 메뉴에 머물면 여섯 묶음이 한 판에 펼쳐진다. 휴대폰은 .dropdown 펼침 목록 */
+.nav-mega { display: none; }
+@media (min-width: 769px) {
+    .nav-header .dropdown { display: none; }
+    .nav-mega {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--md-surface-container);
+        box-shadow: var(--md-elevation-2);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+    .nav-header.mega-open .nav-mega { display: block; }
+    .nav-mega-inner {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1rem;
+        max-width: 66rem;
+        padding-block: 1.25rem 1.5rem;
+    }
+    .nav-mega ul { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+    .nav-mega a {
+        display: flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding: 0 0.5rem;
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        font-size: var(--fs-sm);
+        word-break: keep-all;
+    }
+    #main-nav .nav-mega a.nav-mega-head { color: var(--md-primary); font-weight: 700; }
+    #main-nav .nav-mega a:hover { color: var(--text); background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+    .nav-mega a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
+}
+
+/* 머리글 단일 행동 버튼: 넓은 PC에서만(좁으면 메뉴가 밀린다) */
+.nav-cta { display: none; }
+@media (min-width: 1100px) {
+    .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        margin-right: 0.35rem;
+        padding: 0 1rem;
+        border-radius: var(--radius-pill);
+        background: var(--md-primary);
+        color: var(--md-on-primary);
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .nav-cta:hover { background: color-mix(in srgb, var(--md-primary) 88%, var(--text)); color: var(--md-on-primary); }
+}
+
 /* 메뉴 배지 (임시/준비중 등 상태 표시) */
 .nav-badge {
     display: inline-block;
