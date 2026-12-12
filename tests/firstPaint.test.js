@@ -10,9 +10,12 @@ describe('홈 첫 화면을 HTML에 미리 넣기', () => {
         const html = read('index.html');
         expect(build(html)).toBe(html);
     });
-    it('제목·소개·그림이 HTML에 있다', () => {
+    it('제목·소개·예배 시각·두 버튼·그림이 HTML에 있다', () => {
         const hero = read('index.html').split('<header class="hero">')[1].split('</header>')[0];
-        expect(hero).toMatch(/<h1 id="hero-title">[^<]+<\/h1>/);
+        expect(hero).toMatch(/<h1 id="hero-title"><span class="hero-title-lead">[^<]+<\/span> <span class="hero-title-key">[^<]+<\/span><\/h1>/);
+        expect(hero).toContain('href="visit.html"');
+        expect(hero).toContain('href="bulletin.html#bulletin-');
+        expect(hero).toContain('href="worship.html#guide"');
         expect(hero).toMatch(/<p class="hero-sub" id="hero-sub">[^<]+<\/p>/);
         expect(hero).toContain('images/hero/about-paper-cross-v2-672.webp');
     });
