@@ -1080,6 +1080,14 @@ const CHURCH_DATA = {
         {
             year: "2026",
             category: "여성 성직",
+            media: "CBS 크리스천노컷뉴스",
+            title: "\"녹색교회·안전한 교회로\"…성공회 첫 여성 성직자원 의장 민숙희 사제",
+            date: "2026.12",
+            url: "https://www.youtube.com/watch?v=s4iwGUB4-ic"
+        },
+        {
+            year: "2026",
+            category: "여성 성직",
             media: "뉴스앤조이",
             title: "\"나는 그저 버틴 사람\"…성공회 첫 여성 성직자원 의장 된 민숙희 사제",
             date: "2026.12",
