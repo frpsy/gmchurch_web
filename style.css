@@ -732,6 +732,11 @@ main:has(.page-hero) {
 .section-header .section-sub { margin-inline: auto; }
 /* 세 문장 이상 설명을 담은 구역 소개: 한 줄이면 가운데, 여러 줄이면 왼쪽(docs/dev-guide.md 정렬 규칙 3) */
 .section-header .section-sub--read { width: fit-content; max-width: var(--content-read); text-align: start; }
+/* 아주 좁은 폰(320~359px)에서는 두 줄짜리 구역 소개도 세 줄로 늘어난다. 가운데 세 줄은 읽기 어려우므로
+   이 폭에서만 모든 구역 소개를 「한 줄이면 가운데, 여러 줄이면 왼쪽」으로 둔다. 360px 이상은 그대로(2026-12-12). */
+@media (max-width: 359px) {
+    .section-header .section-sub { width: fit-content; text-align: start; }
+}
 .liturgy-section > :is(.section-eyebrow, .section-title) { text-align: center; }
 /* 예배 페이지 전례 단락 제목과 본문 사이: 다른 구역 머리(.section-header, 제목 아래 2rem)와 같은 간격.
    1rem이면 「영성체 안내」 카드·「감사성찬례란?」 글이 큰 제목에 붙어 보였다(2026-12-11 PC 점검) */
