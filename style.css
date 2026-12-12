@@ -6279,3 +6279,27 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
 
 .refs-wrap > .more-toggle:first-child,
 .bishop-more > .more-toggle:first-child { margin-top: var(--space-4); }
+
+/* 휴대폰 메뉴도 한 번에 펼친다(2026-12-12 사용자 확정 시안): ☰을 누르면 여섯 묶음이 두 칸으로 모두 보인다.
+   묶음마다 화살표를 눌러 여는 방식(.mobile-open)은 쓰지 않는다. */
+@media (max-width: 768px) {
+    #main-nav .nav-menu.open {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 1rem 0.75rem;
+        padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    }
+    #main-nav .nav-item { display: block; height: auto; }
+    #main-nav .nav-chevron { display: none; }
+    #main-nav .nav-link {
+        flex: none;
+        min-height: 44px;
+        padding: 0 0.6rem;
+        color: var(--md-primary);
+        font-weight: 700;
+    }
+    #main-nav .nav-link.active { background: var(--cream); }
+    #main-nav .dropdown { display: block; margin: 0; }
+    #main-nav .dropdown li a { min-height: 44px; padding: 0 0.6rem; font-size: var(--fs-sm); }
+}
