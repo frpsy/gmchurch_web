@@ -715,7 +715,7 @@ window DOMContentLoaded
 | `.logo-intro-grid` | 로고 소개 그리드 (마크 + 설명) |
 | `.logo-lockup` / `.logo-swatches` | 교회 로고 가로형 조합 / 로고 색 칩 |
 | `.logo-anglican` | 로고 소개 안 세계성공회 상징 단락 |
-| `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄. press.html에서는 `.press-summary`를 담은 카드, 매체·달은 `.press-source`로 묶음 |
+| `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄. press.html에서는 `.press-summary`를 담은 카드, 매체·달은 `.press-source`로 묶음. `id`가 있으면 `press.html#id` 앵커와 `.press-share-btn` |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |
 | `.video-grid` / `.video-card` | 유튜브 영상 카드 (썸네일 + 정보) |

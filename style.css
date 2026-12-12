@@ -2456,6 +2456,14 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 @media (prefers-reduced-motion: reduce) { #press-table .press-item { transition: none; } }
 
+/* 기사 공유 버튼: 카드 전체를 덮는 링크(::after) 위에 올라와야 눌린다 */
+#press-table .press-item { scroll-margin-top: calc(var(--nav-h) + 4.5rem); }
+#press-table .press-item:target { border-color: var(--md-primary); box-shadow: var(--shadow-md); }
+.press-share { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.press-share-btn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 44px; padding-inline: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-pill); background: transparent; color: var(--md-primary); font: inherit; font-size: var(--fs-label); font-weight: 700; cursor: pointer; }
+.press-share-btn:hover { border-color: var(--md-primary); }
+.press-share-status { color: var(--text-muted); font-size: var(--fs-label); }
+
 /* ── FAQ (faq.html) ─────────────────────────────────────── */
 .container--narrow { max-width: var(--content-narrow); }
 .container--read { max-width: var(--content-read); }

@@ -1920,10 +1920,10 @@ const PressRenderer = {
             years.get(year).push(article);
         });
 
-        const itemHtml = ({ category, media, title, summary, date, url }) => {
+        const itemHtml = ({ id, category, media, title, summary, date, url }) => {
             const month = date.slice(5, 7);
             return `
-                <li class="press-item">
+                <li class="press-item"${id ? ` id="${id}"` : ''}>
                     <p class="press-meta">
                         <span class="press-category">${category}</span>
                         <span class="press-source">${media} <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time></span>
@@ -1931,6 +1931,10 @@ const PressRenderer = {
                     <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
                     ${summary ? `<p class="press-summary">${summary}</p>` : ''}
                     <span class="press-mark">${icon('external')}</span>
+                    ${id ? `<p class="press-share">
+                        <button type="button" class="press-share-btn" data-share="${id}">${icon('link')} 공유<span class="sr-only">: ${title}</span></button>
+                        <span class="press-share-status" role="status"></span>
+                    </p>` : ''}
                 </li>`;
         };
 
@@ -1939,6 +1943,17 @@ const PressRenderer = {
                 <h2 class="press-year" id="press-${year}">${year}</h2>
                 <ul class="press-list">${list.map(itemHtml).join('')}</ul>
             </section>`).join('');
+
+        // 공유 주소는 이 기사 칸으로 바로 가는 press.html#id다
+        el.onclick = async event => {
+            const button = event.target.closest('.press-share-btn');
+            if (!button) return;
+            const article = articles.find(a => a.id === button.dataset.share);
+            const url = `${location.origin}${location.pathname}#${article.id}`;
+            const result = await SermonShare.send({ title: article.title, url }, navigator);
+            button.nextElementSibling.textContent =
+                { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' }[result] || '';
+        };
     }
 };
 
