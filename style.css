@@ -4972,10 +4972,12 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 @media (max-width: 768px) {
     .menu-overlay-panel {
         width: 100%;
-        height: calc(100vh - var(--nav-h));
-        height: calc(100svh - var(--nav-h));
+        /* 맨 위까지 덮는다. 머리글 자리를 남기면 눌리지 않는 흐린 머리글이 띠처럼 보였다(2026-12-12) */
+        height: 100vh;
+        height: 100dvh;
         max-height: none;
-        margin-top: var(--nav-h);
+        margin-top: 0;
+        padding-top: env(safe-area-inset-top);
         border-radius: 0;
     }
     .menu-sitemap { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
