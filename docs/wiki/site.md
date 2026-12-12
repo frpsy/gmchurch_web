@@ -46,7 +46,7 @@
 - `README.md`의 줄 수 표기(data.js 1081줄 등)가 오래됐다. 현재 data.js 약 1340줄, app.js 약 3200줄, style.css 약 5300줄.
 - `README.md` 파일 구조·주요 페이지에 `bulletin.html`, `news.html`이 없고 community 설명에 `녹색교회`가 포함돼 있어 현재 구조와 다르다.
 - `emmaus.html`, `faq.html`은 가안 표기가 남아 있다. 정식 전환 시 `draft-banner`/`badge: "임시"`를 제거한다(`docs/dev-guide.md`).
-- `data.js`의 `info.vision`은 `하느님 나라를 살아가는 사랑의 공동체`, 주보는 이를 `교구 표어`라 하고 `교회 표어`는 `함께 배우고, 함께 돌보는 교회`다. 교회 표어는 `info.motto`에 있고, 두 표어는 교회 소개 `#philosophy` 맨 위와 순서지 표지에 보인다(2026-12-06).
+- `data.js`의 `info.vision`은 `하느님 나라를 살아가는 제자 공동체`, 주보는 이를 `교구 표어`라 하고 `교회 표어`는 `함께 배우고, 함께 돌보는 교회`다. 교회 표어는 `info.motto`에 있고, 두 표어는 교회 소개 `#philosophy` 맨 위와 순서지 표지에 보인다(2026-12-06).
 
 
 ## 어린이 예배 소개 (2026-10-18)
