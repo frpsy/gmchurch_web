@@ -2392,8 +2392,7 @@
           "label": "파송",
           "dialog": "dismissal",
           "by": "집전자",
-          "stage": "파송",
-          "extra": true
+          "stage": "파송"
         },
         {
           "type": "notice",
