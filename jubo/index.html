@@ -189,6 +189,20 @@ details[open] .chev{transform:rotate(180deg)}
 .btn .ic{color:var(--accent)}
 .btn::after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border-top:1.8px solid var(--ink-3);border-right:1.8px solid var(--ink-3);transform:rotate(45deg)}
 .btn:active{opacity:.6}
+/* 지난 주보(2026-12-12): 교회 안내 이동 줄과 같은 모양으로 펼친다. 지난 주보를 열면 맨 위에 최신 주보로 가는 줄을 둔다 */
+details.past > summary{list-style:none;cursor:pointer}
+details.past > summary::-webkit-details-marker{display:none}
+details.past > summary::after{transform:rotate(135deg);transition:transform .2s}
+details.past[open] > summary::after{transform:rotate(-45deg)}
+.past ol{list-style:none;margin:0;padding:0 0 4px}
+.past li a,.past li span.now{display:flex;align-items:baseline;gap:10px;min-height:52px;padding:14px 0 0 34px;box-sizing:border-box;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.98rem}
+.past li a:active{opacity:.6}
+.past li b{flex:none;min-width:4.6em;font-weight:700;font-variant-numeric:tabular-nums}
+.past li i{font-style:normal;color:var(--ink-2)}
+.past li span.now{color:var(--ink-3)}
+.past li span.now i{color:var(--ink-3)}
+.pastnote{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink-2);font-size:.92rem}
+.pastnote a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-decoration:none}
 
 /* 교회소식: 상자 없이 줄로 나눈 목록 */
 .news{margin-top:14px;border-top:1.5px solid var(--ink)}
@@ -216,7 +230,7 @@ details[open] .chev{transform:rotate(180deg)}
 .kv .by{color:var(--ink-3);font-size:.86rem}
 .nw{white-space:nowrap}
 .foot{margin:30px 0 0;font-size:.84rem;color:var(--ink-3);line-height:1.6;text-align:center}
-.foot p{margin:0}
+.foot p{margin:0 auto;width:fit-content;max-width:100%;text-align:start}
 .foot a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink-2);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
 
 #toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);
@@ -555,7 +569,7 @@ details[open] .chev{transform:rotate(180deg)}
   // 「Ⅰ 개회예식」 → 「01 개회예식」(전례색 두 자리 숫자). 로마 숫자는 가는 글꼴에서 막대처럼 보여 바꿨다
   const partTitle = (t, i) => { const name = String(t || '').replace(/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\s*/, ''); return `<span class="num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span>${esc(name)}</span>`; };
 
-  function render({ jubo, book, order, news, verse, readings }) {
+  function render({ jubo, book, order, news, verse, readings, dates = [] }) {
     const lit = season(jubo);
     document.documentElement.dataset.lit = lit.lit;
     const info = (typeof CHURCH_DATA !== 'undefined' && CHURCH_DATA.info) || {};
@@ -576,7 +590,9 @@ details[open] .chev{transform:rotate(180deg)}
     if (book.preacher && book.preacher === book.celebrant) clergy[0] = `집전·설교 ${book.celebrant}`;
 
     const app = document.getElementById('app');
+    const latest = dates[0], key = jubo.date.replaceAll('-', '');
     app.innerHTML = `
+      ${latest && key !== latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       <article class="cover">
         ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="616" height="410" fetchpriority="high">` : ''}
         <div class="in">
@@ -612,6 +628,10 @@ details[open] .chev{transform:rotate(180deg)}
           </dl>
           <div class="links">
             <a class="btn" href="${ROOT}visit.html">${use('map')}오시는 길</a>
+            ${dates.length > 1 ? `<details class="past" id="past"><summary class="btn">${use('calendar')}지난 주보</summary><ol>${dates.map(d => {
+              const label = `${Number(d.slice(4, 6))}월 ${Number(d.slice(6))}일`;
+              return d === key ? `<li><span class="now" aria-current="page"><b>${label}</b><i data-d="${d}">지금 보는 주보</i></span></li>` : `<li><a href="./?date=${d}"><b>${label}</b><i data-d="${d}"></i></a></li>`;
+            }).join('')}</ol></details>` : ''}
             <a class="btn" href="${ROOT}bulletin.html">${use('book')}주보 원본·PDF</a>
             <a class="btn" href="${ROOT}index.html">${use('church')}홈페이지</a>
           </div>
@@ -687,7 +707,9 @@ details[open] .chev{transform:rotate(180deg)}
       mark(); // 맨 위에서도 「예배 순서」 탭이 켜져 있게 한다
       const io = new IntersectionObserver(entries => {
         const hit = entries.filter(en => en.isIntersecting).pop();
-        const id = hit && (hit.target.dataset.part || hit.target.id);
+        // 첫 화면으로 한 번에 올라가면(상태 막대 누름 등) 띠에 걸리는 구역이 없어 마지막 탭이 켜진 채 남았다
+        const first = document.getElementById('part-1');
+        const id = hit ? (hit.target.dataset.part || hit.target.id) : (first && first.getBoundingClientRect().top > innerHeight * 0.4 ? 'part-1' : null);
         if (!id || id === cur) return;
         cur = id;
         clearTimeout(timer);
@@ -744,7 +766,9 @@ details[open] .chev{transform:rotate(180deg)}
     const app = document.getElementById('app');
     try {
       const q = (new URLSearchParams(location.search).get('date') || '').replaceAll('-', '');
-      const key = /^\d{8}$/.test(q) ? q : (await getJson('data/jubo/index.json')).dates[0];
+      const dates = (await tryJson('data/jubo/index.json'))?.dates || [];
+      const key = /^\d{8}$/.test(q) ? q : dates[0];
+      if (!key) throw new Error('index');
       const iso = `${key.slice(0, 4)}-${key.slice(4, 6)}-${key.slice(6)}`;
       const [jubo, book, orderAll, newsAll, versesAll, readingsAll] = await Promise.all([
         getJson(`data/jubo/${key}.json`), getJson(`data/worship/${key}.book.json`),
@@ -754,7 +778,18 @@ details[open] .chev{transform:rotate(180deg)}
       // readings.json 키("마태 5:1-12")를 책 id 기준으로 바꿔 book.json의 긴 책 이름과 맞춘다
       const readings = {};
       Object.entries(readingsAll?.readings || {}).forEach(([k, v]) => { const key = refKey(k); if (key) readings[key] = v; });
-      render({ jubo, book, order: orderAll?.weeks?.[iso], news: newsAll?.weeks?.[iso], verse: versesAll?.weeks?.[iso], readings });
+      render({ jubo, book, order: orderAll?.weeks?.[iso], news: newsAll?.weeks?.[iso], verse: versesAll?.weeks?.[iso], readings, dates });
+      // 지난 주보 목록은 펼칠 때 주일 이름을 채운다(주보마다 1KB 안팎)
+      const past = document.getElementById('past');
+      past?.addEventListener('toggle', () => {
+        if (!past.open || past.dataset.loaded) return;
+        past.dataset.loaded = '1';
+        past.querySelectorAll('i[data-d]').forEach(async el => {
+          if (el.textContent) return;
+          const j = await tryJson(`data/jubo/${el.dataset.d}.json`);
+          if (j?.title) el.textContent = j.title.replace(/^\([^)]*\)\s*/, '').replace(/\s*감사성찬례$/, '');
+        });
+      });
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     } catch (err) {
       const dated = new URLSearchParams(location.search).has('date');
