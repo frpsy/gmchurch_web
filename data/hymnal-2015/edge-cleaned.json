@@ -10,14 +10,19 @@
     "unison-images/page-0132.png": 36,
     "unison-images/page-0133.png": 6,
     "unison-images/page-0134.png": 33,
+    "unison-images/page-0175.png": 5,
     "unison-images/page-0176.png": 33,
     "unison-images/page-0177.png": 4,
     "unison-images/page-0179.png": 7,
     "unison-images/page-0180.png": 31,
     "unison-images/page-0282.png": 28,
+    "unison-images/page-0296.png": 27,
     "unison-images/page-0323.png": 4,
+    "unison-images/page-0401.png": 1,
     "unison-images/page-0420.png": 35,
-    "unison-images/page-0577.png": 6
+    "unison-images/page-0577.png": 6,
+    "unison-images/page-0589.png": 2,
+    "unison-images/page-0618.png": 30
   },
   "note": "scripts/clean-hymn-edges.py로 가장자리 검은 자국을 지운 악보. 다시 돌려도 안전하다."
 }

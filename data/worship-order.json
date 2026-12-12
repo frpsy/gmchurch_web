@@ -2409,6 +2409,348 @@
           "stage": "파송"
         }
       ]
+    },
+    "2026-12-13": {
+      "title": "(나해) 대림3주일(장미주일) 감사성찬례",
+      "celebrant": "민숙희 마가렛 사제",
+      "preacher": "이남호 사도요한 사제",
+      "form": "1형식 (D곡)",
+      "theme": {
+        "title": "대림3주일",
+        "subtitle": "감사성찬례",
+        "image": null
+      },
+      "items": [
+        {
+          "section": "Ⅰ 개회예식"
+        },
+        {
+          "type": "hymn",
+          "label": "입당성가",
+          "number": 570,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임"
+        },
+        {
+          "type": "bcp",
+          "label": "정심기도",
+          "page": 244,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임"
+        },
+        {
+          "type": "text",
+          "label": "죄의 고백",
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임",
+          "source": "온라인 기도서 dulkuka12.github.io/kbcp/ucharist-form1.html '3. 죄의 고백' (2026-12-06 단톡방 요청, 인쇄 주보에는 없음)",
+          "lines": [
+            {
+              "r": "p",
+              "text": "형제자매 여러분, 우리는 이 거룩한 성찬례를 합당하게 드리기 위하여 서로 화목하며 겸손한 마음으로 우리 죄를 고백합시다."
+            },
+            {
+              "note": true,
+              "text": "잠시 묵상한다."
+            },
+            {
+              "r": "a",
+              "text": "자비하신 하느님, 우리는 생각과 말과 행실로 주님과 이웃에게 죄를 지었으며, 또한 자주 의무를 소홀히 하였나이다. 주여, 우리 죄를 용서하시고 우리로 하여금 예수 그리스도 안에서 새로워지게 하소서."
+            },
+            {
+              "r": "p",
+              "text": "진실로 죄를 고백하는 모든 사람을 용서하시는 전능하신 하느님께서 여러분을 불쌍히 여기시어, 예수 그리스도의 공로로 모든 죄를 ✛ 용서하시고, 선행할 힘을 주시어 영원한 생명을 얻게 하소서."
+            },
+            {
+              "r": "a",
+              "text": "아멘"
+            }
+          ]
+        },
+        {
+          "type": "hymn",
+          "label": "우리에게 오시어",
+          "number": 88,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "모임"
+        },
+        {
+          "section": "Ⅱ 말씀의 전례"
+        },
+        {
+          "type": "dialog",
+          "label": "본기도",
+          "dialog": "collect",
+          "by": "집전자",
+          "stand": true,
+          "stage": "말씀"
+        },
+        {
+          "type": "reading",
+          "label": "제1독서",
+          "kind": "구약",
+          "ref": "이사 61:1-4,8-11",
+          "by": "김문경 카타리나",
+          "stage": "말씀"
+        },
+        {
+          "type": "psalm",
+          "label": "성시",
+          "ref": "126편",
+          "by": "다 함께",
+          "stage": "말씀",
+          "score": "data/worship/scores/20261213-psalm.png",
+          "lines": [
+            {
+              "n": 1,
+              "text": "주께서 시온의 포로들을 풀어 주시던 날,"
+            },
+            {
+              "mark": "○",
+              "text": "꿈이든가 생시든가!"
+            },
+            {
+              "n": 2,
+              "text": "그 날 우리의 입에서는 함박 같은 웃음 터지고"
+            },
+            {
+              "mark": "○",
+              "text": "흥겨운 노랫가락 입술에 흘렀도다."
+            },
+            {
+              "n": 3,
+              "text": "주께서 우리에게 놀라운 일 하셨으니"
+            },
+            {
+              "mark": "○",
+              "text": "우리는 얼마나 기뻤던가."
+            },
+            {
+              "n": 4,
+              "text": "주여, 저 네겝 강바닥에 물길 돌아오듯이"
+            },
+            {
+              "mark": "○",
+              "text": "우리의 포로들을 다시 데려 오소서."
+            },
+            {
+              "n": 5,
+              "text": "눈물을 흘리며 씨뿌리는 자,"
+            },
+            {
+              "mark": "○",
+              "text": "기뻐하며 거두어들이리라."
+            },
+            {
+              "n": 6,
+              "text": "씨를 담아 들고 울며 나가는 자,"
+            },
+            {
+              "mark": "○",
+              "text": "곡식단을 안고서 노랫소리 흥겹게 들어오리라."
+            },
+            {
+              "mark": "◉",
+              "text": "영광이 성부와"
+            },
+            {
+              "mark": "○",
+              "text": "성자와 성령께 처음과 같이 지금도"
+            },
+            {
+              "mark": "○",
+              "text": "그리고 영원히 아멘"
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "label": "제2독서",
+          "kind": "서신",
+          "ref": "1데살 5:16-24",
+          "by": "허준구 베드로",
+          "stage": "말씀"
+        },
+        {
+          "type": "hymn",
+          "label": "층계성가",
+          "number": 261,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "말씀"
+        },
+        {
+          "type": "reading",
+          "label": "복음",
+          "kind": "복음서",
+          "gospel": true,
+          "ref": "요한 1:6-8,19-28",
+          "by": "집전자",
+          "stand": true,
+          "stage": "말씀"
+        },
+        {
+          "type": "sermon",
+          "label": "설교",
+          "by": "이남호 사도요한 사제",
+          "stage": "말씀"
+        },
+        {
+          "type": "bcp",
+          "label": "사도신경",
+          "page": 250,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답"
+        },
+        {
+          "type": "intercession",
+          "label": "교회와 세상을 위한 기도",
+          "by": "장순희 세실리아",
+          "stand": true,
+          "stage": "응답",
+          "refrain": "주여, 우리의 기도를 들어주소서."
+        },
+        {
+          "section": "Ⅲ 성찬의 전례"
+        },
+        {
+          "type": "bcp",
+          "label": "평화의 인사",
+          "page": 256,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답"
+        },
+        {
+          "type": "hymn",
+          "label": "봉헌성가",
+          "number": 373,
+          "by": "박건치 미카엘",
+          "stage": "응답",
+          "sub": "예물 준비"
+        },
+        {
+          "type": "dialog",
+          "label": "예물 기도",
+          "dialog": "offertory",
+          "by": "집전자",
+          "stage": "응답",
+          "sub": "예물 준비",
+          "extra": true
+        },
+        {
+          "type": "bcp",
+          "label": "성찬기도",
+          "page": 257,
+          "by": "1양식",
+          "stand": true,
+          "stage": "응답",
+          "sub": "성찬기도"
+        },
+        {
+          "type": "hymn",
+          "label": "거룩하시다",
+          "number": 86,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답",
+          "sub": "성찬기도",
+          "after": "eucharist-form1-after"
+        },
+        {
+          "type": "dialog",
+          "label": "성찬기도",
+          "dialog": "doxology",
+          "by": "집전자",
+          "stage": "응답",
+          "sub": "성찬기도",
+          "extra": true
+        },
+        {
+          "type": "hymn",
+          "label": "주의기도",
+          "number": 65,
+          "by": "다 함께",
+          "stage": "응답",
+          "sub": "성찬기도"
+        },
+        {
+          "type": "bcp",
+          "label": "성체나눔",
+          "page": 269,
+          "by": "다 함께",
+          "stage": "응답",
+          "sub": "성체 나눔"
+        },
+        {
+          "type": "hymn",
+          "label": "하느님의 어린양",
+          "number": 87,
+          "by": "다 함께",
+          "stage": "응답",
+          "sub": "성체 나눔"
+        },
+        {
+          "type": "dialog",
+          "label": "영성체 (기도서 270쪽)",
+          "dialog": "communion-invite",
+          "by": "집전자",
+          "stage": "응답",
+          "sub": "영성체"
+        },
+        {
+          "type": "hymn",
+          "label": "성체성가",
+          "number": 602,
+          "by": "다 함께",
+          "stage": "응답"
+        },
+        {
+          "type": "bcp",
+          "label": "영성체후기도",
+          "page": 271,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "응답"
+        },
+        {
+          "section": "Ⅳ 파송예식"
+        },
+        {
+          "type": "dialog",
+          "label": "축복기도",
+          "dialog": "blessing-advent",
+          "by": "집전자",
+          "stand": true,
+          "stage": "파송"
+        },
+        {
+          "type": "dialog",
+          "label": "파송",
+          "dialog": "dismissal",
+          "by": "집전자",
+          "stage": "파송"
+        },
+        {
+          "type": "notice",
+          "label": "교회소식",
+          "by": "박경준 프란시스 위원",
+          "stage": "파송"
+        },
+        {
+          "type": "hymn",
+          "label": "파송성가",
+          "number": 136,
+          "by": "다 함께",
+          "stand": true,
+          "stage": "파송"
+        }
+      ]
     }
   }
 }
