@@ -1597,7 +1597,7 @@ html[data-theme="dark"] .lit-current-tag {
     }
 }
 
-/* 첫 화면은 나뭇가지 십자가·잎·초 정물이다(2026-12-12 사용자 확정). */
+/* 첫 화면은 종이 공예 십자가와 풀잎 그림이다(2026-12-12 사용자 확정). */
 .home .hero {
     background: var(--cream);
     border-bottom: 1px solid var(--border);
