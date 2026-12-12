@@ -24,6 +24,11 @@ describe('쪽 안 목차가 가리키는 구역', () => {
         expect(read('style.css')).toMatch(/html:has\(\.gc-page-nav\) \{ scroll-padding-top: calc\(var\(--nav-h\) \+ 49px\); \}/);
     });
 
+    it('전례 단락으로 옮길 때도 제목 위에 구역만큼 여백을 둔다', () => {
+        expect(read('style.css')).toContain('.liturgy-section[id] { scroll-margin-top: var(--section-pad); }');
+        expect(read('app.js')).toContain('getComputedStyle(el).scrollMarginTop');
+    });
+
     it('주소로 바로 열 때는 바로 옮기고, 처음 여는 동안에는 부드러운 스크롤을 켜지 않는다', () => {
         const js = read('app.js');
         expect(js).toContain('this._scrollToHash(hash, { instant: true })');

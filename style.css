@@ -4803,6 +4803,9 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 html:has(.gc-page-nav) { scroll-padding-top: calc(var(--nav-h) + 49px); }
 @media (min-width: 641px) { html:has(.gc-page-nav) { scroll-padding-top: calc(var(--nav-h) + 54px); } }
 html:has(.gc-page-nav) .sermon-heading { scroll-margin-top: 0; }
+/* 구역(.section)은 위 안쪽 여백이 있지만 전례 단락은 제목이 맨 위라, 탭으로 옮기면 제목이 목차에 붙거나 가린다.
+   구역과 같은 여백을 둔다. app.js _scrollToHash도 이 값을 읽는다. */
+html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-pad); }
 
 /* 교회 소개 목차는 코드가 감싼 칸 안에 그린다. 칸을 없는 것처럼 두어야 목차가 본문 위에 붙는다. */
 .side-nav-host { display: contents; }
