@@ -2476,6 +2476,14 @@ html[data-theme="dark"] .home-first .home-detail-link:focus-visible { outline-co
     .press-link { font-size: var(--fs-body); }
 }
 
+/* press.html 기사 카드: 요약까지 한 장에 담는다. greenchurch의 정적 목록은 줄 모양 그대로다 */
+#press-table .press-list { display: grid; gap: var(--space-3); }
+#press-table .press-item { border: 1px solid var(--border); border-radius: var(--radius-md); }
+#press-table .press-item::before { content: none; }
+#press-table .press-link::after { border-radius: var(--radius-md); }
+#press-table .press-mark { grid-row: 1; }
+.press-summary { grid-column: 1 / -1; margin-top: var(--space-2); color: var(--text-muted); line-height: var(--lh-relaxed); word-break: keep-all; }
+
 /* ── FAQ (faq.html) ─────────────────────────────────────── */
 .container--narrow { max-width: var(--content-narrow); }
 .container--read { max-width: var(--content-read); }

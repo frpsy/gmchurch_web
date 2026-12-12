@@ -1934,7 +1934,7 @@ const PressRenderer = {
             years.get(year).push(article);
         });
 
-        const itemHtml = ({ category, media, title, date, url }) => {
+        const itemHtml = ({ category, media, title, summary, date, url }) => {
             const month = date.slice(5, 7);
             return `
                 <li class="press-item">
@@ -1944,6 +1944,7 @@ const PressRenderer = {
                         <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time>
                     </p>
                     <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
+                    ${summary ? `<p class="press-summary">${summary}</p>` : ''}
                     <span class="press-mark">${icon('external')}</span>
                 </li>`;
         };
