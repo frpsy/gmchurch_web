@@ -1930,11 +1930,10 @@ const PressRenderer = {
                     </p>
                     <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
                     ${summary ? `<p class="press-summary">${summary}</p>` : ''}
-                    <span class="press-mark">${icon('external')}</span>
                     ${id ? `<p class="press-share">
-                        <button type="button" class="press-share-btn" data-share="${id}">${icon('link')} 공유<span class="sr-only">: ${title}</span></button>
+                        <button type="button" class="press-share-btn" data-share="${id}">${icon('link')}<span class="sr-only">공유: ${title}</span></button>
                         <span class="press-share-status" role="status"></span>
-                    </p>` : ''}
+                    </p>` : `<span class="press-mark">${icon('external')}</span>`}
                 </li>`;
         };
 
@@ -1951,8 +1950,9 @@ const PressRenderer = {
             const article = articles.find(a => a.id === button.dataset.share);
             const url = `${location.origin}${location.pathname}#${article.id}`;
             const result = await SermonShare.send({ title: article.title, url }, navigator);
-            button.nextElementSibling.textContent =
-                { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' }[result] || '';
+            const status = button.nextElementSibling;
+            status.textContent = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' }[result] || '';
+            setTimeout(() => { status.textContent = ''; }, 2500);
         };
     }
 };

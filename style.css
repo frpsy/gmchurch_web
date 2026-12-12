@@ -2459,10 +2459,12 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 기사 공유 버튼: 카드 전체를 덮는 링크(::after) 위에 올라와야 눌린다 */
 #press-table .press-item { scroll-margin-top: calc(var(--nav-h) + 4.5rem); }
 #press-table .press-item:target { border-color: var(--md-primary); box-shadow: var(--shadow-md); }
-.press-share { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
-.press-share-btn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 44px; padding-inline: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-pill); background: transparent; color: var(--md-primary); font: inherit; font-size: var(--fs-label); font-weight: 700; cursor: pointer; }
-.press-share-btn:hover { border-color: var(--md-primary); }
-.press-share-status { color: var(--text-muted); font-size: var(--fs-label); }
+/* 공유는 오른쪽 위 둥근 단추 하나다. 위아래 음수 여백으로 카드 높이를 늘리지 않는다(2026-12-12) */
+#press-table .press-link { grid-column: 1 / -1; }
+.press-share { position: relative; grid-column: 2; grid-row: 1; align-self: start; margin: -10px -10px -10px 0; }
+.press-share-btn { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--md-primary); font-size: var(--fs-sub); cursor: pointer; }
+.press-share-btn:hover { background: var(--green-light); }
+.press-share-status:not(:empty) { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 2; inline-size: max-content; max-inline-size: 16rem; padding: var(--space-2) var(--space-3); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); color: var(--text-muted); font-size: var(--fs-label); }
 
 /* ── FAQ (faq.html) ─────────────────────────────────────── */
 .container--narrow { max-width: var(--content-narrow); }
