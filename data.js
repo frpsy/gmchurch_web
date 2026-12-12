@@ -1024,6 +1024,7 @@ const CHURCH_DATA = {
 
     press: [
         {
+            id: "catholicnews-35605",
             year: "2026",
             category: "정의·평화",
             media: "가톨릭뉴스 지금여기",
@@ -1033,6 +1034,7 @@ const CHURCH_DATA = {
             url: "https://www.catholicnews.co.kr/news/articleView.html?idxno=35605"
         },
         {
+            id: "cbs-20261211",
             year: "2026",
             category: "여성 성직",
             media: "CBS 크리스천노컷뉴스",
@@ -1042,6 +1044,7 @@ const CHURCH_DATA = {
             url: "https://www.youtube.com/watch?v=s4iwGUB4-ic"
         },
         {
+            id: "newsnjoy-400950",
             year: "2026",
             category: "여성 성직",
             media: "뉴스앤조이",
@@ -1051,6 +1054,7 @@ const CHURCH_DATA = {
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=400950"
         },
         {
+            id: "ecumenian-31441",
             year: "2026",
             category: "정의·평화",
             media: "에큐메니안",
@@ -1060,6 +1064,7 @@ const CHURCH_DATA = {
             url: "https://www.ecumenian.com/news/articleView.html?idxno=31441"
         },
         {
+            id: "skhnews-768",
             year: "2025",
             category: "여성 성직",
             media: "성공회신문",
@@ -1069,6 +1074,7 @@ const CHURCH_DATA = {
             url: "https://www.skhnews.or.kr/news/articleView.html?idxno=768"
         },
         {
+            id: "nocut-6000856",
             year: "2023",
             category: "녹색교회",
             media: "CBS 크리스천노컷뉴스",
@@ -1078,6 +1084,7 @@ const CHURCH_DATA = {
             url: "https://mch.nocutnews.co.kr/news/6000856"
         },
         {
+            id: "newsis-2023",
             year: "2023",
             category: "녹색교회",
             media: "뉴시스",
@@ -1087,6 +1094,7 @@ const CHURCH_DATA = {
             url: "https://mobile.newsis.com/view_amp.html?ar_id=NISX20230515_0002303502"
         },
         {
+            id: "newsnjoy-303297",
             year: "2021",
             category: "여성 성직",
             media: "뉴스앤조이",
@@ -1096,6 +1104,7 @@ const CHURCH_DATA = {
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=303297"
         },
         {
+            id: "kmib-2018",
             year: "2018",
             category: "목회·상담",
             media: "국민일보",
@@ -1105,6 +1114,7 @@ const CHURCH_DATA = {
             url: "https://www.kmib.co.kr/article/view.asp?arcid=0923882885&code=23111211&sid1=min"
         },
         {
+            id: "newsnjoy-206450",
             year: "2016",
             category: "반려동물 목회",
             media: "뉴스앤조이",
@@ -1114,6 +1124,7 @@ const CHURCH_DATA = {
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=206450"
         },
         {
+            id: "womennews-15941",
             year: "2005",
             category: "여성 성직",
             media: "여성신문",
