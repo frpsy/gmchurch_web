@@ -1580,6 +1580,49 @@ html[data-theme="dark"] .lit-current-tag {
 #main-nav :is(a, button):focus-visible,
 #main-footer a:focus-visible { outline-color: var(--md-primary); }
 
+/* 떠 있는 둥근 머리글(2026-12-12 사용자 선택, 발도르프 시안): 머리글 자리(--nav-h)는 그대로 두고
+   바깥 띠는 투명하게, 안쪽 줄(.nav-inner)을 둥근 알약으로 띄운다. 쪽마다의 위치 계산은 바뀌지 않는다. */
+#main-nav, #main-nav.scrolled {
+    /* 위쪽 틈으로 본문 글줄이 잘려 보이지 않게 바탕색에서 투명으로 흐린다 */
+    background: linear-gradient(var(--cream) 30%, color-mix(in srgb, var(--cream) 0%, transparent));
+    border-bottom-color: transparent;
+    box-shadow: none;
+}
+#main-nav .nav-inner {
+    height: calc(100% - 12px);
+    margin-top: 8px;
+    padding-inline: 0.5rem 0.4rem;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--md-primary) 12%, var(--border));
+    border-radius: var(--radius-pill);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+#main-nav .nav-logo { padding-left: 0.6rem; }
+@media (max-width: 1099px) {
+    #main-nav .nav-inner { width: calc(100% - 16px); max-width: none; }
+}
+@media (max-width: 768px) {
+    /* 휴대폰 메뉴도 둥근 판으로 띄운다 */
+    #main-nav .nav-menu {
+        top: calc(var(--nav-h) + 4px);
+        left: 8px; right: 8px;
+        max-height: calc(100dvh - var(--nav-h) - 16px);
+        border: 1px solid color-mix(in srgb, var(--md-primary) 12%, var(--border));
+        border-radius: 24px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+}
+@media (min-width: 769px) {
+    #main-nav .nav-mega {
+        top: calc(100% + 4px);
+        left: 50%; right: auto;
+        width: min(66rem, calc(100% - 16px));
+        transform: translateX(-50%);
+        border: 1px solid color-mix(in srgb, var(--md-primary) 12%, var(--border));
+        border-radius: 24px;
+    }
+}
+
 @media (max-width: 768px) {
     #main-nav .nav-menu {
         background: var(--white);
