@@ -97,7 +97,7 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
     // 참여 안내는 예배 안내로 합쳐 옛 주소만 남겼다(2026-12-09).
     it('하위 쪽은 19장이고 홈은 십자가·풀잎 그림이다', () => {
         expect(tags).toHaveLength(19);
-        expect(read('index.html')).toContain('images/hero/about-paper-cross-v3-672.webp');
+        expect(read('index.html')).toContain('images/hero/about-paper-cross-v4-672.webp');
     });
 });
 
