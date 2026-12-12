@@ -17,7 +17,7 @@ describe('홈 첫 화면을 HTML에 미리 넣기', () => {
         expect(hero).toContain('href="bulletin.html#bulletin-');
         expect(hero).toContain('href="worship.html#guide"');
         expect(hero).toMatch(/<p class="hero-sub" id="hero-sub">[^<]+<\/p>/);
-        expect(hero).toContain('images/hero/about-paper-cross-v2-672.webp');
+        expect(hero).toContain('images/hero/about-paper-cross-v3-672.webp');
     });
 });
 
