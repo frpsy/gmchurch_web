@@ -4789,6 +4789,7 @@ const MenuOverlay = {
         this._input.value = '';
         this._overlay.classList.add('is-open');
         this._overlay.setAttribute('aria-hidden', 'false');
+        this._overlay.querySelector('.menu-overlay-scroll').scrollTop = 0;   // 다시 열면 이전에 내린 자리부터 보였다
         this._trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         // 트랜지션 시작 후 포커스 (모바일 키보드 자동 노출 방지 위해 약간 지연)
