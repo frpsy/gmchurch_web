@@ -14,7 +14,7 @@ describe('홈 첫 화면을 HTML에 미리 넣기', () => {
         const hero = read('index.html').split('<header class="hero">')[1].split('</header>')[0];
         expect(hero).toMatch(/<h1 id="hero-title">[^<]+<\/h1>/);
         expect(hero).toMatch(/<p class="hero-sub" id="hero-sub">[^<]+<\/p>/);
-        expect(hero).toContain('images/hero/about-paper-cross-672.webp');
+        expect(hero).toContain('images/hero/about-paper-cross-v2-672.webp');
     });
 });
 
