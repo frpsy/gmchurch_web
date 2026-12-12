@@ -4347,11 +4347,12 @@ const MenuOverlay = {
             const ex = map.get(key);
             if (ex) {
                 if (item.text) ex.text = (ex.text + ' ' + item.text).trim();
+                if (item.keys) ex.keys = (ex.keys + ' ' + item.keys).trim();
                 if (!ex.badge && item.badge) ex.badge = item.badge;
             } else {
                 map.set(key, {
                     label: item.label, href: item.href, group: item.group,
-                    badge: item.badge || null, text: item.text || '', passages: item.passages
+                    badge: item.badge || null, text: item.text || '', keys: item.keys || '', passages: item.passages
                 });
             }
         };
@@ -4441,6 +4442,8 @@ const MenuOverlay = {
             add(it.q, 'faq.html#faq', '자주 묻는 질문',
                 join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')))));
 
+        this._visitorItems(d, join).forEach(item => out.push(item));
+
         // 설교 본문 문단은 여기서 넣지 않는다. 검색어가 처음 들어올 때 _loadSermonBodies가 채운다(passages).
         for (const sermon of d.sermons?.items || []) {
             out.push({
@@ -4451,6 +4454,30 @@ const MenuOverlay = {
             });
         }
         return out;
+    },
+
+    // 방문자가 자주 찾는 안내(시간·오시는 길·헌금·처음 참여). data.js로 그리는 쪽이라 정적 색인에 없다.
+    // keys는 검색에만 쓰는 다른 말이며 결과 발췌에는 보이지 않는다.
+    _visitorItems(d, join) {
+        const wor = d.worship || {}, f = wor.firstVisit || {}, c = wor.communion, v = d.visit || {}, g = d.giving, info = d.info || {};
+        const sunday = (wor.main || []).find(m => m.id === 'main') || {};
+        const plain = (...parts) => join(...parts).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+        const item = (label, href, group, keys, ...text) => ({ label, href, group, keys, text: plain(...text) });
+        const out = [
+            item('예배 안내', 'worship.html#guide', '예배와 기도', '예배 시간 주일 예배 일요일 11시',
+                 sunday.title, sunday.time, sunday.place, f.duration),
+            item(f.joinTitle, 'worship.html#firsttime', '예배와 기도', '처음 새신자 첫 방문',
+                 (f.tips || []).map(t => join(t.title, t.text))),
+        ];
+        if (c) out.push(item(c.title, 'worship.html#communion', '예배와 기도', '성체 성찬 세례 강복',
+            c.groups.map(gr => join(gr.title, gr.lead, gr.items))));
+        if (g) out.push(item('헌금 안내', 'giving.html', '헌금', '헌금 계좌 은행 후원 기부금 영수증',
+            g.bankName, g.bank, g.holder, g.receiptInfo));
+        out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '위치 지도 길찾기 전화번호 팩스 이메일',
+            info.address, info.addressJibun, '전화', info.phone, info.email));
+        if (v.bus) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
+            v.car, v.bus.stopLabel, v.bus.stop, v.bus.routes.map(r => r.no), v.bus.note, v.parking));
+        return out.filter(i => i.label);
     },
 
     // 설교 본문(data/sermon-bodies.json)은 검색어를 처음 입력할 때만 받아 설교 항목에 문단을 붙인다.
@@ -4668,16 +4695,19 @@ const MenuOverlay = {
         }
         this._loadSermonBodies();
         const ql = q.toLowerCase();
+        const squash = t => t.toLowerCase().replace(/\s+/g, '');   // 「예배시간」처럼 붙여 써도 찾는다
+        const qs = squash(q);
         const hits = [];
         this._index.forEach(item => {
-            const inLabel = item.label.toLowerCase().includes(ql);
+            const inLabel = squash(item.label).includes(qs);
             const inGroup = item.group.toLowerCase().includes(ql);
             const inText  = !!item.text && item.text.toLowerCase().includes(ql);
+            const inKeys  = !!item.keys && squash(item.keys).includes(qs);
             const passage = item.passages?.find(entry => entry.text.toLowerCase().includes(ql));
-            if (inLabel || inGroup || inText || passage) hits.push({ item, inLabel, inGroup, passage });
+            if (inLabel || inGroup || inKeys || inText || passage) hits.push({ item, inLabel, inGroup, inKeys, passage });
         });
-        // 라벨 일치 우선, 다음 그룹 일치, 그다음 본문 일치
-        hits.sort((a, b) => (b.inLabel - a.inLabel) || (b.inGroup - a.inGroup));
+        // 라벨 일치 우선, 다음 찾는 말(keys), 그룹, 그다음 본문 일치
+        hits.sort((a, b) => (b.inLabel - a.inLabel) || (b.inKeys - a.inKeys) || (b.inGroup - a.inGroup));
 
         this._sitemap.hidden = true;
         this._results.hidden = false;
