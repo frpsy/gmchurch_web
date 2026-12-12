@@ -462,7 +462,7 @@ window DOMContentLoaded
       │     (labels: history.moreLabel/lessLabel, Ctrl+F·인쇄 시 자동 펼침)
       │
       ├── PressRenderer.render()      → #press-table (press.html)
-      │     press-group: 연도별 묶음(최신순). 기사마다 분류·매체·월
+      │     press-group: 연도별 묶음(최신순). 기사 카드마다 분류·매체·월·요약(summary)
       │     각 항목: 제목(링크) | 언론사 · 날짜
       │
       ├── FaqRenderer.render()        → #faq-full (faq.html)
@@ -715,7 +715,7 @@ window DOMContentLoaded
 | `.logo-intro-grid` | 로고 소개 그리드 (마크 + 설명) |
 | `.logo-lockup` / `.logo-swatches` | 교회 로고 가로형 조합 / 로고 색 칩 |
 | `.logo-anglican` | 로고 소개 안 세계성공회 상징 단락 |
-| `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄 |
+| `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄. press.html에서는 `.press-summary`를 담은 카드 |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |
 | `.video-grid` / `.video-card` | 유튜브 영상 카드 (썸네일 + 정보) |

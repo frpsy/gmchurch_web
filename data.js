@@ -1042,46 +1042,16 @@ const CHURCH_DATA = {
             category: "정의·평화",
             media: "가톨릭뉴스 지금여기",
             title: "성소수자와 함께하는 성공회 무지개숲 네트워크 출범",
+            summary: "성공회 무지개숲 네트워크가 창립 포럼을 열었습니다. 민숙희 사제는 교회를 떠난 성소수자 신자들의 이야기를 전했습니다.",
             date: "2026.12",
             url: "https://www.catholicnews.co.kr/news/articleView.html?idxno=35605"
-        },
-        {
-            year: "2026",
-            category: "정의·평화",
-            media: "에큐메니안",
-            title: "6월 민주항쟁 39주년 시민기념식, 성공회 서울주교좌성당서 열려 — 민숙희 마가렛 사제 추모 설교",
-            date: "2026.06",
-            url: "https://www.ecumenian.com/news/articleView.html?idxno=31441"
-        },
-        {
-            year: "2018",
-            category: "목회·상담",
-            media: "국민일보",
-            title: "목회와 상담의 공통 원칙은 공감… 주님의 공감능력으로 아픈 마음 치유",
-            date: "2018.01",
-            url: "https://www.kmib.co.kr/article/view.asp?arcid=0923882885&code=23111211&sid1=min"
-        },
-        {
-            year: "2023",
-            category: "녹색교회",
-            media: "CBS 크리스천노컷뉴스",
-            title: "대한성공회, \"모든 교회를 녹색교회로!\" 교회력 '창조절' 전격 시행",
-            date: "2023.08",
-            url: "https://mch.nocutnews.co.kr/news/6000856"
-        },
-        {
-            year: "2023",
-            category: "녹색교회",
-            media: "뉴시스",
-            title: "NCCK, 올해 '녹색교회' 11곳 선정 — 광명교회(대한성공회) 등",
-            date: "2023.05",
-            url: "https://mobile.newsis.com/view_amp.html?ar_id=NISX20230515_0002303502"
         },
         {
             year: "2026",
             category: "여성 성직",
             media: "CBS 크리스천노컷뉴스",
             title: "\"녹색교회·안전한 교회로\"…성공회 첫 여성 성직자원 의장 민숙희 사제",
+            summary: "성직자원 의장이 된 민숙희 사제를 만났습니다. 녹색교회 운동과 누구에게나 안전한 교회를 이야기합니다.",
             date: "2026.12",
             url: "https://www.youtube.com/watch?v=s4iwGUB4-ic"
         },
@@ -1090,30 +1060,70 @@ const CHURCH_DATA = {
             category: "여성 성직",
             media: "뉴스앤조이",
             title: "\"나는 그저 버틴 사람\"…성공회 첫 여성 성직자원 의장 된 민숙희 사제",
+            summary: "서울교구 성직자들이 민숙희 사제를 성직자원 의장으로 선출했습니다. 대한성공회의 첫 여성 의장입니다.",
             date: "2026.12",
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=400950"
+        },
+        {
+            year: "2026",
+            category: "정의·평화",
+            media: "에큐메니안",
+            title: "6월 민주항쟁 39주년 시민기념식, 성공회 서울주교좌성당서 열려 — 민숙희 마가렛 사제 추모 설교",
+            summary: "서울주교좌성당에서 6월 민주항쟁 39주년 기념식이 열렸습니다. 민숙희 사제는 1987년 성당이 맡았던 역할을 증언했습니다.",
+            date: "2026.06",
+            url: "https://www.ecumenian.com/news/articleView.html?idxno=31441"
         },
         {
             year: "2025",
             category: "여성 성직",
             media: "성공회신문",
             title: "서울교구 최초 여성 총사제 민숙희 마가렛 사제, 부산교구 최초 여성 성직자 상임위원 심미경 아가타 사제 인터뷰",
+            summary: "서울교구 첫 여성 총사제와 부산교구의 여성 상임위원을 만난 인터뷰입니다. 두 사제가 성직의 길을 걸어온 이야기를 나눕니다.",
             date: "2025.02",
             url: "https://www.skhnews.or.kr/news/articleView.html?idxno=768"
+        },
+        {
+            year: "2023",
+            category: "녹색교회",
+            media: "CBS 크리스천노컷뉴스",
+            title: "대한성공회, \"모든 교회를 녹색교회로!\" 교회력 '창조절' 전격 시행",
+            summary: "대한성공회가 창조절을 교단 차원에서 지키기로 했습니다. 광명교회의 텃밭 애찬과 생태 실천도 소개합니다.",
+            date: "2023.08",
+            url: "https://mch.nocutnews.co.kr/news/6000856"
+        },
+        {
+            year: "2023",
+            category: "녹색교회",
+            media: "뉴시스",
+            title: "NCCK, 올해 '녹색교회' 11곳 선정 — 광명교회(대한성공회) 등",
+            summary: "기독교계가 2023년 녹색교회 11곳을 선정했습니다. 광명교회도 그 가운데 한 곳입니다.",
+            date: "2023.05",
+            url: "https://mobile.newsis.com/view_amp.html?ar_id=NISX20230515_0002303502"
         },
         {
             year: "2021",
             category: "여성 성직",
             media: "뉴스앤조이",
             title: "대한성공회 여성 사제 서품 20주년…여성 성직 역사는 교단 여성들의 투쟁기",
+            summary: "대한성공회 여성 사제 서품 20주년을 돌아봅니다. 당시 여성성직자회 회장 민숙희 사제의 증언이 담겼습니다.",
             date: "2021.09",
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=303297"
+        },
+        {
+            year: "2018",
+            category: "목회·상담",
+            media: "국민일보",
+            title: "목회와 상담의 공통 원칙은 공감… 주님의 공감능력으로 아픈 마음 치유",
+            summary: "마포들음교회에서 상담센터를 연 이남호 신부의 이야기입니다. 목회와 상담의 바탕은 공감이라고 말합니다.",
+            date: "2018.01",
+            url: "https://www.kmib.co.kr/article/view.asp?arcid=0923882885&code=23111211&sid1=min"
         },
         {
             year: "2016",
             category: "반려동물 목회",
             media: "뉴스앤조이",
             title: "개업 축복식도 하면서, 동물은 왜 안 되나? — 반려동물 축복식 집전한 민숙희 사제 인터뷰",
+            summary: "성공회 서울주교좌성당에서 열린 반려동물 축복식 이야기입니다. 집전한 민숙희 사제가 동물과 함께하는 예배를 설명합니다.",
             date: "2016.10",
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=206450"
         },
@@ -1122,6 +1132,7 @@ const CHURCH_DATA = {
             category: "여성 성직",
             media: "여성신문",
             title: "대한성공회 서울교구 첫 여성성직자 민숙희, 김기리 부제",
+            summary: "서울교구의 첫 여성 성직자가 된 민숙희, 김기리 부제를 소개합니다. 소외된 여성 곁에 서겠다는 소명을 전합니다.",
             date: "2005.05",
             url: "https://www.womennews.co.kr/news/articleView.html?idxno=15941"
         }
