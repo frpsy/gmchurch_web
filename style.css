@@ -1820,7 +1820,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     color: var(--md-on-primary);
 }
 .home-first .section-title, .home-first .section-sub { color: inherit; }
-.home-first .section-sub { opacity: 0.88; }
+.home-first .section-sub { opacity: 0.88; text-wrap: balance; word-break: keep-all; }
 .home-first-tips {
     display: grid;
     grid-template-columns: minmax(0, 1fr);   /* 1 → 2 → 4칸. 자동 맞춤은 1024px에서 3+1로 갈렸다 */
@@ -1831,17 +1831,27 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 @media (min-width: 600px) { .home-first-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .home-first-tips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 아이콘은 제목 옆에 두고 설명은 칸 너비를 다 쓴다(아이콘 칸만큼 글이 좁아져 줄이 늘었다, 2026-12-12) */
 .home-first-tips li {
-    display: flex;
-    gap: 0.75rem;
-    padding: 1rem;
+    padding: 0.95rem 1.05rem 1rem;
     border-radius: 16px;
     background: color-mix(in srgb, var(--md-on-primary) 9%, transparent);
 }
-.home-first-tips .ico { flex: none; width: 1.4rem; height: 1.4rem; margin-top: 0.1rem; }
-.home-first-tips strong { display: block; margin-bottom: 0.2rem; }
+.home-first-tips .ico { flex: none; width: 1.25rem; height: 1.25rem; }
+.home-first-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    font-size: var(--fs-sm);
+    opacity: 0.9;
+    text-align: start;
+}
+.home-first-note .ico { flex: none; width: 1.15rem; height: 1.15rem; }
+.home-first-note span { text-wrap: balance; word-break: keep-all; }
+.home-first-tips strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }
 .home-first-tips p { margin: 0; font-size: var(--fs-sm); line-height: 1.6; opacity: 0.92; }
-.home-first-tips p strong { display: inline; margin: 0; }
 .home-first .home-detail-link { background: var(--md-on-primary); color: var(--md-primary); }
 @media (hover: hover) {
     .home-first .home-detail-link:hover { background: color-mix(in srgb, var(--md-on-primary) 88%, var(--md-primary)); }

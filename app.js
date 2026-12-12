@@ -658,8 +658,9 @@ const IndexRenderer = {
         this._header('first-visit-header', d);
         el.innerHTML = `
             <ul class="home-first-tips">
-                ${CHURCH_DATA.worship.firstVisit.tips.map(t => `<li>${icon(t.icon)}<div><strong>${t.title}</strong><p>${t.text}</p></div></li>`).join('')}
+                ${d.tips.map(t => `<li><strong>${icon(t.icon)}${t.title}</strong><p>${t.text}</p></li>`).join('')}
             </ul>
+            ${d.note ? `<p class="home-first-note">${icon(d.note.icon)}<span>${d.note.text}</span></p>` : ''}
             <div class="home-about-more"><a href="${d.href}" class="home-detail-link">${d.more}</a></div>
         `;
     },
