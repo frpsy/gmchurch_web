@@ -1929,6 +1929,13 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     .nav-logo { flex-shrink: 1; min-width: 0; }
     .nav-logo-name { word-break: keep-all; overflow-wrap: anywhere; }
 }
+/* 아주 좁은 폰(320~359px): 교회 이름이 두 줄로 깨지지 않게 머리글의 여백과 이름만 조금 줄인다(누르는 영역 44px 유지) */
+@media (max-width: 359px) {
+    #main-nav .nav-inner { gap: 0.25rem; padding-inline: 0.75rem; }
+    #main-nav .nav-actions { gap: 0; }
+    #main-nav .nav-logo { gap: 0.5rem; }
+    #main-nav .nav-logo-name { font-size: 0.875rem; }
+}
 
 
 /* ── Logo Intro (clergy page) ────────────────────────────── */
