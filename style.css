@@ -1542,7 +1542,7 @@ html[data-theme="dark"] .lit-current-tag {
     }
 }
 
-/* 첫 화면은 종이 공예 십자가와 풀잎 그림이다(2026-12-12 사용자 지시로 2026-12-03 모습 복구). */
+/* 첫 화면은 나뭇가지 십자가·잎·초 정물이다(2026-12-12 사용자 확정). */
 .home .hero {
     background: var(--cream);
     border-bottom: 1px solid var(--border);
@@ -1594,7 +1594,7 @@ html[data-theme="dark"] .lit-current-tag {
     grid-area: image;
     display: block;
 }
-/* 홈 그림은 하위 쪽 히어로와 같은 3:2다(2026-12-12 사용자 확정, 원본 1344×896은 종이 바탕을 위아래로 늘려 만들었다).
+/* 홈 그림은 하위 쪽 히어로와 같은 3:2다(2026-12-12 사용자 확정, 원본 1344×896, 바탕색은 하위 쪽 그림에 맞췄다).
    자르지 않는다. 그림자·테두리 없이 연한 바탕으로 경계를 만든다. 누런 기는 조금 덜어 낸다(2026-11-29). */
 .home .home-hero-image { filter: saturate(0.82); }
 html[data-theme="dark"] .home .home-hero-image { filter: saturate(0.82) brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
