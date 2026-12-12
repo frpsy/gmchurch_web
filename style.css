@@ -1617,12 +1617,11 @@ html[data-theme="dark"] .lit-current-tag {
     max-width: 8em;
     margin: 0 auto 0.85rem;
     font-size: clamp(2rem, 8.5vw, 3rem);
-    font-weight: 300;
+    font-weight: 760;   /* 하위 쪽 제목과 같은 굵기, 두 줄 모두(2026-12-12 사용자 지시) */
     letter-spacing: -0.045em;
     line-height: 1.2;
     text-wrap: balance;
 }
-.home .hero h1 .hero-title-key { font-weight: 800; }
 .home .hero-sub {
     margin: 0;
     color: var(--text-muted);
