@@ -177,6 +177,14 @@ const NavRenderer = {
         `;
         }).join('');
 
+        // PC 전체 메뉴: 어느 상위 메뉴에 머물러도 여섯 묶음이 한 판에 펼쳐진다(2026-12-12 사용자 확정, 발도르프 시안).
+        // 휴대폰은 기존 펼침 목록(.dropdown)을 그대로 쓴다.
+        const mega = CHURCH_DATA.navigation.map(item => `
+            <div class="nav-mega-col">
+                <a href="${item.href}" class="nav-mega-head${item.href === activeHref ? ' active' : ''}">${item.label}</a>
+                ${(item.items || []).length ? `<ul>${item.items.map(sub => `<li><a href="${sub.href}">${sub.label}</a></li>`).join('')}</ul>` : ''}
+            </div>`).join('');
+
         nav.innerHTML = `
             <div class="container nav-inner">
                 <a href="index.html" class="nav-logo" aria-label="${CHURCH_DATA.info.name}">
@@ -184,6 +192,7 @@ const NavRenderer = {
                 </a>
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
+                    <a class="nav-cta" href="worship.html#firsttime">처음 오셨나요?</a>
                     <button class="nav-menu-trigger nav-theme-toggle" id="nav-theme-toggle" type="button" aria-pressed="false" aria-label="어두운 화면으로 보기">
                         <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                         <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -196,6 +205,7 @@ const NavRenderer = {
                     </button>
                 </div>
             </div>
+            <div class="nav-mega" id="nav-mega"><div class="container nav-mega-inner">${mega}</div></div>
         `;
 
         this._bindTheme();
@@ -319,6 +329,34 @@ const NavRenderer = {
         menu.querySelectorAll('.dropdown a').forEach(a => {
             a.addEventListener('click', (e) => handleAnchorClick(e, a));
         });
+
+        // PC 전체 메뉴: 0.15초 머물 때만 열고(스치기만 해도 첫 화면을 가리지 않게), 머리글을 벗어나면 0.2초 뒤 닫는다.
+        const mega = document.getElementById('nav-mega');
+        if (header && mega) {
+            const pc = window.matchMedia('(min-width: 769px)');
+            let timer;
+            const setMega = (open, delay = 0) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => header.classList.toggle('mega-open', open && pc.matches), delay);
+            };
+            menu.addEventListener('mouseenter', () => setMega(true, 150));
+            header.addEventListener('mouseleave', () => setMega(false, 200));
+            mega.addEventListener('mouseenter', () => clearTimeout(timer));
+            [menu, mega].forEach(el => {
+                el.addEventListener('focusin', () => setMega(true));
+                el.addEventListener('focusout', (e) => {
+                    if (!menu.contains(e.relatedTarget) && !mega.contains(e.relatedTarget)) setMega(false);
+                });
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && header.classList.contains('mega-open')) setMega(false);
+            });
+            pc.addEventListener('change', () => setMega(false));
+            mega.querySelectorAll('a').forEach(a => a.addEventListener('click', (e) => {
+                setMega(false);
+                handleAnchorClick(e, a);
+            }));
+        }
 
         document.addEventListener('click', (e) => {
             if (!menu.contains(e.target) && !toggle.contains(e.target)) {
