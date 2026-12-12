@@ -80,7 +80,8 @@ describe('히어로 그림은 자르지 않는다', () => {
 });
 
 describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', () => {
-    const sources = [...heroPages.filter(f => !textOnly.has(f)), 'index.html', 'app.js'];
+    // 홈은 2026-12-12 복구한 16:10 십자가·풀잎 그림이라 3:2 검사에서 뺀다.
+    const sources = [...heroPages.filter(f => !textOnly.has(f)), 'app.js'];
     const tags = sources.flatMap(f => (read(f).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
     it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
         const w = Number(tag.match(/ width="(\d+)"/)[1]);
@@ -93,10 +94,10 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
         expect(set).toContain(`.webp ${w}w`);
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
-    // 홈은 2026-12-07 사용자 지시로 그림 없이 글자만 쓴다. 하위 쪽 19장만 센다(참여 안내는 예배 안내로 합쳐 옛 주소만 남김, 2026-12-09).
-    it('하위 쪽 19장이고 홈에는 그림이 없다', () => {
+    // 참여 안내는 예배 안내로 합쳐 옛 주소만 남겼다(2026-12-09).
+    it('하위 쪽은 19장이고 홈은 십자가·풀잎 그림이다', () => {
         expect(tags).toHaveLength(19);
-        expect(read('index.html')).not.toContain('hero-illustration');
+        expect(read('index.html')).toContain('images/hero/about-paper-cross-672.webp');
     });
 });
 

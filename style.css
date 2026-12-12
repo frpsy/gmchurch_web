@@ -1542,128 +1542,47 @@ html[data-theme="dark"] .lit-current-tag {
     }
 }
 
-/* 첫 화면 그림은 숲속 야외 감사성찬례를 종이 공예풍으로 그린 3:2 그림이다(2026-12-07 사용자 확정, 시안 L5).
-   2026-12-08 사용자 지시: 그림이 좌우 폭 안에 통째로 들어오게(자르지 않음), PC에서 창 끝까지 넘치지 않게,
-   높이는 하위 쪽 히어로와 균형 있게(조금 큰 것은 괜찮음), 종이 바탕은 세이지와 어울리는 밝은 베이지(v9 #f3f4ed).
-   휴대폰: 글 아래에 폭 가득 깔고 윗부분 26%만 글과 겹쳐 종이색으로 녹인다(태블릿은 30rem까지, 양옆도 녹임).
-   PC: 하위 쪽 히어로처럼 아래 카드와 같은 976px(61rem) 선 안 오른쪽에 둥근 그림으로 둔다(최대 480×320, 하위 쪽 384×256보다 조금 크게).
-   그림이 밝은 종이색이라 다크 모드에서도 첫 화면 안의 글자·버튼은 밝은 화면 색을 쓴다(아래 dark 블록).
-   제목 끝에는 녹색 마침표 점 하나를 찍는다. */
+/* 첫 화면은 종이 공예 십자가와 풀잎 그림이다(2026-12-12 사용자 지시로 2026-12-03 모습 복구). */
 .home .hero {
-    --hero-paper: #f3f4ed;   /* 그림의 종이 바탕색(v9). 그림이 라이트·다크 같으므로 다크 대응값도 같다 */
-    --hero-art-w: min(100vw, 30rem);
-    --hero-art-h: calc(var(--hero-art-w) * 2 / 3);
-    position: relative;
-    overflow: hidden;
-    background: var(--hero-paper);
-    text-align: center;
+    background: var(--white);
+    text-align: left;
 }
 .home .hero-content {
-    position: static;   /* 휴대폰에서 그림이 히어로 전체 폭을 기준으로 깔리게 한다 */
-    max-width: 40rem;
-    padding-block: clamp(1.5rem, 5.5vw, 2.5rem) calc(var(--hero-art-h) * 0.74);   /* 그림 윗부분 26%만 글자와 겹친다 */
+    display: grid;
+    grid-template-areas: "copy" "image";
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.75rem);
+    max-width: 39rem;
+    padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
-.home-hero-bg {
-    position: absolute;
-    z-index: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: var(--hero-art-w);
-    height: auto;
-    aspect-ratio: 3 / 2;
-    margin-inline: auto;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 24%);
-}
-@media (min-width: 481px) and (max-width: 799px) {   /* 폭이 그림보다 넓으면 양옆도 종이색으로 녹인다 */
-    .home-hero-bg {
-        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-image: linear-gradient(180deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-        mask-composite: intersect;
-    }
-}
-.home-hero-copy { position: relative; z-index: 1; text-align: center; }
-@media (min-width: 800px) {
-    .home .hero-content {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(20rem, 26rem) minmax(0, 30rem);
-        justify-content: space-between;
-        align-items: center;
-        column-gap: clamp(1.5rem, 4vw, 3.5rem);
-        max-width: none;
-        padding: clamp(1.5rem, 4vw, 3rem) max(2.5rem, calc((100% - 61rem) / 2));   /* 아래 홈 카드의 바깥 선과 같다(800~1056px은 2.5rem) */
-    }
-    .home-hero-bg {
-        position: static;
-        grid-column: 2;
-        grid-row: 1;
-        width: 100%;
-        border-radius: var(--radius-xl);
-        -webkit-mask-image: none;
-        mask-image: none;
-    }
-    .home-hero-copy { grid-column: 1; grid-row: 1; text-align: start; max-width: 26rem; }
-    .home .hero .home-hero-copy :is(h1, .hero-sub) { margin-inline: 0; }
-    .home .hero .home-hero-when { justify-content: flex-start; }
-    .home .hero .home-hero-visit .home-actions { margin-inline: 0; }   /* 뒤쪽 공용 규칙(auto)보다 우선해야 버튼이 제목 왼쪽 선에 맞는다 */
-}
-html[data-theme="dark"] .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
-    --heading: #1b1d21;
-    --text-muted: #4a5159;
-    --white: #ffffff;
-    --md-primary: #285a47;
-    --md-on-primary: #ffffff;
-    border-bottom-color: transparent;
-    background: color-mix(in srgb, var(--hero-paper) 90%, black);   /* 그림 밝기 0.9와 같은 비율 */
-}
-html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
-.home .hero h1::after {            /* 마침표 점 하나 */
-    content: "";
-    display: inline-block;
-    width: 0.17em;
-    height: 0.17em;
-    margin-left: 0.07em;
-    border-radius: 50%;
-    background: var(--md-primary);
-}
-/* 첫 화면의 예배 시각 한 줄과 두 버튼 */
-.home-hero-when {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.9rem;
-    margin: 0.75rem 0;
-    color: var(--heading);
-    font-size: var(--fs-body);
-    font-weight: 600;
-}
-.home-hero-when span, .home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
-.home-hero-when-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--md-primary) 45%, transparent); text-underline-offset: 0.25em; }
-.home-hero-when-link:hover { text-decoration-color: var(--md-primary); }
-.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
-.home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
-.home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
+.home-hero-copy { grid-area: copy; text-align: center; }
 .home .hero h1 {
     max-width: 8em;
-    margin: 0 auto clamp(0.75rem, 2.5vw, 1.1rem);
-    font-size: clamp(2.25rem, 10.35vw, 3.15rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1.12;
+    margin: 0 auto 0.55rem;
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    line-height: 1.15;
     text-wrap: balance;
 }
 .home .hero-sub {
     margin: 0;
-    font-size: clamp(1.0625rem, 3.2vw, 1.3125rem);
-    letter-spacing: -0.01em;
     line-height: var(--lh-snug);
     word-break: keep-all;
 }
 /* 첫 화면은 등장 효과 없이 바로 보인다. 투명에서 떠오르게 하면 열 때마다 번쩍이고,
    스와이프 전환과 겹쳐 버벅였다(2026-11-29 전면 개편). 움직임은 스크롤 등장(.reveal)만 쓴다. */
+.home-hero-image {
+    grid-area: image;
+    display: block;
+}
+/* 홈 그림: 원본은 바닥 여백이 커서(상 138·하 208px / 1344×840) 그림이 위로 떠 보인다.
+   파일은 그대로 두고 아래 70px만 덜어 위아래 여백을 맞춘다. 누런 기도 조금 덜어 낸다(2026-11-29). */
+.home .home-hero-image {
+    aspect-ratio: 1344 / 770;
+    object-fit: cover;
+    object-position: 50% 0;
+    filter: saturate(0.82);
+}
+html[data-theme="dark"] .home .home-hero-image { filter: saturate(0.82) brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 .hero-illustration {
     width: 100%;
     height: auto;
@@ -1672,6 +1591,18 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
     border-radius: var(--radius-xl);
 }
 html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
+@media (min-width: 800px) {
+    .home .hero-content {
+        grid-template-areas: "copy image";
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        column-gap: clamp(2rem, 5vw, 4rem);
+        max-width: 66rem;
+    }
+    .home-hero-copy { align-self: center; text-align: start; }
+    .home .hero h1 { margin-inline: 0; }
+    .home-hero-image { align-self: center; }
+    .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
+}
 
 
 /* 홈 섹션은 연한 바탕 위의 흰 카드 하나씩으로 묶어 서로 또렷이 나눈다(2026-11-29 사용자 요청).
