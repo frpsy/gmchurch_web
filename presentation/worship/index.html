@@ -7,8 +7,7 @@
   <meta name="theme-color" content="#000000">
   <title>예배 슬라이드 | 성공회 광명교회</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA1NCIgYXJpYS1sYWJlbD0i6rSR66qF6rWQ7ZqMIOyXtOumsCDruZsiPjxwYXRoIGQ9Ik0yIDU0VjE4LjVDMiA5LjYgOS4yIDIuOCAxOC43NSAxLjZMMTguMzcgMTguOEgxMi40djIuOGg1LjlMMTcuNiA1NFpNMzggNTRWMTguNUMzOCA5LjYgMzAuOCAyLjggMjEuMjUgMS42TDIxLjYzIDE4LjhIMjcuNnYyLjhoLTUuOUwyMi40IDU0WiIgZmlsbD0iIzE3M2EyZSIvPjwvc3ZnPgo=" type="image/svg+xml">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
+  <link rel="stylesheet" href="../../fonts/wanted-sans/WantedSansVariable.css">
   <style>
 /* 예배 슬라이드 — 검은 바탕·흰 글자, 움직임 없음. 데이터: data/worship/YYYYMMDD.json
    화면에는 주제 그림·회중이 응답할 말·노래 가사·현재 위치 막대만 둔다. */
@@ -256,7 +255,7 @@ body.idle{cursor:none}
     const label = btn.textContent;
     try {
       btn.textContent = '준비 중…';
-      if (!window.PptxGenJS) await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
+      if (!window.PptxGenJS) await loadScript('vendor/pptxgen.bundle.js');
       if (!window.buildWorshipPptx) await loadScript('pptx-export.js');
       await window.buildWorshipPptx(data, slides, (i, n) => { btn.textContent = `${i}/${n}`; });
     } catch (err) {
