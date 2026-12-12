@@ -4112,10 +4112,17 @@ const App = {
         const subH = stickyNav && getComputedStyle(stickyNav).position === 'sticky'
             ? stickyNav.getBoundingClientRect().height : 0;
         // 구역은 목차 바로 아래에 붙인다. 틈을 두면 앞 구역의 바탕색이 띠로 비치고, 첫 구역에서는 목차가 머리글에 붙지 않는다.
-        const gap = subH && el.matches('.section') ? 0 : 16;
+        // 위 안쪽 여백이 없는 단락은 CSS scroll-margin-top만큼 띄운다. 브라우저 기본 이동과 같은 자리에 선다.
+        const gap = subH && el.matches('.section') ? 0 : parseFloat(getComputedStyle(el).scrollMarginTop) || 16;
+        // 스크롤 등장(.reveal) 전의 상자는 아래로 밀려 있다. 그 값을 빼지 않으면 등장한 뒤 제목이 목차 밑으로 올라간다.
+        let lift = 0;
+        for (let node = el; node; node = node.parentElement) {
+            const t = getComputedStyle(node).transform;
+            if (t && t !== 'none') lift += new DOMMatrixReadOnly(t).m42;
+        }
         window.scrollTo({
             // 문서 맨 위와의 거리로 잰다. scrollY를 더하면 브라우저가 스크롤하는 중에 두 값이 어긋나 거리가 겹칠 수 있다.
-            top: el.getBoundingClientRect().top - document.documentElement.getBoundingClientRect().top - navH - subH - gap,
+            top: el.getBoundingClientRect().top - document.documentElement.getBoundingClientRect().top - lift - navH - subH - gap,
             behavior: instant ? 'instant' : scrollBehavior()
         });
     },
