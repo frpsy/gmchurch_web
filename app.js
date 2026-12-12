@@ -540,7 +540,6 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
-        this._firstVisit();
         this._sermon();
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
@@ -648,20 +647,6 @@ const IndexRenderer = {
             <div class="home-about-more">
                 <a href="about.html" class="home-detail-link">${about.more}</a>
             </div>
-        `;
-    },
-
-    _firstVisit() {
-        const el = document.getElementById('first-visit-content');
-        const d = CHURCH_DATA.home.firstVisit;
-        if (!el || !d) return;
-        this._header('first-visit-header', d);
-        el.innerHTML = `
-            <ul class="home-first-tips">
-                ${d.tips.map(t => `<li><strong>${icon(t.icon)}${t.title}</strong><p>${t.text}</p></li>`).join('')}
-            </ul>
-            ${d.note ? `<p class="home-first-note">${icon(d.note.icon)}<span>${d.note.text}</span></p>` : ''}
-            <div class="home-about-more"><a href="${d.href}" class="home-detail-link">${d.more}</a></div>
         `;
     },
 
