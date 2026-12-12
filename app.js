@@ -1925,8 +1925,7 @@ const PressRenderer = {
                 <li class="press-item">
                     <p class="press-meta">
                         <span class="press-category">${category}</span>
-                        <span>${media}</span>
-                        <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time>
+                        <span class="press-source">${media} <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time></span>
                     </p>
                     <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
                     ${summary ? `<p class="press-summary">${summary}</p>` : ''}
