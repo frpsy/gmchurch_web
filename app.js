@@ -502,6 +502,7 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
+        this._firstVisit();
         this._sermon();
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
@@ -596,7 +597,8 @@ const IndexRenderer = {
         const { about } = CHURCH_DATA.home;
         this._header('about-brief-header', about);
         el.innerHTML = `
-            <p class="home-worship-time">${icon('calendar')}<span>설립 ${established}</span></p>
+            ${about.facts ? `<dl class="home-facts">${about.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>`
+                : `<p class="home-worship-time">${icon('calendar')}<span>설립 ${established}</span></p>`}
             <ul class="home-worship-list">
                 ${about.items.map(item => `
                         <li><a href="${item.href}">
@@ -608,6 +610,19 @@ const IndexRenderer = {
             <div class="home-about-more">
                 <a href="about.html" class="home-detail-link">${about.more}</a>
             </div>
+        `;
+    },
+
+    _firstVisit() {
+        const el = document.getElementById('first-visit-content');
+        const d = CHURCH_DATA.home.firstVisit;
+        if (!el || !d) return;
+        this._header('first-visit-header', d);
+        el.innerHTML = `
+            <ul class="home-first-tips">
+                ${CHURCH_DATA.worship.firstVisit.tips.map(t => `<li>${icon(t.icon)}<div><strong>${t.title}</strong><p>${t.text}</p></div></li>`).join('')}
+            </ul>
+            <div class="home-about-more"><a href="${d.href}" class="home-detail-link">${d.more}</a></div>
         `;
     },
 

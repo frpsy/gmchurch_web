@@ -253,6 +253,12 @@ const CHURCH_DATA = {
         heroWhen: "주일 예배",
         about: {
             title: "광명교회",
+            // 확인된 연도만 크게(교회 설립 info.established, 희망터 hopecenter.intro, 녹색교회 award.year). 2026-12-12 발도르프 시안
+            facts: [
+                { value: "1990", label: "교회 설립" },
+                { value: "2004", label: "광명 희망터 설립" },
+                { value: "2023", label: "녹색교회 선정" }
+            ],
             items: [
                 { title: "녹색교회", summary: "생태 보전을 신앙의 과제로 삼습니다.", href: "greenchurch.html" },
                 { title: "함께하는 식사", summary: "주일 예배 후에는 채식 위주의 식사를 나눕니다.", href: "community.html#agape" }
@@ -263,11 +269,16 @@ const CHURCH_DATA = {
             title: "예배 안내",
             visitLabel: "오시는 길",
             more: "예배와 기도 보기",
-            // 예배 목록 아래 셋째 줄: 처음 오는 사람을 예배 안내의 참여 방법으로 보낸다(2026-12-09)
-            firstTime: { title: "처음 예배에 참여할 때", summary: "예배 순서와 영성체를 미리 알아보세요.", href: "worship.html#firsttime" },
             phoneLabel: "전화하기"
         },
-        sermon: { title: "최근 설교", more: "설교와 강연 보기" }
+        sermon: { title: "최근 설교", more: "설교와 강연 보기" },
+        // 처음 오는 분 안내: 광명교회 카드 다음. 내용은 worship.firstVisit.tips를 그대로 쓴다(2026-12-12)
+        firstVisit: {
+            title: "처음이어도 괜찮습니다",
+            sub: "예배 순서를 몰라도 주보와 기도서를 보며 함께할 수 있습니다.",
+            more: "예배 참여 방법 보기",
+            href: "worship.html#firsttime"
+        }
     },
 
     anglican: {

@@ -1651,6 +1651,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다. 예배 안내가 왼쪽, 광명교회가 오른쪽이다(2026-12-10) */
     .home main > #worship { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
     .home main > #about-brief { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
+    .home main > #first-visit { grid-row: 4; }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
     #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
@@ -1738,8 +1739,69 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     /* 내용은 위에서부터 놓아 두 카드의 제목·정보 줄 간격을 맞추고, 남는 높이는 항목과 버튼 사이로 보낸다.
        가운데에 두면 짧은 쪽 카드의 제목과 정보 줄이 벌어졌다(2026-12-09) */
     .home :is(#about-brief-content, #worship-grid) { justify-content: flex-start; }
-    .home #about-brief-content > .home-about-more { margin-top: auto; }
+    .home :is(#about-brief-content, #worship-grid) > .home-about-more { margin-top: auto; }   /* 두 카드의 버튼 줄을 맞춘다 */
 }
+/* 「광명교회」 카드의 연도 세 개: 설립·희망터·녹색교회(2026-12-12) */
+.home-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin: 0 auto 0.5rem;
+    text-align: center;
+}
+.home-facts div { display: flex; flex-direction: column-reverse; }
+.home-facts dd {
+    margin: 0;
+    color: var(--md-primary);
+    font-size: clamp(1.75rem, 5vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+.home-facts dt { color: var(--text-muted); font-size: var(--fs-sm); }
+/* 「처음이어도 괜찮습니다」: 짙은 녹색 카드에 방문 전 확인 네 가지(2026-12-12) */
+.home main > .home-first > .container {
+    background: var(--md-primary);
+    border-color: transparent;
+    color: var(--md-on-primary);
+}
+.home-first .section-title, .home-first .section-sub { color: inherit; }
+.home-first .section-sub { opacity: 0.88; }
+.home-first-tips {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* 1 → 2 → 4칸. 자동 맞춤은 1024px에서 3+1로 갈렸다 */
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+@media (min-width: 600px) { .home-first-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .home-first-tips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-first-tips li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--md-on-primary) 9%, transparent);
+}
+.home-first-tips .ico { flex: none; width: 1.4rem; height: 1.4rem; margin-top: 0.1rem; }
+.home-first-tips strong { display: block; margin-bottom: 0.2rem; }
+.home-first-tips p { margin: 0; font-size: var(--fs-sm); line-height: 1.6; opacity: 0.92; }
+.home-first-tips p strong { display: inline; margin: 0; }
+.home-first .home-detail-link { background: var(--md-on-primary); color: var(--md-primary); }
+@media (hover: hover) {
+    .home-first .home-detail-link:hover { background: color-mix(in srgb, var(--md-on-primary) 88%, var(--md-primary)); }
+}
+.home-first .home-detail-link:focus-visible { outline-color: var(--md-on-primary); }
+.home-first .section-sub { margin-top: 0.35rem; }
+/* 다크: 밝은 녹색 면은 너무 튀어, 어두운 녹색 면에 밝은 글자로 둔다 */
+html[data-theme="dark"] .home main > .home-first > .container {
+    background: color-mix(in srgb, var(--md-primary) 20%, var(--white));
+    color: var(--text);
+}
+html[data-theme="dark"] .home-first-tips li { background: color-mix(in srgb, var(--text) 7%, transparent); }
+html[data-theme="dark"] .home-first .home-detail-link { background: var(--md-primary); color: var(--md-on-primary); }
+html[data-theme="dark"] .home-first .home-detail-link:focus-visible { outline-color: var(--md-primary); }
 /* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다.
    면을 칠한 알약은 버튼처럼 보여, 아이콘과 글만 둔다(2026-12-05) */
 .home-worship-time {
