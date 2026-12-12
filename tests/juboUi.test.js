@@ -66,3 +66,18 @@ describe('순서지 화면 규칙', () => {
         expect(html).not.toContain('word-break:break-all');
     });
 });
+
+// 2026-12-12 사용자 요청 「주보도 개선」: 지난 주보로 옮겨 가는 목록과, 지난 주보를 열었을 때 최신 주보로 돌아오는 줄
+describe('순서지 지난 주보 이동', () => {
+    it('교회 안내에 지난 주보 목록이 있고 ?date= 주소로 연다', () => {
+        expect(html).toContain('<details class="past" id="past">');
+        expect(html).toContain('href="./?date=${d}"');
+    });
+    it('지난 주보를 열면 최신 주보로 가는 줄을 보인다', () => {
+        expect(html).toMatch(/class="pastnote"[^>]*>지난 주보입니다\.<a href="\.\/">최신 주보 보기<\/a>/);
+    });
+    it('맨 위로 한 번에 올라가도 첫 구역 탭이 켜진다', () => {
+        expect(html).toContain("getElementById('part-1')");
+    });
+});
+
