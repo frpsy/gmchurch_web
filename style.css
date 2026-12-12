@@ -4955,7 +4955,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .menu-sitemap { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
 }
 @media (max-width: 460px) {
-    .menu-sitemap { grid-template-columns: 1fr; }
+    /* 휴대폰도 두 줄: 한 줄이면 여섯 묶음이 길게 늘어진다(☰ 통합, 2026-12-12) */
+    .menu-sitemap { grid-template-columns: 1fr 1fr; gap: 1.1rem 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .menu-overlay,
@@ -6269,4 +6270,13 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     #main-nav .nav-link.active { background: var(--cream); }
     #main-nav .dropdown { display: block; margin: 0; }
     #main-nav .dropdown li a { min-height: 44px; padding: 0 0.6rem; font-size: var(--fs-sm); }
+}
+
+/* 휴대폰: ☰ 메뉴와 검색이 같은 전체 메뉴(여섯 묶음)를 두 번 보여 줬다. 버튼 하나(☰)로 합쳐
+   검색창이 위에 있는 전체 메뉴를 연다. PC는 위 메뉴줄이 있으니 돋보기 그대로(2026-12-12) */
+#nav-menu-trigger .icon-menu { display: none; }
+@media (max-width: 768px) {
+    #main-nav .nav-toggle { display: none; }
+    #nav-menu-trigger .icon-search { display: none; }
+    #nav-menu-trigger .icon-menu { display: block; }
 }

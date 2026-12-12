@@ -198,7 +198,8 @@ const NavRenderer = {
                         <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                     </button>
                     <button class="nav-menu-trigger" id="nav-menu-trigger" aria-label="전체 메뉴 보기 및 검색" aria-haspopup="dialog">
-                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
+                        <svg class="icon-search" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
+                        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     </button>
                     <button class="nav-toggle" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
                         <span></span><span></span><span></span>
@@ -4295,7 +4296,7 @@ const ReadingTools = {
         bar.addEventListener('click', event => {
             const action = event.target.closest('button')?.dataset.readingAction;
             if (action === 'contents') openContents();
-            if (action === 'search') document.getElementById('nav-menu-trigger')?.click();
+            if (action === 'search') { document.getElementById('nav-menu-trigger')?.click(); setTimeout(() => document.getElementById('menu-search-input')?.focus(), 80); }   // 「검색」을 누른 것이니 휴대폰에서도 바로 입력
             if (action === 'top') window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }, { signal });
         dialog.querySelector('.reading-contents-close').addEventListener('click', () => dialog.close(), { signal });
@@ -4627,7 +4628,7 @@ const MenuOverlay = {
         el.setAttribute('aria-hidden', 'true');
         el.innerHTML = `
             <div class="menu-overlay-backdrop" data-close></div>
-            <div class="menu-overlay-panel">
+            <div class="menu-overlay-panel" tabindex="-1">
                 <div class="menu-overlay-bar">
                     <div class="menu-search-box">
                         <svg class="menu-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
@@ -4792,7 +4793,9 @@ const MenuOverlay = {
         this._trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         // 트랜지션 시작 후 포커스 (모바일 키보드 자동 노출 방지 위해 약간 지연)
-        setTimeout(() => this._input.focus(), 60);
+        // 휴대폰에서는 입력창에 바로 포커스를 주지 않는다. 자판이 올라와 메뉴를 가렸다(☰ 통합, 2026-12-12)
+        if (!matchMedia('(max-width: 768px)').matches) setTimeout(() => this._input.focus(), 60);
+        else this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true });
     },
 
     close() {
