@@ -71,7 +71,7 @@ export function renderSermon(item, { prev, next } = {}) {
     }).join('\n');
 
     const notes = (item.footnotes || []).map((note, i) =>
-        `<li id="fn-${pageId}-${i + 1}" tabindex="-1">${escape(note)} <a href="#fnref-${pageId}-${i + 1}" class="sermon-backref" aria-label="주석 ${i + 1}의 본문 위치로 돌아가기">본문으로</a></li>`).join('\n');
+        `<li id="fn-${pageId}-${i + 1}" tabindex="-1">${escape(note)} <a href="#fnref-${pageId}-${i + 1}" class="sermon-backref" aria-label="주석 ${i + 1}의 본문 위치로 돌아가기">↑</a></li>`).join('\n');
     const source = item.source
         ? `<p><a href="${escape(item.source.url)}" target="_blank" rel="noopener">${escape(item.source.label)}</a></p>` : '';
     const meta = [['성경 봉독', item.scripture], ['강연 자리', item.occasion]]

@@ -5675,8 +5675,8 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-notes li + li { margin-top: 0.4rem; }
 .sermon-notes li a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; vertical-align: middle; color: var(--heading); text-decoration: none; }
 .sermon-notes li a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
-/* 본문으로 돌아가기: 글자 링크로 두어 이모지처럼 보이지 않게 한다 */
-.sermon-backref { margin-left: var(--space-1); font-size: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+/* 본문으로 돌아가기: 주석 글에 섞이는 옅은 화살표(2026-12-12 「본문으로」 글자가 이질적). ↑는 이모지로 바뀌지 않는다. 누름 영역은 위 44px. */
+.sermon-notes li a.sermon-backref { min-width: 2rem; min-height: 1.75rem; color: var(--text-muted); white-space: nowrap; }
 /* 제목 줄 헤딩은 목록 버튼의 모양을 그대로 쓰고, 스크롤 시 고정 머리글에 가리지 않게 여백을 준다 */
 .sermon-heading { margin: 0; font: inherit; font-size: inherit; font-weight: inherit; scroll-margin-top: 5rem; }
 
