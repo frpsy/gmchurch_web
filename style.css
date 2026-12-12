@@ -1551,70 +1551,64 @@ html[data-theme="dark"] .lit-current-tag {
    제목 끝에는 녹색 마침표 점 하나를 찍는다. */
 .home .hero {
     --hero-paper: #f3f4ed;   /* 그림의 종이 바탕색(v9). 그림이 라이트·다크 같으므로 다크 대응값도 같다 */
-    --hero-sky-h: min(41vw, 13rem);   /* 제목·부제 아래 그림만 보이는 칸. 그림 칸 전체 높이는 폭의 약 0.8배 */
+    --hero-art-w: min(100vw, 30rem);
+    --hero-art-h: calc(var(--hero-art-w) * 2 / 3);
     position: relative;
     overflow: hidden;
     background: var(--hero-paper);
-    text-align: start;
+    text-align: center;
 }
-/* 휴대폰·태블릿(2026-12-12 시안 B): 그림을 배경으로 깔고 제목·부제를 그림 왼쪽 위 빈 하늘에 둔다.
-   예배 시각과 두 버튼은 그림 아래 종이색 띠에 둔다(그림 위에 올리면 덧칠 없이는 읽히지 않는다).
-   그림은 높이를 채우고 왼쪽 기준으로 두어 오른쪽 가장자리가 잘린다. 아래쪽은 종이색으로 녹인다. */
 .home .hero-content {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(var(--hero-sky-h), 1fr) auto;
-    max-width: none;
-    padding: 0;
+    position: static;   /* 휴대폰에서 그림이 히어로 전체 폭을 기준으로 깔리게 한다 */
+    max-width: 40rem;
+    padding-block: clamp(1.5rem, 5.5vw, 2.5rem) calc(var(--hero-art-h) * 0.74);   /* 그림 윗부분 26%만 글자와 겹친다 */
 }
-.home-hero-copy { display: contents; }
-.home .hero-content :is(h1, .hero-sub, .home-hero-visit) {
-    grid-column: 1;
-    position: relative;
-    z-index: 1;
-    margin-inline: max(1.25rem, calc((100% - 40rem) / 2));
-}
-.home .hero h1 { grid-row: 1; }
-.home .hero-sub { grid-row: 2; }
-.home .home-hero-visit { grid-row: 4; }
 .home-hero-bg {
-    grid-column: 1;
-    grid-row: 1 / 4;
+    position: absolute;
     z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 0% 50%;
-    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: var(--hero-art-w);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin-inline: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 24%);
 }
+@media (min-width: 481px) and (max-width: 799px) {   /* 폭이 그림보다 넓으면 양옆도 종이색으로 녹인다 */
+    .home-hero-bg {
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(180deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+        mask-composite: intersect;
+    }
+}
+.home-hero-copy { position: relative; z-index: 1; text-align: center; }
 @media (min-width: 800px) {
     .home .hero-content {
+        position: relative;
+        display: grid;
         grid-template-columns: minmax(20rem, 26rem) minmax(0, 30rem);
-        grid-template-rows: none;
         justify-content: space-between;
         align-items: center;
         column-gap: clamp(1.5rem, 4vw, 3.5rem);
+        max-width: none;
         padding: clamp(1.5rem, 4vw, 3rem) max(2.5rem, calc((100% - 61rem) / 2));   /* 아래 홈 카드의 바깥 선과 같다(800~1056px은 2.5rem) */
     }
     .home-hero-bg {
+        position: static;
         grid-column: 2;
         grid-row: 1;
         width: 100%;
-        height: auto;
-        aspect-ratio: 3 / 2;
-        object-fit: fill;
         border-radius: var(--radius-xl);
         -webkit-mask-image: none;
         mask-image: none;
     }
-    .home-hero-copy { display: block; grid-column: 1; grid-row: 1; position: relative; z-index: 1; max-width: 26rem; }
-    .home .hero-content :is(h1, .hero-sub, .home-hero-visit) { grid-row: auto; margin-inline: 0; }
+    .home-hero-copy { grid-column: 1; grid-row: 1; text-align: start; max-width: 26rem; }
     .home .hero .home-hero-copy :is(h1, .hero-sub) { margin-inline: 0; }
-    .home .hero .home-hero-copy h1 { max-width: 8em; font-size: clamp(2.25rem, 10.35vw, 3.15rem); margin: 0 0 clamp(0.75rem, 2.5vw, 1.1rem); }
-    .home .hero .home-hero-copy .hero-sub { max-width: none; color: var(--text-muted); }
-    .home .hero .home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
+    .home .hero .home-hero-when { justify-content: flex-start; }
+    .home .hero .home-hero-visit .home-actions { margin-inline: 0; }   /* 뒤쪽 공용 규칙(auto)보다 우선해야 버튼이 제목 왼쪽 선에 맞는다 */
 }
 html[data-theme="dark"] .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
     --heading: #1b1d21;
@@ -1639,7 +1633,7 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
 .home-hero-when {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: center;
     column-gap: 0.9rem;
     margin: 0.75rem 0;
     color: var(--heading);
@@ -1651,20 +1645,18 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
 .home-hero-when-link:hover { text-decoration-color: var(--md-primary); }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
 .home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
-.home-hero-visit .home-actions { max-width: 22rem; margin-inline: 0; }
+.home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
 .home .hero h1 {
-    max-width: 6.5em;
-    margin: clamp(1.5rem, 6vw, 2.25rem) auto clamp(0.5rem, 2vw, 0.9rem);
-    font-size: clamp(2rem, 8.6vw, 3.15rem);
+    max-width: 8em;
+    margin: 0 auto clamp(0.75rem, 2.5vw, 1.1rem);
+    font-size: clamp(2.25rem, 10.35vw, 3.15rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 1.12;
     text-wrap: balance;
 }
 .home .hero-sub {
-    max-width: 10.5em;
     margin: 0;
-    color: var(--heading);   /* 그림 나무 위에 놓여도 읽히게 본문색보다 진하게 */
     font-size: clamp(1.0625rem, 3.2vw, 1.3125rem);
     letter-spacing: -0.01em;
     line-height: var(--lh-snug);

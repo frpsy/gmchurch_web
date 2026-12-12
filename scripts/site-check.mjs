@@ -447,9 +447,7 @@ async function layout(browser, base) {
                 if (img?.naturalWidth) {
                     const b = box(img), s = getComputedStyle(img);
                     const shown = s.objectFit === 'cover' ? Math.min(1, (b.width / b.height) / (img.naturalWidth / img.naturalHeight)) : 1;
-                    // 홈 휴대폰 히어로는 시안 B(2026-12-12)라 그림이 배경으로 깔려 오른쪽이 잘린다(최소 75%). 나머지는 통째로 보여야 한다.
-                    const minShown = document.querySelector('.home .hero') && innerWidth < 800 ? 0.75 : 0.98;
-                    if (shown < minShown) out.bad.push(`히어로 그림 가로 ${Math.round(shown * 100)}%만 보임`);
+                    if (shown < 0.98) out.bad.push(`히어로 그림 가로 ${Math.round(shown * 100)}%만 보임`);
                     // 본문 선 = 쪽에서 가장 넓은 본문 칸의 오른쪽(읽기용으로 좁힌 칸은 기준이 아니다)
                     const lines = [...document.querySelectorAll('main .section .container')].map(c => box(c).right).filter(x => x > 0);
                     const line = lines.length ? Math.max(...lines) : 0;
