@@ -1591,7 +1591,7 @@ html[data-theme="dark"] .lit-current-tag {
     padding-inline: 0.5rem 0.4rem;
     background: var(--white);
     border: 1px solid color-mix(in srgb, var(--md-primary) 12%, var(--border));
-    border-radius: var(--radius-pill);
+    border-radius: 20px;   /* 긴 띠를 알약으로 말면 양끝이 부풀어 보인다. 카드(24px)와 한 계열의 둥근 사각형 */
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
 }
 #main-nav .nav-logo { padding-left: 0.6rem; }
@@ -1733,6 +1733,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     scroll-margin-top: var(--nav-h);
 }
 .home main > .hero + .section { padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
+/* 홈 모서리 체계(2026-12-12): 카드·첫 그림 24px, 머리글 20px, 카드 안 상자 12px, 버튼은 알약 */
+.home .hero-illustration { border-radius: 24px; }
 .home main > .section > .container {
     max-width: 52rem;
     padding: clamp(1.35rem, 4vw, 2rem) clamp(1.15rem, 4.5vw, 2.25rem);
@@ -1879,7 +1881,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 아이콘은 제목 옆에 두고 설명은 칸 너비를 다 쓴다(아이콘 칸만큼 글이 좁아져 줄이 늘었다, 2026-12-12) */
 .home-first-tips li {
     padding: 0.95rem 1.05rem 1rem;
-    border-radius: 16px;
+    border-radius: 12px;   /* 바깥 카드 24px 안쪽, 여백만큼 줄인 동심 모서리 */
     background: color-mix(in srgb, var(--md-on-primary) 9%, transparent);
 }
 .home-first-tips .ico { flex: none; width: 1.25rem; height: 1.25rem; }
