@@ -1544,7 +1544,8 @@ html[data-theme="dark"] .lit-current-tag {
 
 /* 첫 화면은 종이 공예 십자가와 풀잎 그림이다(2026-12-12 사용자 지시로 2026-12-03 모습 복구). */
 .home .hero {
-    background: var(--white);
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
     text-align: left;
 }
 /* 첫 화면 다듬기(2026-12-12 사용자 확정): 제목 강약, 예배 시각·두 버튼, 넉넉한 여백, 그림 카드의 옅은 그림자 */
@@ -1552,9 +1553,9 @@ html[data-theme="dark"] .lit-current-tag {
     display: grid;
     grid-template-areas: "copy" "image";
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.75rem, 7vw, 2.75rem);
+    gap: 1.25rem;
     max-width: 39rem;
-    padding-block: clamp(1.75rem, 6vw, 4rem) clamp(1.75rem, 5vw, 3.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem) 1.5rem;
 }
 .home-hero-copy { grid-area: copy; text-align: center; }
 .home .hero h1 {
@@ -1574,11 +1575,11 @@ html[data-theme="dark"] .lit-current-tag {
     line-height: var(--lh-snug);
     word-break: keep-all;
 }
-.home-hero-visit { margin-top: clamp(1.25rem, 4.5vw, 1.75rem); }
+.home-hero-visit { margin-top: 1.1rem; }
 .home-hero-when {
     display: flex;
     justify-content: center;
-    margin: 0 0 1rem;
+    margin: 0 0 0.8rem;
     color: var(--heading);
     font-size: var(--fs-body);
     font-weight: 600;
@@ -1593,17 +1594,9 @@ html[data-theme="dark"] .lit-current-tag {
     grid-area: image;
     display: block;
 }
-/* 홈 그림: 원본은 바닥 여백이 커서(상 138·하 208px / 1344×840) 그림이 위로 떠 보인다.
-   파일은 그대로 두고 아래 70px만 덜어 위아래 여백을 맞춘다. 누런 기도 조금 덜어 낸다(2026-11-29). */
-.home .home-hero-image {
-    aspect-ratio: 1344 / 770;
-    object-fit: cover;
-    object-position: 50% 0;
-    filter: saturate(0.82);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px color-mix(in srgb, var(--md-primary) 30%, transparent);
-    outline: 1px solid color-mix(in srgb, var(--md-primary) 8%, transparent);
-    outline-offset: -1px;
-}
+/* 홈 그림은 하위 쪽 히어로와 같은 3:2다(2026-12-12 사용자 확정, 원본 1344×896은 종이 바탕을 위아래로 늘려 만들었다).
+   자르지 않는다. 그림자·테두리 없이 연한 바탕으로 경계를 만든다. 누런 기는 조금 덜어 낸다(2026-11-29). */
+.home .home-hero-image { filter: saturate(0.82); }
 html[data-theme="dark"] .home .home-hero-image { filter: saturate(0.82) brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 .hero-illustration {
     width: 100%;
@@ -1624,7 +1617,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     .home .hero h1 { margin-inline: 0; }
     .home .home-hero-when { justify-content: flex-start; }
     .home .home-hero-visit .home-actions { margin-inline: 0; }
-    .home-hero-image { align-self: center; }
+    .home-hero-image { align-self: center; justify-self: end; max-width: 27rem; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 
@@ -1633,9 +1626,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
    바탕은 페이지 회색에 녹색을 살짝 섞고, 카드는 아주 옅은 테두리만 둔다. */
 .home main {
     padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
-    background: color-mix(in srgb, var(--md-primary) 8%, var(--white));   /* 옅은 세이지(2026-11-29) */
+    background: var(--cream);   /* 하위 쪽과 같은 연회색(2026-12-12) */
 }
-html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-primary) 6%, var(--cream)); }
 .home main > .section {
     padding: clamp(0.5rem, 1.4vw, 0.875rem) clamp(0.75rem, 3vw, 1.5rem);
     background: transparent;
