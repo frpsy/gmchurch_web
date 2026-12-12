@@ -559,7 +559,12 @@ const IndexRenderer = {
         const title = document.getElementById('hero-title');
         const sub   = document.getElementById('hero-sub');
 
-        if (title) title.textContent = slogan;
+        // 제목은 두 줄로 나눠 앞줄은 가늘게, 뒷줄은 굵게 쓴다(2026-12-12 사용자 확정)
+        if (title) {
+            const words = slogan.split(' ');
+            const mid = Math.ceil(words.length / 2);
+            title.innerHTML = `<span class="hero-title-lead">${words.slice(0, mid).join(' ')}</span> <span class="hero-title-key">${words.slice(mid).join(' ')}</span>`;
+        }
         if (sub)   sub.textContent   = vision;
         this._visit();
     },

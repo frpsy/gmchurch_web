@@ -18,7 +18,7 @@ export function renderHero(html) {
     const app = read('app.js');
     const ver = (html.match(/app\.js\?v=([\w-]+)/) || [])[1];
     const els = {
-        'hero-title': { textContent: '' },
+        'hero-title': { innerHTML: '' },
         'hero-sub': { textContent: '' },
         'hero-visit': { innerHTML: '' },
     };
@@ -30,7 +30,7 @@ export function renderHero(html) {
     const rendererSrc = app.slice(app.indexOf('const IndexRenderer = {'), app.indexOf('/* ── BcpRenderer'));
     runInContext(`${read('data.js')}\n${iconSrc}\n${rendererSrc}\nIndexRenderer._hero();`, createContext({ document }));
     return {
-        title: esc(els['hero-title'].textContent),
+        title: els['hero-title'].innerHTML,
         sub: esc(els['hero-sub'].textContent),
         visit: els['hero-visit'].innerHTML.split('\n').map(l => l.trim()).filter(Boolean).join(''),
     };
