@@ -64,6 +64,15 @@ describe('순서지 화면 규칙', () => {
         expect(html).toMatch(/\.cpy::after\{content:"";position:absolute;inset:-8px -6px\}/);
     });
 
+    // 2026-12-13 사용자 요청 「교회소식 본 후 파송성가로 바로 이동하는 버튼 작게 추가」
+    it('교회소식 끝에 파송성가로 가는 작은 단추를 둔다', () => {
+        expect(html).toMatch(/sendoff \? `<div class="news-end"><a class="jmp" href="#sendoff">/);
+        expect(html).toContain("it.label === '파송성가' ? ' id=\"sendoff\"'");
+        expect(html).toMatch(/const sendoff = ctx\.hasNews && sections\.some/);
+        expect(html).toMatch(/\.cpy,\.jmp\{position:relative;/);
+        expect(html).toMatch(/\.jmp::after\{content:"";position:absolute;inset:-8px -6px\}/);
+    });
+
     it('성시 복사는 절마다 한 줄이고 영광송은 뺀다', () => {
         const src = /  const psalmCopy = [\s\S]*?\n  };/.exec(html)[0];
         const psalmCopy = new Function(`${src}; return psalmCopy;`)();
