@@ -236,7 +236,7 @@ describe('설교 읽기 도구', () => {
       if (extras.context) expect(html.indexOf('sermon-context')).toBeLessThan(html.indexOf('sermon-body'));
       if (extras.books) {
         expect(html.indexOf('sermon-reflect')).toBeGreaterThan(html.indexOf('sermon-body'));
-        expect(html).toContain('<p class="sermon-extra-tag">편집자 보충</p>');
+        expect(html).toContain('함께 읽으면 좋은 책<span class="sermon-extra-badge">편집자 보충</span>');
       }
       for (const b of extras.books || []) expect(b.title && b.author && b.note, b.title).toBeTruthy();
     }
