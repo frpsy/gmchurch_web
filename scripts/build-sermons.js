@@ -62,6 +62,19 @@ function renderExtras(extras = {}, pageId) {
     return { before, after };
 }
 
+function figureHtml({ src, width, height, alt, caption }) {
+    return `\n<figure class="sermon-figure">
+<img src="${escape(src)}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async">
+<figcaption>${escape(caption)}</figcaption>
+</figure>`;
+}
+
+// 주석 안의 [글자](https://…)만 링크로 바꾼다
+function noteHtml(note) {
+    return escape(note).replace(/\[([^\]]+)\]\((https:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,
+        '<a class="sermon-note-link" href="$2" target="_blank" rel="noopener">$1</a>');
+}
+
 export function renderSermon(item, { prev, next } = {}) {
     const { pageId, paragraphs, title, kind = '설교' } = item;
     const sections = paragraphs.map(section);
@@ -89,11 +102,15 @@ export function renderSermon(item, { prev, next } = {}) {
         const content = escape(paragraph)
             .replace(/\*\*(.+?)\*\*/g, '<strong class="sermon-em">$1</strong>')
             .replace(/\[\^(\d+)\]/g, (_, n) => `<sup class="sermon-fn-ref"><a id="fnref-${pageId}-${n}" href="#fn-${pageId}-${n}" aria-label="주석 ${n}">${n}</a></sup>`);
-        return editorHeading ? `${editorHeading}\n<p>${content}</p>` : `<p ${target}>${content}</p>`;
+        const block = editorHeading ? `${editorHeading}\n<p>${content}</p>` : `<p ${target}>${content}</p>`;
+        // 본문 그림(figures)은 after로 적은 문단 바로 아래에 넣는다
+        return block + (item.figures || []).filter(figure => figure.after === index).map(figureHtml).join('');
     }).join('\n');
+    const misplaced = (item.figures || []).find(figure => !paragraphs[figure.after] || sections[figure.after]);
+    if (misplaced) throw new Error(`그림 위치를 확인하세요: ${pageId}, ${misplaced.src}`);
 
     const notes = (item.footnotes || []).map((note, i) =>
-        `<li id="fn-${pageId}-${i + 1}" tabindex="-1">${escape(note)}<a href="#fnref-${pageId}-${i + 1}" class="sermon-backref" aria-label="주석 ${i + 1}의 본문 위치로 돌아가기">↑</a></li>`).join('\n');
+        `<li id="fn-${pageId}-${i + 1}" tabindex="-1">${noteHtml(note)}<a href="#fnref-${pageId}-${i + 1}" class="sermon-backref" aria-label="주석 ${i + 1}의 본문 위치로 돌아가기">↑</a></li>`).join('\n');
     const source = item.source
         ? `<p><a href="${escape(item.source.url)}" target="_blank" rel="noopener">${escape(item.source.label)}</a></p>` : '';
     const meta = [['성경 봉독', item.scripture], ['강연 자리', item.occasion]]
