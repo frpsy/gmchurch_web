@@ -1240,6 +1240,10 @@ html[data-theme="dark"] .lit-current-tag {
 .church-mottoes > div { padding: 1.25rem 1rem; background: var(--md-secondary-container); border-radius: var(--radius-md); }
 .church-mottoes dt { margin-bottom: 0.4rem; color: var(--md-primary); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; }
 .church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 650; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
+.church-mottoes > div { display: flex; flex-direction: column; justify-content: center; }
+.church-mottoes .church-motto-theme { margin-top: 0.5rem; color: var(--md-primary); font-size: 0.9375rem; font-weight: 600; }
+.church-mottoes .church-motto-verse { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.875rem; font-weight: 400; line-height: 1.7; }
+.church-motto-verse cite { display: block; margin-top: 0.15rem; font-style: normal; }
 @media (min-width: 640px) {
     .church-mottoes { grid-template-columns: 1fr 1fr; gap: 1rem; }
     .church-mottoes > div { padding: 1.5rem 1.25rem; }

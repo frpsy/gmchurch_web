@@ -100,7 +100,7 @@ const CHURCH_DATA = {
         subName: "성 디모테오 성당",
         tagline: "녹색교회",          // 로고 워드마크 부제 (서체 서브셋 fonts/brand-serif.woff2에 포함된 글자만 사용)
         slogan: "모든 생명을 환대하는 교회",
-        vision: "하느님 나라를 살아가는 제자 공동체",   // 교구 표어
+        vision: "하느님 나라를 살아가는 제자공동체",   // 교구 표어(2027년 서울교구 포스터 표기, 부제·말씀은 dioceseMotto)
         motto: "함께 배우고, 함께 돌보는 교회",         // 교회 표어(소개 화면·순서지 공통)
         diocese: "대한성공회 서울교구 서부교무구",
         award: { year: "2023", title: "녹색교회 선정", org: "기독교환경운동연대", href: "greenchurch.html#press", newsUrl: "https://www.newsis.com/view/NISX20230515_0002303502" },
@@ -523,6 +523,14 @@ const CHURCH_DATA = {
             { label: "아시아투데이", url: "https://www.asiatoday.co.kr/kn/view.php?key=20260615010005229" }
         ],
         note: "광명교회는 대한성공회 서울교구 소속 교회입니다."
+    },
+
+    // 2027년 서울교구 교구 표어 포스터 원문(부제·말씀). 표어 자체는 info.vision.
+    // 말씀은 공동번역 개정판 요한 13:35와 같은 글이다.
+    dioceseMotto: {
+        year: "2027",
+        theme: "작은 모임, 깊어지는 사랑, 넓어지는 하느님 나라",
+        verse: { text: "너희가 서로 사랑하면 세상 사람들이 그것을 보고 너희가 내 제자라는 것을 알게 될 것이다.", ref: "요한 13:35" }
     },
 
     philosophy: {

@@ -1542,9 +1542,12 @@ const ClergyRenderer = {
         if (!el) return;
         const { intro, closing } = CHURCH_DATA.philosophy;
         const { vision, motto } = CHURCH_DATA.info;
+        const dm = CHURCH_DATA.dioceseMotto || {};
         el.innerHTML = `
             <dl class="church-mottoes">
-                <div><dt>교구 표어</dt><dd>${vision}</dd></div>
+                <div><dt>교구 표어</dt><dd>${vision}</dd>${dm.theme ? `
+                    <dd class="church-motto-theme">${dm.theme}</dd>` : ''}${dm.verse ? `
+                    <dd class="church-motto-verse">“${dm.verse.text}”<cite>${dm.verse.ref}</cite></dd>` : ''}</div>
                 <div><dt>교회 표어</dt><dd>${motto}</dd></div>
             </dl>
             <div class="philosophy-intro">
