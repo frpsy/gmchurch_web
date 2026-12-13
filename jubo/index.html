@@ -182,10 +182,11 @@ details[open] .chev{transform:rotate(180deg)}
 .reading .rt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:var(--accent)}
 /* 말씀 복사(2026-12-13 사용자 요청 「본문 말씀 복사 버튼 작게」): 성서 본문(독서·복음·성시)에만 둔다. 주소·계좌 복사는 여전히 두지 않는다.
    보이는 크기는 작게, 누르는 곳은 위아래로 넓혀 44px를 맞춘다 */
-.cpy{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 9px 0 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:.74rem;font-weight:650;letter-spacing:0;line-height:1;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cpy,.jmp{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 9px 0 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:.74rem;font-weight:650;letter-spacing:0;line-height:1;cursor:pointer;-webkit-user-select:none;user-select:none}
 .cpy::after{content:"";position:absolute;inset:-8px -6px}
-.cpy svg{width:13px;height:13px;flex:none}
-.cpy:active{opacity:.6}
+.jmp::after{content:"";position:absolute;inset:-8px -6px}
+.cpy svg,.jmp svg{width:13px;height:13px;flex:none}
+.cpy:active,.jmp:active{opacity:.6}
 .cpy.done{border-color:var(--accent);color:var(--accent)}
 .psalm .cph{display:flex;justify-content:flex-end;margin:0 0 4px}
 .reading p{margin:0}
@@ -227,6 +228,9 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
 .news a{overflow-wrap:anywhere;font-weight:600;text-underline-offset:3px}
 .news .nowrap{white-space:nowrap}
 .news .empty{padding:18px 0;margin:0;color:var(--ink-3)}
+/* 교회소식을 다 읽은 뒤 파송성가로 돌아가는 작은 단추(복사 단추와 같은 모양, 2026-12-13) */
+.news-end{display:flex;justify-content:flex-end;margin:12px 0 0}
+.jmp{text-decoration:none}
 
 /* 교회 안내 */
 .info{margin-top:14px;border-top:1.5px solid var(--ink)}
@@ -402,6 +406,7 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
   // 말씀 복사 단추: 복사할 글은 그릴 때 모아 두고 단추에는 번호만 단다
   const COPY_TEXTS = [];
   const CPY_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3"/></svg>';
+  const UP_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></svg>';
   const copyBtn = (ref, text) => `<button type="button" class="cpy" data-cp="${COPY_TEXTS.push(text) - 1}" aria-label="${esc(ref)} 말씀 복사">${CPY_IC}<span aria-live="polite">복사</span></button>`;
   // 성시는 절 번호가 있는 줄에서 새 절을 시작하고, 번호 없는 줄은 앞 절에 잇는다. 끝의 영광송은 성서 본문이 아니라 빼고 복사한다
   const psalmCopy = (ref, lines) => {
@@ -517,9 +522,11 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
     // 기본은 성서 본문(독서·복음, kind가 있는 항목)만 접고 나머지는 모두 펼친다(2026-11-08)
     const bible = !!it.kind;
     if (jump) return `<a class="item static" href="#news"><div class="sum">${head}</div></a>`;
+    // 파송성가는 교회소식 끝의 「파송성가로」 단추가 찾아오는 자리다
+    const sid = it.label === '파송성가' ? ' id="sendoff"' : '';
     return body
-      ? `<details class="item"${bible ? ' data-bible' : ' open'}><summary>${head}</summary><div class="body">${body}</div></details>`
-      : `<div class="item static"><div class="sum">${head}</div></div>`;
+      ? `<details class="item"${sid}${bible ? ' data-bible' : ' open'}><summary>${head}</summary><div class="body">${body}</div></details>`
+      : `<div class="item static"${sid}><div class="sum">${head}</div></div>`;
   }
 
   // 교회소식은 주보에서 자동으로 들어와 손으로 줄을 다듬지 않는다. 줄바꿈은 여기서 정한다(2026-11-30,
@@ -605,6 +612,8 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
     const extra = new Set(orderItems.map((o, i) => o.extra ? i + 1 : 0).filter(Boolean));
     const sections = book.sections.map(s => ({ ...s, items: s.items.filter(it => !extra.has(it.no)) })).filter(s => s.items.length);
     const ctx = { jubo, readings, hasNews: !!news?.length };
+    // 교회소식은 파송성가 바로 앞 순서다. 소식을 다 읽으면 파송성가로 바로 돌아갈 수 있게 한다(2026-12-13 사용자 요청)
+    const sendoff = ctx.hasNews && sections.some(s => s.items.some(it => it.label === '파송성가'));
     const title = jubo.title.replace(/^\((.+?)\)\s*/, '');
     const year = /^\((.+?)\)/.exec(jubo.title)?.[1];
     const date = kDate(jubo.date);
@@ -640,6 +649,7 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
       <section class="block" id="news" aria-labelledby="h-news">
         <h2 class="h" id="h-news">${use('calendar')}교회소식</h2>
         ${newsHtml(news)}
+        ${sendoff ? `<div class="news-end"><a class="jmp" href="#sendoff">${UP_IC}<span>파송성가로</span></a></div>` : ''}
       </section>
 
       <section class="block" id="info" aria-labelledby="h-info">
@@ -682,6 +692,12 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
         b.classList.add('done'); label.textContent = '복사됨';
         clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
       } else toast('복사하지 못했습니다. 본문을 길게 눌러 복사해 주세요');
+    });
+    // 「파송성가로」: 파송성가가 접혀 있으면 펼친 뒤 그 자리로 간다(이동은 링크가 한다)
+    app.addEventListener('click', e => {
+      if (!e.target.closest('.jmp')) return;
+      const d = document.getElementById('sendoff');
+      if (d && d.tagName === 'DETAILS') d.open = true;
     });
     let opener = null, savedY = 0, down = null;
     app.addEventListener('click', e => {
