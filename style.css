@@ -6245,18 +6245,32 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-book-title span { margin-inline-start: 0.35rem; color: var(--text-muted); font-size: var(--fs-sm); }
 .sermon-book-original { color: var(--text-muted); font-size: var(--fs-label); }
 .sermon-reading .sermon-reading-footer { border-block-start: 1px solid var(--border); margin-block-start: var(--space-6); padding-block-start: var(--space-4); }
-.sermon-reading-footer .sermon-archive-link {
-    padding-inline: 1rem;
+.sermon-source { margin: 0 0 var(--space-4); font-size: var(--fs-label); }
+.sermon-source a { display: inline-block; padding-block: 0.5rem; color: var(--text-muted); text-underline-offset: 0.2em; }
+/* 2026-12-13: 공유와 목록은 같은 크기의 두 버튼으로 한 줄에 둔다 */
+.sermon-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 48px;
+    margin: 0;
+    padding: 0.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    background: var(--cream);
+    background: transparent;
+    color: var(--md-primary);
+    font: inherit;
+    font-size: var(--md-label-l);
     font-weight: 650;
+    text-align: center;
     text-decoration: none;
+    cursor: pointer;
 }
-.sermon-reading-footer .sermon-archive-link:hover { text-decoration: underline; }
-.sermon-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block: var(--space-4); }
-.sermon-share-btn { min-block-size: 44px; padding-inline: 1.1rem; border: 1px solid var(--md-primary); border-radius: var(--radius-sm); background: transparent; color: var(--md-primary); font: inherit; font-size: var(--md-label-l); font-weight: 650; cursor: pointer; }
-.sermon-share-status { color: var(--text-muted); font-size: var(--fs-label); }
+.sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn):hover { border-color: var(--md-primary); }
+.sermon-actions :only-child { grid-column: 1 / -1; }
+.sermon-share-status { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-label); text-align: center; }
+.sermon-share-status:empty { display: none; }
 .sermon-reading :focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
 
 @media (min-width: 70rem) {

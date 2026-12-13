@@ -4182,21 +4182,24 @@ const SermonShare = {
     },
 
     render(signal) {
-        const footer = document.querySelector('.sermon-reading-footer');
+        const actions = document.querySelector('.sermon-actions');
         const title = document.getElementById('sermon-title');
-        if (!footer || !title) return;
-        const row = document.createElement('div');
-        row.className = 'sermon-share';
-        row.innerHTML = `<button type="button" class="sermon-share-btn">이 글 공유하기</button>
-            <span class="sermon-share-status" role="status"></span>`;
-        footer.insertBefore(row, footer.querySelector('.sermon-pager') || footer.querySelector('.sermon-archive-link'));
-        const status = row.querySelector('.sermon-share-status');
+        if (!actions || !title) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sermon-share-btn';
+        button.textContent = '이 글 공유하기';
+        const status = document.createElement('span');
+        status.className = 'sermon-share-status';
+        status.setAttribute('role', 'status');
+        actions.prepend(button);
+        actions.append(status);
         const messages = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' };
-        row.querySelector('button').addEventListener('click', async () => {
+        button.addEventListener('click', async () => {
             const url = location.origin + location.pathname;
             status.textContent = messages[await this.send({ title: title.textContent, url }, navigator)] || '';
         }, { signal });
-        signal.addEventListener('abort', () => row.remove(), { once: true });
+        signal.addEventListener('abort', () => { button.remove(); status.remove(); }, { once: true });
     }
 };
 
