@@ -6203,18 +6203,31 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-reading .sermon-context {
     margin: 0 0 var(--space-6);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background: var(--cream);
 }
+/* 2026-12-13 사용자 지시: 목차 상자와 같은 줄(▶ 위치·글자 크기·색), 「편집자 보충」은 제목 뒤 작은 꼬리표 */
 .sermon-reading .sermon-context summary {
     min-block-size: 44px;
-    padding: 0.7rem 0.95rem;
-    color: var(--heading);
+    padding: 0.6rem 0.8rem;
+    color: var(--md-primary);
     font-weight: 650;
     cursor: pointer;
 }
-.sermon-reading .sermon-context summary .sermon-extra-tag { font-weight: 600; }
-.sermon-context-list { margin: 0; padding: 0 0.95rem 0.95rem; }
+.sermon-extra-badge {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    line-height: 1.5;
+    vertical-align: 0.1em;
+    white-space: nowrap;
+}
+.sermon-context-list { margin: 0; padding: 0 0.8rem 0.95rem; }
 .sermon-context-list div + div { margin-block-start: var(--space-3); }
 .sermon-context-list dt { color: var(--heading); font-weight: 650; }
 .sermon-context-list dd { margin: 0.2rem 0 0; color: var(--text); line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }

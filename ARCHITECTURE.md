@@ -450,7 +450,7 @@ window DOMContentLoaded
       │     70rem 이상에서 목차(.sermon-toc) 펼침 + 지금 읽는 절 강조(AboutNavRenderer.bindSpy 재사용)
       │     봉독 구절(.sermon-scripture-ref)을 SundaysRenderer._bibleUrl로 공동번역 본문 링크로 바꾼다(약어는 _bibleBooks에 추가)
       │     글 끝 .sermon-pager(이전·다음 글)는 생성기가 날짜 순서로 만든다
-      │     sermon-bodies.json의 extras(선택)가 있으면 본문 앞 .sermon-context(말씀 배경, 접힘)와 본문 뒤 .sermon-reflect(묵상 질문·함께 읽을 책)를 넣는다
+      │     sermon-bodies.json의 extras(선택)가 있으면 본문 앞 .sermon-context(말씀 배경, 접힘)와 본문 뒤 .sermon-reflect(함께 읽을 책)를 넣는다
       │     설교 본문은 data/sermon-bodies.json. MenuOverlay._loadSermonBodies가 검색어 첫 입력 때 받아 설교 색인에 문단을 붙인다(_applySermonBodies)
       │
       ├── LinksRenderer.render()      → #links-full (links.html)
@@ -691,7 +691,7 @@ window DOMContentLoaded
 | `.liturgy-guide` | 전례 가이드 전체 래퍼 |
 | `.section--tight-bottom` | 아래 패딩을 줄인 섹션(단독 섹션 뒤에 이어지는 섹션 앞) |
 | `.text-note` | 본문 아래 작은 보조 설명 문단 |
-| `.sermon-context` / `.sermon-context-list` / `.sermon-reflect` / `.sermon-questions` / `.sermon-books` / `.sermon-book-title` / `.sermon-book-original` / `.sermon-extra-tag` | 설교 읽기 페이지의 편집자 보충: 말씀 배경(접힘), 묵상 질문, 함께 읽을 책, 「편집자 보충」 표시 |
+| `.sermon-context` / `.sermon-context-list` / `.sermon-reflect` / `.sermon-books` / `.sermon-book-title` / `.sermon-book-original` / `.sermon-extra-tag` / `.sermon-extra-badge` | 설교 읽기 페이지의 편집자 보충: 말씀 배경(접힘), 함께 읽을 책, 「편집자 보충」 표시(책 위 머리글, 배경 상자 꼬리표) |
 | `.prose-list` | 불릿 있는 본문 목록 |
 | `.privacy-doc` `.privacy-lead` `.privacy-h2` `.privacy-list` `.privacy-foot` | 개인정보처리방침 본문 |
 | `.container--read` `.container--narrow` | 읽기 폭 760px / 820px 컨테이너 |
