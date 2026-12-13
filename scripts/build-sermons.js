@@ -110,7 +110,7 @@ export function renderSermon(item, { prev, next } = {}) {
     const notes = (item.footnotes || []).map((note, i) =>
         `<li id="fn-${pageId}-${i + 1}" tabindex="-1">${noteHtml(note)}<a href="#fnref-${pageId}-${i + 1}" class="sermon-backref" aria-label="주석 ${i + 1}의 본문 위치로 돌아가기">↑</a></li>`).join('\n');
     const source = item.source
-        ? `<p><a href="${escape(item.source.url)}" target="_blank" rel="noopener">${escape(item.source.label)}</a></p>` : '';
+        ? `<p class="sermon-source"><a href="${escape(item.source.url)}" target="_blank" rel="noopener">${escape(item.source.label)} <span aria-hidden="true">↗</span></a></p>` : '';
     const meta = [['성경 봉독', item.scripture], ['강연 자리', item.occasion]]
         .filter(([, value]) => value).map(([label, value]) => {
             const content = label === '성경 봉독'
@@ -169,7 +169,9 @@ ${extras ? `                    ${extras}\n` : ''}                    <div class
                         ${pagerLink(prev, 'prev')}
                         ${pagerLink(next, 'next')}
                         </nav>` : ''}
-                        <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
+                        <div class="sermon-actions">
+                            <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
+                        </div>
                     </div>
                 </div>
             </div>
