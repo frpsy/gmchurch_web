@@ -49,8 +49,29 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('<dialog id="sheet"');
     });
 
-    it('떠 있는 맨 위로 버튼과 복사 버튼은 두지 않는다', () => {
-        expect(html).not.toMatch(/맨 위로|totop|복사<\/button>/);
+    it('떠 있는 맨 위로 버튼은 두지 않는다', () => {
+        expect(html).not.toMatch(/맨 위로|totop/);
+    });
+
+    // 2026-12-13 사용자 요청 「본문 말씀 복사 버튼 작게」: 성서 본문(독서·복음·성시)에만 복사 단추를 둔다.
+    // 주소·계좌 복사는 2026-11-05 지시대로 여전히 두지 않는다
+    it('복사 단추는 성서 본문에만 작게 둔다', () => {
+        const btns = html.match(/<button[^>]*class="cpy"/g) || [];
+        expect(btns).toHaveLength(1);
+        expect(html).toMatch(/readingHtml = \(it, p\) => [^\n]*copyBtn\(/);
+        expect(html).toMatch(/psalmHtml = \(lines, ref\) => [^\n]*copyBtn\(/);
+        expect((html.match(/copyBtn\(/g) || []).length).toBe(2);
+        expect(html).toMatch(/\.cpy::after\{content:"";position:absolute;inset:-8px -6px\}/);
+    });
+
+    it('성시 복사는 절마다 한 줄이고 영광송은 뺀다', () => {
+        const src = /  const psalmCopy = [\s\S]*?\n  };/.exec(html)[0];
+        const psalmCopy = new Function(`${src}; return psalmCopy;`)();
+        const out = psalmCopy('시편 126편', [
+            { text: '주께서 시온의 포로들을 풀어 주시던 날,', n: 1 }, { text: '꿈이든가 생시든가!' },
+            { text: '그 날 우리의 입에서는', n: 2 }, { text: '영광이 성부와' }, { text: '그리고 영원히 아멘' },
+        ]);
+        expect(out).toBe('시편 126편 (공동번역)\n1 주께서 시온의 포로들을 풀어 주시던 날, 꿈이든가 생시든가!\n2 그 날 우리의 입에서는');
     });
 
     // 주보에서 자동으로 들어오는 교회소식의 줄바꿈 깨짐 재발 방지(2026-11-30, 홈페이지 #1027과 같은 규칙)
