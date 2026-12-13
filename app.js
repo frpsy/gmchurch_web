@@ -4248,7 +4248,7 @@ const SermonReading = {
     }
 };
 
-/* 설교·강연 읽기 페이지(sermon-*.html)에서만 하단 바로 글의 목차와 사이트 검색을 연다.
+/* 설교·강연 읽기 페이지(sermon-*.html)에서만 하단 바로 글의 목차·목록·맨 위를 연다(검색 버튼은 2026-12-13 사용자 지시로 뺐다).
    다른 페이지는 오른쪽 아래 「맨 위로」 버튼만 둔다(2026-11-27 사용자 지시). */
 const ReadingTools = {
     render(signal) {
@@ -4260,7 +4260,6 @@ const ReadingTools = {
         bar.hidden = true;
         bar.innerHTML = `
             <button type="button" data-reading-action="contents" aria-haspopup="dialog" aria-controls="reading-contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h12"/></svg><span>목차</span></button>
-            <button type="button" data-reading-action="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>검색</span></button>
             <a href="sermons.html#sermons-full" aria-label="설교와 강연 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>설교</span></a>
             <button type="button" data-reading-action="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span>맨 위</span></button>`;
         const dialog = document.createElement('dialog');
@@ -4323,7 +4322,6 @@ const ReadingTools = {
         bar.addEventListener('click', event => {
             const action = event.target.closest('button')?.dataset.readingAction;
             if (action === 'contents') openContents();
-            if (action === 'search') { document.getElementById('nav-menu-trigger')?.click(); setTimeout(() => document.getElementById('menu-search-input')?.focus(), 80); }   // 「검색」을 누른 것이니 휴대폰에서도 바로 입력
             if (action === 'top') window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }, { signal });
         dialog.querySelector('.reading-contents-close').addEventListener('click', () => dialog.close(), { signal });

@@ -4516,7 +4516,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     transform: translateX(-50%);
     z-index: 1050;
     display: flex;
-    width: min(21rem, calc(100% - 2rem));
+    width: min(16rem, calc(100% - 2rem));
     gap: 0.125rem;
     padding: 0.25rem 0.4rem;
     border: 1px solid var(--border);
