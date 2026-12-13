@@ -179,7 +179,15 @@ details[open] .chev{transform:rotate(180deg)}
 .score .zm svg{width:14px;height:14px}
 .score:active{opacity:.9}
 .reading{margin:12px 0 14px;padding:14px 16px;border-radius:10px;background:var(--surface-2);line-height:1.85}
-.reading .rt{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:var(--accent)}
+.reading .rt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:var(--accent)}
+/* 말씀 복사(2026-12-13 사용자 요청 「본문 말씀 복사 버튼 작게」): 성서 본문(독서·복음·성시)에만 둔다. 주소·계좌 복사는 여전히 두지 않는다.
+   보이는 크기는 작게, 누르는 곳은 위아래로 넓혀 44px를 맞춘다 */
+.cpy{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 9px 0 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:.74rem;font-weight:650;letter-spacing:0;line-height:1;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cpy::after{content:"";position:absolute;inset:-8px -6px}
+.cpy svg{width:13px;height:13px;flex:none}
+.cpy:active{opacity:.6}
+.cpy.done{border-color:var(--accent);color:var(--accent)}
+.psalm .cph{display:flex;justify-content:flex-end;margin:0 0 4px}
 .reading p{margin:0}
 .reading sup{font-size:.72em;color:var(--ink-2);margin-right:2px;font-variant-numeric:tabular-nums}
 .hint{margin:6px 0 0;font-size:.88rem;color:var(--ink-3)}
@@ -391,10 +399,26 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
     let prev = null;
     return lines.map(l => { const h = lineHtml(l, prev); if (!l.gap) prev = l; return h; }).join('');
   };
-  const psalmHtml = lines => `<div class="psalm">${lines.map(l => `<div class="ln"><span class="n">${l.n || ''}</span><span class="t">${esc(churchPrayerText(l.text))}</span></div>`).join('')}</div>`;
+  // 말씀 복사 단추: 복사할 글은 그릴 때 모아 두고 단추에는 번호만 단다
+  const COPY_TEXTS = [];
+  const CPY_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3"/></svg>';
+  const copyBtn = (ref, text) => `<button type="button" class="cpy" data-cp="${COPY_TEXTS.push(text) - 1}" aria-label="${esc(ref)} 말씀 복사">${CPY_IC}<span aria-live="polite">복사</span></button>`;
+  // 성시는 절 번호가 있는 줄에서 새 절을 시작하고, 번호 없는 줄은 앞 절에 잇는다. 끝의 영광송은 성서 본문이 아니라 빼고 복사한다
+  const psalmCopy = (ref, lines) => {
+    const out = [];
+    for (const l of lines) {
+      const t = String(l.text || '').trim();
+      if (!t) continue;
+      if (!l.n && /^영광이 성부/.test(t)) break;
+      if (l.n || !out.length) out.push(l.n ? `${l.n} ${t}` : t); else out[out.length - 1] += ' ' + t;
+    }
+    return `${ref} (공동번역)\n${out.join('\n')}`;
+  };
+  const psalmHtml = (lines, ref) => `<div class="psalm">${ref ? `<div class="cph">${copyBtn(ref, psalmCopy(ref, lines))}</div>` : ''}${lines.map(l => `<div class="ln"><span class="n">${l.n || ''}</span><span class="t">${esc(churchPrayerText(l.text))}</span></div>`).join('')}</div>`;
   // 독서 본문(공동번역, data/worship-texts/readings.json — PDF 글자 대조본)
   const refKey = ref => { const m = /^(.+?)\s+(\d+.*)$/.exec(String(ref || '').trim()); return m && BIBLE[m[1]] ? `${BIBLE[m[1]]} ${m[2]}` : ''; };
-  const readingHtml = (it, p) => `<div class="reading"><p class="rt">${esc(it.ref)}</p><p>${p.verses.map(v => `<sup>${v.v}</sup>${esc(v.text)}`).join(' ')}</p></div>`;
+  const readingCopy = (it, p) => `${it.ref} (공동번역)\n${p.verses.map(v => `${v.v} ${v.text}`).join('\n')}`;
+  const readingHtml = (it, p) => `<div class="reading"><div class="rt"><span>${esc(it.ref)}</span>${copyBtn(it.ref, readingCopy(it, p))}</div><p>${p.verses.map(v => `<sup>${v.v}</sup>${esc(v.text)}`).join(' ')}</p></div>`;
   // 악보는 누르면 화면 가득 크게 본다. 미리 받아 두어(지연 로딩 안 함) 탭으로 건너뛸 때 위쪽 악보가 늦게 떠서 읽던 자리가 밀리지 않게 한다
   // 여러 쪽 악보는 늘 카드 하나에 이어 붙인다(2026-12-06 사용자 지시)
   const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}" decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
@@ -463,7 +487,7 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
       const before = gap >= 0 ? it.lines.slice(0, gap) : [];
       const after = gap >= 0 ? it.lines.slice(gap + 1) : it.lines;
       h += linesHtml(before) + readingHtml(it, passage) + linesHtml(after);
-    } else if (it.label === '성시') h += psalmHtml(it.lines);
+    } else if (it.label === '성시') h += psalmHtml(it.lines, it.ref);
     // 성가는 악보 이미지가 있으면 가사 글자를 싣지 않는다(2026-11-08)
     else if (it.lines.length && !(isHymn && (it.score || (it.scores || []).length))) h += linesHtml(it.lines);
     // 사제·회중 응답("기도합시다") 다음에 본기도 본문이 온다
@@ -648,6 +672,17 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
     const setZoom = on => { vBody.classList.toggle('z', on); vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
     // 열 때 읽던 자리를 기억하고, 닫을 때 그 자리로 돌아간다(2026-11-29 사용자 요청).
     // 악보나 빈 곳을 한 번 누르면 닫힌다. 확대한 악보를 끌어 옮길 때는 닫지 않는다(10px 넘게 움직이면 누름이 아니다)
+    // 말씀 복사: 누르면 본문(출처 포함)을 복사하고 단추 글자가 잠깐 「복사됨」으로 바뀐다
+    app.addEventListener('click', async e => {
+      const b = e.target.closest('.cpy');
+      if (!b) return;
+      e.preventDefault();
+      const label = b.querySelector('span');
+      if (await copy(COPY_TEXTS[b.dataset.cp] || '')) {
+        b.classList.add('done'); label.textContent = '복사됨';
+        clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
+      } else toast('복사하지 못했습니다. 본문을 길게 눌러 복사해 주세요');
+    });
     let opener = null, savedY = 0, down = null;
     app.addEventListener('click', e => {
       const b = e.target.closest('.score');
