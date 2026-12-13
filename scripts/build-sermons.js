@@ -41,22 +41,23 @@ function pagerLink(entry, dir) {
 }
 
 // 편집자 보충(2026-12-13 사용자 요청): 말씀 배경(접힘 상자), 함께 읽을 책. 묵상 질문은 넣지 않는다.
-// 설교 원문과 섞이지 않게 본문 앞뒤에 따로 두고 「편집자 보충」으로 표시한다. 없으면 아무것도 넣지 않는다.
+// 설교 원문과 섞이지 않게 글 말미(본문·주석 뒤)에 따로 두고 「편집자 보충」으로 표시한다. 없으면 아무것도 넣지 않는다.
 function renderExtras(extras = {}, pageId) {
     const context = (extras.context || []).map(({ term, text }) =>
         `<div><dt>${escape(term)}</dt><dd>${escape(text)}</dd></div>`).join('');
-    const before = context ? `<details class="sermon-context">
+    const context_box = context ? `<details class="sermon-context">
                         <summary>말씀 배경 살펴보기<span class="sermon-extra-badge">편집자 보충</span></summary>
                         <dl class="sermon-context-list">${context}</dl>
                     </details>` : '';
     const books = (extras.books || []).map(({ title, author, original, note }) =>
         `<li><p class="sermon-book-title"><cite>${escape(title)}</cite> <span>${escape(author)}</span></p>`
         + `${original ? `<p class="sermon-book-original">${escape(original)}</p>` : ''}<p>${escape(note)}</p></li>`).join('');
-    const after = books ? `<section class="sermon-reflect" aria-labelledby="sermon-reflect-${pageId}">
+    const books_box = books ? `<section class="sermon-reflect" aria-labelledby="sermon-reflect-${pageId}">
                         <h2 id="sermon-reflect-${pageId}">함께 읽으면 좋은 책<span class="sermon-extra-badge">편집자 보충</span></h2>
                         <ul class="sermon-books">${books}</ul>
                     </section>` : '';
-    return { before, after };
+    // 둘 다 설교 본문과 편집자 주석 뒤에 둔다(2026-12-13 사용자 지시)
+    return [context_box, books_box].filter(Boolean).join('\n                    ');
 }
 
 function figureHtml({ src, width, height, alt, caption }) {
@@ -154,14 +155,14 @@ ${headings.map(({ index, label, sub }) => `                        <li${sub ? ' 
                     </ol></nav>
                 </details>
                 <div class="sermon-reading-text">
-${extras.before ? `                    ${extras.before}\n` : ''}                    <div class="sermon-body">
+                    <div class="sermon-body">
 ${body}
                     </div>
-${extras.after ? `                    ${extras.after}\n` : ''}                    ${notes ? `<section class="sermon-notes" aria-labelledby="sermon-notes-title">
+                    ${notes ? `<section class="sermon-notes" aria-labelledby="sermon-notes-title">
                         <h2 id="sermon-notes-title">편집자 주석</h2>
                         <ol>${notes}</ol>
                     </section>` : ''}
-                    <div class="sermon-reading-footer">
+${extras ? `                    ${extras}\n` : ''}                    <div class="sermon-reading-footer">
                         ${item.note ? `<p>${escape(item.note)}</p>` : ''}
                         ${source}
                         ${prev || next ? `<nav class="sermon-pager" aria-label="다른 설교와 강연">
