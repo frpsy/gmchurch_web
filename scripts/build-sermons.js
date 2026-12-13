@@ -40,6 +40,28 @@ function pagerLink(entry, dir) {
                         </a>`;
 }
 
+// 편집자 보충(2026-12-13 사용자 요청): 말씀 배경(접힘 상자), 묵상 질문, 함께 읽을 책.
+// 설교 원문과 섞이지 않게 본문 앞뒤에 따로 두고 「편집자 보충」으로 표시한다. 없으면 아무것도 넣지 않는다.
+function renderExtras(extras = {}, pageId) {
+    const context = (extras.context || []).map(({ term, text }) =>
+        `<div><dt>${escape(term)}</dt><dd>${escape(text)}</dd></div>`).join('');
+    const before = context ? `<details class="sermon-context">
+                        <summary><span class="sermon-extra-tag">편집자 보충</span>말씀 배경 살펴보기</summary>
+                        <dl class="sermon-context-list">${context}</dl>
+                    </details>` : '';
+    const questions = (extras.questions || []).map(q => `<li>${escape(q)}</li>`).join('');
+    const books = (extras.books || []).map(({ title, author, original, note }) =>
+        `<li><p class="sermon-book-title"><cite>${escape(title)}</cite> <span>${escape(author)}</span></p>`
+        + `${original ? `<p class="sermon-book-original">${escape(original)}</p>` : ''}<p>${escape(note)}</p></li>`).join('');
+    const after = questions || books ? `<section class="sermon-reflect" aria-labelledby="sermon-reflect-${pageId}">
+                        <p class="sermon-extra-tag">편집자 보충</p>
+                        <h2 id="sermon-reflect-${pageId}">말씀을 곱씹으며</h2>
+                        ${questions ? `<h3>묵상 질문</h3><ol class="sermon-questions">${questions}</ol>` : ''}
+                        ${books ? `<h3>함께 읽으면 좋은 책</h3><ul class="sermon-books">${books}</ul>` : ''}
+                    </section>` : '';
+    return { before, after };
+}
+
 export function renderSermon(item, { prev, next } = {}) {
     const { pageId, paragraphs, title, kind = '설교' } = item;
     const sections = paragraphs.map(section);
@@ -81,6 +103,7 @@ export function renderSermon(item, { prev, next } = {}) {
                 : escape(value);
             return `<div><dt>${label}</dt><dd>${content}</dd></div>`;
         }).join('');
+    const extras = renderExtras(item.extras, pageId);
     const date = item.date.split('-').map(Number);
     const titleText = escape(title);
     const summary = escape(`${item.preacher}의 ${kind} · ${date[0]}년 ${date[1]}월 ${date[2]}일`);
@@ -117,10 +140,10 @@ ${headings.map(({ index, label, sub }) => `                        <li${sub ? ' 
                     </ol></nav>
                 </details>
                 <div class="sermon-reading-text">
-                    <div class="sermon-body">
+${extras.before ? `                    ${extras.before}\n` : ''}                    <div class="sermon-body">
 ${body}
                     </div>
-                    ${notes ? `<section class="sermon-notes" aria-labelledby="sermon-notes-title">
+${extras.after ? `                    ${extras.after}\n` : ''}                    ${notes ? `<section class="sermon-notes" aria-labelledby="sermon-notes-title">
                         <h2 id="sermon-notes-title">편집자 주석</h2>
                         <ol>${notes}</ol>
                     </section>` : ''}
