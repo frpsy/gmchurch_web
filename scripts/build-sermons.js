@@ -53,8 +53,7 @@ function renderExtras(extras = {}, pageId) {
         `<li><p class="sermon-book-title"><cite>${escape(title)}</cite> <span>${escape(author)}</span></p>`
         + `${original ? `<p class="sermon-book-original">${escape(original)}</p>` : ''}<p>${escape(note)}</p></li>`).join('');
     const after = books ? `<section class="sermon-reflect" aria-labelledby="sermon-reflect-${pageId}">
-                        <p class="sermon-extra-tag">편집자 보충</p>
-                        <h2 id="sermon-reflect-${pageId}">함께 읽으면 좋은 책</h2>
+                        <h2 id="sermon-reflect-${pageId}">함께 읽으면 좋은 책<span class="sermon-extra-badge">편집자 보충</span></h2>
                         <ul class="sermon-books">${books}</ul>
                     </section>` : '';
     return { before, after };

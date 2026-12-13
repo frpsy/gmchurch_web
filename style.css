@@ -6190,16 +6190,8 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 }
 .sermon-reading .sermon-notes { margin-block-start: var(--space-7); }
 .sermon-reading .sermon-notes h2 { color: var(--heading); font-size: var(--fs-body); margin: 0 0 var(--space-3); }
-/* 편집자 보충(2026-12-13): 말씀 배경 상자는 본문 앞에 접어 두고, 묵상 질문·함께 읽을 책은 본문 뒤에 둔다.
+/* 편집자 보충(2026-12-13): 말씀 배경 상자는 본문 앞에 접어 두고, 함께 읽을 책은 본문 뒤에 둔다.
    설교 원문과 구별되도록 옅은 바탕과 「편집자 보충」 표시를 쓴다. */
-.sermon-extra-tag {
-    display: inline-block;
-    margin: 0 0.6rem 0 0;
-    color: var(--md-primary);
-    font-size: var(--fs-label);
-    font-weight: 650;
-    letter-spacing: 0.02em;
-}
 .sermon-reading .sermon-context {
     margin: 0 0 var(--space-6);
     border: 1px solid var(--border);
@@ -6238,7 +6230,6 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
     border-radius: var(--radius-md);
     background: var(--cream);
 }
-.sermon-reflect .sermon-extra-tag { display: block; margin: 0 0 0.25rem; }
 .sermon-reflect h2 { margin: 0 0 var(--space-4); color: var(--heading); font-size: var(--fs-lead); }
 .sermon-reflect h3 { margin: var(--space-5) 0 var(--space-2); color: var(--heading); font-size: var(--fs-body); }
 .sermon-reflect h2 + h3 { margin-block-start: 0; }
