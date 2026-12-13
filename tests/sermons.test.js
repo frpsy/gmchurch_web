@@ -231,9 +231,9 @@ describe('설교 읽기 도구', () => {
       }
       expect(extras.questions, s.date).toBeUndefined();
       expect(html, s.date).not.toContain('묵상 질문');
-      const body = html.slice(html.indexOf('<div class="sermon-body">'), html.indexOf('<section class="sermon-reflect"'));
+      const body = html.slice(html.indexOf('<div class="sermon-body">'), html.indexOf('<section class="sermon-notes"'));
       expect(body, s.date).not.toContain('편집자 보충');
-      if (extras.context) expect(html.indexOf('sermon-context')).toBeLessThan(html.indexOf('sermon-body'));
+      if (extras.context) expect(html.indexOf('class="sermon-context"')).toBeGreaterThan(html.indexOf('class="sermon-notes"'));
       if (extras.books) {
         expect(html.indexOf('sermon-reflect')).toBeGreaterThan(html.indexOf('sermon-body'));
         expect(html).toContain('함께 읽으면 좋은 책<span class="sermon-extra-badge">편집자 보충</span>');

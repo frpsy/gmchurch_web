@@ -6190,10 +6190,10 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 }
 .sermon-reading .sermon-notes { margin-block-start: var(--space-7); }
 .sermon-reading .sermon-notes h2 { color: var(--heading); font-size: var(--fs-body); margin: 0 0 var(--space-3); }
-/* 편집자 보충(2026-12-13): 말씀 배경 상자는 본문 앞에 접어 두고, 함께 읽을 책은 본문 뒤에 둔다.
+/* 편집자 보충(2026-12-13): 말씀 배경 상자(접힘)와 함께 읽을 책은 글 말미에 둔다.
    설교 원문과 구별되도록 옅은 바탕과 「편집자 보충」 표시를 쓴다. */
 .sermon-reading .sermon-context {
-    margin: 0 0 var(--space-6);
+    margin: var(--space-6) 0 0;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--cream);
