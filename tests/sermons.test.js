@@ -218,7 +218,7 @@ describe('설교 읽기 도구', () => {
     expect(meta).toContain('<span class="sermon-scripture-ref">에제 34:11-16,20-24</span>');
     expect(meta).toContain('<span class="sermon-scripture-ref">마태 25:31-46</span>');
   });
-  // 2026-12-13 사용자 요청: 편집자 보충(말씀 배경·묵상 질문·함께 읽을 책)은 원문과 따로, 표시를 달아 넣는다
+  // 2026-12-13 사용자 요청: 편집자 보충(말씀 배경·함께 읽을 책)은 원문과 따로, 표시를 달아 넣는다. 묵상 질문은 같은 날 사용자 지시로 넣지 않는다
   it('편집자 보충은 본문 앞뒤에 따로 두고 「편집자 보충」으로 표시한다', () => {
     const pages = sermonPages();
     for (const s of sermons.items) {
@@ -229,11 +229,12 @@ describe('설교 읽기 도구', () => {
         expect(html, s.date).not.toContain('sermon-context');
         continue;
       }
-      for (const q of extras.questions || []) expect(q.length, q).toBeLessThanOrEqual(80);
+      expect(extras.questions, s.date).toBeUndefined();
+      expect(html, s.date).not.toContain('묵상 질문');
       const body = html.slice(html.indexOf('<div class="sermon-body">'), html.indexOf('<section class="sermon-reflect"'));
       expect(body, s.date).not.toContain('편집자 보충');
       if (extras.context) expect(html.indexOf('sermon-context')).toBeLessThan(html.indexOf('sermon-body'));
-      if (extras.questions || extras.books) {
+      if (extras.books) {
         expect(html.indexOf('sermon-reflect')).toBeGreaterThan(html.indexOf('sermon-body'));
         expect(html).toContain('<p class="sermon-extra-tag">편집자 보충</p>');
       }
