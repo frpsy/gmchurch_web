@@ -923,6 +923,10 @@ const WorshipRenderer = {
     _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, communion, liturgy }) {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
+                <div class="liturgy-section" id="liturgy">
+                    <h2 class="section-title">${liturgy.title}</h2>
+                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
+                </div>
                 <div class="liturgy-section">
                     <h2 class="section-title">감사성찬례란?</h2>
                     <p class="liturgy-body">${eucharistIntro}</p>
@@ -956,10 +960,6 @@ const WorshipRenderer = {
                             </div>
                         `).join('')}
                     </div>
-                </div>
-                <div class="liturgy-section" id="liturgy">
-                    <h2 class="section-title">${liturgy.title}</h2>
-                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                 </div>
             </div>
         `;
