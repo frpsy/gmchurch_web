@@ -30,7 +30,7 @@
     --sage-ink:     #3f6046;  /* 밝은 배경 위 세이지 계열 글자 (AA 7.06:1, white) */
     --font-brand:   "BrandSerif", "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
     /* Neutrals */
-    --cream:        #f7f5f0;  /* 따뜻한 아이보리 바탕 (2026-12-14, 전 #f3f4f6 회색 기) */
+    --cream:        #f4f4f2;  /* 중립에 가까운 밝은 바탕 (2026-12-14, 전 #f3f4f6 푸른 회색 → #f7f5f0은 누렇다는 지적) */
     --white:        #ffffff;
     --text:         #30343a;
     --text-muted:   #555d66;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */

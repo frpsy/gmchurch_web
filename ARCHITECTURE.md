@@ -621,7 +621,7 @@ window DOMContentLoaded
 --gold-bg:      #edf2ea
 --sage-ink:     #3f6046   /* 밝은 배경 위 세이지 계열 글자 */
 --font-brand:   "BrandSerif", "Pretendard", …   /* 로고 워드마크 전용 */
---cream:        #f7f5f0   /* 기본 배경 — 따뜻한 아이보리(2026-12-14) */
+--cream:        #f4f4f2   /* 기본 배경 — 중립에 가까운 밝은 회백색(2026-12-14) */
 --white:        #ffffff
 --text:         #1a1a1a
 --text-muted:   #4d4c46   /* WCAG AA(4.5:1) 충족 */
