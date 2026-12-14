@@ -30,7 +30,7 @@
     --sage-ink:     #3f6046;  /* 밝은 배경 위 세이지 계열 글자 (AA 7.06:1, white) */
     --font-brand:   "BrandSerif", "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
     /* Neutrals */
-    --cream:        #f3f4f6;
+    --cream:        #f7f5f0;  /* 따뜻한 아이보리 바탕 (2026-12-14, 전 #f3f4f6 회색 기) */
     --white:        #ffffff;
     --text:         #30343a;
     --text-muted:   #555d66;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
@@ -117,6 +117,10 @@
        다크 값은 아래 다크 :root에 함께 둔다. */
     --md-primary:                #285a47;  /* 흰 면 7.9:1 */
     --md-on-primary:             #ffffff;
+    /* 따뜻한 포인트(2026-12-14 사용자 요청 「포인트 색 넣어줘」): 초록 바탕에 반대 온도의 테라코타를
+       쪽마다 주된 행동 버튼 하나에만 쓴다(60:30:10). 흰 글자 5.5:1. 모드와 무관한 고정색이다. */
+    --md-tertiary:               #a94e2e;
+    --md-on-tertiary:            #ffffff;
     --md-secondary-container:    color-mix(in srgb, var(--text) 8%, var(--white));
     --md-on-secondary-container: var(--heading);
     --md-outline:                #707973;  /* 버튼 테두리 — 흰 면 4.5:1 */
@@ -2803,6 +2807,12 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     color: var(--md-on-primary);
 }
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
+/* 쪽 끝 「다음 걸음」·참여 안내의 주된 버튼은 테라코타 포인트로 눈길을 준다. 홈 첫 화면 버튼은 숲녹 그대로 둔다. */
+.next-step-cta .btn-next--primary,
+.children-join .btn-next--primary {
+    background: var(--md-tertiary);
+    color: var(--md-on-tertiary);
+}
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
 
 /* 마무리 버튼(「다음 걸음」·「참여 안내」·「함께하기」)은 두 개가 칸을 나눠 넓게 채운다. */
