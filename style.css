@@ -117,9 +117,6 @@
        다크 값은 아래 다크 :root에 함께 둔다. */
     --md-primary:                #285a47;  /* 흰 면 7.9:1 */
     --md-on-primary:             #ffffff;
-    /* 따뜻한 포인트(2026-12-14 사용자 요청): 숲녹과 짝이 맞는 차분한 고금색. 버튼은 초록 그대로 두고
-       구역 머리말 같은 작은 글자에만 쓴다. 흰 면 5.4:1, 바탕 4.9:1. (테라코타 #a94e2e는 무겁다는 말씀으로 뺐다) */
-    --md-tertiary:               #86651e;
     --md-secondary-container:    color-mix(in srgb, var(--text) 8%, var(--white));
     --md-on-secondary-container: var(--heading);
     --md-outline:                #707973;  /* 버튼 테두리 — 흰 면 4.5:1 */
@@ -763,11 +760,20 @@ main:has(.page-hero) {
     font-size: var(--fs-label);
     letter-spacing: var(--ls-eyebrow);
     text-transform: uppercase;
-    color: var(--md-tertiary);   /* 고금색 포인트(2026-12-14) */
+    color: var(--md-primary);
     margin-bottom: var(--space-4);
     font-weight: 600;
-    display: block;
+    /* 포인트(2026-12-14 사용자 요청): 새 색을 들이지 않고 연한 초록 면 위 초록 글자로 머리말을 살짝 띄운다.
+       테라코타·고금색은 초록과 어울리지 않는다는 말씀으로 뺐다. 글자 대비 6.7:1. */
+    display: inline-block;
+    background: var(--green-light);
+    padding: 0.3em 0.85em;
+    border-radius: var(--radius-pill);
 }
+/* 첫 화면·절기 색 머리말·숫자 배지는 면 없이 둔다 */
+.page-hero .section-eyebrow,
+.sundays-season-hero .section-eyebrow,
+.liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { background: none; padding: 0; }
 .section-title {
     font-size: clamp(1.8rem, 3.5vw, 2.5rem);
     font-weight: 720;
@@ -795,6 +801,7 @@ main:has(.page-hero) {
     .section-header .section-sub { width: fit-content; text-align: start; }
 }
 .liturgy-section > :is(.section-eyebrow, .section-title) { text-align: center; }
+.liturgy-section > .section-eyebrow { display: table; margin-inline: auto; }
 /* 예배 페이지 전례 단락 제목과 본문 사이: 다른 구역 머리(.section-header, 제목 아래 2rem)와 같은 간격.
    1rem이면 「영성체 안내」 카드·「감사성찬례란?」 글이 큰 제목에 붙어 보였다(2026-12-11 PC 점검) */
 .liturgy-section > .section-title { margin-bottom: var(--space-6); }
@@ -4471,7 +4478,6 @@ html[data-theme="dark"] {
     --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
     /* Material 3 역할 토큰 — 다크 */
     --md-primary:                #66a284;  /* 카드 면 5.4:1 */
-    --md-tertiary:               #c9a55c;  /* 고금색 포인트, 카드 면 7.1:1 */
     --md-on-primary:             #0f1b16;  /* 5.9:1 */
     --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
 }
@@ -5956,7 +5962,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .children-rhythm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 2rem; }
 .children-rhythm-grid article { border-top: 1px solid var(--border); padding-top: 1.5rem; }
 .children-rhythm-grid article > div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; margin-bottom: .85rem; }
-.children-rhythm-grid .section-eyebrow { margin: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: .85rem; }
+.children-rhythm-grid .section-eyebrow { margin: 0; padding: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: .85rem; }
 .children-rhythm-grid h3 { font-size: 1.2rem; color: var(--heading); margin: 0; line-height: 1.35; }
 .children-rhythm-grid article > p:last-child { max-width: 34rem; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
 .children-story { padding-block: clamp(3rem, 6vw, 5rem); }
