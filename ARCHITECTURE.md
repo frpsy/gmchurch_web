@@ -637,7 +637,7 @@ window DOMContentLoaded
 --section-pad:  6rem   /* ≤768px 2.5rem */
 /* Material 3 역할 토큰 (docs/design-material-plan.md). 새 컴포넌트는 색 이름보다 이 역할 토큰을 먼저 쓴다 */
 --md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #285a47/#fff, 다크 #66a284/#0f1b16 */
---md-tertiary / --md-on-tertiary          /* 테라코타 포인트 #a94e2e/#fff(5.5:1, 모드 무관). 쪽 끝 「다음 걸음」·참여 안내의 주된 버튼에만 쓴다(2026-12-14) */
+--md-tertiary                             /* 고금색 포인트 #86651e(다크 #c9a55c). 구역 머리말(.section-eyebrow) 같은 작은 글자에만 쓴다. 버튼은 숲녹(2026-12-14) */
 --md-secondary-container / --md-on-secondary-container  /* tonal 면 */
 --md-outline                              /* outlined 버튼 테두리 (면 대비 4.5:1) */
 --md-state-hover/focus/pressed            /* 상태 레이어 투명도 0.08/0.10/0.10 */
