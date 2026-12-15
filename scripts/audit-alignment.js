@@ -32,9 +32,15 @@ function measure() {
     if (!r.height || cs.display === 'none' || cs.visibility === 'hidden') return;
     const text = el.textContent.trim().replace(/\s+/g, ' ');
     if (!text) return;
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const tops = new Set([...range.getClientRects()].filter((b) => b.width > 1).map((b) => Math.round(b.top)));
+    // 출처(cite)처럼 따로 줄을 차지하는 블록은 본문 줄 수에 넣지 않는다.
+    const rects = [];
+    el.childNodes.forEach((n) => {
+      if (n.nodeType === 1 && n.tagName === 'CITE') return;
+      const range = document.createRange();
+      range.selectNode(n);
+      rects.push(...range.getClientRects());
+    });
+    const tops = new Set(rects.filter((b) => b.width > 1).map((b) => Math.round(b.top)));
     const lines = tops.size;
     if (lines >= 2) out.push({ lines, cls: el.className || el.tagName.toLowerCase(), text: text.slice(0, 40) });
   });
