@@ -223,7 +223,8 @@ export function extractPassage(text, ref) {
 // 온라인 공동번역(bible.anglican.kr)의 장 데이터에서 절별 본문을 가져온다. 띄어쓰기 기준용.
 export async function fetchOnlineChapter(book, chapter) {
     const books = await (await fetch('https://bible.anglican.kr/data/books.json')).json();
-    const meta = books.find(b => b.name_ko === book);
+    // PDF 제목은 「사무엘(하)」, 온라인 목록은 「사무엘하」라 괄호를 빼고도 찾는다
+    const meta = books.find(b => b.name_ko === book || b.name_ko === book.replace(/[()]/g, ''));
     if (!meta) throw new Error(`온라인 책 목록에 없습니다: ${book}`);
     const res = await fetch(`https://bible.anglican.kr/data/bible/${meta.id}-${chapter}.json`);
     if (!res.ok) throw new Error(`온라인 본문을 가져오지 못했습니다: ${meta.id}-${chapter} (${res.status})`);

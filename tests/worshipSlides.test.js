@@ -44,7 +44,8 @@ describe('worship-order.json', () => {
         };
         walk(CHURCH_DATA);
         for (const [date, week] of weeks) {
-            for (const who of [week.celebrant, week.preacher]) expect(names, `${date} ${who}`).toContain(who.replace(/ 사제$/, ''));
+            // 인쇄 주보 전에 예식문만으로 만든 주는 사제 이름이 비어 있을 수 있다(적힌 이름만 검사)
+            for (const who of [week.celebrant, week.preacher].filter(Boolean)) expect(names, `${date} ${who}`).toContain(who.replace(/ 사제$/, ''));
         }
     });
 
