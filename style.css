@@ -775,7 +775,7 @@ main:has(.page-hero) {
 .sundays-season-hero .section-eyebrow,
 .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { background: none; padding: 0; }
 .section-title {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-size: clamp(1.6rem, 3vw, 2rem);   /* 구역 32px · 카드 24px · 소제목 20px 척도(2026-12-18) */
     font-weight: 720;
     color: var(--heading);
     letter-spacing: -0.03em;
@@ -5738,33 +5738,23 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     font-size: var(--fs-label);
     line-height: 1.5;
 }
-/* 최신 1편: 사이트 테마색으로 채운다. 라이트 흰 글씨 7.9:1, 다크 짙은 글씨 5.9:1 */
+/* 최신 1편: 흰 카드에 초록 윗선. 진초록 면은 사이트에서 혼자 무거웠다(2026-12-18 사용자 확정) */
 .sermon-card--feature .sermon-card-link {
     gap: 0.85rem;
     padding: clamp(1.35rem, 4vw, 2.25rem);
-    background: color-mix(in srgb, var(--md-primary) 88%, transparent);
-    border-color: var(--md-primary);
-    color: var(--md-on-primary);
+    border-top: 4px solid var(--md-primary);
 }
 @media (hover: hover) {
-    .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 88%, var(--md-on-primary)); }
+    .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 4%, var(--white)); }
 }
-.sermon-card--feature :is(.sermon-card-title, .sermon-card-quote, .sermon-card-scripture, .sermon-byline, .sermon-kind) { color: var(--md-on-primary); }
 .sermon-card--feature .sermon-card-title { font-size: clamp(1.35rem, 3vw, 1.875rem); line-height: 1.35; }
 .sermon-card--feature .sermon-card-quote {
-    border-left-color: color-mix(in srgb, var(--md-on-primary) 60%, transparent);
+    border-left-color: var(--md-primary);
+    color: var(--text);
     font-size: var(--fs-lead);
     -webkit-line-clamp: 4;
 }
 .sermon-card-ref { white-space: nowrap; }
-/* 어두운 화면에서는 밝은 초록 덩어리가 무겁다. 옅게 물든 바탕에 밝은 글자를 쓴다 */
-html[data-theme="dark"] .sermon-card--feature .sermon-card-link { background: color-mix(in srgb, var(--md-primary) 22%, var(--white)); border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white)); color: var(--text); }
-html[data-theme="dark"] .sermon-card--feature :is(.sermon-card-title, .sermon-kind) { color: var(--heading); }
-html[data-theme="dark"] .sermon-card--feature :is(.sermon-card-quote, .sermon-card-scripture, .sermon-byline) { color: var(--text); }
-html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-color: var(--md-primary); }
-@media (hover: hover) {
-    html[data-theme="dark"] .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 30%, var(--white)); }
-}
 /* 설교 줄은 펼치지 않고 새 페이지로 가므로 화살표가 오른쪽을 향한다 */
 .sermon-item .bulletin-row-chevron { transform: rotate(-90deg); }
 .sermon-editor-note { margin: 1rem 0 0; color: var(--text-muted); font-size: var(--fs-label); line-height: 1.6; }
