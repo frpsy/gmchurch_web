@@ -4,7 +4,9 @@
   "title": "(가해) 연중 30주일 감사성찬례",
   "cover": {
     "src": "data/jubo/20261025-cover.jpg",
-    "alt": "다양한 이웃이 함께 성당으로 향하는 그림"
+    "alt": "다양한 이웃이 함께 성당으로 향하는 그림",
+    "width": 616,
+    "height": 373
   },
   "services": [
     {

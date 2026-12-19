@@ -95,7 +95,8 @@ main.wrap{padding-bottom:calc(96px + var(--safe-b))}
 
 /* 표지: 그림은 화면 끝까지, 제목 묶음은 가운데 */
 .cover{margin:0 calc(var(--gutter) * -1)}
-.cover img{display:block;width:100%;height:auto;aspect-ratio:616/410;object-fit:cover;background:var(--surface-2)}
+/* 표지 그림은 잘라 내지 않고 원래 비율 그대로 보인다(2026-12-19). 세로로 긴 그림은 화면 높이에 맞춰 가운데 둔다 */
+.cover img{display:block;width:auto;max-width:100%;height:auto;max-height:min(72vh,560px);margin:0 auto;background:var(--surface-2)}
 .cover .in{padding:26px var(--gutter) 0;text-align:center}
 .kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
 .kicker i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -627,7 +628,7 @@ details.past[open] > summary::after{transform:rotate(-45deg)}
     app.innerHTML = `
       ${latest && key !== latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       <article class="cover">
-        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="616" height="410" fetchpriority="high">` : ''}
+        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" fetchpriority="high">` : ''}
         <div class="in">
           <p class="kicker"><i aria-hidden="true"></i>전례색 ${LIT_NAME[lit.lit]}${year ? ` · ${esc(year)}` : ''}</p>
           <h1>${esc(title)}</h1>
