@@ -261,7 +261,7 @@ const CHURCH_DATA = {
             ],
             items: [
                 { title: "녹색교회", summary: "생태 보전을 신앙의 과제로 삼습니다.", href: "greenchurch.html" },
-                { title: "함께하는 식사", summary: "주일 예배 후에는 채식 위주의 식사를 나눕니다.", href: "community.html#agape" }
+                { title: "함께하는 식사", summary: "주일 예배 후에는 채식 위주의 식사를 나눕니다.", href: "greenchurch.html#vegan" }
             ],
             more: "교회 소개 보기"
         },
