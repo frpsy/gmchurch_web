@@ -129,6 +129,12 @@ if [ "$same_repo" = "true" ] && [ -n "$ref" ]; then
         gh api -X DELETE "repos/$REPO/git/refs/heads/$ref" >/dev/null 2>&1 && gone=1
     fi
     if [ -n "$gone" ]; then echo "  브랜치 $ref 정리됨."
-    else echo "  브랜치 $ref가 남아 있습니다(삭제 권한 없음). GitHub에서 지워 주세요."; fi
+    else
+        case "$ref" in
+            # 공식 반영 브랜치는 ship.sh 끝 정리 단계가 지운다(권한 있는 맥 클로드 코드에서 쌓인 것까지)
+            merge/official-*) echo "  브랜치 $ref는 이 환경에서 지울 수 없어 남겨 둡니다. 맥 클로드 코드에서 반영할 때 함께 정리됩니다." ;;
+            *) echo "  브랜치 $ref가 남아 있습니다(이 환경은 삭제 권한 없음). GitHub에서 지워 주세요." ;;
+        esac
+    fi
 fi
 exit 0

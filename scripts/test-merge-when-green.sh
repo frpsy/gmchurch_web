@@ -14,7 +14,7 @@ case "$*" in
   "pr "*) echo "GraphQL(gh pr) 금지: $*" >&2; exit 1 ;;
   "api repos/o/r/pulls/5 --jq .number") echo 5 ;;
   "api repos/o/r/pulls/5 --jq .head.sha") echo abc123 ;;
-  "api repos/o/r/pulls/5 --jq .head.ref") echo feat/x ;;
+  "api repos/o/r/pulls/5 --jq .head.ref") echo "${HEAD_REF:-feat/x}" ;;
   "api repos/o/r/pulls/5 --jq .head.repo.full_name == .base.repo.full_name") echo true ;;
   "api repos/o/r/pulls/5 --jq if .mergeable == null"*) echo "${MERGEABLE:-MERGEABLE}" ;;
   "api repos/o/r/pulls/5 --jq .merged") [ -f "$T/merged" ] && echo true || echo false ;;
@@ -22,8 +22,8 @@ case "$*" in
   "api repos/o/r/commits/abc123/check-runs --jq .check_runs | map"*) echo "${CHECK_STATE-pass}" ;;
   "api repos/o/r/commits/abc123/check-runs --jq .check_runs[]"*) echo "  test: failure" ;;
   "api -X PUT repos/o/r/pulls/5/merge -f merge_method=squash -f sha=abc123") : > "$T/merged" ;;
-  "api repos/o/r/branches/feat/x") [ -n "${BRANCH_STAYS:-}" ] ;;
-  "api -X DELETE repos/o/r/git/refs/heads/feat/x") [ -z "${DELETE_DENIED:-}" ] ;;
+  "api repos/o/r/branches/"*) [ -n "${BRANCH_STAYS:-}" ] ;;
+  "api -X DELETE repos/o/r/git/refs/heads/"*) [ -z "${DELETE_DENIED:-}" ] ;;
   *) echo "모르는 gh 호출: $*" >&2; exit 1 ;;
 esac
 GH
@@ -43,5 +43,6 @@ rc=$(run BRANCH_STAYS=1 DELETE_DENIED=1);     expect "삭제가 막혀도 머지
 rc=$(run CHECK_STATE=fail);                   expect "검사 실패: 머지 안 함(1)" 1 "$rc" "실패했습니다"
 [ -f "$T/merged" ] && { fail=$((fail+1)); echo "실패: 검사 실패인데 머지함"; }
 rc=$(run CHECK_STATE= MERGEABLE=CONFLICTING); expect "충돌: 멈춤(3)" 3 "$rc" "충돌"
+rc=$(run BRANCH_STAYS=1 DELETE_DENIED=1 HEAD_REF=merge/official-x); expect "공식 반영 브랜치는 맥 정리 안내" 0 "$rc" "함께 정리됩니다"
 echo "merge-when-green 시험: 통과 $pass, 실패 $fail"
 [ "$fail" -eq 0 ]
