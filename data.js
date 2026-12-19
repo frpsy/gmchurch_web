@@ -892,14 +892,6 @@ const CHURCH_DATA = {
                 desc: "기도하고 이야기 나누는 작은 모임",
                 icon: "people",
                 detailUrl: "smallgroup.html"
-            },
-            {
-                id: "agape",
-                title: "주일 애찬",
-                desc: "예배 후 함께 음식을 나누는 자리",
-                note: "비건 음식도 준비합니다",
-                footnote: "* 비건: 달걀과 우유도 넣지 않는 완전 채식",
-                icon: "bowl"
             }
         ],
         smallgroups: {
@@ -2072,8 +2064,7 @@ const CHURCH_DATA = {
             items: [
                 { label: "광명 희망터",   href: "hopecenter.html" },
                 { label: "엠마우스 코스", href: "emmaus.html" },
-                { label: "소그룹 모임",  href: "smallgroup.html" },
-                { label: "주일 애찬",    href: "community.html#agape" }
+                { label: "소그룹 모임",  href: "smallgroup.html" }
             ]
         },
         {

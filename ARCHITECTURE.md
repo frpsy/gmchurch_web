@@ -249,7 +249,6 @@ const CHURCH_DATA = {
       { id: "hopecenter", title: "광명 희망터",  desc, icon, detailUrl },
       { id: "emmaus",     title: "엠마우스 코스", desc, icon, detailUrl },
       { id: "smallgroup", title: "소그룹 모임",  desc, icon, detailUrl },
-      { id: "agape",      title: "주일 애찬",     desc, icon }  // 밥상 공동체 (detailUrl 없음)
     ]
   },
 
@@ -392,7 +391,6 @@ window DOMContentLoaded
       │
       ├── CommunityRenderer.render()  → #community-full (community.html)
       │     groups 카드 (id=각 그룹). detailUrl 있으면 '자세히 보기' 링크.
-      │     주일 애찬(id="agape")은 community.html#agape 앵커로 존재하나 nav에 없음.
       │
       ├── SmallGroupRenderer.render() → #smallgroup-full (smallgroup.html)
       │     소그룹 모임 상세 콘텐츠. detailUrl 유무 확인 후 렌더.
@@ -602,7 +600,6 @@ window DOMContentLoaded
 ```html
 <div class="page-hero">
 <section>  #community-full / #giving-full / #visit-full
-   (community-full에 #agape 주일 애찬 카드 포함)
 ```
 
 ---
