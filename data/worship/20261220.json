@@ -34,6 +34,13 @@
       "text": "죄의 고백"
     },
     {
+      "stage": "모임",
+      "kind": "title",
+      "label": "우리에게 오시어",
+      "text": "성가 88장",
+      "caption": "주여, 우리에게 오시어"
+    },
+    {
       "kind": "theme",
       "stage": "말씀",
       "title": "대림4주일",
@@ -139,7 +146,7 @@
       "stage": "말씀",
       "kind": "title",
       "label": "설교",
-      "text": "설교: 설교자",
+      "text": "설교: 민숙희 마가렛 사제",
       "theme": true
     },
     {
@@ -158,27 +165,27 @@
       "stage": "응답",
       "kind": "title",
       "label": "교회와 세상을 위한 기도",
-      "text": "교회와 세상을 위한 기도"
+      "text": "교회와 세상을 위한 기도: 4양식"
     },
     {
       "stage": "응답",
       "kind": "title",
       "label": "평화의 인사",
-      "text": "평화의 인사: 때로는 너의 앞에"
+      "text": "평화의 인사"
     },
     {
       "stage": "응답",
       "sub": "예물 준비",
       "kind": "title",
-      "label": "봉헌",
-      "text": "봉헌"
+      "label": "봉헌성가",
+      "text": "봉헌성가: 때로는 너의 앞에"
     },
     {
       "stage": "응답",
       "sub": "성찬기도",
       "kind": "title",
       "label": "성찬기도",
-      "text": "성찬기도"
+      "text": "성찬기도: 어린이와 함께 하는"
     },
     {
       "stage": "응답",
@@ -223,6 +230,12 @@
       "kind": "title",
       "label": "파송",
       "text": "파송"
+    },
+    {
+      "stage": "파송",
+      "kind": "title",
+      "label": "교회소식",
+      "text": "교회소식"
     },
     {
       "stage": "파송",
