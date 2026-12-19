@@ -62,10 +62,18 @@ conflict_exit() {
     if [ "$REPO" = "frpsy/gmchurch_web" ]; then
         echo "  해결: 브랜치에서 git merge origin/main → 생성 HTML은 main 쪽을 받아 생성기로 다시 만든 뒤 push"
     else
-        echo "  공식 반영 PR이면: gh pr close $PR -R $REPO --delete-branch 후 scripts/release-official.sh 다시 실행"
+        echo "  공식 반영 PR이면: gh api -X PATCH repos/$REPO/pulls/$PR -f state=closed 후 scripts/release-official.sh 다시 실행"
     fi
     exit 3
 }
+
+# 시작 전 점검: GitHub에 닿지 않으면 10분 헛돌지 말고 바로 이유를 알린다(맥 클로드 코드·클라우드 공통)
+command -v gh >/dev/null 2>&1 || { echo "  gh가 없습니다. 설치 후 gh auth login 하세요."; exit 4; }
+if ! retry gh api "repos/$REPO/pulls/$PR" --jq .number >/dev/null; then
+    echo "  $REPO PR #$PR을 읽지 못했습니다."
+    echo "  맥: gh auth status로 로그인 확인 / 클라우드 세션: 이 저장소가 세션에 연결됐는지(add_repo) 확인"
+    exit 4
+fi
 
 echo "[$REPO #$PR] '$CHECK' 검사를 기다립니다."
 bucket=""

@@ -35,12 +35,17 @@ case "$*" in
   "pr "*) echo "GraphQL(gh pr) 금지: $*" >&2; exit 1 ;;
   "api repos/frpsy/gmchurch_web/pulls/9 --jq if .merged"*) [ "${PR_STATE:-OPEN}" = MERGED ] && echo MERGED || echo OPEN ;;
   "api repos/frpsy/gmchurch_web/pulls/9 --jq .merge_commit_sha") echo "$MERGE_SHA" ;;
-  "api repos/lmkhkm/GMSKH_Homepage/pulls?head="*) [ -f "$T/pr_open" ] && cat "$T/pr_open"; : ;;
   "api repos/lmkhkm/GMSKH_Homepage/pulls -f head="*) : > "$T/pr_created"; echo 77 ;;
   "api -X PATCH repos/lmkhkm/GMSKH_Homepage/pulls/"*) : ;;
+  "api repos/frpsy/gmchurch_web --jq .full_name"|"api repos/lmkhkm/GMSKH_Homepage --jq .full_name") echo ok ;;
+  "api repos/frpsy/gmchurch_web/actions/workflows/cache-bust.yml/runs"*) echo 0 ;;
+  "api -X POST repos/frpsy/gmchurch_web/actions/workflows/cache-bust.yml/dispatches"*) : ;;
+  "api repos/lmkhkm/GMSKH_Homepage/branches?per_page=100"*) printf 'merge/official-old\nmerge/official-open\n' ;;
+  "api repos/lmkhkm/GMSKH_Homepage/pulls?head=lmkhkm:merge/official-old&state=closed"*) echo 1 ;;
+  "api repos/lmkhkm/GMSKH_Homepage/pulls?head=lmkhkm:merge/official-open&state=closed"*) echo 0 ;;
+  "api -X DELETE repos/lmkhkm/GMSKH_Homepage/git/refs/heads/merge/official-old") [ -z "${DELETE_DENIED:-}" ] ;;
   "api -X DELETE repos/lmkhkm/GMSKH_Homepage/git/refs/heads/"*) : ;;
-  "run list"*)   echo 0 ;;
-  "workflow run"*) : ;;
+  "api repos/lmkhkm/GMSKH_Homepage/pulls?head="*) [ -f "$T/pr_open" ] && cat "$T/pr_open"; : ;;
   "api repos/lmkhkm/GMSKH_Homepage/contents/"*)
       f="${2#repos/lmkhkm/GMSKH_Homepage/contents/}"; f="${f%%\?*}"
       if [ -n "${BLOB_MISMATCH:-}" ]; then echo 0000000000; else git -C "$REPO" rev-parse "origin/main:$f"; fi ;;
@@ -75,6 +80,9 @@ export PATH="$BIN:$PATH" CALLS="$T/calls" REPO="$T/repo" T
 run() { : > "$CALLS"; rm -f "$T/pr_open" "$T/pr_created"; ( cd "$T/repo" && env "$@" SHIP_POLL=1 bash scripts/ship.sh ${ARGS[@]+"${ARGS[@]}"} ) > "$T/out" 2>&1; echo $?; }
 
 ARGS=(9);          rc=$(run MERGE_SHA="$M");                          expect "정상: 개발 머지→cache-bust 확인→공식 PR→머지→확인" 0 "$rc" "mwg 9 frpsy/gmchurch_web" "?v= 갱신 확인" "GMSKH_Homepage/pulls -f head=" "mwg 77 lmkhkm/GMSKH_Homepage" "같음 style.css" "끝:"
+ARGS=(9);          rc=$(run MERGE_SHA="$M");                          expect "정리: 머지된 반영 브랜치만 지움" 0 "$rc" "지움 1개" "DELETE repos/lmkhkm/GMSKH_Homepage/git/refs/heads/merge/official-old"
+grep -q "refs/heads/merge/official-open" "$CALLS" && { fail=$((fail+1)); echo "실패: 머지 안 된 브랜치를 지우려 함"; }
+ARGS=(9);          rc=$(run MERGE_SHA="$M" DELETE_DENIED=1);          expect "클라우드(삭제 막힘): 실패 없이 남김 알림" 0 "$rc" "남김 1개" "끝:"
 ARGS=(9);          rc=$(run MERGE_SHA="$M" PR_STATE=MERGED);          expect "개발 PR이 이미 머지됨: 개발 머지 건너뜀" 0 "$rc" "이미 머지됨"
 grep -q "^mwg 9" "$CALLS" && { fail=$((fail+1)); echo "실패: 이미 머지된 PR을 다시 머지하려 함"; }
 ARGS=(9);          rc=$(run MERGE_SHA="$M" OFFICIAL_CONFLICT_ONCE=1); expect "공식 충돌: 닫고 한 번 다시" 0 "$rc" "pulls/77 -f state=closed" "충돌:"
@@ -88,8 +96,8 @@ ARGS=(9);          rc=$(run MERGE_SHA="$M" RELEASE_MODE=empty);       expect "�
 ARGS=(9);          rc=$(run MERGE_SHA="$M" BLOB_MISMATCH=1);          expect "공식 파일이 다름: 확인 실패(6)" 6 "$rc" "다름 style.css"
 # ship.sh는 매번 fetch하므로 원격 main 자체를 nocover로 잠시 바꿔 시험한다
 ( cd "$T/repo" && git push -q -f origin nocover:main ) 2>/dev/null
-ARGS=(9);          rc=$(run MERGE_SHA="$NOCOVER" CB_DISPATCH_AFTER=0 CB_TIMEOUT=3); expect "cache-bust 누락: 한 번 손으로 실행 후 시간 초과(5)" 5 "$rc" "gh workflow run cache-bust.yml" "끝나지 않았습니다"
-[ "$(grep -c 'workflow run' "$CALLS")" = 1 ] || { fail=$((fail+1)); echo "실패: 손 실행이 한 번이 아님($(grep -c 'workflow run' "$CALLS"))"; }
+ARGS=(9);          rc=$(run MERGE_SHA="$NOCOVER" CB_DISPATCH_AFTER=0 CB_TIMEOUT=3); expect "cache-bust 누락: 한 번 손으로 실행 후 시간 초과(5)" 5 "$rc" "cache-bust.yml/dispatches" "끝나지 않았습니다"
+[ "$(grep -c 'dispatches' "$CALLS")" = 1 ] || { fail=$((fail+1)); echo "실패: 손 실행이 한 번이 아님($(grep -c 'dispatches' "$CALLS"))"; }
 ARGS=("비공개");   rc=$(run MERGE_SHA="$M");                          expect "PR 번호가 숫자가 아님: 멈춤(4)" 4 "$rc" "숫자가 아닙니다"
 ARGS=();           rc=$(run MERGE_SHA="$M");                          expect "PR 번호 없음: 멈춤(4)" 4 "$rc" "숫자가 아닙니다"
 

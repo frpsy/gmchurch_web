@@ -12,6 +12,7 @@ cat > "$BIN/gh" <<'GH'
 echo "gh $*" >> "$CALLS"
 case "$*" in
   "pr "*) echo "GraphQL(gh pr) 금지: $*" >&2; exit 1 ;;
+  "api repos/o/r/pulls/5 --jq .number") echo 5 ;;
   "api repos/o/r/pulls/5 --jq .head.sha") echo abc123 ;;
   "api repos/o/r/pulls/5 --jq .head.ref") echo feat/x ;;
   "api repos/o/r/pulls/5 --jq .head.repo.full_name == .base.repo.full_name") echo true ;;
