@@ -1617,9 +1617,10 @@ const AboutNavRenderer = {
         if (!links.length) return;
         const ids = Array.from(links, link => link.dataset[section]);
         const els = ids.map(id => document.getElementById(id));
-        const pads = els.map(el => el ? parseFloat(getComputedStyle(el).paddingTop) || 0 : 0);
+        let pads = null;
         let lastId;
         const update = () => {
+            pads ||= els.map(el => el ? parseFloat(getComputedStyle(el).paddingTop) || 0 : 0);
             const threshold = window.innerHeight * 0.40;
             let activeId = null;
             els.forEach((el, i) => {
@@ -1641,7 +1642,9 @@ const AboutNavRenderer = {
             });
         };
         window.addEventListener('scroll', onScroll, { passive: true, signal });
-        update();
+        // 첫 계산도 다음 프레임에 한다. 본문을 막 바꿔 끼운 직후 위치를 읽으면 레이아웃을 억지로
+        // 먼저 계산해 스와이프 전환 시작이 늦어진다. 강조가 한 프레임 늦는 것은 보이지 않는다.
+        onScroll();
     }
 };
 
@@ -2040,18 +2043,29 @@ const MoreToggle = {
     },
 
     render() {
+        // 높이를 모두 먼저 잰 뒤 한꺼번에 접는다. 하나 접고 다음 것을 재면 그때마다
+        // 페이지 전체 레이아웃을 다시 계산해, 스와이프 전환이 시작되기 전 화면이 멈춘다.
+        const plans = [];
         this._TARGETS.forEach(t => {
             document.querySelectorAll(t.sel).forEach(el => {
-                if (!el.dataset.moreReady) this._setup(el, t);
+                if (el.dataset.moreReady) return;
+                const rest = this._foldable(el, t);
+                if (rest) plans.push([el, t, rest]);
             });
         });
+        plans.forEach(([el, t, rest]) => this._setup(el, t, rest));
     },
 
-    _setup(el, t) {
-        if (t.narrow && !window.matchMedia?.('(max-width: 599px)').matches) return;
+    _foldable(el, t) {
+        if (t.narrow && !window.matchMedia?.('(max-width: 599px)').matches) return null;
         const rest = Array.from(el.children).slice(t.items || t.keep);
-        if (!rest.length) return;
-        if (rest.reduce((sum, n) => sum + n.getBoundingClientRect().height, 0) < this._MIN_HIDDEN_PX) return;
+        if (!rest.length) return null;
+        if (rest.reduce((sum, n) => sum + n.getBoundingClientRect().height, 0) < this._MIN_HIDDEN_PX) return null;
+        return rest;
+    },
+
+    _setup(el, t, rest = this._foldable(el, t)) {
+        if (!rest) return;
 
         const body = document.createElement('div');
         body.id = `more-${++this._seq}`;
@@ -2288,13 +2302,22 @@ const SwipePageTransition = {
         return null;
     },
 
-    prepare(link, travel) {
+    // 손을 뗀 속도를 그대로 이어받는 시간. 곡선(style.css menu-swipe)의 첫 기울기가 3이라
+    // 남은 거리 × 3 ÷ 손가락 속도면 화면이 손가락과 같은 빠르기로 출발한다.
+    // 천천히 놓아도 너무 늘어지지 않게, 세게 튕겨도 너무 끊기지 않게 범위를 둔다.
+    duration(travel, velocity = 0) {
+        const speed = Math.max(Math.abs(velocity), 1.2);
+        return Math.round(Math.min(300, Math.max(200, 3 * Math.abs(travel) / speed)));
+    },
+
+    prepare(link, travel, velocity) {
         if (!window.PageSwapEvent || !window.PageRevealEvent) return false;
         const url = new URL(link.href);
         if (url.origin !== window.location.origin || url.href === window.location.href) return false;
         try {
             sessionStorage.setItem(this._key, JSON.stringify({
-                from: window.location.href, to: url.href, travel, expires: Date.now() + 4000,
+                from: window.location.href, to: url.href, travel, duration: this.duration(travel, velocity),
+                expires: Date.now() + 4000,
             }));
             return true;
         } catch {
@@ -2309,12 +2332,14 @@ const SwipePageTransition = {
         return this._read()?.to === window.location.href;
     },
 
-    _activate(transition, travel) {
+    _activate(transition, travel, duration = this.duration(travel)) {
         const style = document.documentElement.style;
         style.setProperty('--menu-swipe-travel', travel + 'px');
+        style.setProperty('--menu-swipe-duration', duration + 'ms');
         transition.finished.finally(() => {
             if (style.getPropertyValue('--menu-swipe-travel') === travel + 'px') {
                 style.removeProperty('--menu-swipe-travel');
+                style.removeProperty('--menu-swipe-duration');
             }
         }).catch(() => {});
     },
@@ -2339,19 +2364,19 @@ const SwipePageTransition = {
             if (transition && state?.to === window.location.href) {
                 this._arrived = true;
                 transition.types.add(this._type);
-                this._activate(transition, state.travel);
+                this._activate(transition, state.travel, state.duration);
             } else {
                 transition?.skipTransition();
             }
         });
     },
 
-    update(travel, callback, signal) {
+    update(travel, callback, signal, velocity) {
         const transition = document.startViewTransition({ update: callback, types: [this._type] });
         const abort = () => transition.skipTransition();
         signal.addEventListener('abort', abort, { once: true });
         transition.ready.catch(() => {});
-        this._activate(transition, travel);
+        this._activate(transition, travel, this.duration(travel, velocity));
         return transition.finished.finally(() => signal.removeEventListener('abort', abort));
     },
 };
@@ -2459,7 +2484,7 @@ const PageSwitch = {
         });
     },
 
-    async go(target, push, travel = 0, scrollTop) {
+    async go(target, push, travel = 0, scrollTop, velocity = 0) {
         const hashIndex = target.indexOf('#');
         const file = hashIndex < 0 ? target : target.slice(0, hashIndex);
         const hash = hashIndex < 0 ? '' : target.slice(hashIndex);
@@ -2480,7 +2505,7 @@ const PageSwitch = {
             const update = () => {
                 if (!controller.signal.aborted) this._replaceMain(doc, newMain, oldMain, file, hash, push, scrollTop);
             };
-            if (travel) await SwipePageTransition.update(travel, update, controller.signal);
+            if (travel) await SwipePageTransition.update(travel, update, controller.signal, velocity);
             else update();
             if (!controller.signal.aborted) setTimeout(() => {
                 if (this._currentFile === file) TextFit.run();
@@ -2504,7 +2529,7 @@ const PageSwitch = {
         }
         this._currentFile = file;
         document.body.classList.toggle('home', doc.body.classList.contains('home'));
-        oldMain.replaceWith(document.importNode(newMain, true));
+        oldMain.replaceWith(document.adoptNode(newMain));   // 받은 문서는 한 번만 쓰므로 복제하지 않고 옮긴다
         document.title = doc.title;
         const canon = document.querySelector('link[rel="canonical"]');
         const newCanon = doc.querySelector('link[rel="canonical"]');
@@ -2661,13 +2686,13 @@ const SwipeNavigation = {
                     settling = pending;
                     const finish = () => { if (settling === pending) reset(); };
                     if (!loading) {
-                        PageSwitch.go(target, true, travel).then(finish, finish);
+                        PageSwitch.go(target, true, travel, undefined, gesture.velocity).then(finish, finish);
                         return;
                     }
                     // 아직 받는 중이면 민 자리에 둔 채 잠깐 기다린다. 늦으면 제자리로 돌린 뒤 넘긴다.
                     loading.then(ready => {
                         if (settling !== pending) return;
-                        if (ready) return PageSwitch.go(target, true, travel);
+                        if (ready) return PageSwitch.go(target, true, travel, undefined, gesture.velocity);
                         settling = null;
                         returnToStart(main, offset);
                         return PageSwitch.go(target, true);
@@ -2689,7 +2714,7 @@ const SwipeNavigation = {
                 return;
             }
             const travel = -direction * gesture.width + offset;
-            if (next && SwipePageTransition.prepare(next, travel)) {
+            if (next && SwipePageTransition.prepare(next, travel, gesture.velocity)) {
                 settling = { main, navigating: true, timer: setTimeout(reset, 3500) };
                 navigate();
                 return;
@@ -2797,6 +2822,7 @@ const SwipeNavigation = {
 
             // 링크 위에서 시작해도 가로 드래그가 끝날 때 클릭이 따라오지 않게 한다.
             if ((origin.horizontal || intentional) && event.cancelable) event.preventDefault();
+            origin.velocity = velocity;
             settle(origin, next, Math.sign(dx));
         }, { passive: false });
     }

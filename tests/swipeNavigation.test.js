@@ -129,7 +129,7 @@ it.each([true, false])('uses the same document and never freezes a cold destinat
     expect(links[1].click).not.toHaveBeenCalled();
     if (prepared) {
         expect(main.animate).not.toHaveBeenCalled();
-        expect(go).toHaveBeenCalledWith('about.html', true, 304.5);
+        expect(go).toHaveBeenCalledWith('about.html', true, 304.5, undefined, expect.any(Number));
     } else {
         expect(main.animate.mock.calls[0][0][1]).toEqual({ translate: '0px' });
         expect(go).toHaveBeenCalledWith('about.html', true);
@@ -311,7 +311,7 @@ it('keeps a loading destination in place briefly before animating to it', async 
     expect(page.go).not.toHaveBeenCalled();
     resolve(true);
     await new Promise(r => setTimeout(r, 0));
-    expect(page.go).toHaveBeenCalledWith('about.html', true, 304.5);
+    expect(page.go).toHaveBeenCalledWith('about.html', true, 304.5, undefined, expect.any(Number));
     expect(main.animate).not.toHaveBeenCalled();
 });
 
@@ -361,4 +361,17 @@ it('예배와 기도에서 밀면 주일 주보가 나온다', () => {
     expect(go('worship.html', -1)).toBe('bulletin.html');
     expect(go('bulletin.html', -1)).toBe('sundays.html');
     expect(go('bulletin.html', 1)).toBe('worship.html');
+});
+
+it('matches the page slide to the release speed within a gentle range', () => {
+    const context = createContext({ window: { addEventListener() {} }, document: {}, sessionStorage: {}, URL });
+    runInContext(source, context);
+    const duration = (travel, velocity) => runInContext(`SwipePageTransition.duration(${travel}, ${velocity})`, context);
+    // 천천히 놓으면 300ms를 넘지 않고, 세게 튕기면 200ms보다 짧아지지 않는다
+    expect(duration(-300, 0)).toBe(300);
+    expect(duration(-300, -6)).toBe(200);
+    // 그 사이에서는 남은 거리 × 3 ÷ 속도로 손가락 빠르기를 이어받는다
+    expect(duration(-200, -2.5)).toBe(240);
+    // 남은 거리가 짧으면 일정 시간을 끌지 않고 빨리 끝난다
+    expect(duration(-90, 0)).toBe(225);
 });

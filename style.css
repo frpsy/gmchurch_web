@@ -5565,7 +5565,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-old(swipe-header) 
 html:active-view-transition-type(menu-swipe)::view-transition-old(root),
 html:active-view-transition-type(menu-swipe)::view-transition-new(root) {
     mix-blend-mode: normal;
-    animation: 270ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+    /* 시간은 손을 뗀 속도에 맞춰 app.js가 정한다(200~300ms). 곡선의 첫 기울기 3을 함께 바꾸지 않는다. */
+    animation: var(--menu-swipe-duration, 270ms) cubic-bezier(0.25, 0.75, 0.3, 1) both;
 }
 
 html:active-view-transition-type(menu-swipe)::view-transition-old(root) { animation-name: menu-swipe-out; }
