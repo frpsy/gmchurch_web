@@ -230,6 +230,9 @@ export function buildBook(week, ctx) {
             if (item.scores) out.scores = item.scores;
             break;
         case 'sermon':
+            // 설교 제목이 알려지면 순서지 설교 줄에 부제로 보인다(2026-12-19)
+            if (item.title) out.title = item.title;
+            break;
         case 'notice':
             break;
         default:
