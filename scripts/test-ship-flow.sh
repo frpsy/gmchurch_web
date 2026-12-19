@@ -32,12 +32,13 @@ cat > "$BIN/gh" <<'EOF'
 #!/usr/bin/env bash
 echo "gh $*" >> "$CALLS"
 case "$*" in
-  "pr view 9 "*"--json state"*)        echo "${PR_STATE:-OPEN}" ;;
-  "pr view 9 "*"--json mergeCommit"*)  echo "$MERGE_SHA" ;;
-  "pr view merge/official-"*"number,state"*) [ -f "$T/pr_open" ] && cat "$T/pr_open" ;;
-  "pr view merge/official-"*"--json number"*) echo 77 ;;
-  "pr create"*)  : > "$T/pr_created"; echo "https://github.com/lmkhkm/GMSKH_Homepage/pull/77" ;;
-  "pr close"*)   : ;;
+  "pr "*) echo "GraphQL(gh pr) 금지: $*" >&2; exit 1 ;;
+  "api repos/frpsy/gmchurch_web/pulls/9 --jq if .merged"*) [ "${PR_STATE:-OPEN}" = MERGED ] && echo MERGED || echo OPEN ;;
+  "api repos/frpsy/gmchurch_web/pulls/9 --jq .merge_commit_sha") echo "$MERGE_SHA" ;;
+  "api repos/lmkhkm/GMSKH_Homepage/pulls?head="*) [ -f "$T/pr_open" ] && cat "$T/pr_open"; : ;;
+  "api repos/lmkhkm/GMSKH_Homepage/pulls -f head="*) : > "$T/pr_created"; echo 77 ;;
+  "api -X PATCH repos/lmkhkm/GMSKH_Homepage/pulls/"*) : ;;
+  "api -X DELETE repos/lmkhkm/GMSKH_Homepage/git/refs/heads/"*) : ;;
   "run list"*)   echo 0 ;;
   "workflow run"*) : ;;
   "api repos/lmkhkm/GMSKH_Homepage/contents/"*)
@@ -73,10 +74,10 @@ git add -A >/dev/null; git commit -q -m tools >/dev/null; git push -q origin mai
 export PATH="$BIN:$PATH" CALLS="$T/calls" REPO="$T/repo" T
 run() { : > "$CALLS"; rm -f "$T/pr_open" "$T/pr_created"; ( cd "$T/repo" && env "$@" SHIP_POLL=1 bash scripts/ship.sh ${ARGS[@]+"${ARGS[@]}"} ) > "$T/out" 2>&1; echo $?; }
 
-ARGS=(9);          rc=$(run MERGE_SHA="$M");                          expect "정상: 개발 머지→cache-bust 확인→공식 PR→머지→확인" 0 "$rc" "mwg 9 frpsy/gmchurch_web" "?v= 갱신 확인" "pr create" "mwg 77 lmkhkm/GMSKH_Homepage" "같음 style.css" "끝:"
+ARGS=(9);          rc=$(run MERGE_SHA="$M");                          expect "정상: 개발 머지→cache-bust 확인→공식 PR→머지→확인" 0 "$rc" "mwg 9 frpsy/gmchurch_web" "?v= 갱신 확인" "GMSKH_Homepage/pulls -f head=" "mwg 77 lmkhkm/GMSKH_Homepage" "같음 style.css" "끝:"
 ARGS=(9);          rc=$(run MERGE_SHA="$M" PR_STATE=MERGED);          expect "개발 PR이 이미 머지됨: 개발 머지 건너뜀" 0 "$rc" "이미 머지됨"
 grep -q "^mwg 9" "$CALLS" && { fail=$((fail+1)); echo "실패: 이미 머지된 PR을 다시 머지하려 함"; }
-ARGS=(9);          rc=$(run MERGE_SHA="$M" OFFICIAL_CONFLICT_ONCE=1); expect "공식 충돌: 닫고 한 번 다시" 0 "$rc" "gh pr close 77" "충돌:"
+ARGS=(9);          rc=$(run MERGE_SHA="$M" OFFICIAL_CONFLICT_ONCE=1); expect "공식 충돌: 닫고 한 번 다시" 0 "$rc" "pulls/77 -f state=closed" "충돌:"
 [ "$(grep -c '^release' "$CALLS")" = 2 ] || { fail=$((fail+1)); echo "실패: 충돌 뒤 반영을 다시 하지 않음"; }
 ARGS=(9);          rc=$(run MERGE_SHA="$M" MWG_RC=1);                 expect "개발 검사 실패: 그대로 멈춤(1)" 1 "$rc"
 grep -q "^release" "$CALLS" && { fail=$((fail+1)); echo "실패: 검사 실패 뒤에도 공식 반영을 시작함"; }

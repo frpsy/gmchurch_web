@@ -16,6 +16,11 @@ describe('ship 스크립트', () => {
         expect(r.stdout + r.stderr).toMatch(/실패 0/);
         expect(r.status).toBe(0);
     }, 120000);
+    it('머지(scripts/test-merge-when-green.sh): REST만 쓰고 GraphQL을 부르지 않는다', () => {
+        const r = run('scripts/test-merge-when-green.sh');
+        expect(r.stdout + r.stderr).toMatch(/실패 0/);
+        expect(r.status).toBe(0);
+    }, 120000);
     it('흐름(scripts/test-ship-flow.sh)', () => {
         const r = run('scripts/test-ship-flow.sh');
         expect(r.stdout + r.stderr).toMatch(/실패 0/);

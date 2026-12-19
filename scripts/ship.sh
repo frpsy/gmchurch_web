@@ -13,9 +13,10 @@
 #      해시 문자열이 아니라 git 조상 관계로 본다(짧은 해시 길이 비교로 10분 헛기다린 일). 3분이 지나도
 #      진행 중인 cache-bust 실행이 없으면 한 번 손으로 실행한다(push 이벤트가 빠진 일, #1196). 최대 12분.
 #   3. 공식: release-official.sh를 RELEASE_RESULT_FILE과 함께 돌려 브랜치 이름을 파일에서 읽는다(화면 grep 금지).
-#      PR 번호는 URL을 자르지 않고 gh pr view <브랜치>로 읽는다.
+#      PR 번호는 URL을 자르지 않고 REST(pulls?head=)로 읽는다.
 #   4. merge-when-green.sh로 공식 PR 머지. 충돌(3)이면 PR을 닫고 반영을 한 번 다시 한다.
 #   5. 확인: 공식 main의 style.css·app.js·data.js가 반영한 개발 커밋과 같은지(blob 해시) 본다.
+#   PR 조회·생성·닫기는 REST(gh api)만 쓴다. gh pr view·create·close는 GraphQL이라 클라우드 세션에서 막힌다(2026-12-19).
 #
 # 종료 코드: 0 끝남 | 1 검사 실패 | 2 검사가 뜨지 않음 | 3 충돌 | 4 그 밖의 오류 | 5 cache-bust 시간 초과 | 6 반영 확인 실패
 set -uo pipefail
@@ -52,13 +53,13 @@ git remote get-url origin | grep -q "$DEV_REPO" || die 4 "개발 저장소($DEV_
 # ── 1. 개발 PR ──────────────────────────────────────────
 if [ "$MODE" != "official" ]; then
     say "개발 PR #$PR"
-    state="$(retry gh pr view "$PR" -R "$DEV_REPO" --json state --jq .state)" || die 4 "PR 상태를 읽지 못했습니다"
+    state="$(retry gh api "repos/$DEV_REPO/pulls/$PR" --jq 'if .merged then "MERGED" else (.state | ascii_upcase) end')" || die 4 "PR 상태를 읽지 못했습니다"
     case "$state" in
         MERGED) echo "이미 머지됨" ;;
         OPEN) "$HERE/merge-when-green.sh" "$PR" "$DEV_REPO"; rc=$?; [ "$rc" -eq 0 ] || exit "$rc" ;;
         *) die 4 "PR이 열려 있지 않습니다($state)" ;;
     esac
-    M="$(retry gh pr view "$PR" -R "$DEV_REPO" --json mergeCommit --jq .mergeCommit.oid)" || die 4 "머지 커밋을 읽지 못했습니다"
+    M="$(retry gh api "repos/$DEV_REPO/pulls/$PR" --jq .merge_commit_sha)" || die 4 "머지 커밋을 읽지 못했습니다"
     [ -n "$M" ] && [ "$M" != "null" ] || die 4 "머지 커밋이 없습니다"
 else
     retry git fetch -q origin main >/dev/null || die 4 "git fetch 실패"
@@ -106,15 +107,14 @@ release_once() { # 반영 브랜치를 만들고 PR을 머지한다. 종료 코�
     ship_is_release_branch "$branch" || die 4 "브랜치 이름이 이상합니다: '$branch'"
 
     say "공식 PR($branch)"
-    # 열린 PR이 없으면 gh가 실패로 끝나는 것이 정상이다. retry로 감싸면 「없음」을 30초 재시도하므로 한 번만 묻는다
-    opr="$(gh pr view "$branch" -R "$OFFICIAL_REPO" --json number,state --jq 'select(.state=="OPEN") | .number' 2>/dev/null || true)"
+    # 같은 브랜치의 열린 PR이 있으면 그것을 쓴다. 없으면 빈 목록이 오는 것이 정상이다
+    opr="$(retry gh api "repos/$OFFICIAL_REPO/pulls?head=${OFFICIAL_REPO%%/*}:$branch&state=open" --jq '.[0].number // empty' 2>/dev/null || true)"
     if ! ship_is_pr_number "$opr"; then
-        retry gh pr create -R "$OFFICIAL_REPO" --head "$branch" --base main \
-            --title "개발 반영: 개발 main(${DEV_SHA:0:7})" \
-            --body "개발 저장소 \`$DEV_REPO\` main(${DEV_SHA:0:7})을 반영합니다. \`scripts/ship.sh\`로 만들었습니다.
+        opr="$(retry gh api "repos/$OFFICIAL_REPO/pulls" -f head="$branch" -f base=main \
+            -f title="개발 반영: 개발 main(${DEV_SHA:0:7})" \
+            -f body="개발 저장소 \`$DEV_REPO\` main(${DEV_SHA:0:7})을 반영합니다. \`scripts/ship.sh\`로 만들었습니다.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)" >/dev/null || die 4 "공식 PR을 만들지 못했습니다"
-        opr="$(retry gh pr view "$branch" -R "$OFFICIAL_REPO" --json number --jq .number)"
+🤖 Generated with [Claude Code](https://claude.com/claude-code)" --jq .number)" || die 4 "공식 PR을 만들지 못했습니다"
     fi
     ship_is_pr_number "$opr" || die 4 "공식 PR 번호를 읽지 못했습니다: '$opr'"
     echo "https://github.com/$OFFICIAL_REPO/pull/$opr"
@@ -127,7 +127,8 @@ OFFICIAL_PR=""; OFFICIAL_BRANCH=""; DEV_SHA=""
 release_once; rc=$?
 if [ "$rc" -eq 3 ]; then
     echo "충돌: PR #$OFFICIAL_PR을 닫고 최신 공식 main 기준으로 다시 만듭니다"
-    retry gh pr close "$OFFICIAL_PR" -R "$OFFICIAL_REPO" --delete-branch >/dev/null || true
+    retry gh api -X PATCH "repos/$OFFICIAL_REPO/pulls/$OFFICIAL_PR" -f state=closed >/dev/null || true
+    gh api -X DELETE "repos/$OFFICIAL_REPO/git/refs/heads/$OFFICIAL_BRANCH" >/dev/null 2>&1 || true
     release_once; rc=$?
 fi
 [ "$rc" -eq 0 ] || exit "$rc"
