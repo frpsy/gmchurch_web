@@ -60,9 +60,9 @@ describe('페이지 히어로', () => {
         expect(body).toContain("siblingTabs('community.html', 'hopecenter.html'");
     });
 
-    it('주일 애찬은 공동체 메뉴에 있고 녹색교회 탭은 「언론보도」로 쓴다', () => {
+    it('주일 애찬은 공동체 메뉴에 두지 않고 녹색교회 탭은 「언론보도」로 쓴다', () => {
         const community = data.navigation.find(n => n.href === 'community.html');
-        expect(community.items.map(i => i.href)).toContain('community.html#agape');
+        expect(community.items.map(i => i.href)).not.toContain('community.html#agape');
         expect(read('greenchurch.html')).not.toContain('언론 보도\n                </a>');
         expect(read('greenchurch.html')).not.toMatch(/data-gc-section="press">언론 보도</);
     });
