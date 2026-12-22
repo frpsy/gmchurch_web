@@ -30,7 +30,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=a39ee0b">
+    <link rel="stylesheet" href="style.css?v=a2a58d2">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -70,26 +70,278 @@
     </nav>
 
     <!-- ── 예배 안내(시간·교통·처음 참여·전례 공간) ───────── -->
-    <div id="worship-services"></div>
+    <div id="worship-services">
+<section class="section" id="guide" aria-labelledby="guide-title">
+<div class="container">
+<h2 class="sr-only" id="guide-title">예배 안내</h2>
+<div class="grid newcomer-visit">
+<div class="info-card" id="main">
+<h3>주일 감사성찬례</h3>
+<div class="info-row"><strong>시간</strong><span><span class="worship-time">일요일 오전 11:00</span></span></div>
+<div class="info-row"><strong>소요 시간</strong><span>약 1시간</span></div>
+<div class="info-row"><strong>어린이 예배</strong><span>같은 시간 · 교육관</span></div>
+<a class="btn-next" href="children.html">어린이 예배 안내</a>
+</div>
+</div>
+<div class="worship-season">
+<div class="liturgy-season-badge">&nbsp;</div>
+</div>
+</div>
+</section>
+<section class="section gc-section-alt" id="firsttime">
+<div class="container">
+<div class="section-header">
+<h2 class="section-title">예배 참여 방법</h2>
+</div>
+<div class="space-grid newcomer-tips">
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#people"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">앉고 서기</h3>
+<p class="space-desc">예배 중에는 <strong>일어설 때와 앉을 때</strong>가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#books"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">주보와 기도서</h3>
+<p class="space-desc">예배 순서는 <strong>주보</strong>에 나와 있습니다. 응답하실 때는 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#music"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">성가</h3>
+<p class="space-desc">성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#paw"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">반려동물</h3>
+<p class="space-desc">반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다.</p>
+</div>
+</div>
+</div>
+<div class="newcomer-actions"><a class="btn-next" href="#eucharist-order">감사성찬례 순서</a></div>
+</div>
+</section>
+<section class="section" id="worship-space">
+<div class="container">
+<div class="section-header">
+<h2 class="section-title">전례 공간 안내</h2>
+</div>
+<figure class="space-illust">
+<img src="images/worship/space-v1.webp" srcset="images/worship/space-v1-sm.webp 720w, images/worship/space-v1.webp 1440w" sizes="(max-width: 900px) 92vw, 860px" alt="왼쪽부터 성수대, 독서대, 제대, 성막, 부활초를 그린 종이 공예 그림" width="1440" height="480" loading="lazy" decoding="async">
+</figure>
+<div class="space-grid">
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#drop"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">성수대</h3>
+<p class="space-desc">예배당 입구에 성수를 담아 둔 곳입니다. 손끝에 성수를 묻혀 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#book"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">독서대</h3>
+<p class="space-desc">하느님의 말씀을 봉독하고 설교하는 자리입니다. 구약·서신서·복음서가 이곳에서 회중에게 선포됩니다.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#chalice"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">제대</h3>
+<p class="space-desc">감사성찬례의 중심이 되는 거룩한 식탁입니다. 이곳에서 빵과 포도주를 축성하여 그리스도의 몸과 피를 나눕니다. 예배의 가장 거룩한 자리입니다.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#tabernacle"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">성막</h3>
+<p class="space-desc">축성된 성체를 모셔 두는 곳입니다. 거동이 어려운 병자나 교우를 방문하여 성체를 나눌 때 이곳에 보관된 성체를 사용합니다.</p>
+</div>
+</div>
+<div class="space-item">
+<span class="space-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#candle"/></svg></span>
+<div class="space-text">
+<h3 class="space-name">부활초</h3>
+<p class="space-desc">부활하신 그리스도의 빛과 새 생명·영생의 소망을 상징합니다. 부활절에 새로 축복하여 밝히며 세례와 장례 예식에서도 함께합니다.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div><!-- /worship-services -->
 
     <!-- ── 감사성찬례 순서·영성체 안내 ──────────────────────── -->
     <section class="section gc-section-alt" id="eucharist">
         <div class="container">
-            <div id="worship-eucharist"></div>
+            <div id="worship-eucharist">
+<div class="liturgy-guide liturgy-guide--brand">
+<div class="liturgy-section" id="liturgy">
+<h2 class="section-title">전례란?</h2>
+<p class="liturgy-body">전례(典禮, Liturgy)는 ‘공동체를 위해 수행하는 일’을 뜻하는 그리스어 레이투르기아(λειτουργία)에서 유래했습니다.</p><p class="liturgy-body">성직자와 회중이 함께 예배를 드립니다. 회중은 기도하고 응답하며 전례에 참여합니다.</p><p class="liturgy-body">성공회는 초대교회부터 이어 온 말씀의 전례와 성찬의 전례를 중요하게 여깁니다.</p>
+</div>
+<div class="liturgy-section">
+<h2 class="section-title">감사성찬례란?</h2>
+<p class="liturgy-body">성공회 주일 예배의 중심은 <strong>감사성찬례</strong>입니다. 천주교의 '미사', 개신교의 '성만찬'에 해당하며 그리스도교 예배의 뿌리이기도 합니다.</p>
+<blockquote class="liturgy-inner-quote">감사성찬례는 예수님의 마지막 만찬에서 비롯되었습니다.</blockquote>
+</div>
+<div class="liturgy-section" id="eucharist-order">
+<h2 class="section-title">감사성찬례 순서</h2>
+<p class="liturgy-body liturgy-body--lead">감사성찬례는 성공회 기도서에 따라 <strong>네&nbsp;부분</strong>으로 이루어집니다.</p>
+<div class="liturgy-steps">
+<div class="liturgy-step">
+<div class="step-num">1</div>
+<div class="step-body">
+<h3 class="step-title">개회예식</h3>
+<ul class="step-list">
+<li>입당 성가와 함께 집전자가 입장합니다.</li><li>회중은 모두 일어나 하느님께 예배드릴 준비를 합니다.</li><li>죄를 고백하고 용서를 구합니다.</li>
+</ul>
+</div>
+</div>
+<div class="liturgy-step">
+<div class="step-num">2</div>
+<div class="step-body">
+<h3 class="step-title">말씀의 전례</h3>
+<ul class="step-list">
+<li>제1독서 · 성시(시편) · 제2독서</li><li>복음환호송(<em>"알렐루야, 알렐루야"</em>) 후 <strong>복음서를 봉독</strong>하고 설교합니다.</li><li>니케아 신경 또는 사도신경으로 신앙을 함께 고백합니다.</li><li>교회와 세상, 이웃과 자신을 위한 중보기도를 드립니다. 회중은 <em>"주여, 우리의 기도를 들어주소서."</em>로 응답합니다.</li>
+</ul>
+</div>
+</div>
+<div class="liturgy-step">
+<div class="step-num">3</div>
+<div class="step-body">
+<h3 class="step-title">성찬의 전례</h3>
+<ul class="step-list">
+<li>평화의 인사를 나눕니다.</li><li>빵과 포도주, 헌금을 봉헌하고 집전자가 <strong>빵과 포도주를 축성</strong>합니다.</li><li>주님의 기도 후 <strong>영성체</strong> — 그리스도의 몸과 피를 모십니다.</li>
+</ul>
+</div>
+</div>
+<div class="liturgy-step">
+<div class="step-num">4</div>
+<div class="step-body">
+<h3 class="step-title">파송예식</h3>
+<ul class="step-list">
+<li>감사 기도와 강복을 받습니다.</li><li><em>"나가서 주님의 복음을 전합시다 / 평화를 이룹시다 / 사랑을 나눕시다"</em></li><li>회중: <em>"그리스도의 이름으로 아멘."</em> — 우리는 세상으로 파송되는 선교사가 됩니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="liturgy-section" id="communion">
+<h2 class="section-title">영성체 안내</h2>
+<div class="grid newcomer-communion">
+<div class="info-card">
+<h3>세례받으신 분</h3>
+<p class="liturgy-body">성공회의 성찬은 모든 그리스도인에게 열려 있습니다. 교파에 관계없이 <strong>세례받은 그리스도인이라면 누구나</strong> 그리스도의 몸과 피를 모실 수 있습니다.</p>
+<ul class="liturgy-list"><li>제대 앞으로 나와 두 손을 펴고 빵을 받으십시오.</li><li>받은 빵은 포도주에 찍어 <strong>영하십시오</strong>.<span class="liturgy-gloss">영하다: 성체를 받아 모시다</span></li><li>빵과 포도주를 받을 때 "아멘"으로 응답하십시오.</li><li>성찬 받는 방법이 궁금하시면 안내위원에게 문의해 주세요.</li></ul>
+</div>
+<div class="info-card">
+<h3>아직 세례를 받지 않으신 분</h3>
+<p class="liturgy-body"><strong>제대 앞으로 나오시면 강복(축복 기도)을 받으실 수 있습니다.</strong></p>
+<ul class="liturgy-list"><li>두 손을 가슴에 X자로 모으시면 집전자가 머리에 손을 얹고 강복해 드립니다.</li><li>강복을 받으신 뒤 자리로 돌아가시면 됩니다.</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div><!-- /worship-eucharist -->
         </div>
     </section>
 
     <!-- ── 공동기도서와 성가 ──────────────────────────────── -->
     <section class="section" id="bcp-hymnal">
         <div class="container">
-            <div id="worship-bcp"></div>
+            <div id="worship-bcp">
+<div class="section-header">
+<h2 class="section-title">공동기도서와 성가</h2>
+</div>
+<div class="anglican-body">
+<h3 class="bcp-section-title">공동기도서(Book of Common Prayer)란?</h3>
+<p class="anglican-para">토마스 크랜머 캔터베리 대주교가 1549년에 첫 공동기도서를 펴냈습니다. 회중이 자기 나라 말로 예배에 참여할 수 있게 했습니다.</p><p class="anglican-para">크랜머는 성서와 개신교 교리를 바탕으로 동서고금의 훌륭한 기도문과 예식문을 참고했습니다. 평범한 영국 사람도 가정에서 쓸 수 있게 엮은 이 책은 영문학의 중요한 자료로도 꼽힙니다.</p><p class="anglican-para">성공회는 동방정교회나 로마가톨릭교회처럼 하나의 전례서(예배예식서)로 예배하는 '기도서의 교회'입니다. 성서와 기도서, 성가는 성공회 신앙생활의 세 기둥입니다.</p><p class="anglican-para">기도서에는 전례력(교회력)과 감사성찬례, 세례·견진·혼인·장례 같은 여러 예식이 실려 있습니다. 성무일과(매일기도)와 여러 기도문, 시편집도 담겨 있습니다.</p><p class="anglican-para">세계성공회는 이를 바탕으로 나라별 특성과 시대 변화를 반영한 공동기도서를 계속 만들어 가고 있습니다. 뉴질랜드 기도서는 마오리 원주민의 신앙을 잘 담아낸 예로 꼽힙니다.</p>
+<h3 class="bcp-section-title">대한성공회 성가란?</h3>
+<p class="anglican-para">한국 개신교는 여러 교단이 같은 성경 번역본과 같은 찬송가를 함께 쓰는 경우가 많습니다. 반면 외국의 감리교·침례교·장로교 등은 교단마다 자기 신학을 담은 찬송가를 따로 만들어 씁니다.</p><p class="anglican-para">대한성공회도 성공회 전통을 담은 성가집을 따로 씁니다. 1990년판 성가집에 이어 2015년 새 성가집 『성가 2015』를 펴냈습니다. 초대교회 동서방 교부들의 신앙이 담긴 노래부터, 현대 가톨릭 성가와 한국 개신교 찬송가, 제3세계 성가, 복음성가를 두루 담았습니다.</p><p class="anglican-para">특히 이건용 전 한국예술종합학교 총장의 창작곡과 국악 성가 등 한국 작곡가들의 곡이 즐겨 불립니다.</p>
+</div>
+<div class="worship-resources liturgy-guide--brand" id="resources">
+<h3 class="bcp-section-title">예배 자료</h3>
+<div class="resource-grid">
+<a class="resource-card" href="https://dulkuka12.github.io/kbcp/" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#book"/></svg></span>
+<h4 class="resource-title">성공회 기도서</h4>
+<p class="resource-desc">성공회 공동기도서(BCP)를 온라인으로 볼 수 있습니다.</p>
+<span class="resource-link">바로가기</span>
+</a>
+<a class="resource-card" href="https://dulkuka12.github.io/khymn/" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#music"/></svg></span>
+<h4 class="resource-title">성가집</h4>
+<p class="resource-desc">예배 성가를 온라인으로 볼 수 있습니다.</p>
+<span class="resource-link">바로가기</span>
+</a>
+<a class="resource-card" href="https://bible.anglican.kr/" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#cross"/></svg></span>
+<h4 class="resource-title">공동번역 성서</h4>
+<p class="resource-desc">성공회 예배에서 봉독하는 공동번역 성서를 볼 수 있습니다.</p>
+<span class="resource-link">바로가기</span>
+</a>
+</div>
+</div>
+</div><!-- /worship-bcp -->
         </div>
     </section>
 
     <!-- ── 성무일과 & 중보기도 ──────────────────────────────── -->
     <section class="section gc-section-alt" id="daily-office">
         <div class="container">
-            <div id="worship-prayer"></div>
+            <div id="worship-prayer">
+<div class="liturgy-guide liturgy-guide--brand">
+<div class="liturgy-section">
+<h2 class="section-title">성무일과(매일기도)</h2>
+<div class="office-intro">
+<p class="liturgy-body">성무일과는 정해진 시간에 드리는 교회의 공적 기도입니다. "늘 기도하십시오"(1데살 5:17)라는 말씀을 따라 초대교회와 수도원 전통에서 이어져 온 기도의 리듬입니다.</p><p class="liturgy-body">성공회 기도서에는 하루의 흐름을 따르는 네 가지 기도가 있습니다. 시편과 성서 봉독, 송가와 기도로 이루어집니다.</p><p class="liturgy-body">날마다 같은 기도문을 되풀이하는 이유는 같은 말씀을 거듭 새기며 하루의 때를 거룩하게 구별하기 위해서입니다. 아래 기도서를 따라 함께 기도할 수 있습니다.</p>
+</div>
+<div class="resource-grid resource-grid--pair">
+<a class="resource-card" href="https://dulkuka12.github.io/kbcp/morning-prayer.html" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#sunrise"/></svg></span>
+<h3 class="resource-title">아침기도</h3>
+<p class="resource-desc">하루를 시작하며 드리는 기도입니다.</p>
+<span class="resource-link">기도서 열기</span>
+</a>
+<a class="resource-card" href="https://dulkuka12.github.io/kbcp/noonday-prayer.html" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#sun"/></svg></span>
+<h3 class="resource-title">낮기도</h3>
+<p class="resource-desc">하루의 한가운데서 잠시 멈추어 드리는 짧은 기도입니다.</p>
+<span class="resource-link">기도서 열기</span>
+</a>
+<a class="resource-card" href="https://dulkuka12.github.io/kbcp/evening-prayer.html" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#sunset"/></svg></span>
+<h3 class="resource-title">저녁기도</h3>
+<p class="resource-desc">하루를 마감하며 감사와 참회로 드리는 기도입니다. 성모마리아 송가(마그니피캇)를 드리며 빛이신 그리스도를 찬양합니다.</p>
+<span class="resource-link">기도서 열기</span>
+</a>
+<a class="resource-card" href="https://dulkuka12.github.io/kbcp/compline-prayer.html" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#moon"/></svg></span>
+<h3 class="resource-title">밤기도</h3>
+<p class="resource-desc">수도원 전통에서 비롯된 짧고 고요한 기도입니다. 잠자리에 들기 전 하루를 마감하며 드립니다.</p>
+<span class="resource-link">기도서 열기</span>
+</a>
+</div>
+</div>
+<div class="liturgy-section" id="intercession">
+<h2 class="section-title">세계성공회 중보기도</h2>
+<p class="liturgy-body liturgy-body--lead">세계성공회(Anglican Communion)는 기도 달력을 펴냅니다. 날마다 정해진 교구와 지역 교회를 함께 기억하며 기도합니다. 이 기도로 165개 이상의 나라에 있는 성공회 공동체와 하나로 이어집니다.</p>
+<div class="resource-grid resource-grid--single">
+<a class="resource-card" href="https://www.anglicancommunion.org/wp-content/uploads/2026/02/acp_from-aba-to-divine-hope-via-zululand-2023-to-2026_webpdf.pdf" target="_blank" rel="noopener noreferrer">
+<span class="resource-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=a2a58d2#globe"/></svg></span>
+<h3 class="resource-title">세계성공회 중보기도 목록</h3>
+<p class="resource-desc">세계성공회가 공식 발행한 2023~2026년 기도 목록입니다.</p>
+<span class="resource-link">PDF 내려받기</span>
+</a>
+</div>
+</div>
+</div>
+</div><!-- /worship-prayer -->
         </div>
     </section>
 
@@ -99,8 +351,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=a39ee0b" defer></script>
-    <script src="app.js?v=a39ee0b" defer></script>
+    <script src="data.js?v=a2a58d2" defer></script>
+    <script src="app.js?v=a2a58d2" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>

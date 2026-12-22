@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+// data.js로 그리는 본문을 HTML에 미리 넣는다(2026-12-22).
+// 자바스크립트를 돌리지 않는 검색 로봇도 예배 시간·주소·질문과 답을 읽고, 느린 망에서도 글이 먼저 보인다.
+// 브라우저에서는 app.js가 같은 내용을 다시 그리므로 화면은 바뀌지 않는다.
+// data.js나 렌더러를 고치면 다시 돌린다. 테스트(pageStatic)가 어긋남을 잡는다.
+//
+// 사용:  node scripts/build-page-static.js          HTML 갱신
+//        node scripts/build-page-static.js --check  다르면 종료 코드 1
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createContext, runInContext } from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('..', import.meta.url);
+const read = f => readFileSync(new URL(f, root), 'utf8');
+
+// 쪽마다 [렌더러, 채울 칸]. 날짜에 따라 내용이 바뀌는 쪽(교회력·주보)은 넣지 않는다.
+export const PAGES = {
+    'about.html': [['AnglicanRenderer', ['anglican-what', 'anglican-korea']]],
+    'children.html': [['ChildrenRenderer', ['children-full']]],
+    'community.html': [['CommunityRenderer', ['community-full']]],
+    'faq.html': [['FaqRenderer', ['faq-full']]],
+    'hopecenter.html': [['HopeCenterRenderer', ['hopecenter-full']]],
+    'smallgroup.html': [['SmallGroupRenderer', ['smallgroup-full']]],
+    'visit.html': [['VisitRenderer', ['visit-full', 'visit-contact']]],
+    'worship.html': [['BcpRenderer', ['worship-bcp']], ['WorshipRenderer', ['worship-services', 'worship-eucharist', 'worship-prayer']]],
+};
+
+function render(html, name, ids) {
+    const ver = (html.match(/app\.js\?v=([\w-]+)/) || [])[1];
+    const els = Object.fromEntries(ids.map(id => [id, { innerHTML: '' }]));
+    const noop = () => {};
+    const document = {
+        getElementById: id => els[id] || null,
+        querySelector: () => (ver ? { getAttribute: () => `app.js?v=${ver}` } : null),
+        querySelectorAll: () => [],
+        addEventListener: noop,
+        documentElement: { classList: { add: noop, remove: noop, contains: () => false } },
+    };
+    const window = { addEventListener: noop, matchMedia: () => ({ matches: false, addEventListener: noop }) };
+    const context = createContext({ document, window, addEventListener: noop, matchMedia: window.matchMedia,
+        location: { hash: '', hostname: '', pathname: '/' }, navigator: {}, console, URL });
+    runInContext(`${read('data.js')}\n${read('app.js')}\n${name}.render();`, context);
+    return Object.fromEntries(ids.map(id => [id, tidy(els[id].innerHTML)]));
+}
+
+const tidy = html => html
+    .replace(/<iframe[\s\S]*?<\/iframe>/g, '')                                       // 지도는 app.js가 한 번만 부른다
+    .replace(/<img [^>]*\?v=[^>]*>/g, '')                                              // cache-bust가 HTML의 ?v=를 모두 바꿔 사진을 두 번 받게 된다
+    .replace(/(<div class="liturgy-season-badge">)[\s\S]*?<\/div>/g, '$1&nbsp;</div>') // 절기는 날짜에 따라 바뀐다
+    .split('\n').map(line => line.trim()).filter(Boolean).join('\n');
+
+export function build(file, html) {
+    for (const [name, ids] of PAGES[file]) {
+        for (const [id, body] of Object.entries(render(html, name, ids))) {
+            if (!body) throw new Error(`${file}: ${name}이(가) #${id}를 채우지 않았습니다.`);
+            const slot = new RegExp(`(<div id="${id}">)(?:</div>|[\\s\\S]*?</div><!-- /${id} -->)`);
+            if (!slot.test(html)) throw new Error(`${file}: #${id} 칸을 찾지 못했습니다.`);
+            html = html.replace(slot, (_, open) => `${open}\n${body}\n</div><!-- /${id} -->`);
+        }
+    }
+    return html;
+}
+
+// 문구·연락처 검사처럼 원본만 볼 때, 미리 넣은 구간을 비운 HTML을 돌려준다
+export const withoutStatic = html => Object.values(PAGES).flat().flatMap(([, ids]) => ids)
+    .reduce((out, id) => out.replace(new RegExp(`(<div id="${id}">)[\\s\\S]*?(</div><!-- /${id} -->)`), '$1$2'), html);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+    const check = process.argv.includes('--check');
+    let stale = 0;
+    for (const file of Object.keys(PAGES)) {
+        const before = read(file).replaceAll('\r\n', '\n');
+        const after = build(file, before);
+        if (before === after) continue;
+        stale++;
+        if (!check) writeFileSync(new URL(file, root), after);
+        console.log(`${file} ${check ? '다름' : '갱신'}`);
+    }
+    if (!stale) console.log('바뀐 것 없음');
+    if (check && stale) process.exit(1);
+}
