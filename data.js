@@ -116,7 +116,7 @@ const CHURCH_DATA = {
             jibun: "373-1",
             road: "아방리 2길 10"
         },
-        geo: { latitude: 37.4757, longitude: 126.8641 },
+        geo: { latitude: 37.442936, longitude: 126.845818 },
         phone: "02-2686-0091",
         fax: "02-2686-0092",
         email: "bsyg2000@hanmail.net"

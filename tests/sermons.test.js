@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
-import { sermonPages } from '../scripts/build-sermons.js';
+import { sermonPages, sitemapWithSermons } from '../scripts/build-sermons.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = p => readFileSync(resolve(root, p), 'utf8');
@@ -101,7 +101,7 @@ describe('설교 말씀 데이터', () => {
     for (const [file, expected] of pages) {
       const html = read(file).replaceAll('\r\n', '\n');
       expect(html, file).toBe(expected);
-      expect(html, file).toContain('<meta name="robots" content="noindex">');
+      expect(html, file).not.toContain('noindex'); // 설교는 검색에 공개한다(2026-12-22 사용자 지시)
       const targets = [...html.matchAll(/href="#(sermon-section-[^"]+|fn(?:ref)?-[^"]+)"/g)];
       expect(targets.some(match => match[1].startsWith('sermon-section-')), file).toBe(true);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
@@ -110,6 +110,13 @@ describe('설교 말씀 데이터', () => {
     }
     expect(readdirSync(root).filter(name => /^sermon-\d{4}-\d{2}-\d{2}\.html$/.test(name)).sort())
       .toEqual([...pages.keys()].sort());
+  });
+
+  it('사이트맵에 설교 목록과 모든 설교가 들어 있다', () => {
+    expect(read('sermons.html')).not.toContain('noindex');
+    const xml = read('sitemap.xml').replaceAll('\r\n', '\n');
+    expect(xml).toBe(sitemapWithSermons(xml));
+    for (const file of ['sermons.html', ...sermonPages().keys()]) expect(xml.split(`/${file}</loc>`).length, file).toBe(2);
   });
 
   it('원문 출처 링크가 있으면 https 주소다', () => {

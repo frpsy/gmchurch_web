@@ -198,6 +198,18 @@ export function sermonPages() {
     return pages;
 }
 
+// 설교 목록 주소 바로 뒤에 개별 설교 주소를 최신순으로 넣는다. 도메인은 사이트맵에 적힌 것을 그대로 쓴다(공식 반영 때 바뀜).
+export function sitemapWithSermons(xml) {
+    const list = /( *<url>\s*<loc>([^<]*\/)sermons\.html<\/loc>[\s\S]*?<\/url>\n)/;
+    const rest = xml.replace(/ *<url>\s*<loc>[^<]*\/sermon-\d{4}-\d{2}-\d{2}\.html<\/loc>\s*<\/url>\n/g, '');
+    if (!list.test(rest)) throw new Error('sitemap.xml에서 sermons.html을 찾지 못했습니다.');
+    const files = [...sermonPages().keys()].sort().reverse();
+    return rest.replace(list, (_, entry, base) =>
+        entry + files.map(file => `  <url>\n    <loc>${base}${file}</loc>\n  </url>\n`).join(''));
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
     for (const [file, html] of sermonPages()) fs.writeFileSync(new URL(file, root), html);
+    const sitemap = new URL('sitemap.xml', root);
+    fs.writeFileSync(sitemap, sitemapWithSermons(fs.readFileSync(sitemap, 'utf8').replaceAll('\r\n', '\n')));
 }

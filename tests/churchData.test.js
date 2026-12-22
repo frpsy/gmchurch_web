@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { CHURCH_DATA } from './helpers/loadData.js';
 
 // ──────────────────────────────────────────────
@@ -29,6 +29,18 @@ describe('CHURCH_DATA.info', () => {
         expect(latitude).toBeLessThanOrEqual(38.6);
         expect(longitude).toBeGreaterThanOrEqual(124);
         expect(longitude).toBeLessThanOrEqual(132);
+    });
+
+    // 예전 값(철산3동)은 실제 성당에서 약 4km 떨어져 있었다. 카카오맵 장소 26363119 기준(2026-12-22)
+    it('좌표가 노온사동 성당 자리이고 검색용 구조화 데이터와 같다', () => {
+        const { latitude, longitude } = CHURCH_DATA.info.geo;
+        expect(Math.abs(latitude - 37.442936)).toBeLessThan(0.001);
+        expect(Math.abs(longitude - 126.845818)).toBeLessThan(0.001);
+        for (const file of ['index.html', 'about.html', 'visit.html']) {
+            const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+            expect(html, file).toContain(`"latitude": ${latitude},`);
+            expect(html, file).toContain(`"longitude": ${longitude}`);
+        }
     });
 
     it('postalCode is a 5-digit string', () => {
