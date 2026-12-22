@@ -25,7 +25,9 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(d.info.geo.latitude).toBeCloseTo(37.47155, 4);
         expect(d.info.phone).toBe('02-2686-0091');
         expect(d.visit.move).toBeNull();
-        expect(d.visit.bus).toBeNull();
+        expect(d.visit.bus.stop).toBe('부천남부생태공원입구');
+        expect(d.visit.bus.trips.map(t => t.no)).toEqual(['56-1', '99', '6614']);
+        expect(d.visit.parking).toContain('남부수자원생태공원');
         expect(d.visit.floors).toHaveLength(3);
         expect(d.visit.dedication.lead).toContain('1월 24일');
         expect(d.childrenWorship.place).toBe('3층 어린이 예배실');
