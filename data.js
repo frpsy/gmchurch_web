@@ -188,7 +188,7 @@ const CHURCH_DATA = {
         "timeLabel": "시간",
         "joinIntro": "궁금한 점은 교회로 문의해 주세요.",
         "contactLabel": "어린이 예배 문의",
-        "parentsIntro": "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 매달 모여 가정의 신앙 교육에 관해 이야기하고 서로를 위해 기도합니다.",
+        "parentsIntro": "매달 모여 가정의 신앙 교육을 이야기하고 서로를 위해 기도합니다.",
         "parentsScheduleLabel": "일정",
         "parentsPlaceLabel": "장소",
         "parentsPlace": "교회 내 소모임 공간",
@@ -1319,7 +1319,7 @@ const CHURCH_DATA = {
                 items: [
                     { name: "대한성공회",   url: "https://anglicankr.church/",                                        desc: "대한성공회 공식 홈페이지" },
                     { name: "대한성공회 서울교구",           url: "https://seoul.anglican.kr/",                                        desc: "대한성공회 서울교구 공식 홈페이지" },
-                    { name: "대한성공회 서울주교좌성당",     url: "https://www.cathedral.or.kr/",                                      desc: "대한성공회 서울주교좌성당" },
+                    { name: "대한성공회 서울주교좌성당",     url: "https://www.cathedral.or.kr/",                                      desc: "서울주교좌성당 공식 홈페이지" },
                     { name: "대한성공회 신문",         url: "https://www.skhnews.or.kr/",                                        desc: "대한성공회 공식 신문" },
                     { name: "대한성공회 출판사",       url: "https://smartstore.naver.com/skhnews21",                            desc: "성공회 서적·자료 온라인 서점" }
                 ]

@@ -60,10 +60,11 @@ function renderExtras(extras = {}, pageId) {
     return [context_box, books_box].filter(Boolean).join('\n                    ');
 }
 
+// 그림 안에 제목이 적혀 있으면 caption을 두지 않는다(같은 글이 위아래로 되풀이된다). 제목은 alt에 넣는다
 function figureHtml({ src, width, height, alt, caption }) {
     return `\n<figure class="sermon-figure">
-<img src="${escape(src)}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async">
-<figcaption>${escape(caption)}</figcaption>
+<img src="${escape(src)}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async">${caption ? `
+<figcaption>${escape(caption)}</figcaption>` : ''}
 </figure>`;
 }
 

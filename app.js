@@ -4022,6 +4022,23 @@ const TextFit = {
     }
 };
 
+/* 「구약·서신서」의 가운뎃점이 다음 줄 맨 앞에 오지 않게 앞말에 붙인다(2026-12-22).
+   브라우저는 가운뎃점 앞에서도 줄을 바꾸고 CSS로는 막을 수 없다. 데이터에는 줄맞춤 글자를 넣지 않고
+   화면에 그린 뒤 낱말 이음 문자(U+2060, 보이지 않음)만 끼운다. 줄은 가운뎃점 뒤에서 바뀐다. */
+const Middot = {
+    PATTERN: /([가-힣)])·(?=[가-힣(])/g,
+    join: text => text.replace(Middot.PATTERN, '$1\u2060·'),
+    run(root = document.querySelector('main')) {
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            const joined = this.join(node.data);
+            if (joined !== node.data) node.data = joined;
+        }
+    }
+};
+
 const App = {
     _page: null,
 
@@ -4118,6 +4135,7 @@ const App = {
         run('SermonReading', () => SermonReading.render(signal));
         run('SermonShare', () => SermonShare.render(signal));
         run('ReadingTools', () => ReadingTools.render(signal));
+        run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
 
     _scrollToHash(hash, { focus = false, instant = false } = {}) {
