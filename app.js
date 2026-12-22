@@ -4790,7 +4790,7 @@ const MenuOverlay = {
         const busText = b => b ? [b.stopLabel, b.stop, ...(b.trips ? b.trips.map(t => `${t.from} ${t.no}번 ${t.time}`) : b.routes.map(r => r.no)), b.note] : [];
         out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '위치 지도 길찾기 전화번호 팩스 이메일',
             info.address, info.addressJibun, '전화', info.phone, info.email));
-        if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 본당',
+        if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 식당 본당',
             v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors, busText(v.move.after.bus), v.move.after.parking));
         if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
             v.dedication.now, v.dedication.lead));

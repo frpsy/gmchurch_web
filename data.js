@@ -947,7 +947,7 @@ const CHURCH_DATA = {
             addressLabel: "새 주소",
             jibunLabel: "지번",
             floorsLabel: "층 안내",
-            floors: ["1층 카페 겸 식당", "2층 본당", "3층 어린이 예배실·사무실"],
+            floors: ["1층 마을거실", "2층 디모테오 성당", "3층 어린이 예배실", "옥상 개인 기도실"],
             mapLabel: "지도에서 새 성당 보기",
             info: {
                 mapQuery: "경기도 부천시 소사구 연동로 109",
