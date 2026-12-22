@@ -885,7 +885,7 @@ const WorshipRenderer = {
                     <div class="worship-season">
                         <div class="liturgy-season-badge">
                             <span class="season-dot"></span>
-                            ${icon(s.symbol)}&nbsp;${s.name}&nbsp;·&nbsp;<span class="season-name">전례색 ${s.colorName}</span>
+                            ${icon(s.symbol)}&nbsp;${s.name}&nbsp;·<span class="season-name">전례색 ${s.colorName}</span>
                             <span class="season-note">${s.note}</span>
                         </div>
                     </div>
