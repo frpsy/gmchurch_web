@@ -32,10 +32,16 @@ describe('CHURCH_DATA.info', () => {
     });
 
     // 예전 값(철산3동)은 실제 성당에서 약 4km 떨어져 있었다. 카카오맵 장소 26363119 기준(2026-12-22)
-    it('좌표가 노온사동 성당 자리이고 검색용 구조화 데이터와 같다', () => {
+    // 2027년 1월 24일에 옮기는 새 성당 자리도 함께 적어, 주소와 좌표가 짝이 맞는지 본다
+    it('좌표가 주소의 성당 자리이고 검색용 구조화 데이터와 같다', () => {
+        const places = {
+            '경기도 광명시 아방리 2길 10': [37.442936, 126.845818],
+            '경기도 부천시 소사구 연동로 109': [37.47155, 126.82608],
+        };
+        const [lat, lng] = places[CHURCH_DATA.info.address];
         const { latitude, longitude } = CHURCH_DATA.info.geo;
-        expect(Math.abs(latitude - 37.442936)).toBeLessThan(0.001);
-        expect(Math.abs(longitude - 126.845818)).toBeLessThan(0.001);
+        expect(Math.abs(latitude - lat)).toBeLessThan(0.001);
+        expect(Math.abs(longitude - lng)).toBeLessThan(0.001);
         for (const file of ['index.html', 'about.html', 'visit.html']) {
             const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
             expect(html, file).toContain(`"latitude": ${latitude},`);

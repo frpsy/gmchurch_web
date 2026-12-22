@@ -276,7 +276,9 @@ const CHURCH_DATA = {
             noticeTitle: "성탄 예배",   // 첫 화면 버튼 아래 한 줄. 시각은 notices의 when을 이어 쓴다
             notices: [
                 { title: "성탄 밤 감사성찬례", summary: "12월 24일(목) 저녁 8시", when: "24일(목) 저녁 8시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-24" },
-                { title: "성탄 대축일 감사성찬례", summary: "12월 25일(금) 오전 11시", when: "25일(금) 오전 11시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-25" }
+                { title: "성탄 대축일 감사성찬례", summary: "12월 25일(금) 오전 11시", when: "25일(금) 오전 11시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-25" },
+                // hero: 첫 화면 한 줄의 제목. 앞선 안내(성탄)가 끝나면 이어서 뜬다. 자세한 내용은 visit.move
+                { title: "새 성당으로 옮깁니다", summary: "1월 24일(주일) · 부천시 소사구 연동로 109", when: "1월 24일(주일)", hero: "새 성당으로 옮깁니다", href: "visit.html#new-church", until: "2027-01-24" }
             ]
         },
         sermon: { title: "최근 설교", more: "설교와 강연 보기" },
@@ -931,6 +933,24 @@ const CHURCH_DATA = {
 
     // 오시는 길(visit.html) — {phone}은 info.phone으로 치환
     visit: {
+        // 새 성당 이전 안내(2026-12-22). 날짜는 12월 20일 주보, 주소는 홈페이지팀 확인, 지번·우편번호·좌표는 카카오맵·네이버지도 기준.
+        // 옮긴 뒤: info의 주소 칸을 아래 info 값으로 바꾸고 교통·주차를 새로 적은 다음, move를 지우고 node scripts/build-page-static.js 를 돌린다.
+        move: {
+            title: "1월 24일, 새 성당으로 옮깁니다",
+            now: "그 전까지는 지금 성당(광명시 아방리 2길 10)으로 오세요.",   // 이번 주에 오는 분이 새 주소로 가지 않게 맨 위에 둔다
+            lead: "2027년 1월 24일(주일)에 새 성당에서 입당 감사성찬례와 견진성사가 있을 예정입니다. 축성식은 오후&nbsp;3시&nbsp;30분입니다.",
+            addressLabel: "새 주소",
+            jibunLabel: "지번",
+            mapLabel: "지도에서 새 성당 보기",
+            info: {
+                address: "경기도 부천시 소사구 연동로 109",
+                addressShort: "경기도 부천시 소사구 연동로 109",
+                postalCode: "14785",
+                addressJibun: "경기도 부천시 소사구 옥길동 481-9",
+                addressDetail: { sido: "경기도", sigungu: "부천시 소사구", eupmyeondong: "옥길동", jibun: "481-9", road: "연동로 109" },
+                geo: { latitude: 37.47155, longitude: 126.82608 }
+            }
+        },
         locationTitle: "주소와 연락처",
         transportTitle: "교통·주차 안내",
         labels: { postal: "우편번호", phone: "전화", fax: "팩스", car: "승용차", bus: "버스", parking: "주차" },

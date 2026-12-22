@@ -25,6 +25,20 @@ export const PAGES = {
     'worship.html': [['BcpRenderer', ['worship-bcp']], ['WorshipRenderer', ['worship-services', 'worship-eucharist', 'worship-prayer']]],
 };
 
+// 검색용 구조화 데이터(JSON-LD)의 주소·좌표·전화도 data.js info에서 채운다. 주소를 옮길 때 한 곳만 고치면 된다
+export const LD_PAGES = ['index.html', 'about.html', 'visit.html'];
+
+function withJsonLd(html) {
+    const { addressDetail: a, postalCode, geo, phone, email } = runInContext(`${read('data.js')}\nCHURCH_DATA.info`, createContext({}));
+    const values = {
+        streetAddress: a.road, addressLocality: a.sigungu, addressRegion: a.sido, postalCode, email,
+        telephone: phone.replace(/^0/, '+82-'), latitude: geo.latitude, longitude: geo.longitude,
+    };
+    return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, block =>
+        Object.entries(values).reduce((out, [key, value]) =>
+            out.replace(new RegExp(`("${key}": )(?:"[^"]*"|[\\d.]+)`), (_, k) => k + JSON.stringify(value)), block));
+}
+
 function render(html, name, ids) {
     const ver = (html.match(/app\.js\?v=([\w-]+)/) || [])[1];
     const els = Object.fromEntries(ids.map(id => [id, { innerHTML: '' }]));
@@ -50,7 +64,8 @@ const tidy = html => html
     .split('\n').map(line => line.trim()).filter(Boolean).join('\n');
 
 export function build(file, html) {
-    for (const [name, ids] of PAGES[file]) {
+    if (LD_PAGES.includes(file)) html = withJsonLd(html);
+    for (const [name, ids] of PAGES[file] || []) {
         for (const [id, body] of Object.entries(render(html, name, ids))) {
             if (!body) throw new Error(`${file}: ${name}이(가) #${id}를 채우지 않았습니다.`);
             const slot = new RegExp(`(<div id="${id}">)(?:</div>|[\\s\\S]*?</div><!-- /${id} -->)`);
@@ -68,7 +83,7 @@ export const withoutStatic = html => Object.values(PAGES).flat().flatMap(([, ids
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const check = process.argv.includes('--check');
     let stale = 0;
-    for (const file of Object.keys(PAGES)) {
+    for (const file of new Set([...LD_PAGES, ...Object.keys(PAGES)])) {
         const before = read(file).replaceAll('\r\n', '\n');
         const after = build(file, before);
         if (before === after) continue;
