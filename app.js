@@ -62,8 +62,10 @@ const MapHelper = {
     // 네이버/카카오 iframe은 X-Frame-Options로 임베드 차단 → Google Maps output=embed 사용.
     // API 키 불필요, 다크/라이트·모바일/PC 모두 정상 동작.
     // q= 에 도로명 주소 문자열을 사용: Google 지오코딩이 한국 도로명 주소로 정확한 위치 핀 지정.
-    naverUrl:  "https://map.naver.com/p/search/%EB%8C%80%ED%95%9C%EC%84%B1%EA%B3%B5%ED%9A%8C%20%EA%B4%91%EB%AA%85%EA%B5%90%ED%9A%8C",
-    kakaoUrl:  "https://map.kakao.com/link/search/%EB%8C%80%ED%95%9C%EC%84%B1%EA%B3%B5%ED%9A%8C%20%EA%B4%91%EB%AA%85%EA%B5%90%ED%9A%8C",
+    // 길찾기는 info.mapQuery로 검색한다. 교회 이름이면 지도 회사에 등록된 자리로 가므로, 옮기는 날에는 주소로 바꾼다.
+    get naverUrl() { return this.naverSearch(CHURCH_DATA.info.mapQuery); },
+    get kakaoUrl() { return `https://map.kakao.com/link/search/${encodeURIComponent(CHURCH_DATA.info.mapQuery)}`; },
+    naverSearch(query) { return `https://map.naver.com/p/search/${encodeURIComponent(query)}`; },
 
     _embedSrc() {
         const addr = encodeURIComponent(CHURCH_DATA.info.address);
@@ -1172,20 +1174,9 @@ const VisitRenderer = {
         const move = v.move;
         el.innerHTML = `
             <h2 class="sr-only">주소와 교통</h2>
-            ${move ? `
-            <div class="info-card info-card--wide" id="new-church">
-                <h3>${move.title}</h3>
-                <p><strong>${move.now}</strong></p>
-                <p>${move.lead}</p>
-                <div class="visit-contact">
-                    <div class="info-row"><strong>${move.addressLabel}</strong><span>${move.info.address}</span></div>
-                    <div class="info-row"><strong>${move.jibunLabel}</strong><span>${move.info.addressJibun}</span></div>
-                    <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
-                </div>
-                <div class="newcomer-actions"><a class="btn-next" href="https://map.naver.com/p/search/${encodeURIComponent(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
-            </div>` : ''}
+            ${move ? `<a class="home-hero-notice visit-move-link" href="#new-church"><strong>${move.linkTitle}</strong><span>${move.linkWhen}</span></a>` : ''}
             <div class="info-card info-card--wide" id="location">
-                <h3>${v.locationTitle}</h3>
+                <h3>${move ? move.locationTitle : v.locationTitle}</h3>
                 ${MapHelper.html()}
                 <div class="visit-contact">
                     <div class="info-row"><strong>${L.postal}</strong><span>${postalCode}</span></div>
@@ -1215,6 +1206,19 @@ const VisitRenderer = {
                 </div>
                 <p class="visit-note">${v.note}</p>
             </div>
+            ${move ? `
+            <div class="info-card info-card--wide" id="new-church">
+                <h3>${move.title}</h3>
+                <p><strong>${move.now}</strong></p>
+                <p>${move.lead}</p>
+                <div class="visit-contact">
+                    <div class="info-row"><strong>${move.addressLabel}</strong><span>${move.info.address}</span></div>
+                    <div class="info-row"><strong>${move.jibunLabel}</strong><span>${move.info.addressJibun}</span></div>
+                    <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
+                    <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
+                </div>
+                <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
+            </div>` : ''}
         `;
     }
 };
@@ -4746,6 +4750,8 @@ const MenuOverlay = {
             g.bankName, g.bank, g.holder, g.receiptInfo));
         out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '위치 지도 길찾기 전화번호 팩스 이메일',
             info.address, info.addressJibun, '전화', info.phone, info.email));
+        if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 본당',
+            v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors));
         if (v.bus) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
             v.car, v.bus.stopLabel, v.bus.stop, v.bus.routes.map(r => r.no), v.bus.note, v.parking));
         const kids = (wor.main || []).find(m => m.id === 'children');
