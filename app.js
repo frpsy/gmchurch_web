@@ -4767,7 +4767,7 @@ const MenuOverlay = {
     _visitorItems(d, join) {
         const wor = d.worship || {}, f = wor.firstVisit || {}, c = wor.communion, v = d.visit || {}, g = d.giving, info = d.info || {};
         const sunday = (wor.main || []).find(m => m.id === 'main') || {};
-        const plain = (...parts) => join(...parts).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+        const plain = (...parts) => join(...parts).replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' ');
         const item = (label, href, group, keys, ...text) => ({ label, href, group, keys, text: plain(...text) });
         const out = [
             item('예배 안내', 'worship.html#guide', '예배와 기도', '예배 시간 주일 예배 일요일 11시',

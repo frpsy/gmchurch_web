@@ -276,10 +276,10 @@ echo "Done: $TODAY"
 ### 첫 화면은 자바스크립트를 기다리지 않는다 (2026-12-09)
 - 홈 첫 화면(제목·소개·예배 시각·두 버튼)은 `index.html`에 미리 들어 있다. `data.js`의 슬로건·비전·예배 시각·버튼 문구를 바꾸면 `node scripts/build-home-static.js`를 돌린다. 안 돌리면 `tests/firstPaint.test.js`가 실패한다. 휴대폰 첫 표시 2.25초 → 1.33초, 네이버처럼 JS를 덜 돌리는 검색엔진도 첫 화면 글을 읽는다.
 - 소개·어린이 예배·공동체·질문과 답·희망터·소그룹·오시는 길·예배의 본문도 HTML에 미리 들어 있다(2026-12-22). `data.js`나 해당 렌더러를 고치면 `node scripts/build-page-static.js`를 돌린다. 안 돌리면 `tests/pageStatic.test.js`가 실패한다. 날짜에 따라 바뀌는 내용(절기 배지)과 지도, `?v=`가 붙은 사진은 넣지 않는다.
-- **새 성당 이전(2027년 1월 10일 첫 예배, 24일 축성식)**: 한국 날짜로 1월 10일 0시가 되면 `data.js` 끝의 `applyChurchMove`가 주소·지도·길찾기·어린이 예배 장소를 새 성당 것으로 바꾸고, 홈과 오시는 길에 축성식 안내를 24일까지 띄운다. 배포는 필요 없다. 검색용 정적 HTML과 구조화 데이터는 그날 새벽 `bulletin-sync`가 다시 만들어 커밋한다. 사람이 할 일은 다음과 같다.
+- **새 성당 이전(2027년 1월 10일 첫 예배, 24일 축성식)**: 한국 날짜로 1월 10일 0시가 되면 `data.js` 끝의 `applyChurchMove`가 주소·지도·길찾기·어린이 예배 장소를 새 성당 것으로 바꾸고, 홈과 오시는 길에 축성식 안내를 24일까지 띄운다. 배포는 필요 없다. 검색용 정적 HTML과 구조화 데이터는 `bulletin-sync`가 0시 5분에 다시 만들어 커밋한다. GitHub 예약은 몇 시간 늦을 수 있어, 당일 아침에 안 바뀌었으면 두 저장소에서 손으로 한 번 실행한다. 사람이 할 일은 다음과 같다.
   1. 새 성당의 버스·주차를 확인하면 `visit.move.after`의 `car`·`parking` 문구를 고친다. 확인 전에는 사무실에 문의하라고 안내한다.
   2. 네이버·카카오·구글 지도의 장소 정보 수정을 요청한다. 새 자리가 등록되면 `visit.move.info.mapQuery`를 교회 이름으로 바꾼다.
-  3. 1월 24일이 지나면 `info`와 어린이 예배 장소에 새 값을 직접 적고 `visit.move`, `applyChurchMove`, `tests/churchMove.test.js`를 지운다. 층 안내는 `visit.floors`와 `labels.floors`로 남긴다. 그다음 `node scripts/build-page-static.js`를 돌린다.
+  3. 1월 24일이 지나면 `info`와 어린이 예배 장소에 새 값을 직접 적고 `visit.move`, `applyChurchMove`, `tests/churchMove.test.js`, `bulletin-sync.yml`의 1월 예약을 지운다. 층 안내는 `visit.floors`와 `labels.floors`로 남긴다. 그다음 `node scripts/build-page-static.js`를 돌린다.
   4. `ARCHITECTURE.md`, `docs/seo-guide.md`, `docs/wiki/church.md`, `docs/wiki/site.md`의 옛 주소를 고친다.
 - 자바스크립트가 넣는 첫 그림(어린이·희망터)은 `<head>`에 같은 `imagesrcset`·`imagesizes`로 preload를 둔다. 희망터 3.4초 → 1.9초.
 - JS가 채우는 빈 섹션에 패딩·테두리가 있으면 비어 있는 동안 맨 위에 떴다가 밀려난다(흔들림). `:empty { display: none; }`으로 숨긴다(「다음 걸음」).

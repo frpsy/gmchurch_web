@@ -49,8 +49,8 @@ describe('CHURCH_DATA.info', () => {
         expect(Math.abs(longitude - lng)).toBeLessThan(0.001);
         for (const file of ['index.html', 'about.html', 'visit.html']) {
             const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-            expect(html, file).toContain(`"latitude": ${latitude},`);
-            expect(html, file).toContain(`"longitude": ${longitude}`);
+            // 옮기는 날 새벽에는 HTML이 하루 늦을 수 있어 두 성당 자리 중 하나면 된다. 오늘 내용과 같은지는 pageStatic이 본다
+            expect(Object.values(places).some(([lat, lng]) => html.includes(`"latitude": ${lat},`) && html.includes(`"longitude": ${lng}`)), file).toBe(true);
         }
     });
 
