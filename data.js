@@ -935,8 +935,9 @@ const CHURCH_DATA = {
     // 오시는 길(visit.html) — {phone}은 info.phone으로 치환
     visit: {
         // 새 성당 이전 안내(2026-12-22). 첫 예배(1월 10일)·주소·층은 홈페이지팀 확인, 24일 입당 감사성찬례·견진성사·축성식은 12월 20일 주보, 지번·우편번호·좌표는 카카오맵·네이버지도 기준.
-        // 옮긴 뒤: info의 주소 칸을 아래 info 값으로 바꾸고 교통·주차를 새로 적은 다음, move를 지우고 node scripts/build-page-static.js 를 돌린다.
+        // 한국 날짜로 date가 되면 파일 끝의 applyChurchMove가 주소·지도·장소를 저절로 바꾸고 move를 치운다. 옮긴 뒤 정리는 docs/dev-guide.md
         move: {
+            date: "2027-01-10",
             title: "1월 10일, 새 성당으로 옮깁니다",
             linkTitle: "새 성당으로 옮깁니다",   // 맨 위 한 줄. 지금 성당 주소와 길찾기가 먼저 보이게 자세한 안내는 아래에 둔다
             linkWhen: "1월 10일(주일)부터",
@@ -956,6 +957,21 @@ const CHURCH_DATA = {
                 addressJibun: "경기도 부천시 소사구 옥길동 481-9",
                 addressDetail: { sido: "경기도", sigungu: "부천시 소사구", eupmyeondong: "옥길동", jibun: "481-9", road: "연동로 109" },
                 geo: { latitude: 37.47155, longitude: 126.82608 }
+            },
+            // 옮긴 날부터 쓰는 문구. 새 성당의 버스·주차는 아직 확인하지 못해 옛 안내만 뺀다(2026-12-22)
+            after: {
+                childrenPlace: "3층 어린이 예배실",
+                childrenLead: "주일 감사성찬례와 같은 시간에 3층 어린이 예배실에서 예배합니다.",
+                childrenSummary: "같은 시간에 3층 어린이 예배실에서 예배합니다.",
+                car: "내비게이션에서 <em>연동로 109</em>를 검색해 주세요.",
+                parking: "버스 편과 주차는 방문 전 교회 사무실에 문의해 주세요.",
+                parkingLabel: "버스·주차",
+                dedication: {
+                    title: "1월 24일, 새 성당 축성식",
+                    now: "1월 10일(주일)부터 새 성당에서 예배드립니다.",
+                    lead: "1월 24일(주일)에는 입당 감사성찬례와 견진성사가 있을 예정입니다. 축성식은 24일 오후&nbsp;3시&nbsp;30분입니다."
+                },
+                notice: { title: "새 성당 축성식", summary: "1월 24일(주일) 오후 3시 30분", when: "1월 24일(주일) 오후 3시 30분", hero: "새 성당 축성식", href: "visit.html#new-church", until: "2027-01-24" }
             }
         },
         locationTitle: "주소와 연락처",
@@ -2131,3 +2147,26 @@ const CHURCH_DATA = {
         }
     ]
 };
+
+// 새 성당으로 옮기는 날(visit.move.date, 한국 날짜)이 되면 주소·지도·장소 안내를 새 성당 것으로 바꾼다.
+// 배포하지 않아도 방문자 화면이 0시에 바뀐다. 검색용 정적 HTML은 매일 새벽 자동 작업(bulletin-sync)이 다시 만든다(2026-12-22)
+function applyChurchMove(data, now = new Date()) {
+    const { move } = data.visit;
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
+    if (!move || today < move.date) return data;
+    const { after } = move;
+    Object.assign(data.info, move.info);
+    const { visit } = data;
+    data.visit = { ...visit, car: after.car, bus: null, parking: after.parking, note: '',
+        labels: { ...visit.labels, parking: after.parkingLabel, floors: move.floorsLabel }, floors: move.floors,
+        move: null, dedication: today <= after.notice.until ? after.dedication : null };
+    const { notices } = data.home.worship;
+    data.home.worship.notices = [...notices.filter(n => n.href !== 'visit.html#new-church'), after.notice];
+    const children = data.worship.main.find(service => service.id === 'children');
+    children.place = after.childrenPlace;
+    children.summary = after.childrenSummary;
+    data.childrenWorship.place = after.childrenPlace;
+    data.childrenWorship.heroLead = after.childrenLead;
+    return data;
+}
+applyChurchMove(CHURCH_DATA);

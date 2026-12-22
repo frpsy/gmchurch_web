@@ -1194,6 +1194,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${L.phone}</strong><span>${tel}</span></div>
                     <div class="info-row"><strong>${L.fax}</strong><span>${fax}</span></div>
                 </div>
+                ${v.floors ? `<div class="info-row visit-floors"><strong>${L.floors}</strong><span>${v.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>` : ''}
             </div>
             <div class="info-card info-card--wide" id="parking">
                 <h3>${v.transportTitle}</h3>
@@ -1201,7 +1202,7 @@ const VisitRenderer = {
                     <strong>${L.car}</strong>
                     <span>${v.car}</span>
                 </div>
-                <div class="info-row">
+                ${v.bus ? `<div class="info-row">
                     <strong>${L.bus}</strong>
                     <span>
                         ${v.bus.stopLabel}: <strong>${v.bus.stop}</strong>
@@ -1210,12 +1211,12 @@ const VisitRenderer = {
                         </span>
                         <span class="bus-note">${v.bus.note}</span>
                     </span>
-                </div>
+                </div>` : ''}
                 <div class="info-row">
                     <strong>${L.parking}</strong>
                     <span>${v.parking}</span>
                 </div>
-                <p class="visit-note">${v.note}</p>
+                ${v.note ? `<p class="visit-note">${v.note}</p>` : ''}
             </div>
             ${move ? `
             <div class="info-card info-card--wide" id="new-church">
@@ -1229,6 +1230,12 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
                 </div>
                 <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
+            </div>` : ''}
+            ${v.dedication ? `
+            <div class="info-card info-card--wide" id="new-church">
+                <h3>${v.dedication.title}</h3>
+                <p><strong>${v.dedication.now}</strong></p>
+                <p>${v.dedication.lead}</p>
             </div>` : ''}
         `;
     }
@@ -4776,8 +4783,10 @@ const MenuOverlay = {
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 본당',
             v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors));
-        if (v.bus) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
-            v.car, v.bus.stopLabel, v.bus.stop, v.bus.routes.map(r => r.no), v.bus.note, v.parking));
+        if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
+            v.dedication.now, v.dedication.lead));
+        if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
+            v.car, v.bus ? [v.bus.stopLabel, v.bus.stop, ...v.bus.routes.map(r => r.no), v.bus.note] : [], v.parking));
         const kids = (wor.main || []).find(m => m.id === 'children');
         if (kids) out.push(item(kids.title, kids.href, '예배와 기도', '영아 유아 아기 아이 자녀 주일학교', kids.time, kids.place));
         const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
