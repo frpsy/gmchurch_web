@@ -947,7 +947,7 @@ const CHURCH_DATA = {
             addressLabel: "새 주소",
             jibunLabel: "지번",
             floorsLabel: "층 안내",
-            floors: ["1층 카페", "2층 본당", "3층 어린이 예배실"],
+            floors: ["1층 카페 겸 식당", "2층 본당", "3층 어린이 예배실·사무실"],
             mapLabel: "지도에서 새 성당 보기",
             info: {
                 mapQuery: "경기도 부천시 소사구 연동로 109",
@@ -958,14 +958,24 @@ const CHURCH_DATA = {
                 addressDetail: { sido: "경기도", sigungu: "부천시 소사구", eupmyeondong: "옥길동", jibun: "481-9", road: "연동로 109" },
                 geo: { latitude: 37.47155, longitude: 126.82608 }
             },
-            // 옮긴 날부터 쓰는 문구. 새 성당의 버스·주차는 아직 확인하지 못해 옛 안내만 뺀다(2026-12-22)
+            // 옮긴 날부터 쓰는 문구. 버스·주차는 그 전에도 「새 성당으로 옮깁니다」 카드에 미리 보인다.
+            // 버스 노선·시간은 카카오맵 길찾기 기준(2026-12-22), 주차 장소는 사용자 확인
             after: {
                 childrenPlace: "3층 어린이 예배실",
                 childrenLead: "주일 감사성찬례와 같은 시간에 3층 어린이 예배실에서 예배합니다.",
                 childrenSummary: "같은 시간에 3층 어린이 예배실에서 예배합니다.",
                 car: "내비게이션에서 <em>연동로 109</em>를 검색해 주세요.",
-                parking: "버스 편과 주차는 방문 전 교회 사무실에 문의해 주세요.",
-                parkingLabel: "버스·주차",
+                bus: {
+                    stopLabel: "내리는 정류장",
+                    stop: "부천남부생태공원입구",
+                    trips: [
+                        { from: "7호선 천왕역 2번 출구", no: "56-1", type: "green", time: "약 16분" },
+                        { from: "1호선 역곡역 남부", no: "99", type: "green", time: "약 19분" },
+                        { from: "1호선 오류동역", no: "6614", type: "green", time: "약 26분" }
+                    ],
+                    note: "걷는 시간을 포함했습니다. 99번은 일요일 배차 간격이 기니 도착 시각을 미리 확인해 주세요."
+                },
+                parking: "부천시 남부수자원생태공원 주차장(연동로 89)을 이용해 주세요.",
                 dedication: {
                     title: "1월 24일, 새 성당 축성식",
                     now: "1월 10일(주일)부터 새 성당에서 예배드립니다.",
@@ -2157,8 +2167,8 @@ function applyChurchMove(data, now = new Date()) {
     const { after } = move;
     Object.assign(data.info, move.info);
     const { visit } = data;
-    data.visit = { ...visit, car: after.car, bus: null, parking: after.parking, note: '',
-        labels: { ...visit.labels, parking: after.parkingLabel, floors: move.floorsLabel }, floors: move.floors,
+    data.visit = { ...visit, car: after.car, bus: after.bus, parking: after.parking, note: '',
+        labels: { ...visit.labels, floors: move.floorsLabel }, floors: move.floors,
         move: null, dedication: today <= after.notice.until ? after.dedication : null };
     const { notices } = data.home.worship;
     data.home.worship.notices = [...notices.filter(n => n.href !== 'visit.html#new-church'), after.notice];

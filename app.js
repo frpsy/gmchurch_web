@@ -1162,6 +1162,26 @@ const GivingRenderer = {
 
 /* ── VisitRenderer ───────────────────────────────────────── */
 const VisitRenderer = {
+    // 버스·주차 두 줄. trips가 있으면 출발지별 추천 경로, 없으면 지나는 노선 번호만 보인다
+    _busParking(bus, parking, L) {
+        const chip = r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`;
+        return `
+                ${bus ? `<div class="info-row">
+                    <strong>${L.bus}</strong>
+                    <span>
+                        ${bus.stopLabel}: <strong>${bus.stop}</strong>
+                        ${bus.trips
+        ? `<span class="bus-trips">${bus.trips.map(t => `<span class="bus-trip"><span>${t.from}</span>${chip(t)}<span>${t.time}</span></span>`).join('')}</span>`
+        : `<span class="bus-list">${bus.routes.map(chip).join('')}</span>`}
+                        <span class="bus-note">${bus.note}</span>
+                    </span>
+                </div>` : ''}
+                <div class="info-row">
+                    <strong>${L.parking}</strong>
+                    <span>${parking}</span>
+                </div>`;
+    },
+
     render() {
         const el = document.getElementById('visit-full');
         if (!el) return;
@@ -1202,20 +1222,7 @@ const VisitRenderer = {
                     <strong>${L.car}</strong>
                     <span>${v.car}</span>
                 </div>
-                ${v.bus ? `<div class="info-row">
-                    <strong>${L.bus}</strong>
-                    <span>
-                        ${v.bus.stopLabel}: <strong>${v.bus.stop}</strong>
-                        <span class="bus-list">
-                            ${v.bus.routes.map(r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`).join('')}
-                        </span>
-                        <span class="bus-note">${v.bus.note}</span>
-                    </span>
-                </div>` : ''}
-                <div class="info-row">
-                    <strong>${L.parking}</strong>
-                    <span>${v.parking}</span>
-                </div>
+                ${this._busParking(v.bus, v.parking, L)}
                 ${v.note ? `<p class="visit-note">${v.note}</p>` : ''}
             </div>
             ${move ? `
@@ -1228,6 +1235,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${move.jibunLabel}</strong><span>${move.info.addressJibun}</span></div>
                     <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
                     <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
+                    ${this._busParking(move.after.bus, move.after.parking, L)}
                 </div>
                 <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
             </div>` : ''}
@@ -4779,14 +4787,15 @@ const MenuOverlay = {
             c.groups.map(gr => join(gr.title, gr.lead, gr.items))));
         if (g) out.push(item('헌금 안내', 'giving.html', '헌금', '헌금 계좌 은행 후원 기부금 영수증',
             g.bankName, g.bank, g.holder, g.receiptInfo));
+        const busText = b => b ? [b.stopLabel, b.stop, ...(b.trips ? b.trips.map(t => `${t.from} ${t.no}번 ${t.time}`) : b.routes.map(r => r.no)), b.note] : [];
         out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '위치 지도 길찾기 전화번호 팩스 이메일',
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 본당',
-            v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors));
+            v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors, busText(v.move.after.bus), v.move.after.parking));
         if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
             v.dedication.now, v.dedication.lead));
         if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
-            v.car, v.bus ? [v.bus.stopLabel, v.bus.stop, ...v.bus.routes.map(r => r.no), v.bus.note] : [], v.parking));
+            v.car, busText(v.bus), v.parking));
         const kids = (wor.main || []).find(m => m.id === 'children');
         if (kids) out.push(item(kids.title, kids.href, '예배와 기도', '영아 유아 아기 아이 자녀 주일학교', kids.time, kids.place));
         const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
