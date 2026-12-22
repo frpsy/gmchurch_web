@@ -66,14 +66,14 @@
     --dur-slow:        0.3s;
     --hover-shadow:    0 12px 36px rgba(28, 67, 54, 0.14);
     --hover-shadow-sm: 0 8px 26px rgba(28, 67, 54, 0.11);
-    /* Type scale — 본문·컴포넌트 공통 (크기 난립 방지) */
+    /* Type scale — 본문·컴포넌트 공통. 13·14·15·16·18·20px 여섯 단계만 쓴다(2026-12-22, 소수점 크기 정리) */
     --fs-label:  0.8125rem;   /* 소형 라벨·캡션 */
-    --fs-md:     0.85rem;   /* 중간 캡션·부가 본문 */
-    --fs-sub:    1.3rem;    /* 작은 구역 제목 */
-    --fs-sm:     0.9rem;    /* 보조 본문 */
+    --fs-md:     0.875rem;  /* 14px. 중간 캡션·부가 본문 */
+    --fs-sub:    1.25rem;   /* 20px. 작은 구역 제목 */
+    --fs-sm:     0.875rem;  /* 14px. 보조 본문·버튼 (--fs-md와 같은 단계) */
     --fs-body:   1rem;      /* 기본 본문 */
     --fs-lead:   1.125rem;  /* 카드 제목 등 */
-    --fs-desc:   0.95rem;   /* 문장형 카드·목록 설명 (15.2px, 내비용 --fs-sm과 분리) */
+    --fs-desc:   0.9375rem; /* 15px. 문장형 카드·목록 설명 */
     /* Line-height — 역할별 행간 */
     --lh-tight:   1.2;      /* 큰 제목 */
     --lh-heading: 1.45;     /* 중간 제목·리드 */
@@ -1047,7 +1047,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 /* ── 월간 교회력 달력 위젯 ─────────────────────────────── */
 .lit-cal {
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     overflow: hidden;
     max-width: 560px;
 }
@@ -1253,11 +1253,11 @@ html[data-theme="dark"] .lit-current-tag {
 
 .church-mottoes { display: grid; gap: 0.75rem; max-width: 860px; margin: 0 auto 2.5rem; text-align: center; }
 .church-mottoes > div { padding: 1.25rem 1rem; background: var(--md-secondary-container); border-radius: var(--radius-card); }
-.church-mottoes dt { margin-bottom: 0.4rem; color: var(--md-primary); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; }
+.church-mottoes dt { margin-bottom: 0.4rem; color: var(--md-primary); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.04em; }
 .church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 650; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
 .church-mottoes > div { display: flex; flex-direction: column; justify-content: center; }
-.church-mottoes .church-motto-theme { margin-top: 0.5rem; color: var(--md-primary); font-size: 0.9375rem; font-weight: 600; }
-.church-mottoes .church-motto-verse { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.875rem; font-weight: 400; line-height: 1.7; }
+.church-mottoes .church-motto-theme { margin-top: 0.5rem; color: var(--md-primary); font-size: var(--fs-desc); font-weight: 600; }
+.church-mottoes .church-motto-verse { margin-top: 0.75rem; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 400; line-height: 1.7; }
 .church-motto-verse cite { display: block; margin-top: 0.15rem; font-style: normal; }
 @media (min-width: 640px) {
     .church-mottoes { grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -1270,7 +1270,7 @@ html[data-theme="dark"] .lit-current-tag {
     text-align: left;
 }
 .philosophy-intro p {
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
     color: var(--text);
     line-height: 1.9;
     margin-bottom: 0.75rem;
@@ -1395,7 +1395,7 @@ html[data-theme="dark"] .lit-current-tag {
     font-size: 1.7rem;
     color: #fff;
 }
-.clergy-name { font-size: 1.2rem; font-weight: 700; color: var(--heading); letter-spacing: -0.01em; }
+.clergy-name { font-size: var(--fs-sub); font-weight: 700; color: var(--heading); letter-spacing: -0.01em; }
 .clergy-title { font-size: var(--fs-md); color: var(--theme); font-weight: 600; margin-top: 0.25rem; letter-spacing: 0.02em; word-break: keep-all; overflow-wrap: break-word; }
 .clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: var(--lh-body); margin-top: 1rem; opacity: 0.85; }
 /* 사제 카드의 연락처·저서·블로그 링크: 레이아웃은 그대로, 누름 영역만 24px 이상으로 */
@@ -1988,7 +1988,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     #main-nav .nav-inner { gap: 0.25rem; padding-inline: 0.75rem; }
     #main-nav .nav-actions { gap: 0; }
     #main-nav .nav-logo { gap: 0.5rem; }
-    #main-nav .nav-logo-name { font-size: 0.875rem; }
+    #main-nav .nav-logo-name { font-size: var(--fs-sm); }
 }
 
 
@@ -2076,7 +2076,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     margin-bottom: 1rem;
 }
 .logo-anglican-title {
-    font-size: 1.3rem;
+    font-size: var(--fs-sub);
     font-weight: 700;
     color: var(--heading);
     margin: 0.25rem 0 0;
@@ -2464,7 +2464,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     padding: var(--space-5);
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     transition: background var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
 #press-table .press-item::before { content: none; }
@@ -2533,8 +2533,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .faq-item {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-card);
     overflow: hidden;
     transition: border-color var(--dur), box-shadow var(--dur);
 }
@@ -3070,7 +3069,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .lectionary-card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     overflow: hidden;
     max-width: 560px;
 }
@@ -3093,7 +3092,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     border-bottom: 1px solid var(--border);
 }
 .lectionary-card-week {
-    font-size: 1.05rem;
+    font-size: var(--fs-lead);
     font-weight: 700;
     color: var(--heading);
     margin: 0 0 0.2rem;
@@ -3608,7 +3607,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 .emmaus-stage {
     background: var(--white);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     padding: 2rem 1.75rem;
     border: 1px solid var(--border);
 }
@@ -3676,7 +3675,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 .nurture-part {
     background: var(--white);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-card);
     border: 1px solid var(--border);
     padding: 1.5rem;
 }
@@ -3724,6 +3723,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     font-size: var(--fs-sm);
     font-weight: 600;
     padding-block: 0.4rem;
+}
+.emmaus-contact-link span {   /* 밑줄은 글자에만. 링크에 걸면 아이콘 뒤 빈칸까지 그어진다 */
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
@@ -3751,7 +3752,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .placeholder-icon { font-size: 3rem; margin-bottom: 1.5rem; }
 .placeholder-title {
-    font-size: 1.3rem;
+    font-size: var(--fs-sub);
     font-weight: 700;
     color: var(--heading);
     margin-bottom: 0.75rem;
@@ -3780,7 +3781,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .story-lead {
     max-width: 760px;
     margin: 0 auto;
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
     color: var(--text);
     line-height: 1.8;
     width: fit-content;
@@ -4055,7 +4056,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     gap: 0.3rem;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     padding: 1.2rem 1.4rem;
     text-decoration: none;
     color: inherit;
@@ -5959,8 +5960,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .children-rhythm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 2rem; }
 .children-rhythm-grid article { border-top: 1px solid var(--border); padding-top: 1.5rem; }
 .children-rhythm-grid article > div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; margin-bottom: .85rem; }
-.children-rhythm-grid .section-eyebrow { margin: 0; padding: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: .85rem; }
-.children-rhythm-grid h3 { font-size: 1.2rem; color: var(--heading); margin: 0; line-height: 1.35; }
+.children-rhythm-grid .section-eyebrow { margin: 0; padding: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: var(--fs-sm); }
+.children-rhythm-grid h3 { font-size: var(--fs-sub); color: var(--heading); margin: 0; line-height: 1.35; }
 .children-rhythm-grid article > p:last-child { max-width: 34rem; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
 .children-story { padding-block: clamp(3rem, 6vw, 5rem); }
 .children-story-heading { max-width: var(--content-read); margin: 0 auto 2.25rem; text-align: center; }
@@ -5989,7 +5990,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 #children-full .children-rhythm-grid article { border: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 1.15rem 1.25rem 1.25rem; }
 #children-full .children-rhythm-grid article > div { flex-direction: row; align-items: center; gap: .7rem; margin-bottom: .5rem; }
 #children-full .children-rhythm-grid .section-eyebrow { width: 2rem; height: 2rem; font-size: .8rem; }
-#children-full .children-rhythm-grid h3 { font-size: 1.1rem; }
+#children-full .children-rhythm-grid h3 { font-size: var(--fs-lead); }
 #children-full .children-rhythm-grid article > p:last-child { margin: 0; line-height: 1.65; }
 #children-full .children-service { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: .25rem 1.25rem; }
 #children-full .children-service dl > div:first-child { border-top: 0; }
@@ -6006,8 +6007,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-step figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }
 .hope-step img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hope-step-body { padding: 1.25rem 1.25rem 1.5rem; }
-.hope-step-num { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .7rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); font-size: .85rem; font-weight: 650; }
-.hope-step h3 { margin: 0 0 .5rem; font-size: 1.15rem; line-height: 1.35; color: var(--heading); }
+.hope-step-num { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .7rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); font-size: var(--fs-sm); font-weight: 650; }
+.hope-step h3 { margin: 0 0 .5rem; font-size: var(--fs-lead); line-height: 1.35; color: var(--heading); }
 .hope-step p { margin: 0; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
 .hope-history { padding-block: clamp(3rem, 6vw, 5rem); }
 .hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
@@ -6032,7 +6033,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 @media (max-width: 768px) {
     .children-lead { font-size: 1rem; }
     .children-rhythm-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; max-width: 560px; margin-inline: auto; }
-    .children-rhythm-grid h3 { font-size: 1.125rem; }
+    .children-rhythm-grid h3 { font-size: var(--fs-lead); }
     .children-photo-grid { gap: 1.5rem .75rem; }
     .children-story-heading { margin-bottom: 1.75rem; }
     .children-service-summary { gap: .5rem 1.25rem; }

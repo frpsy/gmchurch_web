@@ -16,7 +16,7 @@
 | news | 교회 소식(주보 교회소식, 날짜별 목록) | noindex |
 | newcomer | 참여 안내: 예배 참여 방법, 전례, 공간, 영성체, 문의 | |
 | community | 공동체 허브 | |
-| hopecenter / emmaus / smallgroup | 사역 상세 | 엠마우스 가안 |
+| hopecenter / emmaus / smallgroup | 사역 상세 | 엠마우스 준비 중(함께 참여하기에 표시) |
 | greenchurch | 녹색교회 | |
 | sundays | 교회력 허브: 이달의 교회력·전례독서·절기·특별 주일 | |
 | media / videos / gallery / links | 미디어·자료 | gallery noindex |
