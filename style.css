@@ -4046,7 +4046,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 .visit-contact { margin-top: 1.5rem; }
 
-/* 새 성당 이전 안내(2026-12-22): PC 두 칸 배치에서도 맨 위 한 줄을 다 쓴다 */
+/* 새 성당 이전 안내(2026-12-22): 맨 위 한 줄과 자세한 안내는 PC 두 칸 배치에서도 가로를 다 쓴다 */
+#visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; }
 #visit-full > #new-church { grid-column: 1 / -1; max-width: none; }
 #new-church > p + p { margin-top: 0.5rem; }
 #new-church .newcomer-actions { margin-top: 1.25rem; }

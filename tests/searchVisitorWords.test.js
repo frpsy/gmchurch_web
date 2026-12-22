@@ -27,6 +27,7 @@ it.each([
     ['주차장', 'visit.html#parking'],
     ['영아', 'children.html'],
     ['유튜브', 'videos.html'],
+    ...(CHURCH_DATA.visit.move ? [['새 성당', 'visit.html#new-church'], ['이사', 'visit.html#new-church'], ['부천', 'visit.html#new-church']] : []),
 ])('「%s」 검색은 %s를 찾는다', (q, href) => {
     expect(hrefs(q)).toContain(href);
 });
@@ -56,7 +57,7 @@ it('홈의 특별한 날 예배 안내는 한국 날짜로 그날까지만 보�
     expect(at('2026-12-26T00:01:00+09:00')).toBe('');
 });
 
-it('첫 화면 한 줄은 성탄 안내가 끝난 뒤 새 성당 이전 안내로 바뀐다', () => {
+it.runIf(CHURCH_DATA.visit.move)('첫 화면 한 줄은 성탄 안내가 끝난 뒤 새 성당 이전 안내로 바뀐다', () => {
     const { notices } = runInContext('CHURCH_DATA.home.worship', sandbox);
     const home = runInContext('IndexRenderer', sandbox);
     const first = iso => home._activeNotices(notices, new Date(iso))[0]?.hero;

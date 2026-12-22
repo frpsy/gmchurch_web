@@ -35,10 +35,15 @@ describe('CHURCH_DATA.info', () => {
     // 2027년 1월 24일에 옮기는 새 성당 자리도 함께 적어, 주소와 좌표가 짝이 맞는지 본다
     it('좌표가 주소의 성당 자리이고 검색용 구조화 데이터와 같다', () => {
         const places = {
-            '경기도 광명시 아방리 2길 10': [37.442936, 126.845818],
-            '경기도 부천시 소사구 연동로 109': [37.47155, 126.82608],
+            '경기도 광명시 아방리 2길 10': [37.442936, 126.845818, '14335', '노온사동 373-1'],
+            '경기도 부천시 소사구 연동로 109': [37.47155, 126.82608, '14785', '옥길동 481-9'],
         };
-        const [lat, lng] = places[CHURCH_DATA.info.address];
+        const { address, addressShort, addressJibun, addressDetail, postalCode } = CHURCH_DATA.info;
+        const [lat, lng, postal, jibun] = places[address];
+        expect(addressShort).toBe(address);
+        expect(postalCode).toBe(postal);
+        expect(addressJibun).toContain(jibun);
+        expect(`${addressDetail.eupmyeondong} ${addressDetail.jibun}`).toBe(jibun);
         const { latitude, longitude } = CHURCH_DATA.info.geo;
         expect(Math.abs(latitude - lat)).toBeLessThan(0.001);
         expect(Math.abs(longitude - lng)).toBeLessThan(0.001);
