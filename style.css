@@ -2516,9 +2516,9 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 공유는 오른쪽 위 둥근 단추 하나다. 위아래 음수 여백으로 카드 높이를 늘리지 않는다(2026-12-12) */
 #press-table .press-link { grid-column: 1 / -1; }
 .press-share { position: relative; grid-column: 2; grid-row: 1; align-self: start; margin: -10px -10px -10px 0; }
-.press-share-btn { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--md-primary); font-size: var(--fs-sub); cursor: pointer; }
-.press-share-btn:hover { background: var(--green-light); }
-.press-share-status:not(:empty) { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 2; inline-size: max-content; max-inline-size: 16rem; padding: var(--space-2) var(--space-3); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); color: var(--text-muted); font-size: var(--fs-label); }
+:is(.press-share, .bulletin-share) .share-btn { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--md-primary); font-size: var(--fs-sub); cursor: pointer; }
+:is(.press-share, .bulletin-share) .share-btn:hover { background: var(--green-light); }
+:is(.press-share, .bulletin-share) .share-status:not(:empty) { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 2; inline-size: max-content; max-inline-size: 16rem; padding: var(--space-2) var(--space-3); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); color: var(--text-muted); font-size: var(--fs-label); }
 
 /* ── FAQ (faq.html) ─────────────────────────────────────── */
 .container--narrow { max-width: var(--content-narrow); }
@@ -5359,6 +5359,18 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 .bulletin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .bulletin-actions .bulletin-pdf-btn { margin-top: 0; }
 .bulletin-news-toggle { cursor: pointer; font-family: inherit; }
+/* 공유는 언론보도 카드와 같은 아이콘 단추로, 같은 줄 오른쪽 끝에 둔다. 글자를 넣으면 휴대폰에서 혼자 아랫줄로 떨어진다(2026-12-22 사용자 지적) */
+.bulletin-share { position: relative; margin-inline-start: auto; }
+.bulletin-share .share-btn { border: 1px solid var(--border); background: var(--white); }
+@media (max-width: 480px) {
+    .bulletin-actions { flex-wrap: nowrap; }
+    .bulletin-pdf-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 340px) {
+    .bulletin-actions { gap: 0.35rem; }
+    .bulletin-actions .bulletin-pdf-btn { padding-inline: 0.7rem; }
+    .bulletin-news-toggle .ico { display: none; }
+}
 .bulletin-news-toggle[aria-expanded="true"] { border-color: var(--theme); }
 .bulletin-news { margin-bottom: 1.25rem; }
 .bulletin-pdf-btn:hover {

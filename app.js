@@ -2029,8 +2029,8 @@ const PressRenderer = {
                     <a href="${url}" target="_blank" rel="noopener" class="press-link">${id ? withMark(title) : title}<span class="sr-only">(새 창)</span></a>
                     ${summary ? `<p class="press-summary">${summary}</p>` : ''}
                     ${id ? `<p class="press-share">
-                        <button type="button" class="press-share-btn" data-share="${id}">${icon('link')}<span class="sr-only">공유: ${title}</span></button>
-                        <span class="press-share-status" role="status"></span>
+                        <button type="button" class="share-btn" data-share="${id}">${icon('link')}<span class="sr-only">공유: ${title}</span></button>
+                        <span class="share-status" role="status"></span>
                     </p>` : `<span class="press-mark">${icon('external')}</span>`}
                 </li>`;
         };
@@ -2043,7 +2043,7 @@ const PressRenderer = {
 
         // 공유 주소는 이 기사 칸으로 바로 가는 press.html#id다
         el.onclick = async event => {
-            const button = event.target.closest('.press-share-btn');
+            const button = event.target.closest('.share-btn');
             if (!button) return;
             const article = articles.find(a => a.id === button.dataset.share);
             const url = `${location.origin}${location.pathname}#${article.id}`;
@@ -3069,7 +3069,7 @@ const BulletinRenderer = {
                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
                    </svg>`;
         const pdfBtn = item.pdf
-            ? `<a href="${item.pdf}" class="bulletin-pdf-btn" download>${pdfSvg} PDF 내려받기</a>`
+            ? `<a href="${item.pdf}" class="bulletin-pdf-btn" download>${pdfSvg} <span>PDF<span class="bulletin-pdf-word"> 내려받기</span></span></a>`
             : '';
         const verse = showVerse ? this._verseHtml(item) : '';
         const news = item.news && item.news.length ? NewsRenderer._gridHtml(item.news, item.date) : '';
@@ -3084,7 +3084,8 @@ const BulletinRenderer = {
         const toggle = news
             ? `<button type="button" class="bulletin-pdf-btn bulletin-news-toggle" aria-expanded="false" aria-controls="${newsId}">${icon('pen')} 교회 소식 보기</button>`
             : '';
-        const actions = toggle || pdfBtn ? `<div class="bulletin-actions">${toggle}${pdfBtn}</div>` : '';
+        const share = `<span class="bulletin-share"><button type="button" class="share-btn" data-share="${item.date}">${icon('link')}<span class="sr-only">공유: ${item.label} 주보</span></button><span class="share-status" role="status"></span></span>`;
+        const actions = `<div class="bulletin-actions">${toggle}${pdfBtn}${share}</div>`;
         const newsBox = news ? `<div class="bulletin-news" id="${newsId}" hidden>${news}</div>` : '';
         return `${verse}${actions}${newsBox}<div class="bulletin-pages" id="bulletin-pages-${item.date}">${imgs}</div>`;
     },
@@ -3199,6 +3200,8 @@ const BulletinRenderer = {
         el.addEventListener('click', e => {
             const toggle = e.target.closest('.bulletin-news-toggle');
             if (toggle) this._toggleNews(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+            const share = e.target.closest('.share-btn');
+            if (share) this._share(share, items.find(item => item.date === share.dataset.share));
             const img = e.target.closest('.bulletin-page');
             if (img) open(img);
         });
@@ -3211,6 +3214,16 @@ const BulletinRenderer = {
         const page = selected < 0 ? 0 : Math.floor(selected / this._PER_PAGE);
         this._renderPage(el, items, page, items[selected]?.date);
         this.revealNews(hash);
+    },
+
+    // 받은 사람이 열면 그 주보가 펼쳐진다. 교회 소식을 펴 둔 채 누르면 소식까지 펼친 주소를 보낸다
+    async _share(button, item) {
+        const newsOpen = button.closest('.bulletin-actions').querySelector('.bulletin-news-toggle[aria-expanded="true"]');
+        const url = `${location.origin}${location.pathname}#bulletin-${newsOpen ? 'news-' : ''}${item.date}`;
+        const result = await SermonShare.send({ title: `광명교회 주보 ${item.label}`, url }, navigator);
+        const status = button.nextElementSibling;
+        status.textContent = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' }[result] || '';
+        setTimeout(() => { status.textContent = ''; }, 2500);
     },
 
     _toggleNews(toggle, open) {
