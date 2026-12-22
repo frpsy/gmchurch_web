@@ -32,3 +32,24 @@ it.each([
 it('발췌에 HTML 태그가 섞이지 않는다', () => {
     expect(items.every(i => !/[<>]/.test(i.text))).toBe(true);
 });
+
+it('최근 주보의 교회 소식을 찾고, 누르면 그 소식이 펼쳐지는 주소로 간다(2026-12-22)', () => {
+    const news = overlay._newsItems({ bulletins: { items: [
+        { date: '2026-12-20', label: '2026년 12월 20일', news: [
+            { title: '성탄 전례 안내', body: '- (24일) 저녁 8시 성탄 밤 감사성찬례\n- (25일) 오전 11시' },
+            { title: '이번 주 애찬 준비', body: '이름' }] },
+        { date: '2026-12-13', label: '2026년 12월 13일', news: [{ title: '성탄 전례 안내', body: '지난 안내' }] }
+    ] } });
+    expect(news).toHaveLength(1);
+    expect(news[0]).toMatchObject({ href: 'bulletin.html#bulletin-news-2026-12-20', group: '교회 소식 · 12월 20일' });
+    expect(news[0].text).toContain('성탄 밤 감사성찬례');
+});
+
+it('홈의 특별한 날 예배 안내는 한국 날짜로 그날까지만 보인다', () => {
+    const home = runInContext('IndexRenderer', sandbox);
+    const list = [{ title: 'a', until: '2026-12-24' }, { title: 'b', until: '2026-12-25' }];
+    const at = iso => home._activeNotices(list, new Date(iso)).map(n => n.title).join('');
+    expect(at('2026-12-24T23:59:00+09:00')).toBe('ab');
+    expect(at('2026-12-25T00:01:00+09:00')).toBe('b');
+    expect(at('2026-12-26T00:01:00+09:00')).toBe('');
+});
