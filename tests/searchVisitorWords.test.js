@@ -55,3 +55,12 @@ it('홈의 특별한 날 예배 안내는 한국 날짜로 그날까지만 보�
     expect(at('2026-12-25T00:01:00+09:00')).toBe('b');
     expect(at('2026-12-26T00:01:00+09:00')).toBe('');
 });
+
+it('첫 화면 한 줄은 성탄 안내가 끝난 뒤 새 성당 이전 안내로 바뀐다', () => {
+    const { notices } = runInContext('CHURCH_DATA.home.worship', sandbox);
+    const home = runInContext('IndexRenderer', sandbox);
+    const first = iso => home._activeNotices(notices, new Date(iso))[0]?.hero;
+    expect(first('2026-12-25T12:00:00+09:00')).toBeUndefined();
+    expect(first('2026-12-26T12:00:00+09:00')).toBe('새 성당으로 옮깁니다');
+    expect(home._activeNotices(notices, new Date('2027-01-25T00:01:00+09:00'))).toHaveLength(0);
+});

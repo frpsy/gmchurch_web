@@ -276,6 +276,7 @@ echo "Done: $TODAY"
 ### 첫 화면은 자바스크립트를 기다리지 않는다 (2026-12-09)
 - 홈 첫 화면(제목·소개·예배 시각·두 버튼)은 `index.html`에 미리 들어 있다. `data.js`의 슬로건·비전·예배 시각·버튼 문구를 바꾸면 `node scripts/build-home-static.js`를 돌린다. 안 돌리면 `tests/firstPaint.test.js`가 실패한다. 휴대폰 첫 표시 2.25초 → 1.33초, 네이버처럼 JS를 덜 돌리는 검색엔진도 첫 화면 글을 읽는다.
 - 소개·어린이 예배·공동체·질문과 답·희망터·소그룹·오시는 길·예배의 본문도 HTML에 미리 들어 있다(2026-12-22). `data.js`나 해당 렌더러를 고치면 `node scripts/build-page-static.js`를 돌린다. 안 돌리면 `tests/pageStatic.test.js`가 실패한다. 날짜에 따라 바뀌는 내용(절기 배지)과 지도, `?v=`가 붙은 사진은 넣지 않는다.
+- **새 성당 이전(2027년 1월 24일)**: 안내는 `data.js`의 `visit.move`(오시는 길)와 `home.worship.notices`(홈)에 있다. 옮기는 날에는 ① `info`의 주소·지번·우편번호·좌표 칸을 `visit.move.info` 값으로 바꾸고 ② `visit`의 교통·주차와 어린이 예배 장소를 새로 적고 ③ `visit.move`를 지운 뒤 ④ `node scripts/build-page-static.js`를 돌린다. 구조화 데이터 3쪽의 주소·좌표는 이때 함께 바뀐다. 네이버·카카오·구글 지도의 장소 정보도 같은 날 고쳐야 길찾기 버튼이 새 성당으로 간다(이름 검색이라서).
 - 자바스크립트가 넣는 첫 그림(어린이·희망터)은 `<head>`에 같은 `imagesrcset`·`imagesizes`로 preload를 둔다. 희망터 3.4초 → 1.9초.
 - JS가 채우는 빈 섹션에 패딩·테두리가 있으면 비어 있는 동안 맨 위에 떴다가 밀려난다(흔들림). `:empty { display: none; }`으로 숨긴다(「다음 걸음」).
 
