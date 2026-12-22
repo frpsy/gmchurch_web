@@ -25,6 +25,8 @@ it.each([
     ['전화', 'visit.html#location'],
     ['버스', 'visit.html#parking'],
     ['주차장', 'visit.html#parking'],
+    ['영아', 'children.html'],
+    ['유튜브', 'videos.html'],
 ])('「%s」 검색은 %s를 찾는다', (q, href) => {
     expect(hrefs(q)).toContain(href);
 });
