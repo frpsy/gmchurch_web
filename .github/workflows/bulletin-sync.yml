@@ -38,6 +38,12 @@ jobs:
       - name: Sync bulletin entries
         run: node scripts/sync-bulletins.js
 
+      # 홈의 「주보 보기」 주소에 최신 주보 날짜가 들어 있다. 다시 만들지 않으면 아래 테스트가 실패해 주보가 등록되지 않는다(2026-12-22)
+      - name: Rebuild prerendered pages
+        run: |
+          node scripts/build-home-static.js
+          node scripts/build-page-static.js
+
       # 자동으로 지운 결과가 사이트를 깨뜨리지 않는지 확인한 뒤에만 커밋한다
       - name: Test
         run: npm test
