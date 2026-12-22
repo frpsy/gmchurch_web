@@ -1232,7 +1232,7 @@ const VisitRenderer = {
                 <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
             </div>` : ''}
             ${v.dedication ? `
-            <div class="info-card info-card--wide" id="new-church">
+            <div class="info-card info-card--wide visit-dedication" id="new-church">
                 <h3>${v.dedication.title}</h3>
                 <p><strong>${v.dedication.now}</strong></p>
                 <p>${v.dedication.lead}</p>
