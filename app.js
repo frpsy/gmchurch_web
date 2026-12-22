@@ -651,6 +651,12 @@ const IndexRenderer = {
         `;
     },
 
+    // until 날짜가 지나지 않은 안내만 고른다. 해외에서 열어도 한국 날짜로 본다.
+    _activeNotices(notices = [], now = new Date()) {
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
+        return notices.filter(n => n.until >= today);
+    },
+
     _worship() {
         const el = document.getElementById('worship-grid');
         if (!el) return;
@@ -660,7 +666,17 @@ const IndexRenderer = {
         // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다.
         const times = [...new Set(main.map(w => w.time).filter(Boolean))];
         const sharedTime = times.length === 1 ? times[0] : '';
+        // 성탄처럼 주일이 아닌 날의 예배는 그날까지만 맨 위에 보인다
+        const notices = this._activeNotices(home.notices);
         el.innerHTML = `
+            ${notices.length ? `<ul class="home-worship-list home-worship-notices">
+                ${notices.map(n => `
+                        <li><a href="${n.href}">
+                            <span class="home-worship-row"><strong>${n.title}</strong></span>
+                            <span class="home-worship-summary">${n.summary}</span>
+                        </a></li>
+                    `).join('')}
+            </ul>` : ''}
             ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
             <ul class="home-worship-list">
                 ${[...main.map(w => ({ ...w, href: /^[\w-]+\.html/.test(w.href || '') ? w.href : 'worship.html#main' })), ...(home.firstTime ? [home.firstTime] : [])].map(w => `
@@ -1185,7 +1201,7 @@ const LinksRenderer = {
                 <div class="links-grid">
                     ${group.items.map(item => `
                         <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="links-card">
-                            <span class="links-card-name">${item.name}</span>
+                            <span class="links-card-name">${item.name}<span class="sr-only">(새 창)</span></span>
                             <span class="links-card-desc">${item.desc}</span>
                         </a>
                     `).join('')}
@@ -1687,11 +1703,14 @@ const MediaRenderer = {
         if (!shorts || !shorts.featured || !shorts.featured.length) return '';
         const url = id => `https://www.youtube.com/shorts/${id}`;
         /* all은 최신순 — 맨 앞이 항상 '최신' 카드가 되고, 새 쇼츠를 앞에 넣으면 이전 최신은 목록으로 내려간다 */
-        const latest = shorts.all[0];
-        const cards = [{ ...latest, isLatest: true, ...(shorts.featured.find(f => f.id === latest.id) || {}) },
+        // 위 큰 카드로 이미 보인 영상은 쇼츠에서 되풀이하지 않는다(2026-12-22)
+        const above = new Set((CHURCH_DATA.media.videos || []).map(v => v.id));
+        const all = shorts.all.filter(v => !above.has(v.id));
+        const latest = all[0];
+        const cards = [{ ...latest, isLatest: latest.id === shorts.all[0].id, ...(shorts.featured.find(f => f.id === latest.id) || {}) },
             ...shorts.featured.filter(f => f.id !== latest.id)];
         const shown = new Set(cards.map(c => c.id));
-        const rest = shorts.all.filter(v => !shown.has(v.id));
+        const rest = all.filter(v => !shown.has(v.id));
         return `
             <section class="shorts" aria-labelledby="shorts-title">
                 <div class="shorts-head">
@@ -1788,10 +1807,7 @@ const PhotoGalleryRenderer = {
                                 <span class="photo-placeholder-label">${p.title}</span>
                                 <span class="photo-placeholder-badge">준비중</span>
                                </div>`
-                            : `<img src="${p.thumb}" alt="${p.alt}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="320">
-                               <div class="photo-overlay" aria-hidden="true">
-                                   <span class="photo-cat-badge">${p.category}</span>
-                               </div>`
+                            : `<img src="${p.thumb}" alt="${p.alt}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="320">`
                         }
                     </button>`;
                 }).join('')}
@@ -1825,21 +1841,40 @@ const PhotoGalleryRenderer = {
         if (!lb) return;
         const lbImg   = lb.querySelector('.gallery-lb-img');
         const lbClose = lb.querySelector('.gallery-lb-close');
+        const lbCount = lb.querySelector('.gallery-lb-count');
+        const visible = () => [...grid.querySelectorAll('.photo-item')]
+            .filter(item => item.dataset.pending !== 'true' && item.style.display !== 'none');
 
         // 닫은 뒤 키보드 사용자가 보던 사진으로 돌아오도록 연 항목을 기억한다.
         let opener = null;
-        const openLb = item => {
+        const show = item => {
             opener = item;
             lbImg.src      = item.dataset.src;
             lbImg.alt      = item.querySelector('img').alt;
+            const items = visible();
+            const at = items.indexOf(item);
+            lbCount.textContent = `${at + 1} / ${items.length}`;
+            // 넘길 때 기다리지 않게 앞뒤 사진을 미리 받는다
+            [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].dataset.src; });
+        };
+        // 고른 분류 안에서 앞뒤 사진으로 옮긴다. 끝에서는 처음으로 돌아간다.
+        const step = dir => {
+            const items = visible();
+            show(items[(items.indexOf(opener) + dir + items.length) % items.length]);
+        };
+        const openLb = item => {
+            show(item);
             lb.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             lbClose.focus();
+            BackClose.opened(closeLb);
         };
         const closeLb = () => {
+            if (!lb.classList.contains('is-open')) return;
             lb.classList.remove('is-open');
             document.body.style.overflow = '';
             if (opener) { opener.focus(); opener = null; }
+            BackClose.closed();
         };
 
         grid.addEventListener('click', e => {
@@ -1849,19 +1884,43 @@ const PhotoGalleryRenderer = {
         lbClose.addEventListener('click', closeLb);
         // 사진·설명 글자·닫기 버튼이 아닌 곳(빈 배경, 안쪽 여백)을 누르면 닫는다
         lb.addEventListener('click', e => {
-            if (!e.target.closest('.gallery-lb-img, .gallery-lb-close')) closeLb();
+            const stepBtn = e.target.closest('.gallery-lb-step');
+            if (stepBtn) { step(Number(stepBtn.dataset.step)); return; }
+            if (!e.target.closest('.gallery-lb-img, .gallery-lb-close, .gallery-lb-nav')) closeLb();
         });
+        // 옆으로 밀어 넘긴다. 두 손가락 확대와 위아래 움직임은 건드리지 않는다.
+        let touch = null;
+        lb.addEventListener('touchstart', e => {
+            touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { passive: true });
+        lb.addEventListener('touchend', e => {
+            if (!touch || (window.visualViewport?.scale || 1) > 1.01) return;
+            const dx = e.changedTouches[0].clientX - touch.x;
+            const dy = e.changedTouches[0].clientY - touch.y;
+            touch = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+        }, { passive: true });
         document.addEventListener('keydown', e => {
             if (!lb.classList.contains('is-open')) return;
             if (e.key === 'Escape') closeLb();
-            // 누를 수 있는 것은 닫기 버튼뿐이라 Tab은 그 자리에 둔다
-            if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }
+            if (e.key === 'ArrowLeft') step(-1);
+            if (e.key === 'ArrowRight') step(1);
+            // Tab은 창 안의 단추 사이에서만 돈다
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const buttons = [...lb.querySelectorAll('button')];
+                const at = buttons.indexOf(document.activeElement);
+                buttons[(at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+            }
         }, { signal });
         signal?.addEventListener('abort', () => {
             if (lb.classList.contains('is-open')) document.body.style.overflow = '';
         }, { once: true });
     }
 };
+
+// 제목 끝의 ↗만 다음 줄로 떨어지지 않게 마지막 낱말과 묶는다
+const withMark = title => title.replace(/\S+$/, last => `<span class="nowrap">${last}<span class="ext-mark"></span></span>`);
 
 /* ── PressRenderer ───────────────────────────────────────── */
 // 교회 연혁 (about.html#history) — 섬기는 이들 약력과 같은 타임라인 마크업 재사용
@@ -1934,7 +1993,7 @@ const PressRenderer = {
                         <span class="press-category">${category}</span>
                         <span class="press-source">${media} <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time></span>
                     </p>
-                    <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
+                    <a href="${url}" target="_blank" rel="noopener" class="press-link">${id ? withMark(title) : title}<span class="sr-only">(새 창)</span></a>
                     ${summary ? `<p class="press-summary">${summary}</p>` : ''}
                     ${id ? `<p class="press-share">
                         <button type="button" class="press-share-btn" data-share="${id}">${icon('link')}<span class="sr-only">공유: ${title}</span></button>
@@ -2470,6 +2529,7 @@ const PageSwitch = {
     init() {
         this._currentFile = this._file(location.pathname);
         window.addEventListener('popstate', event => {
+            if (BackClose.pop()) return;
             // 뒤로 가면 열려 있던 확대창과 메뉴를 먼저 닫는다
             document.getElementById('bulletin-lb')?.close();
             PortraitLightbox.close?.();
@@ -2828,6 +2888,35 @@ const SwipeNavigation = {
     }
 };
 
+/* ── BackClose ─────────────────────────────────────────────
+   확대창·전체 메뉴가 열려 있을 때 「뒤로」는 쪽을 떠나지 않고 창만 닫는다(2026-12-22).
+   열 때 기록을 한 칸 쌓고, 단추·Esc로 닫으면 그 칸을 도로 뺀다. */
+const BackClose = {
+    _close: null,
+    opened(close) {
+        this._close = close;
+        history.pushState({ ...history.state, overlay: true }, '');
+    },
+    closed() {
+        if (!this._close) return;
+        this._close = null;
+        if (history.state?.overlay) history.back();
+    },
+    // 메뉴 링크로 떠날 때는 쌓아 둔 칸을 새 주소가 대신 쓴다. 바꿔 쓸 칸이 있으면 true
+    release() {
+        const held = Boolean(this._close && history.state?.overlay);
+        this._close = null;
+        return held;
+    },
+    // 뒤로 가기를 창 닫기로 썼으면 true
+    pop() {
+        const close = this._close;
+        this._close = null;
+        close?.();
+        return Boolean(close);
+    }
+};
+
 /* ── Portrait Lightbox ─────────────────────────────────────
    성직자·주교 초상을 누르면 원본을 크게 보여 준다. 키보드(Enter·Space·Esc)로도 쓸 수 있다. */
 const PortraitLightbox = {
@@ -2855,12 +2944,14 @@ const PortraitLightbox = {
             overlay.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             overlay.focus();
+            BackClose.opened(close);
         };
         const close = () => {
             if (!overlay.classList.contains('is-open')) return;
             overlay.classList.remove('is-open');
             document.body.style.overflow = '';
             if (opener) { opener.focus(); opener = null; }
+            BackClose.closed();
         };
         this.close = close;
         overlay.addEventListener('click', close);
@@ -2952,7 +3043,7 @@ const BulletinRenderer = {
         if (!item.images || item.images.length === 0) {
             return verse + news + (pdfBtn || `<p class="bulletin-empty-inner">주보가 준비 중입니다.</p>`);
         }
-        // 주보 이미지를 먼저 펼쳐 두고, 교회 소식은 아래 버튼으로 연다(2026-12-09 사용자 지시)
+        // 주보 이미지를 펼쳐 두고 교회 소식은 버튼으로 연다(2026-12-09). 네 쪽을 다 내려가지 않게 버튼은 이미지 위에 둔다(2026-12-22)
         const imgs = item.images.map((src, i) =>
             `<img src="${src}" alt="${item.label} 주보 ${i + 1}쪽" loading="lazy" class="bulletin-page" tabindex="0" role="button">`
         ).join('');
@@ -2962,7 +3053,7 @@ const BulletinRenderer = {
             : '';
         const actions = toggle || pdfBtn ? `<div class="bulletin-actions">${toggle}${pdfBtn}</div>` : '';
         const newsBox = news ? `<div class="bulletin-news" id="${newsId}" hidden>${news}</div>` : '';
-        return `${verse}<div class="bulletin-pages" id="bulletin-pages-${item.date}">${imgs}</div>${actions}${newsBox}`;
+        return `${verse}${actions}${newsBox}<div class="bulletin-pages" id="bulletin-pages-${item.date}">${imgs}</div>`;
     },
 
     _renderPage(el, items, page, selectedDate) {
@@ -3049,6 +3140,7 @@ const BulletinRenderer = {
             </div>`;
         document.body.appendChild(dlg);
         dlg.querySelector('.bulletin-lb-close').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('close', () => BackClose.closed());
         dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape' && dlg.open) dlg.close();
@@ -3069,16 +3161,11 @@ const BulletinRenderer = {
             dlg.querySelector('.bulletin-lb-img').src = img.src;
             dlg.querySelector('.bulletin-lb-img').alt = img.alt;
             dlg.showModal();
+            BackClose.opened(() => dlg.close());
         };
         el.addEventListener('click', e => {
             const toggle = e.target.closest('.bulletin-news-toggle');
-            if (toggle) {
-                const box = document.getElementById(toggle.getAttribute('aria-controls'));
-                const open = toggle.getAttribute('aria-expanded') !== 'true';
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.lastChild.textContent = open ? ' 교회 소식 접기' : ' 교회 소식 보기';
-                if (box) box.hidden = !open;
-            }
+            if (toggle) this._toggleNews(toggle, toggle.getAttribute('aria-expanded') !== 'true');
             const img = e.target.closest('.bulletin-page');
             if (img) open(img);
         });
@@ -3087,9 +3174,32 @@ const BulletinRenderer = {
             e.preventDefault();
             open(e.target);
         });
-        const selected = items.findIndex(item => `#bulletin-${item.date}` === hash);
+        const selected = items.findIndex(item => [`#bulletin-${item.date}`, `#bulletin-news-${item.date}`].includes(hash));
         const page = selected < 0 ? 0 : Math.floor(selected / this._PER_PAGE);
         this._renderPage(el, items, page, items[selected]?.date);
+        this.revealNews(hash);
+    },
+
+    _toggleNews(toggle, open) {
+        const box = document.getElementById(toggle.getAttribute('aria-controls'));
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.lastChild.textContent = open ? ' 교회 소식 접기' : ' 교회 소식 보기';
+        if (box) box.hidden = !open;
+    },
+
+    // #bulletin-news-날짜 주소(검색 결과·홈 안내)는 그 주보와 소식을 함께 펼친다
+    revealNews(hash) {
+        const date = /^#bulletin-news-(\d{4}-\d{2}-\d{2})$/.exec(hash || '')?.[1];
+        const el = date && document.getElementById('bulletin-full');
+        if (!el) return;
+        const { items } = CHURCH_DATA.bulletins;
+        const index = items.findIndex(item => item.date === date);
+        if (index < 0) return;
+        if (document.getElementById(`bulletin-panel-${date}`)?.hidden !== false) {
+            this._renderPage(el, items, Math.floor(index / this._PER_PAGE), date);
+        }
+        const toggle = el.querySelector(`[aria-controls="bulletin-news-${date}"]`);
+        if (toggle && toggle.getAttribute('aria-expanded') !== 'true') this._toggleNews(toggle, true);
     }
 };
 
@@ -3242,6 +3352,7 @@ const NewsRenderer = {
     // 다음 달)로, 월이 있으면 주보 날짜에서 가장 가까운 앞날로 해석한다. 요일이 이미 있으면 그대로 둔다.
     _withWeekdays(text, bulletinDate) {
         if (!bulletinDate) return text;
+        text = text.replace(/\((\d{1,2}일)\)/g, '$1');   // 「(24일)」에 요일을 붙이면 괄호가 겹친다
         const [by, bm, bd] = bulletinDate.split('-').map(Number);
         return text.replace(/(?<![\d가-힣])(?<!지난 )(?:(\d{1,2})월 )?(\d{1,2})일(?!\s*\()/g, (all, month, day) => {
             let m = month ? Number(month) : bm;
@@ -3707,7 +3818,7 @@ const SundaysRenderer = {
                     <p class="section-eyebrow" style="margin-bottom:0.4rem;">현재 절기 — ${cs.dateLabel}</p>
                     <p style="font-size:1.45rem; font-weight:700; color:var(--heading); margin:0 0 0.3rem;">${icon(cs.symbol)} ${cs.name}</p>
                     <p style="font-size:var(--fs-desc); color:var(--text-muted);">${cs.note}</p>
-                    ${range ? `<p style="font-size:var(--fs-md); color:var(--text-muted); margin-top:0.75rem; padding-top:0.65rem; border-top:1px solid var(--border);">${advYear}-${advYear + 1} 교회력&nbsp;·&nbsp;${range}</p>` : ''}
+                    ${range ? `<p style="font-size:var(--fs-md); color:var(--text-muted); margin-top:0.75rem; padding-top:0.65rem; border-top:1px solid var(--border);">${advYear}-${advYear + 1} 교회력 · <span style="display:inline-block;">${range}</span></p>` : ''}
                 </div>
             </div>`;
     },
@@ -3828,9 +3939,9 @@ const SundaysRenderer = {
             <div class="lit-cal">
                 <div class="lit-cal-hd">
                     <div class="lit-cal-hd-nav">
-                        <button class="lit-cal-nav" data-cal-dir="-1" aria-label="이전 달">&#9664;</button>
+                        <button class="lit-cal-nav" data-cal-dir="-1" aria-label="이전 달"></button>
                         <span class="lit-cal-hd-month">${monthLabel}</span>
-                        <button class="lit-cal-nav" data-cal-dir="1" aria-label="다음 달">&#9654;</button>
+                        <button class="lit-cal-nav" data-cal-dir="1" aria-label="다음 달"></button>
                     </div>
                     <span class="lit-cal-hd-season">${seasonLabel}</span>
                 </div>
@@ -4139,6 +4250,7 @@ const App = {
     },
 
     _scrollToHash(hash, { focus = false, instant = false } = {}) {
+        BulletinRenderer.revealNews(hash);
         // '#'만 있거나 선택자로 쓸 수 없는 해시(텍스트 조각 등)는 무시
         let el = null;
         try { el = hash && hash.length > 1 ? document.querySelector(hash) : null; } catch (e) { return; }
@@ -4558,6 +4670,7 @@ const MenuOverlay = {
                 join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')))));
 
         this._visitorItems(d, join).forEach(item => out.push(item));
+        this._newsItems(d).forEach(item => out.push(item));
 
         // 설교 본문 문단은 여기서 넣지 않는다. 검색어가 처음 들어올 때 _loadSermonBodies가 채운다(passages).
         for (const sermon of d.sermons?.items || []) {
@@ -4569,6 +4682,20 @@ const MenuOverlay = {
             });
         }
         return out;
+    },
+
+    // 최근 주보 네 주의 교회 소식. 주마다 되풀이되는 소식은 가장 새 것만, 봉사자 이름뿐인 애찬 준비는 뺀다.
+    _newsItems(d) {
+        const seen = new Set();
+        return (d.bulletins?.items || []).slice(0, 4).flatMap(week => (week.news || [])
+            .filter(n => !n.title.includes('애찬 준비') && !seen.has(n.title) && seen.add(n.title))
+            .map(n => ({
+                label: n.title,
+                href: `bulletin.html#bulletin-news-${week.date}`,
+                group: `교회 소식 · ${week.label.replace(/^\d+년 /, '')}`,
+                keys: [/성탄/.test(n.title) && '크리스마스', /복음 강의/.test(n.title) && '성경 공부 성서 공부'].filter(Boolean).join(' '),
+                text: n.body.replace(/^- /gm, '').replace(/\s+/g, ' ').trim()
+            })));
     },
 
     // 방문자가 자주 찾는 안내(시간·오시는 길·헌금·처음 참여). data.js로 그리는 쪽이라 정적 색인에 없다.
@@ -4592,6 +4719,8 @@ const MenuOverlay = {
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.bus) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
             v.car, v.bus.stopLabel, v.bus.stop, v.bus.routes.map(r => r.no), v.bus.note, v.parking));
+        const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
+        if (film) out.push(item(film.title, film.href, '미디어', '유튜브 동영상 쇼츠', film.desc));
         return out.filter(i => i.label);
     },
 
@@ -4762,17 +4891,21 @@ const MenuOverlay = {
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
     _handleLinkClick(e, a) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // 새 탭으로 열 때는 메뉴를 그대로 둔다
+        const held = BackClose.release();
         this.close();
         const href = a.getAttribute('href') || '';
-        if (!href.includes('#')) return;
+        const leave = () => { if (held) { e.preventDefault(); location.replace(href); } };
+        if (!href.includes('#')) { leave(); return; }
         const [page, hash] = href.split('#');
         const current = window.location.pathname.split('/').pop() || 'index.html';
         if ((page === '' || page === current) && hash) {
             e.preventDefault();
-            if (window.location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
+            if (held) history.replaceState(null, '', '#' + hash);
+            else if (window.location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
             NavRenderer._updateActive();
             requestAnimationFrame(() => App._scrollToHash('#' + hash));
-        }
+        } else leave();
     },
 
     _escape(s) {
@@ -4866,6 +4999,7 @@ const MenuOverlay = {
         // 휴대폰에서는 입력창에 바로 포커스를 주지 않는다. 자판이 올라와 메뉴를 가렸다(☰ 통합, 2026-12-12)
         if (!matchMedia('(max-width: 768px)').matches) setTimeout(() => this._input.focus(), 60);
         else this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true });
+        BackClose.opened(() => this.close());
     },
 
     close() {
@@ -4875,5 +5009,6 @@ const MenuOverlay = {
         this._trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
         this._trigger.focus();
+        BackClose.closed();
     }
 };

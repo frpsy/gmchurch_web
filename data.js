@@ -271,7 +271,12 @@ const CHURCH_DATA = {
             more: "예배와 기도 보기",
             // 처음 오는 분 안내는 홈에 카드로 펼치지 않고 한 줄로 예배 페이지에 보낸다(중복 정리, 2026-12-12)
             firstTime: { title: "처음 예배에 참여할 때", summary: "예배 순서와 영성체를 미리 알아보세요.", href: "worship.html#firsttime" },
-            phoneLabel: "전화하기"
+            phoneLabel: "전화하기",
+            // 주일이 아닌 날의 예배. until 날짜(한국 시각)가 지나면 홈에서 저절로 빠진다(2026-12-22). 문구는 그 주 주보와 같게 쓴다
+            notices: [
+                { title: "성탄 밤 감사성찬례", summary: "12월 24일(목) 저녁 8시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-24" },
+                { title: "성탄 대축일 감사성찬례", summary: "12월 25일(금) 오전 11시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-25" }
+            ]
         },
         sermon: { title: "최근 설교", more: "설교와 강연 보기" },
     },

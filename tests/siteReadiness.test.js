@@ -75,11 +75,11 @@ describe('주보 핵심구절', () => {
 });
 
 describe('교회 소식', () => {
-    it('주보를 펼치면 주보 이미지가 먼저 보이고, 교회 소식은 아래 버튼으로 연다(2026-12-09)', () => {
+    it('주보를 펼치면 이미지 위 버튼으로 교회 소식을 연다. 소식은 접혀 있다(2026-12-22)', () => {
         const { BulletinRenderer, CHURCH_DATA } = loadRenderers();
         const item = CHURCH_DATA.bulletins.items.find(i => i.news?.length && i.images?.length);
         const html = BulletinRenderer._drawerHtml(item, false);
-        const at = [`id="bulletin-pages-${item.date}"`, 'bulletin-news-toggle', `id="bulletin-news-${item.date}" hidden`, 'news-grid'].map(k => html.indexOf(k));
+        const at = ['bulletin-news-toggle', `id="bulletin-news-${item.date}" hidden`, 'news-grid', `id="bulletin-pages-${item.date}"`].map(k => html.indexOf(k));
         expect(at.every(i => i >= 0)).toBe(true);
         expect(at).toEqual([...at].sort((a, b) => a - b));
         expect(html).toContain('aria-expanded="false"');
@@ -98,6 +98,7 @@ describe('교회 소식', () => {
         expect(w('지난 7일에 열렸습니다')).toBe('지난 7일에 열렸습니다');
         expect(w('11월과 12월 둘째 주일')).toBe('11월과 12월 둘째 주일');
         expect(w('31일 마감')).toBe('31일(토) 마감');
+        expect(w('(24일) 저녁 8시')).toBe('24일(토) 저녁 8시');
         expect(NewsRenderer._withWeekdays('30일 모임', '2026-02-27')).toBe('30일 모임');
     });
 
