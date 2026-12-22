@@ -60,6 +60,7 @@ function render(html, name, ids) {
 const tidy = html => html
     .replace(/<iframe[\s\S]*?<\/iframe>/g, '')                                       // 지도는 app.js가 한 번만 부른다
     .replace(/<img [^>]*\?v=[^>]*>/g, '')                                              // cache-bust가 HTML의 ?v=를 모두 바꿔 사진을 두 번 받게 된다
+    .replace(/(<div class="worship-notices">)[\s\S]*?<\/div>/g, '$1</div>') // 성탄 같은 특별한 날의 예배도 날짜에 따라 바뀐다
     .replace(/(<div class="liturgy-season-badge">)[\s\S]*?<\/div>/g, '$1&nbsp;</div>') // 절기는 날짜에 따라 바뀐다
     .split('\n').map(line => line.trim()).filter(Boolean).join('\n');
 

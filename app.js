@@ -897,6 +897,16 @@ const WorshipRenderer = {
         if (prayerEl)    prayerEl.innerHTML    = this._prayer(w);
     },
 
+    // 성탄처럼 주일이 아닌 날의 예배. 홈과 같은 자료를 쓰고 날짜가 지나면 빠진다. hero가 있는 항목은 예배가 아닌 안내라 뺀다(2026-12-22)
+    _notices() {
+        const items = IndexRenderer._activeNotices(CHURCH_DATA.home.worship.notices).filter(n => !n.hero);
+        return items.length ? `<ul class="home-worship-list home-worship-notices">${items.map(n => `
+            <li><a href="${n.href}">
+                <span class="home-worship-row"><strong>${n.title}</strong></span>
+                <span class="home-worship-summary">${n.summary}</span>
+            </a></li>`).join('')}</ul>` : '';
+    },
+
     // 예배 안내: 시간, 처음 참여할 때, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09).
     // 영성체 안내는 감사성찬례 순서 바로 뒤(_eucharist)에 둔다. 처음 온 사람이 순서를 읽고 이어서 성찬 받는 법을 보게 한다(2026-12-10)
     _services({ main, guide, liturgicalSeason: s, firstVisit: f, spaceGuide }) {
@@ -915,6 +925,7 @@ const WorshipRenderer = {
                     <div class="grid newcomer-visit">
                         ${sundayServiceCard(main)}
                     </div>
+                    <div class="worship-notices">${this._notices()}</div>
                     ${guide ? `<div class="guide-banner"><p>${guide}</p></div>` : ''}
                     <div class="worship-season">
                         <div class="liturgy-season-badge">
@@ -2093,9 +2104,9 @@ const FaqRenderer = {
         `).join('');
 
         el.innerHTML = `
-            ${faq.note ? `<div class="guide-banner"><p>${faq.note}</p></div>` : ''}
             ${faq.lead ? `<p class="faq-lead">${faq.lead}</p>` : ''}
             ${catsHtml}
+            ${faq.note ? `<div class="guide-banner"><p>${faq.note}</p></div>` : ''}
         `;
     }
 };
