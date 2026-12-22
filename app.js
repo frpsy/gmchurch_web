@@ -606,6 +606,20 @@ const IndexRenderer = {
         }
         if (sub)   sub.textContent   = vision;
         this._visit();
+        this._heroNotice();
+    },
+
+    // 성탄처럼 주일이 아닌 날의 예배는 첫 화면 버튼 바로 아래 한 줄로도 알린다. 날짜에 따라 바뀌므로 정적 HTML에는 넣지 않는다(2026-12-22)
+    _heroNotice() {
+        const el = document.getElementById('hero-notice');
+        if (!el) return;
+        const { noticeTitle, notices } = CHURCH_DATA.home.worship;
+        const active = this._activeNotices(notices);
+        el.innerHTML = active.length ? `
+            <a class="home-hero-notice" href="${active[0].href}">
+                <strong>${noticeTitle}</strong>
+                <span>${active.map(n => `<span class="nowrap">${n.when}</span>`).join(' · ')}</span>
+            </a>` : '';
     },
 
     // 처음 온 사람이 먼저 찾는 예배 시각과 두 갈래 길을 첫 화면에 둔다. 주소는 「오시는 길」과 푸터에 있다(2026-12-05)
@@ -4719,6 +4733,8 @@ const MenuOverlay = {
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.bus) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
             v.car, v.bus.stopLabel, v.bus.stop, v.bus.routes.map(r => r.no), v.bus.note, v.parking));
+        const kids = (wor.main || []).find(m => m.id === 'children');
+        if (kids) out.push(item(kids.title, kids.href, '예배와 기도', '영아 유아 아기 아이 자녀 주일학교', kids.time, kids.place));
         const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
         if (film) out.push(item(film.title, film.href, '미디어', '유튜브 동영상 쇼츠', film.desc));
         return out.filter(i => i.label);

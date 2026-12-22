@@ -273,9 +273,10 @@ const CHURCH_DATA = {
             firstTime: { title: "처음 예배에 참여할 때", summary: "예배 순서와 영성체를 미리 알아보세요.", href: "worship.html#firsttime" },
             phoneLabel: "전화하기",
             // 주일이 아닌 날의 예배. until 날짜(한국 시각)가 지나면 홈에서 저절로 빠진다(2026-12-22). 문구는 그 주 주보와 같게 쓴다
+            noticeTitle: "성탄 예배",   // 첫 화면 버튼 아래 한 줄. 시각은 notices의 when을 이어 쓴다
             notices: [
-                { title: "성탄 밤 감사성찬례", summary: "12월 24일(목) 저녁 8시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-24" },
-                { title: "성탄 대축일 감사성찬례", summary: "12월 25일(금) 오전 11시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-25" }
+                { title: "성탄 밤 감사성찬례", summary: "12월 24일(목) 저녁 8시", when: "24일(목) 저녁 8시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-24" },
+                { title: "성탄 대축일 감사성찬례", summary: "12월 25일(금) 오전 11시", when: "25일(금) 오전 11시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-25" }
             ]
         },
         sermon: { title: "최근 설교", more: "설교와 강연 보기" },
@@ -998,15 +999,16 @@ const CHURCH_DATA = {
         },
         // 첫 버튼은 자주 묻는 질문 → … → 교회력 → 자주 묻는 질문으로 한 바퀴 돈다(2026-12-08, 참여 안내를 예배 안내로 합친 뒤 시작점은 자주 묻는 질문). 새 페이지는 이 줄에 끼워 넣는다
         // quiet: true는 바로 위 본문에 이미 녹색 주 버튼이 있는 페이지다. 진한 버튼이 연달아 둘 보이지 않게 두 버튼 모두 보조 모양으로 둔다(2026-12-09)
+        // 공동체 쪽은 본문 카드가 희망터·소그룹·엠마우스를 이미 보여 주므로 버튼은 다른 쪽으로 보낸다(2026-12-22)
         pages: {
             faq:         { actions: ["visit", "contact"] },
             visit:       { actions: ["worship", "faq"] },
             worship:     { actions: ["children", "visit"] },
-            children:    { actions: ["about", "worship"] },
+            children:    { actions: ["community", "worship"] },
             about:       { actions: ["greenchurch", "worship"] },
             greenchurch: { actions: ["links", "worship"] },
-            links:       { actions: ["community", "about"] },
-            community:   { actions: ["hopecenter", "smallgroup"] },
+            links:       { actions: ["hopecenter", "about"] },
+            community:   { actions: ["about", "worship"] },
             hopecenter:  { actions: ["smallgroup", "community"], quiet: true },
             smallgroup:  { actions: ["emmaus", "contact"] },
             emmaus:      { actions: ["media", "community"] },
