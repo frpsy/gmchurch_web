@@ -1,5 +1,6 @@
-# 웹에 올리지 않을 성가집 스캔 목록 — 자동 생성: node scripts/hymnal-web-exclude.js
+# 웹에 올리지 않을 성가집 스캔·성서 PDF 목록 — 자동 생성: node scripts/hymnal-web-exclude.js
 # deploy/publish.sh 가 rsync --exclude-from 으로 쓰고, 이미 올라간 파일도 지운다.
+/bible/
 /data/hymnal-2015/sources/
 /data/hymnal-2015/images/page-0001.jpg
 /data/hymnal-2015/images/page-0002.jpg

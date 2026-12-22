@@ -1,6 +1,7 @@
 # 성가 원본은 저장소 보관용이며 공개 홈페이지로 배포하지 않는다.
 exclude:
 # BEGIN hymnal-web-exclude (자동 생성: node scripts/hymnal-web-exclude.js — 직접 고치지 마세요)
+  - bible
   - data/hymnal-2015/sources
   - data/hymnal-2015/images/page-0001.jpg
   - data/hymnal-2015/images/page-0002.jpg
