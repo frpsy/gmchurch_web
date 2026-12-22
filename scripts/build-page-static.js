@@ -13,6 +13,12 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('..', import.meta.url);
 const read = f => readFileSync(new URL(f, root), 'utf8');
 
+// data.js 끝의 새 성당 자동 전환(applyChurchMove)은 오늘 날짜로 돈다. now를 주면 그 날짜의 내용을 돌려준다
+const dataSource = now => now
+    ? read('data.js').replace(/\napplyChurchMove\(CHURCH_DATA\);/, `\napplyChurchMove(CHURCH_DATA, new Date(${now.getTime()}));`)
+    : read('data.js');
+export const churchInfo = now => runInContext(`${dataSource(now)}\nCHURCH_DATA.info`, createContext({}));
+
 // 쪽마다 [렌더러, 채울 칸]. 날짜에 따라 내용이 바뀌는 쪽(교회력·주보)은 넣지 않는다.
 export const PAGES = {
     'about.html': [['AnglicanRenderer', ['anglican-what', 'anglican-korea']]],
@@ -28,8 +34,8 @@ export const PAGES = {
 // 검색용 구조화 데이터(JSON-LD)의 주소·좌표·전화도 data.js info에서 채운다. 주소를 옮길 때 한 곳만 고치면 된다
 export const LD_PAGES = ['index.html', 'about.html', 'visit.html'];
 
-function withJsonLd(html) {
-    const { addressDetail: a, postalCode, geo, phone, email } = runInContext(`${read('data.js')}\nCHURCH_DATA.info`, createContext({}));
+function withJsonLd(html, now) {
+    const { addressDetail: a, postalCode, geo, phone, email } = churchInfo(now);
     const values = {
         streetAddress: a.road, addressLocality: a.sigungu, addressRegion: a.sido, postalCode, email,
         telephone: phone.replace(/^0/, '+82-'), latitude: geo.latitude, longitude: geo.longitude,
@@ -39,7 +45,7 @@ function withJsonLd(html) {
             out.replace(new RegExp(`("${key}": )(?:"[^"]*"|[\\d.]+)`), (_, k) => k + JSON.stringify(value)), block));
 }
 
-function render(html, name, ids) {
+function render(html, name, ids, now) {
     const ver = (html.match(/app\.js\?v=([\w-]+)/) || [])[1];
     const els = Object.fromEntries(ids.map(id => [id, { innerHTML: '' }]));
     const noop = () => {};
@@ -53,20 +59,21 @@ function render(html, name, ids) {
     const window = { addEventListener: noop, matchMedia: () => ({ matches: false, addEventListener: noop }) };
     const context = createContext({ document, window, addEventListener: noop, matchMedia: window.matchMedia,
         location: { hash: '', hostname: '', pathname: '/' }, navigator: {}, console, URL });
-    runInContext(`${read('data.js')}\n${read('app.js')}\n${name}.render();`, context);
+    runInContext(`${dataSource(now)}\n${read('app.js')}\n${name}.render();`, context);
     return Object.fromEntries(ids.map(id => [id, tidy(els[id].innerHTML)]));
 }
 
 const tidy = html => html
     .replace(/<iframe[\s\S]*?<\/iframe>/g, '')                                       // 지도는 app.js가 한 번만 부른다
     .replace(/<img [^>]*\?v=[^>]*>/g, '')                                              // cache-bust가 HTML의 ?v=를 모두 바꿔 사진을 두 번 받게 된다
+    .replace(/(<div class="worship-notices">)[\s\S]*?<\/div>/g, '$1</div>') // 성탄 같은 특별한 날의 예배도 날짜에 따라 바뀐다
     .replace(/(<div class="liturgy-season-badge">)[\s\S]*?<\/div>/g, '$1&nbsp;</div>') // 절기는 날짜에 따라 바뀐다
     .split('\n').map(line => line.trim()).filter(Boolean).join('\n');
 
-export function build(file, html) {
-    if (LD_PAGES.includes(file)) html = withJsonLd(html);
+export function build(file, html, now) {
+    if (LD_PAGES.includes(file)) html = withJsonLd(html, now);
     for (const [name, ids] of PAGES[file] || []) {
-        for (const [id, body] of Object.entries(render(html, name, ids))) {
+        for (const [id, body] of Object.entries(render(html, name, ids, now))) {
             if (!body) throw new Error(`${file}: ${name}이(가) #${id}를 채우지 않았습니다.`);
             const slot = new RegExp(`(<div id="${id}">)(?:</div>|[\\s\\S]*?</div><!-- /${id} -->)`);
             if (!slot.test(html)) throw new Error(`${file}: #${id} 칸을 찾지 못했습니다.`);

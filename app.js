@@ -897,6 +897,16 @@ const WorshipRenderer = {
         if (prayerEl)    prayerEl.innerHTML    = this._prayer(w);
     },
 
+    // 성탄처럼 주일이 아닌 날의 예배. 홈과 같은 자료를 쓰고 날짜가 지나면 빠진다. hero가 있는 항목은 예배가 아닌 안내라 뺀다(2026-12-22)
+    _notices() {
+        const items = IndexRenderer._activeNotices(CHURCH_DATA.home.worship.notices).filter(n => !n.hero);
+        return items.length ? `<ul class="home-worship-list home-worship-notices">${items.map(n => `
+            <li><a href="${n.href}">
+                <span class="home-worship-row"><strong>${n.title}</strong></span>
+                <span class="home-worship-summary">${n.summary}</span>
+            </a></li>`).join('')}</ul>` : '';
+    },
+
     // 예배 안내: 시간, 처음 참여할 때, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09).
     // 영성체 안내는 감사성찬례 순서 바로 뒤(_eucharist)에 둔다. 처음 온 사람이 순서를 읽고 이어서 성찬 받는 법을 보게 한다(2026-12-10)
     _services({ main, guide, liturgicalSeason: s, firstVisit: f, spaceGuide }) {
@@ -915,6 +925,7 @@ const WorshipRenderer = {
                     <div class="grid newcomer-visit">
                         ${sundayServiceCard(main)}
                     </div>
+                    <div class="worship-notices">${this._notices()}</div>
                     ${guide ? `<div class="guide-banner"><p>${guide}</p></div>` : ''}
                     <div class="worship-season">
                         <div class="liturgy-season-badge">
@@ -1183,6 +1194,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${L.phone}</strong><span>${tel}</span></div>
                     <div class="info-row"><strong>${L.fax}</strong><span>${fax}</span></div>
                 </div>
+                ${v.floors ? `<div class="info-row visit-floors"><strong>${L.floors}</strong><span>${v.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>` : ''}
             </div>
             <div class="info-card info-card--wide" id="parking">
                 <h3>${v.transportTitle}</h3>
@@ -1190,7 +1202,7 @@ const VisitRenderer = {
                     <strong>${L.car}</strong>
                     <span>${v.car}</span>
                 </div>
-                <div class="info-row">
+                ${v.bus ? `<div class="info-row">
                     <strong>${L.bus}</strong>
                     <span>
                         ${v.bus.stopLabel}: <strong>${v.bus.stop}</strong>
@@ -1199,12 +1211,12 @@ const VisitRenderer = {
                         </span>
                         <span class="bus-note">${v.bus.note}</span>
                     </span>
-                </div>
+                </div>` : ''}
                 <div class="info-row">
                     <strong>${L.parking}</strong>
                     <span>${v.parking}</span>
                 </div>
-                <p class="visit-note">${v.note}</p>
+                ${v.note ? `<p class="visit-note">${v.note}</p>` : ''}
             </div>
             ${move ? `
             <div class="info-card info-card--wide" id="new-church">
@@ -1218,6 +1230,12 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
                 </div>
                 <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
+            </div>` : ''}
+            ${v.dedication ? `
+            <div class="info-card info-card--wide visit-dedication" id="new-church">
+                <h3>${v.dedication.title}</h3>
+                <p><strong>${v.dedication.now}</strong></p>
+                <p>${v.dedication.lead}</p>
             </div>` : ''}
         `;
     }
@@ -2093,9 +2111,9 @@ const FaqRenderer = {
         `).join('');
 
         el.innerHTML = `
-            ${faq.note ? `<div class="guide-banner"><p>${faq.note}</p></div>` : ''}
             ${faq.lead ? `<p class="faq-lead">${faq.lead}</p>` : ''}
             ${catsHtml}
+            ${faq.note ? `<div class="guide-banner"><p>${faq.note}</p></div>` : ''}
         `;
     }
 };
@@ -4749,7 +4767,7 @@ const MenuOverlay = {
     _visitorItems(d, join) {
         const wor = d.worship || {}, f = wor.firstVisit || {}, c = wor.communion, v = d.visit || {}, g = d.giving, info = d.info || {};
         const sunday = (wor.main || []).find(m => m.id === 'main') || {};
-        const plain = (...parts) => join(...parts).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+        const plain = (...parts) => join(...parts).replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' ');
         const item = (label, href, group, keys, ...text) => ({ label, href, group, keys, text: plain(...text) });
         const out = [
             item('예배 안내', 'worship.html#guide', '예배와 기도', '예배 시간 주일 예배 일요일 11시',
@@ -4765,8 +4783,10 @@ const MenuOverlay = {
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 본당',
             v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors));
-        if (v.bus) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
-            v.car, v.bus.stopLabel, v.bus.stop, v.bus.routes.map(r => r.no), v.bus.note, v.parking));
+        if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
+            v.dedication.now, v.dedication.lead));
+        if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
+            v.car, v.bus ? [v.bus.stopLabel, v.bus.stop, ...v.bus.routes.map(r => r.no), v.bus.note] : [], v.parking));
         const kids = (wor.main || []).find(m => m.id === 'children');
         if (kids) out.push(item(kids.title, kids.href, '예배와 기도', '영아 유아 아기 아이 자녀 주일학교', kids.time, kids.place));
         const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
