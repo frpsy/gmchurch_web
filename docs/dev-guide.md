@@ -275,6 +275,7 @@ echo "Done: $TODAY"
 
 ### 첫 화면은 자바스크립트를 기다리지 않는다 (2026-12-09)
 - 홈 첫 화면(제목·소개·예배 시각·두 버튼)은 `index.html`에 미리 들어 있다. `data.js`의 슬로건·비전·예배 시각·버튼 문구를 바꾸면 `node scripts/build-home-static.js`를 돌린다. 안 돌리면 `tests/firstPaint.test.js`가 실패한다. 휴대폰 첫 표시 2.25초 → 1.33초, 네이버처럼 JS를 덜 돌리는 검색엔진도 첫 화면 글을 읽는다.
+- 소개·어린이 예배·공동체·질문과 답·희망터·소그룹·오시는 길·예배의 본문도 HTML에 미리 들어 있다(2026-12-22). `data.js`나 해당 렌더러를 고치면 `node scripts/build-page-static.js`를 돌린다. 안 돌리면 `tests/pageStatic.test.js`가 실패한다. 날짜에 따라 바뀌는 내용(절기 배지)과 지도, `?v=`가 붙은 사진은 넣지 않는다.
 - 자바스크립트가 넣는 첫 그림(어린이·희망터)은 `<head>`에 같은 `imagesrcset`·`imagesizes`로 preload를 둔다. 희망터 3.4초 → 1.9초.
 - JS가 채우는 빈 섹션에 패딩·테두리가 있으면 비어 있는 동안 맨 위에 떴다가 밀려난다(흔들림). `:empty { display: none; }`으로 숨긴다(「다음 걸음」).
 

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import { withoutStatic } from '../scripts/build-page-static.js';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
@@ -82,7 +83,7 @@ describe('히어로 그림은 자르지 않는다', () => {
 describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', () => {
     // 홈은 2026-12-12 복구한 16:10 십자가·풀잎 그림이라 3:2 검사에서 뺀다.
     const sources = [...heroPages.filter(f => !textOnly.has(f)), 'app.js'];
-    const tags = sources.flatMap(f => (read(f).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
+    const tags = sources.flatMap(f => (withoutStatic(read(f)).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
     it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
         const w = Number(tag.match(/ width="(\d+)"/)[1]);
         const h = Number(tag.match(/ height="(\d+)"/)[1]);
