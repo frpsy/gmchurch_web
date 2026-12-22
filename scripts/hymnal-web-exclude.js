@@ -4,7 +4,7 @@
  *
  * 저장소에는 성가집 스캔 전체(data/hymnal-2015)를 보관하지만, 웹에는 순서지(jubo/)가
  * 실제로 보여 주는 악보 쪽(data/worship/*.book.json 이 가리키는 파일)만 올린다.
- * 나머지(원본 PDF sources/, 쓰지 않는 쪽 이미지)는 두 사이트에서 모두 내려받지 못하게 한다.
+ * 나머지(원본 PDF sources/, 쓰지 않는 쪽 이미지)와 공동번역 성서 PDF(bible/)는 두 사이트에서 모두 내려받지 못하게 한다.
  *
  *   - 개발(GitHub Pages): _config.yml 의 exclude 구간(BEGIN/END 표시 사이)
  *   - 공식(nginx 서버)  : scripts/hymnal-web-exclude.txt 를 deploy/publish.sh 가 rsync 제외 목록으로 쓴다
@@ -22,6 +22,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HYMNAL = "data/hymnal-2015";
 const IMAGE_DIRS = [`${HYMNAL}/images`, `${HYMNAL}/unison-images`];
 const SOURCES_DIR = `${HYMNAL}/sources`;
+// 공동번역 성서 PDF는 순서지 본문을 뽑는 원본이다. 화면에서 쓰지 않으므로 함께 막는다(2026-12-22)
+const BIBLE_DIR = "bible/";
 const BEGIN = "# BEGIN hymnal-web-exclude (자동 생성: node scripts/hymnal-web-exclude.js — 직접 고치지 마세요)";
 const END = "# END hymnal-web-exclude";
 
@@ -50,7 +52,7 @@ export function referencedImages(root = ROOT) {
 export function webExcludes() {
   const refs = referencedImages();
   const files = IMAGE_DIRS.flatMap(walk).filter((p) => !refs.has(p));
-  return [`${SOURCES_DIR}/`, ...files];
+  return [BIBLE_DIR, `${SOURCES_DIR}/`, ...files];
 }
 
 export function renderConfigBlock(list) {
@@ -61,7 +63,7 @@ export function renderConfigBlock(list) {
 export function renderRsyncList(list) {
   return (
     [
-      "# 웹에 올리지 않을 성가집 스캔 목록 — 자동 생성: node scripts/hymnal-web-exclude.js",
+      "# 웹에 올리지 않을 성가집 스캔·성서 PDF 목록 — 자동 생성: node scripts/hymnal-web-exclude.js",
       "# deploy/publish.sh 가 rsync --exclude-from 으로 쓰고, 이미 올라간 파일도 지운다.",
       ...list.map((p) => `/${p}`),
     ].join("\n") + "\n"

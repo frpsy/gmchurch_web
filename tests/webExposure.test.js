@@ -18,11 +18,12 @@ describe('성가 스캔 웹 공개 범위', () => {
     expect(refs.size).toBeGreaterThan(0);
     for (const ref of refs) expect(excluded.has(ref), ref).toBe(false);
     expect(excluded.has('data/hymnal-2015/sources/')).toBe(true);
+    expect(excluded.has('bible/')).toBe(true);
   });
 
   it('공식 서버 배포 목록(rsync)과 개발 Pages 제외 목록이 같은 파일을 가리킨다', () => {
     const txt = read('scripts/hymnal-web-exclude.txt').split('\n').filter(l => l.startsWith('/'));
-    const cfg = read('_config.yml').split('\n').filter(l => /^\s+- data\/hymnal-2015\//.test(l));
+    const cfg = read('_config.yml').split('\n').filter(l => /^\s+- (?:data\/hymnal-2015\/|bible$)/.test(l));
     expect(txt.map(l => l.slice(1).replace(/\/$/, ''))).toEqual(cfg.map(l => l.replace(/^\s+- /, '')));
   });
 });
@@ -43,6 +44,7 @@ describe('개발 주소 검색 제외와 공식 robots', () => {
     const official = read('scripts/robots.official.txt');
     expect(official).toMatch(/^Allow: \/\s*$/m);
     expect(official).not.toMatch(/^Disallow: \/\s*$/m);
+    expect(official).toMatch(/^Disallow: \/bulletins\/$/m);
     expect(official).toMatch(/^Sitemap: https:\/\/frpsy\.github\.io\/gmchurch_web\/sitemap\.xml$/m);
   });
 

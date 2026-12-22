@@ -5029,7 +5029,8 @@ const MenuOverlay = {
         // 트랜지션 시작 후 포커스 (모바일 키보드 자동 노출 방지 위해 약간 지연)
         // 휴대폰에서는 입력창에 바로 포커스를 주지 않는다. 자판이 올라와 메뉴를 가렸다(☰ 통합, 2026-12-12)
         if (!matchMedia('(max-width: 768px)').matches) setTimeout(() => this._input.focus(), 60);
-        else this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true });
+        // 열리는 순간에는 메뉴가 아직 visibility:hidden이라 초점을 받지 못한다. 휴대폰에서도 잠깐 뒤에 옮긴다(2026-12-22)
+        else setTimeout(() => this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true }), 60);
         BackClose.opened(() => this.close());
     },
 

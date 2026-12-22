@@ -2,7 +2,7 @@
 /*
  * 사이트 점검 도구 (성능·버그·리팩토링 작업의 안전망, docs/perf-refactor-plan.md 0단계)
  *
- *   node scripts/site-check.mjs smoke              모든 페이지: 콘솔 오류·404·요청 실패·가로 넘침(390·1280)·페이지 전환 리스너 누적
+ *   node scripts/site-check.mjs smoke              모든 페이지: 콘솔 오류·404·요청 실패·가로 넘침(390·1280)·화면 흔들림(CLS 0.1)·페이지 전환 리스너 누적
  *                                                 + 순서지(jubo) 날짜별: 준비 중 문구·빈 본문·뜨지 않는 악보(2026-11-29)
  *   검사 범위는 루트 HTML과 jubo/index.html이다. presentation/(예배 화면)은 프로젝터용이라 넣지 않는다.
  *   node scripts/site-check.mjs shots <폴더>        모든 페이지 스크린샷(390·1280 × 라이트·다크, 전체 길이)
@@ -31,6 +31,7 @@ const pw = loadPlaywright();
 const FIXED_NOW = new Date('2026-11-28T10:00:00+09:00');   // 교회력·주보 표시를 고정
 // 글꼴도 자체 제공(fonts/pretendard)이라 외부 요청은 모두 막는다
 const ALLOWED_EXTERNAL = /^$/;
+const MAX_CLS = 0.1;
 const VIEWPORTS = { m: { width: 390, height: 844 }, d: { width: 1280, height: 900 } };
 
 const args = process.argv.slice(2);
@@ -85,7 +86,15 @@ async function smoke(browser, base) {
         page.on('pageerror', e => issues.push('pageerror: ' + e.message.slice(0, 200)));
         page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) issues.push(`${r.status()}: ${r.url().slice(base.length)}`); });
         page.on('requestfailed', r => { if (r.url().startsWith(base)) issues.push(`요청 실패(${r.failure()?.errorText}): ${r.url().slice(base.length)}`); });
+        // 그림이 늦게 와도 글이 밀리지 않는지: 그림을 0.4초 늦추고 첫 화면의 흔들림(CLS)을 잰다(2026-12-22, 순서지 0.845를 놓친 뒤)
+        await page.addInitScript(() => {
+            window.__cls = 0;
+            new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+        });
+        await page.route(/\.(?:jpe?g|png|webp)(?:\?|$)/, async route => { await new Promise(r => setTimeout(r, 400)); await route.fallback(); });
         await page.goto(base + p, { waitUntil: 'networkidle' });
+        const cls = await page.evaluate(() => window.__cls);
+        if (cls > MAX_CLS) issues.push(`화면 흔들림(CLS) ${cls.toFixed(3)} — 기준 ${MAX_CLS}`);
         await settle(page);
         const overflowAt = async () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         let overflow = await overflowAt();
