@@ -3755,8 +3755,10 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     border-top: 1px solid var(--border);
 }
 
-/* Nurture 15-session grid */
+/* 양육 과정 6회 */
 .nurture-grid {
+    padding: 0;
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
@@ -3782,18 +3784,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     font-size: var(--fs-body);
     font-weight: 700;
     color: var(--heading);
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-}
-.nurture-sessions {
-    padding-left: 1.2rem;
     margin: 0;
-}
-.nurture-sessions li {
-    font-size: var(--fs-md);
-    color: var(--text-muted);
-    line-height: 1.9;
+    padding: 0;
 }
 
 /* Join section */
