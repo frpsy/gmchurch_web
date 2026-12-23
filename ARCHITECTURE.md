@@ -533,22 +533,24 @@ window DOMContentLoaded
 ### about.html
 ```html
 <div class="page-hero">
-#anglican-welcome-banner                    ← AnglicanRenderer._welcome()
-<section id="what-is-anglican">
-  #anglican-what                            ← AnglicanRenderer._what()
-<section id="ack">
-  #anglican-korea                           ← AnglicanRenderer._korea()
-<section id="priest-section">
-  #clergy-full   (id="priest" on 첫 카드)  ← ClergyRenderer._clergy()
-<section id="philosophy">
+#about-section-nav                          ← AboutNavRenderer.render()
+<div data-page-glance="about">              한눈에 보기 (data.js pageGlance)
+<section id="philosophy">                   흰 바탕
   #philosophy-full                          ← ClergyRenderer._philosophy()
-<section id="philosophy"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
+  .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
   01 전례 전통  02 평등 공동체  03 부활 신앙  04 밥상 공동체  05 약자·창조 돌봄
-<section id="history">
+<section id="priest-section">               크림 바탕
+  #clergy-full   (id="priest" on 첫 카드)  ← ClergyRenderer._clergy()
+<section id="what-is-anglican">             흰 바탕
+  #anglican-welcome-banner                  ← AnglicanRenderer._welcome()
+  #anglican-what                            ← AnglicanRenderer._what()
+<section id="ack">                          크림 바탕
+  #anglican-korea                           ← AnglicanRenderer._korea()
+<section id="history">                      흰 바탕
   #history-full                             ← HistoryRenderer.render()
-<section id="logo-intro">
+<section id="logo-intro">                   크림 바탕, 맨 뒤(2026-12-23)
   #logo-content                             ← ClergyRenderer._logo()
-<section id="press">                        press.html로 연결
+※ 흰 바탕과 크림 바탕이 번갈아 온다. 구역을 옮기면 section--white도 함께 맞춘다.
 ```
 
 ### faq.html

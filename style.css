@@ -2166,6 +2166,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     border-radius: var(--radius-md);
     padding: 1rem 1.25rem;
 }
+/* 크림 바탕 위에서는 회색 면이 묻히므로 흰 면으로 띄운다 */
+#logo-intro .logo-element-item { background: var(--white); }
 .logo-element-label {
     font-size: var(--fs-label);
     font-weight: 700;
