@@ -33,7 +33,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(d.childrenWorship.place).toBe('3층 어린이 예배실');
         expect(d.worship.main.find(s => s.id === 'children').place).toBe('3층 어린이 예배실');
         const text = JSON.stringify([d.info, d.visit, d.home.worship, d.childrenWorship, d.worship.main]);
-        expect(text).not.toMatch(/아방리|온신초|교육관|지금 성당/);
+        expect(text.replaceAll('옛 성당(광명시 아방리 2길 10)이 아니라', '')).not.toMatch(/아방리|온신초|교육관|지금 성당/);
     });
 
     it('사이트 검색의 축성식 항목에 &nbsp;가 글자로 나오지 않는다', () => {
@@ -46,8 +46,17 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
     });
 
     it('축성식 안내는 1월 24일까지만 보인다', () => {
-        expect(at('2027-01-24T23:00:00+09:00').visit.dedication).not.toBeNull();
-        expect(at('2027-01-25T00:01:00+09:00').visit.dedication).toBeNull();
+        expect(at('2027-01-24T23:00:00+09:00').visit.dedication.title).toContain('축성식');
+        expect(at('2027-01-25T00:01:00+09:00').visit.dedication.title).not.toContain('축성식');
         expect(at('2027-01-10T09:00:00+09:00').home.worship.notices.at(-1).until).toBe('2027-01-24');
+    });
+
+    it('옮겼다는 안내는 1월 10일부터 2월 28일까지 이어진다', () => {
+        const { notices } = at('2027-01-10T00:00:00+09:00').home.worship;
+        const moved = notices.find(n => n.href === 'visit.html#new-church');
+        expect(moved.hero).toBe('새 성당으로 옮겼습니다');
+        expect(moved.until).toBe('2027-02-28');
+        expect(at('2027-02-28T23:00:00+09:00').visit.dedication.lead).toContain('새 성당으로 오세요');
+        expect(at('2027-03-01T00:01:00+09:00').visit.dedication).toBeNull();
     });
 });

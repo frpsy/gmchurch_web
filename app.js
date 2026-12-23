@@ -1866,7 +1866,7 @@ const PhotoGalleryRenderer = {
                                 <span class="photo-placeholder-label">${p.title}</span>
                                 <span class="photo-placeholder-badge">준비중</span>
                                </div>`
-                            : `<img src="${p.thumb}" alt="${p.alt}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="320">`
+                            : `<img src="${p.thumb}" alt="${p.alt}" ${i === 0 ? 'fetchpriority="high"' : i === 1 ? '' : 'loading="lazy"'} width="480" height="320">`
                         }
                     </button>`;
                 }).join('')}
