@@ -48,6 +48,7 @@ function wordmarkSVG(part) {
         : `<svg class="brand-denomination" viewBox="0 0 154.2 34.9" aria-hidden="true" focusable="false"><path fill="currentColor" d="${WORDMARK_DENOMINATION}"/></svg>`;
 }
 
+// 머리글·푸터용. 좁은 자리에 맞춰 두 줄로 쌓은 홈페이지 배열이며 BI 문서 6쪽의 조합은 아니다(교회 소개는 문서 배열)
 function brandLockup() {
     return `
         <span class="nav-logo-mark" aria-hidden="true">${shieldSVG()}</span>
@@ -1443,10 +1444,8 @@ const ClergyRenderer = {
         const variant = v => `
                 <li class="logo-variant">
                     <div class="logo-variant-stage logo-variant-stage--${v.type}">
-                        <span class="logo-lockup logo-lockup--${v.type}">
-                            ${v.type === 'vertical'
-                                ? wordmarkSVG('denomination') + shieldSVG() + wordmarkSVG('name')
-                                : `${shieldSVG()}<span class="logo-lockup-text">${wordmarkSVG('denomination')}${wordmarkSVG('name')}</span>`}
+                        <span class="logo-lockup logo-lockup--${v.type === 'horizontal' ? 'horizontal' : 'vertical'}">
+                            ${wordmarkSVG('denomination')}${shieldSVG()}${wordmarkSVG('name')}
                         </span>
                     </div>
                     <p class="logo-variant-name"><strong>${v.label}</strong> ${v.desc}</p>
@@ -1512,13 +1511,15 @@ const ClergyRenderer = {
     },
 
     _logoElements(list) {
+        // 「은혜(Grace)·」처럼 뜻과 원어가 줄 사이에서 갈라지지 않게 묶는다
+        const keepPairs = s => s.replace(/[가-힣]+\([A-Za-z]+\)(?:·|[가-힣]+\.)?/g, '<span class="nowrap-pair">$&</span><wbr>');
         return list && list.length ? `
             <div class="logo-elements">
                 ${list.map(e => `
                     <div class="logo-element-item${e.mark ? ' logo-element-item--symbol' : ''}">
                         ${e.mark ? shieldSymbolSVG(e.mark) : ''}
                         <p class="logo-element-label">${e.label}</p>
-                        <p class="logo-element-desc">${e.desc}</p>
+                        <p class="logo-element-desc">${e.mark ? keepPairs(e.desc) : e.desc}</p>
                     </div>`).join('')}
             </div>` : '';
     },

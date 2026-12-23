@@ -343,7 +343,7 @@ const CHURCH_DATA = {
 
     logo: {
         title: "교회 로고",
-        // 상징의 뜻은 BI 문서(ziniz design)를 따른다. 색과 조합 설명은 문서에 없어 홈페이지에서 보충했다. 그림은 app.js SHIELD_*
+        // 상징의 뜻은 BI 문서(ziniz design)를 따른다. 문서에는 색의 뜻이 따로 없어 어디에 쓴 색인지만 적는다. 조합 배열은 6쪽을 따른다. 그림은 app.js SHIELD_*
         church: {
             lead: "은혜와 사랑으로 모든 생명을 환대하는 교회",
             desc: [
@@ -356,11 +356,11 @@ const CHURCH_DATA = {
                 { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑을 나타냅니다." }
             ],
             colors: [
-                { name: "주홍", hex: "#F14624", desc: "생명을 나누는 사랑" },
-                { name: "연두", hex: "#59C134", desc: "모든 생명을 품는 환대" }
+                { name: "주홍", hex: "#F14624", desc: "성찬의 잔과 하트" },
+                { name: "연두", hex: "#59C134", desc: "G와 십자가" }
             ],
             variants: [
-                { type: "horizontal", label: "가로형", desc: "머리글과 안내문" },
+                { type: "horizontal", label: "가로형", desc: "안내문과 간판" },
                 { type: "vertical", label: "세로형", desc: "좁은 자리" },
                 { type: "dark", label: "어두운 바탕", desc: "흰 글자" }
             ]

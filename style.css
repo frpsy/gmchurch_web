@@ -2085,15 +2085,21 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .logo-variant-stage--dark { background: #123f25; color: #fff; box-shadow: none; }
 .logo-variant-name { margin-top: 0.6rem; font-size: var(--fs-md); text-align: center; color: var(--text-muted); }
 .logo-variant-name strong { color: var(--heading); font-weight: 700; margin-right: 0.15rem; }
-.logo-lockup { display: flex; align-items: center; gap: 0.85rem; }
-.logo-lockup .brand-shield { width: 50px; }
-.logo-lockup-text { display: flex; flex-direction: column; gap: 6px; }
-.logo-lockup .brand-denomination { width: 66px; }
-.logo-lockup .brand-name { width: 108px; }
+.logo-lockup { display: flex; align-items: center; }
+/* 비율과 자리는 BI 문서 6쪽: 소속 이름은 방패 왼쪽 위, 교회 이름은 오른쪽 */
+.logo-lockup--horizontal { gap: 0.45rem; }
+.logo-lockup--horizontal .brand-shield { width: 38px; margin-right: 0.2rem; }
+.logo-lockup--horizontal .brand-denomination { width: 49px; align-self: flex-start; margin-top: 5px; }
+.logo-lockup--horizontal .brand-name { width: 132px; }
 .logo-lockup--vertical { flex-direction: column; gap: 0.5rem; }
 .logo-lockup--vertical .brand-shield { width: 60px; }
 .logo-lockup--vertical .brand-denomination { width: 58px; }
 .logo-lockup--vertical .brand-name { width: 66px; }
+.nowrap-pair { white-space: nowrap; }
+@media (max-width: 960px) {   /* 세 칸이면 가로형 둘레가 비지 않는다 */
+    .logo-variants { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; }
+    .logo-variant:first-child { grid-column: 1 / -1; }
+}
 .logo-swatches {
     list-style: none;
     margin: 1rem auto 0;
@@ -3587,15 +3593,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     .logo-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
     .logo-display { display: flex; flex-direction: column; align-items: center; }
     .logo-elements { grid-template-columns: 1fr; }
-    .logo-variants { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; }
     .logo-variant-stage { height: 9.5rem; }
-    .logo-lockup--dark { gap: 0.6rem; }
-    .logo-lockup--dark .brand-shield { width: 34px; }
-    .logo-lockup--dark .brand-denomination { width: 45px; }
-    .logo-lockup--dark .brand-name { width: 74px; }
-    .logo-lockup--dark .logo-lockup-text { gap: 4px; }
     .logo-lockup--vertical .brand-shield { width: 50px; }
-    .logo-variant:first-child { grid-column: 1 / -1; }
 
     /* Anglican intro */
     .anglican-pillars { grid-template-columns: 1fr; }

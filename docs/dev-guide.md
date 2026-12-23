@@ -326,7 +326,7 @@ echo "Done: $TODAY"
 | (그림이) 흘러넘친다 | PC에서 그림이 본문 선을 지나 창 끝까지 닿음, 휴대폰에서 양옆이 잘림 | `site-check layout`이 잡는다 |
 | 예배 참여 방법 | `worship.html#firsttime` 타일 4개(앉고 서기·주보와 기도서·성가·반려동물). 메뉴 항목 이름도 같다 | `data.js` `worship.firstVisit.tips` |
 | 영성체 안내 | 감사성찬례 순서 바로 뒤 카드 2개(세례받으신 분·아직 세례를 받지 않으신 분) | `worship.html#communion`, `data.js` `worship.communion` |
-| 세이지 톤 | 사이트의 옅은 회녹색 `--green-light #e7eee8`, `--green-soft #c8d7c9`, 홈 바탕 | `style.css` 토큰 |
+| 세이지 톤 | 사이트의 옅은 회녹색 `--green-light #eaf3e7`, `--green-soft #cadfc7`, 홈 바탕 | `style.css` 토큰 |
 
 > 새로 표현이 확인되면 이 표에 추가한다. 확인하지 못한 대응은 적지 않는다(추측 금지).
 
