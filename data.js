@@ -343,7 +343,7 @@ const CHURCH_DATA = {
 
     logo: {
         title: "교회 로고",
-        // 이 섹션은 BI 문서(ziniz design)를 사실대로 보인다. 색은 원안, 풀이와 순서는 4쪽, 조합은 6쪽·12쪽. 문서에 색의 뜻은 없어 어디에 쓴 색인지만 적는다
+        // 이 섹션은 BI 문서(ziniz design)를 사실대로 보인다. 색은 원안, 풀이와 순서는 4쪽, 조합은 6쪽. 문서에 색의 뜻은 없어 어디에 쓴 색인지만 적는다
         church: {
             lead: "은혜와 사랑으로 모든 생명을 환대하는 교회",
             desc: [
@@ -361,8 +361,7 @@ const CHURCH_DATA = {
             ],
             variants: [
                 { type: "horizontal", label: "가로형" },
-                { type: "vertical", label: "세로형" },
-                { type: "sign", label: "밤에 켜진 간판" }
+                { type: "vertical", label: "세로형" }
             ]
         },
         // 세계성공회 상징
