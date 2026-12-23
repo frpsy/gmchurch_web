@@ -979,8 +979,15 @@ const CHURCH_DATA = {
                 dedication: {
                     title: "1월 24일, 새 성당 축성식",
                     now: "1월 10일(주일)부터 새 성당에서 예배드립니다.",
-                    lead: "1월 24일(주일)에는 입당 감사성찬례와 견진성사가 있을 예정입니다. 축성식은 24일 오후&nbsp;3시&nbsp;30분입니다."
+                    lead: "옛 성당(광명시 아방리 2길 10)이 아니라 새 성당으로 오세요. 1월 24일(주일)에는 입당 감사성찬례와 견진성사가 있을 예정입니다. 축성식은 24일 오후&nbsp;3시&nbsp;30분입니다."
                 },
+                // 옛 주소로 가는 분이 없게, 축성식이 지나도 옮겼다는 안내를 until까지 둔다(2026-12-23)
+                moved: {
+                    title: "새 성당으로 옮겼습니다",
+                    now: "1월 10일(주일)부터 새 성당에서 예배드립니다.",
+                    lead: "옛 성당(광명시 아방리 2길 10)이 아니라 새 성당으로 오세요."
+                },
+                movedNotice: { title: "새 성당으로 옮겼습니다", summary: "부천시 소사구 연동로 109로 오세요.", when: "부천시 소사구 연동로 109", hero: "새 성당으로 옮겼습니다", href: "visit.html#new-church", until: "2027-02-28" },
                 notice: { title: "새 성당 축성식", summary: "1월 24일(주일) 오후 3시 30분", when: "1월 24일(주일) 오후 3시 30분", hero: "새 성당 축성식", href: "visit.html#new-church", until: "2027-01-24" }
             }
         },
@@ -2169,9 +2176,10 @@ function applyChurchMove(data, now = new Date()) {
     const { visit } = data;
     data.visit = { ...visit, car: after.car, bus: after.bus, parking: after.parking, note: '',
         labels: { ...visit.labels, floors: move.floorsLabel }, floors: move.floors,
-        move: null, dedication: today <= after.notice.until ? after.dedication : null };
+        move: null, dedication: today <= after.notice.until ? after.dedication
+            : today <= after.movedNotice.until ? after.moved : null };
     const { notices } = data.home.worship;
-    data.home.worship.notices = [...notices.filter(n => n.href !== 'visit.html#new-church'), after.notice];
+    data.home.worship.notices = [...notices.filter(n => n.href !== 'visit.html#new-church'), after.movedNotice, after.notice];
     const children = data.worship.main.find(service => service.id === 'children');
     children.place = after.childrenPlace;
     children.summary = after.childrenSummary;
