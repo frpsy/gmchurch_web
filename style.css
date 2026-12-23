@@ -2068,7 +2068,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .logo-element-item--symbol .logo-element-label { align-self: end; margin-bottom: 0.1rem; font-size: var(--fs-body); color: var(--heading); }
 .logo-variants {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     max-width: 900px;
     margin: 2.5rem auto 0;
@@ -2084,7 +2084,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     box-shadow: inset 0 0 0 1px var(--border);
 }
 #logo-intro { --logo-green: #59c134; }   /* 로고 소개만 BI 원안 연두. 화면 모드와 관계없이 같다 */
-.logo-variant-stage--sign { background: #231f20; color: #fff; }
 .logo-variant-name { margin-top: 0.6rem; font-size: var(--fs-md); text-align: center; color: var(--text-muted); }
 .logo-variant-name strong { color: var(--heading); font-weight: 700; margin-right: 0.15rem; }
 .logo-lockup { display: flex; align-items: center; }
@@ -2097,18 +2096,9 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .logo-lockup--vertical .brand-shield { width: 60px; }
 .logo-lockup--vertical .brand-denomination { width: 58px; }
 .logo-lockup--vertical .brand-name { width: 66px; }
-/* BI 문서 12쪽의 야간 간판: 소속 이름을 크게 하고 가운데를 맞춘다 */
-.logo-lockup--sign { gap: 0.6rem; }
-.logo-lockup--sign .brand-denomination { width: 87px; }
-.logo-lockup--sign .brand-shield { width: 28px; }
-.logo-lockup--sign .brand-name { width: 105px; }
 .nowrap-pair { white-space: nowrap; }
-@media (max-width: 960px) {   /* 세 칸이면 가로형 둘레가 비지 않는다 */
-    .logo-variants { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; }
-    .logo-variant:last-child { grid-column: 1 / -1; }
-}
 @media (max-width: 600px) {
-    .logo-variants { grid-template-columns: 1fr; }
+    .logo-variants { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 .logo-swatches {
     list-style: none;
