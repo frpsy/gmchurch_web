@@ -609,15 +609,15 @@ window DOMContentLoaded
 ### CSS 변수
 
 ```css
-/* 팔레트: BI 문서의 짙은 초록 #1c6637을 중심으로 맞췄다(2026-12-24). 로고 원색은 로고와 --accent에만 쓴다 */
---green-deep:   #123f25   /* 어두운 띠 */
---green-mid:    #1c6637   /* 흰 글자 7.0:1, 크림 위 6.4:1 */
---green-light:  #eaf3e7
---green-soft:   #cadfc7
+/* 팔레트: 숲 녹 #173a2e · 세이지 #a8bd9f. 로고 초록은 --logo-green, 로고 주홍은 로고와 --accent에만 쓴다 */
+--green-deep:   #173a2e   /* 어두운 띠 */
+--green-mid:    #285a47   /* 흰 글자 7.9:1, 크림 위 7.1:1 */
+--green-light:  #e7eee8
+--green-soft:   #c8d7c9
 --accent:       #f14624   /* 로고의 주홍 — 선택 표시 선에만 */
---gold:         #a3c795   /* 이름은 유지, 값은 연한 초록 — 장식선·어두운 배경 위 강조 전용 (밝은 배경 글자 금지) */
---gold-bg:      #eef5eb
---sage-ink:     #2f6239   /* 밝은 배경 위 세이지 계열 글자 */
+--gold:         #a8bd9f   /* 이름은 유지, 값은 세이지 — 장식선·어두운 배경 위 강조 전용 (밝은 배경 글자 금지) */
+--gold-bg:      #edf2ea
+--sage-ink:     #3f6046   /* 밝은 배경 위 세이지 계열 글자 */
 --cream:        #f4f4f2   /* 기본 배경 — 중립에 가까운 밝은 회백색(2026-12-14) */
 --white:        #ffffff
 --text:         #1a1a1a
@@ -625,15 +625,15 @@ window DOMContentLoaded
 --heading:      #112f25
 --border:       #dde3dc
 --red:          #b53737
---nav-glass:    rgba(18, 63, 37, 0.94)  /* 네비게이션 글래스 배경 */
+--nav-glass:    rgba(23, 58, 46, 0.94)  /* 네비게이션 글래스 배경 */
 --surface-nav:  rgba(255, 255, 255, 0.96)
---theme:        #1c6637   /* 사이트 대표 녹색 (고정 — 절기색은 --season) */
---theme-light:  #eaf3e7
+--theme:        #285a47   /* 사이트 대표 녹색 (고정 — 절기색은 --season) */
+--theme-light:  #e7eee8
 --theme-on:     #fff      /* --theme 배경 위 텍스트 */
 --nav-h:        68px
 --section-pad:  6rem   /* ≤768px 2.5rem */
 /* Material 3 역할 토큰 (docs/design-material-plan.md). 새 컴포넌트는 색 이름보다 이 역할 토큰을 먼저 쓴다 */
---md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #1c6637/#fff, 다크 #74bc7c/#0d1b12 */
+--md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #285a47/#fff, 다크 #66a284/#0f1b16 */
 --md-secondary-container / --md-on-secondary-container  /* tonal 면 */
 --md-outline                              /* outlined 버튼 테두리 (면 대비 4.5:1) */
 --md-state-hover/focus/pressed            /* 상태 레이어 투명도 0.08/0.10/0.10 */
