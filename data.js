@@ -1651,7 +1651,7 @@ const CHURCH_DATA = {
                 name: "공현 후 연중 시기",
                 en: "Epiphany",
                 colorName: "녹색",
-                color: "#2f6a52",
+                color: "#1c6637",
                 symbol: "sparkle",
                 period: "주의 세례주일 ~ 재의 수요일 전날",
                 desc: "주님께서 세상에 자신을 드러내신 일을 되새기는 시기입니다."
@@ -1701,7 +1701,7 @@ const CHURCH_DATA = {
                 name: "성령강림 후 연중 시기",
                 en: "Ordinary Time",
                 colorName: "녹색",
-                color: "#2f6a52",
+                color: "#1c6637",
                 symbol: "leaf",
                 period: "성령강림 다음 주 ~ 대림절 전날",
                 desc: "그리스도인으로 일상을 살아가는 긴 계절입니다. 왕이신 그리스도 주일로 마무리됩니다."
