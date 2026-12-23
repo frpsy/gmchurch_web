@@ -1487,8 +1487,8 @@ html[data-theme="dark"] .lit-current-tag {
     gap: 0.9rem;
     align-items: flex-start;
     background: var(--cream);
-    border-left: var(--accent-line) solid var(--theme);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-left: var(--accent-line) solid var(--gold);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
     padding: 1rem 1.1rem;
     margin-top: 1.25rem;
 }
@@ -2163,9 +2163,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 .logo-element-item {
     background: var(--md-secondary-container);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
 }
 .logo-element-label {
     font-size: var(--fs-label);
@@ -2285,7 +2284,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    padding: 1.6rem 1.4rem;
+    padding: 1.5rem 1.25rem;
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
 .anglican-pillar-icon {
@@ -2303,10 +2302,10 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     font-size: var(--fs-desc);
     color: var(--text-muted);
     line-height: 1.7;
-    padding: 0.9rem 1.1rem;
+    padding: 1rem 1.25rem;
     background: var(--md-secondary-container);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    border-left: var(--accent-line) solid var(--theme);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    border-left: var(--accent-line) solid var(--gold);
 }
 
 /* Korea section — two-column layout */
@@ -2359,9 +2358,10 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: center;
     gap: 0.75rem;
     margin-top: 1.5rem;
-    padding: 0.85rem 1.1rem;
-    border: 1px solid var(--theme);
-    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
     color: var(--theme);
     text-decoration: none;
     transition: background var(--dur-slow) var(--ease-out), color var(--dur-slow);
@@ -2382,7 +2382,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     gap: 1rem;
     padding: 1rem 1.25rem;
     background: var(--md-secondary-container);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     transition: box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
 .mission-mark__num { flex-shrink: 0; width: 1.75rem; height: 1.75rem; background: var(--theme); color: var(--theme-on); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 700; }
@@ -3583,11 +3583,11 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     .nav-link.active { box-shadow: none; }
 
     /* Clergy Card — 초상만 가운데, bio 텍스트는 좌측 정렬 유지 */
-    .clergy-card { grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 1.75rem; }
+    .clergy-card { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1.25rem; }
     .clergy-avatar { margin: 0 auto; }
 
     /* 임원진 명단 — 좁은 화면에서 직분 라벨을 이름 위로 */
-    .officer-card { padding: 1.4rem 1.5rem; }
+    .officer-card { padding: 1.5rem 1.25rem; }
     .officer-row { flex-direction: column; gap: 0.2rem; }
     .officer-role { width: auto; }
 
@@ -3603,7 +3603,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     /* 한 칸이 되면 칸 머리를 다른 구역 제목처럼 가운데로 */
     .anglican-korea-text .section-header { text-align: center; }
     .anglican-korea-side { display: flex; flex-direction: column; align-items: flex-start; }
-    .founded-badge { padding: 1rem 1.5rem; align-self: flex-start; }
+    /* 한 칸 화면에서는 아래 목록과 한 덩어리로 보이게 폭을 맞추고 한 줄로 눕힌다 */
+    .founded-badge { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; align-self: stretch; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+    .founded-badge .founded-label { margin-top: 0; }
     .korea-highlights { min-width: unset; width: 100%; }
 
     /* Info row */
@@ -3633,7 +3635,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 @media (max-width: 390px) {
-    .clergy-card { padding: 1.75rem 1.25rem; }
     .bio-timeline::before { left: 38px; }
     .bio-year { min-width: 34px; font-size: var(--fs-label); }
 }
@@ -4819,7 +4820,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     margin-bottom: 0.85rem;
 }
 .bishop-desc {
-    font-size: var(--fs-desc);
+    font-size: var(--fs-body);
     line-height: var(--lh-body);
     color: var(--text);
     opacity: 0.85;
