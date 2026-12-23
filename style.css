@@ -3080,6 +3080,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 @media (max-width: 374px) {
     .liturgy-guide--brand .resource-card { column-gap: 0.625rem; padding-inline: 0.75rem; }
+    .gc-nav-link[data-about-section] { padding-inline: 0.2rem; }
     .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
 }
 
@@ -3399,7 +3400,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 /* Brand */
-#main-footer .footer-brand { margin-bottom: 0.8rem; }
 #main-footer .footer-brand-slogan { font-size: var(--fs-sm); color: var(--text); line-height: 1.55; margin: 0 0 0.4rem; }
 
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
@@ -5557,7 +5557,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     .nav-item:last-child .dropdown { left: auto; right: 0; }
 }
 @media (min-width: 769px) and (max-width: 959px) {
-    #main-nav .nav-logo-text { display: none; }   /* 푸터 로고의 교회 이름은 남긴다 */
+    #main-nav .nav-logo-text { display: none; }
 }
 
 /* ── 모바일 세로 리듬 ─────────────────────────────────────────

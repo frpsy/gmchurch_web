@@ -64,7 +64,7 @@ gmchurch_web/
 - UI 조작용 SVG(화살표·검색·닫기·PDF)와 로고(`SHIELD_*`·`WORDMARK_*`, `CANTERBURY_CROSS_PATH`)는 팩에 넣지 않고 그대로 둔다. →·↗·✓·✕ 같은 글자 기호도 이모티콘이 아니므로 허용.
 
 **교회 로고 단일 소스(2026-12-24, BI 원안)**: `app.js` 상단의 `SHIELD_*`(방패·상징)와 `WORDMARK_*`(글자 도안)를 `shieldSVG()`·`wordmarkSVG()`·`brandLockup()`이 그린다.
-머리글·푸터·교회 소개가 함께 쓴다. 로고 색 주홍 `#F14624`·연두 `#59C134`는 모드와 관계없이 고정이고, 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
+머리글과 교회 소개가 함께 쓴다. 푸터는 이름을 글자로만 적는다. 로고 색 주홍 `#F14624`·연두 `#59C134`는 모드와 관계없이 고정이고, 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
 favicon.svg는 작은 크기에서 뭉개지지 않게 상징을 빼고 네 칸 색만 남겼다. apple-touch-icon·OG 이미지는 `scripts/brand/`에서 만든다.
 캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`about.html#what-is-anglican`)에 있다.
 

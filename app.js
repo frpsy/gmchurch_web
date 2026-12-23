@@ -48,7 +48,7 @@ function wordmarkSVG(part) {
         : `<svg class="brand-denomination" viewBox="0 0 154.2 34.9" aria-hidden="true" focusable="false"><path fill="currentColor" d="${WORDMARK_DENOMINATION}"/></svg>`;
 }
 
-// 머리글·푸터용. 좁은 자리에 맞춰 두 줄로 쌓은 홈페이지 배열이며 BI 문서 6쪽의 조합은 아니다(교회 소개는 문서 배열)
+// 머리글용. 좁은 자리에 맞춰 두 줄로 쌓은 홈페이지 배열이며 BI 문서 6쪽의 조합은 아니다(교회 소개는 문서 배열)
 function brandLockup() {
     return `
         <span class="nav-logo-mark" aria-hidden="true">${shieldSVG()}</span>
@@ -457,7 +457,7 @@ const FooterRenderer = {
             <div class="container">
                 <div class="footer-inner">
                     <div class="footer-col">
-                        <div class="nav-logo footer-brand" role="img" aria-label="${info.name}">${brandLockup()}</div>
+                        <h2>${info.name}</h2>
                         <p class="footer-brand-slogan">${info.slogan}</p>
                     </div>
                     <div class="footer-col">
@@ -4720,7 +4720,7 @@ const MenuOverlay = {
             join(d.history.sub, d.history.items.map(m => join(m.year + '년', m.date, m.text))));
         if (d.logo) {
             const ch = d.logo.church || {}, an = d.logo.anglican || {};
-            add('로고 소개', 'about.html#logo-intro', '교회 소개',
+            add('교회 로고', 'about.html#logo-intro', '교회 소개',
                 join(d.logo.title, ch.name, ch.subtitle, ch.desc,
                      (ch.elements || []).map(e => join(e.label, e.desc)),
                      (ch.colors || []).map(c => join(c.name, c.desc)),

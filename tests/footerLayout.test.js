@@ -7,6 +7,11 @@ const app = read('app.js');
 const footer = app.slice(app.indexOf('const FooterRenderer'), app.indexOf('/* ── Analytics'));
 
 describe('푸터 배치', () => {
+    it('머리글과 겹치지 않게 로고 그림 대신 교회 이름을 글자로 적는다', () => {
+        expect(footer).toContain('<h2>${info.name}</h2>');
+        expect(footer).not.toContain('brandLockup');
+    });
+
     it('좁은 화면에서 로고 글자를 숨기는 규칙은 상단 메뉴에만 적용한다', () => {
         const hiding = [...css.matchAll(/([^{}\n]*\.nav-logo-text)\s*\{\s*display:\s*none/g)].map(m => m[1].trim());
         expect(hiding).toEqual(['#main-nav .nav-logo-text']);
