@@ -898,7 +898,7 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
 /* Guide Banner */
 .guide-banner {
     background: var(--md-secondary-container);
-    border-left: var(--accent-line) solid var(--md-primary);
+    border-left: var(--accent-line) solid var(--gold);
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
     padding: 1.6rem 2rem;
     margin-top: 2.5rem;
@@ -3666,7 +3666,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     background: var(--md-secondary-container);
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
     padding: 2rem;
-    border-left: var(--accent-line) solid var(--theme);
+    border-left: var(--accent-line) solid var(--gold);
 }
 .emmaus-scripture-ref {
     font-size: var(--fs-label);
@@ -3707,17 +3707,14 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .emmaus-stage--featured {
     border-color: var(--theme);
-    background: var(--white);
-    box-shadow: 0 4px 20px rgba(46,125,50,0.08);
 }
 .emmaus-stage-num {
     font-size: 2.8rem;
     font-weight: 800;
-    color: var(--sage-ink);   /* 세이지 글자 토큰 — 라이트 7.06:1, 다크 자동 전환 */
+    color: var(--theme);
     line-height: 1;
     margin-bottom: 0.5rem;
 }
-.emmaus-stage--featured .emmaus-stage-num { color: var(--theme); }
 .emmaus-stage-en {
     font-size: var(--fs-label);
     font-weight: 700;
@@ -6495,6 +6492,26 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .season-cards .resource-card { padding: 1.1rem 1.25rem; }
     .season-cards .resource-icon { display: none; }
     .season-cards .resource-title { margin-top: 0; padding-right: 2.5rem; }
+}
+
+/* 엠마우스 코스 — 휴대폰에서는 번호·아이콘을 이름 옆에 두고, 6회 구성은 카드 하나에 줄로 잇는다. */
+@media (max-width: 768px) {
+    .emmaus-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: center; }
+    .emmaus-stage-num { font-size: 2rem; margin: 0; }
+    .emmaus-stage-ko { margin: 0; }
+    .emmaus-stage-desc { grid-column: 1 / -1; margin-block: 0.875rem 1rem; }
+    .emmaus-stage-note { grid-column: 1 / -1; }
+
+    .nurture-grid { gap: 0; padding: 0.5rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card); }
+    .nurture-part { padding: 1rem 0; background: none; border: 0; border-radius: 0; }
+    .nurture-part + .nurture-part { border-top: 1px solid var(--border); }
+    .nurture-part-label { margin-bottom: 0.15rem; }
+    .nurture-grid + .guide-banner { padding: 1.25rem; }
+
+    .emmaus-join-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: center; }
+    .emmaus-join-card > .emmaus-join-icon,
+    .emmaus-join-card > h3 { margin: 0; }
+    .emmaus-join-card > p { grid-column: 1 / -1; margin-top: 0.75rem; }
 }
 
 /* 녹색교회 — 휴대폰에서는 아이콘을 이름 옆에 두고, 글은 카드 폭을 모두 쓴다(전례 공간 타일과 같은 방식). */
