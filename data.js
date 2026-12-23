@@ -583,7 +583,9 @@ const CHURCH_DATA = {
             { year: "2013", date: "1월 27일", text: "김영회 사제 부임" },
             { year: "2016", date: "1월 31일", text: "한자천 사제 부임" },
             // 원본 PDF는 「2019년 2월 29일」 — 2019년에는 2월 29일이 없어 일(日)은 확인 전까지 비워 둔다
-            { year: "2019", date: "2월", text: "민숙희 사제 부임", key: true }
+            { year: "2019", date: "2월", text: "민숙희 사제 부임", key: true },
+            // 아래는 PDF 이후의 일. 선정 시기는 언론보도(2023년 5월)와 갤러리 상패 사진 기준. 새 성당 이전은 applyChurchMove가 옮긴 날부터 붙인다
+            { year: "2023", date: "5월", text: "한국기독교교회협의회 녹색교회 선정", key: true }
         ]
     },
 
@@ -970,6 +972,16 @@ const CHURCH_DATA = {
                 childrenPlace: "3층 어린이 예배실",
                 childrenLead: "주일 감사성찬례와 같은 시간에 3층 어린이 예배실에서 예배합니다.",
                 childrenSummary: "같은 시간에 3층 어린이 예배실에서 예배합니다.",
+                history: { year: "2027", date: "1월 10일", text: "부천시 소사구 연동로 109 새 성당으로 이전", key: true },
+                // 자주 묻는 질문에서 장소가 바뀌는 답(id로 찾아 덮어쓴다). move는 movedNotice.until까지만 보인다
+                faq: {
+                    move: {
+                        q: "교회가 새 성당으로 옮겼나요?",
+                        a: "네, <strong>2027년 1월 10일(주일)</strong>부터 새 성당에서 예배합니다. 주소는 경기도 부천시 소사구 연동로 109입니다.\n\n버스와 주차는 <a href='visit.html#new-church'>새 성당 안내</a>에 있습니다."
+                    },
+                    parking: { a: "<strong>부천시 남부수자원생태공원 주차장(연동로 89)에 무료로 주차하실 수 있습니다.</strong>\n\n버스로 오시는 방법은 <a href='visit.html#parking'>교통·주차 안내</a>에 있습니다." },
+                    children: { a: "<strong>네, 함께 오세요.</strong> 어린이 예배를 주일 감사성찬례와 같은 시간에 3층 어린이 예배실에서 드립니다.\n\n영성체 시간에는 어린이도 어른들과 함께합니다. 자세한 내용은 <a href='children.html'>어린이 예배</a>를 참고해 주세요." }
+                },
                 car: "내비게이션에서 <em>연동로 109</em>를 검색해 주세요.",
                 bus: {
                     stopLabel: "내리는 정류장",
@@ -1428,7 +1440,7 @@ const CHURCH_DATA = {
     // 답변은 대한성공회 공식 자료·세계성공회 문헌을 근거로 광명교회가 정리. refs는 출처 링크.
     faq: {
         title: "자주 묻는 질문",
-        lead: "답변마다 확인할 수 있는 출처를 달았습니다.",
+        lead: "성공회에 관한 답에는 출처를 달았습니다.",
         note: "답변은 대한성공회의 공식 자료와 세계성공회 문헌을 바탕으로 광명교회가 정리했습니다. 신학의 세부 내용과 공식 입장은 교단 문헌을 따릅니다.",
         categories: [
             {
@@ -1437,13 +1449,51 @@ const CHURCH_DATA = {
                 icon: "people",
                 items: [
                     {
-                        q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>예배 안내</a>를 참고해 주세요.",
+                        q: "주일 예배는 언제 드리고 얼마나 걸리나요?",
+                        a: "<strong>매주 일요일 오전 11시</strong>에 감사성찬례를 드립니다. 예배는 약 1시간 걸립니다.\n\n예배 순서와 참여 방법은 <a href='worship.html#firsttime'>예배 참여 방법</a>에서 미리 볼 수 있습니다.",
+                        refs: []
+                    },
+                    {
+                        id: "move",
+                        q: "새 성당에서는 언제부터 예배하나요?",
+                        a: "<strong>2027년 1월 10일(주일)</strong>부터 새 성당에서 예배합니다. 새 주소는 경기도 부천시 소사구 연동로 109입니다.\n\n그 전에는 지금 성당(광명시 아방리 2길 10)으로 오세요. 버스와 주차는 <a href='visit.html#new-church'>새 성당 안내</a>에 있습니다.",
+                        refs: []
+                    },
+                    {
+                        id: "parking",
+                        q: "주차할 수 있나요?",
+                        a: "<strong>교회 근처에 무료로 주차할 수 있습니다.</strong> 방문 전 교회 사무실에 문의해 주세요.\n\n버스로 오시는 방법은 <a href='visit.html#parking'>교통·주차 안내</a>에 있습니다.",
+                        refs: []
+                    },
+                    {
+                        id: "children",
+                        q: "아이와 함께 가도 되나요?",
+                        a: "<strong>네, 함께 오세요.</strong> 어린이 예배를 주일 감사성찬례와 같은 시간에 교육관에서 드립니다.\n\n영성체 시간에는 어린이도 어른들과 함께합니다. 자세한 내용은 <a href='children.html'>어린이 예배</a>를 참고해 주세요.",
                         refs: []
                     },
                     {
                         q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
                         a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
+                        refs: []
+                    },
+                    {
+                        q: "성공회 교인이 아니어도 성체를 받을 수 있나요?",
+                        a: "<strong>세례받은 그리스도인이라면 교파에 관계없이</strong> 받으실 수 있습니다.\n\n아직 세례를 받지 않으셨다면 제대 앞에서 강복(축복 기도)을 받으실 수 있습니다. 받는 방법은 <a href='worship.html#communion'>영성체 안내</a>에 있습니다.",
+                        refs: []
+                    },
+                    {
+                        q: "예배 후 식사에 처음 온 사람도 함께할 수 있나요?",
+                        a: "<strong>네, 처음 오신 분도 함께 앉으실 수 있습니다.</strong> 감사성찬례가 끝나면 온 교우가 모여 주일 애찬을 나눕니다.\n\n비건 음식도 마련합니다. 자세한 내용은 <a href='greenchurch.html#vegan'>비건 지향 식탁</a>에 있습니다.",
+                        refs: []
+                    },
+                    {
+                        q: "반려동물과 함께 가도 되나요?",
+                        a: "<strong>네, 함께 오셔도 됩니다.</strong> 예배 후 사제님께 반려동물의 강복(축복 기도)을 청하실 수 있습니다.",
+                        refs: []
+                    },
+                    {
+                        q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
+                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>예배 안내</a>를 참고해 주세요.",
                         refs: []
                     }
                 ]
@@ -2193,6 +2243,11 @@ function applyChurchMove(data, now = new Date()) {
     children.summary = after.childrenSummary;
     data.childrenWorship.place = after.childrenPlace;
     data.childrenWorship.heroLead = after.childrenLead;
+    data.history.items.push(after.history);
+    const join = data.faq.categories.find(cat => cat.id === 'join');
+    join.items = join.items
+        .filter(item => item.id !== 'move' || today <= after.movedNotice.until)
+        .map(item => ({ ...item, ...after.faq[item.id] }));
     return data;
 }
 applyChurchMove(CHURCH_DATA);

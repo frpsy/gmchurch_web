@@ -2146,6 +2146,7 @@ const MoreToggle = {
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
         // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
         { sel: '#climate .story-value-body, #vegan .story-value-body, #animals .story-value-body', keep: 3, label: '더 읽기', narrow: true },
+        { sel: '#logo-intro .logo-meaning', keep: 1, label: '로고에 담긴 뜻 보기', narrow: true },
         { sel: '.refs-wrap', keep: 0, label: '참고 자료 보기', narrow: true },
         { sel: '.bishop-card .bishop-more', keep: 0, label: '주교 약력 더 보기' },
     ],
