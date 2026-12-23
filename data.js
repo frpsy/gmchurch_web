@@ -357,7 +357,7 @@ const CHURCH_DATA = {
             ],
             colors: [
                 { name: "주홍", hex: "#F14624", desc: "성찬의 잔과 하트" },
-                { name: "연두", hex: "#59C134", desc: "G와 십자가" }
+                { name: "초록", hex: "#1C6637", desc: "G와 십자가" }
             ],
             variants: [
                 { type: "horizontal", label: "가로형", desc: "안내문과 간판" },

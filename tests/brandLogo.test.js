@@ -6,12 +6,14 @@ const read = name => readFileSync(new URL(name, root), 'utf8');
 const app = read('app.js');
 const css = read('style.css');
 
-describe('교회 로고(BI 원안)', () => {
-    it('로고 색은 원안 그대로다', () => {
-        expect(app).toContain("{ red: '#F14624', green: '#59C134' }");
+describe('교회 로고(BI 방패)', () => {
+    it('주홍은 원안, 초록은 홈페이지용 진초록이다', () => {
+        expect(app).toContain("{ red: '#F14624', green: 'var(--logo-green)' }");
+        expect(css).toMatch(/--logo-green:\s+#1c6637/);
+        expect(css).toMatch(/html\[data-theme="dark"\] \{\s*--logo-green:\s+#2e8b3d/);
         for (const file of ['favicon.svg', 'scripts/brand/og.html', 'scripts/brand/icon.html']) {
             expect(read(file), file).toContain('#F14624');
-            expect(read(file), file).toContain('#59C134');
+            expect(read(file), file).toContain('#1C6637');
         }
     });
 

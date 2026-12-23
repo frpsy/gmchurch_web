@@ -16,8 +16,9 @@
 const CANTERBURY_CROSS_PATH = "M 25.6,23.2 C 25.4,14.56 22,8.22 20.8,4 Q 32,6.4 43.2,4 C 42,8.22 38.6,14.56 38.4,23.2 L 40.8,23.2 40.8,25.6 C 49.44,25.4 55.78,22 60,20.8 Q 57.6,32 60,43.2 C 55.78,42 49.44,38.6 40.8,38.4 L 40.8,40.8 38.4,40.8 C 38.6,49.44 42,55.78 43.2,60 Q 32,57.6 20.8,60 C 22,55.78 25.4,49.44 25.6,40.8 L 23.2,40.8 23.2,38.4 C 14.56,38.6 8.22,42 4,43.2 Q 6.4,32 4,20.8 C 8.22,22 14.56,25.4 23.2,25.6 L 23.2,23.2 25.6,23.2 Z M 28.9,32 a 3.1,3.1 0 1,0 6.2,0 a 3.1,3.1 0 1,0 -6.2,0 Z";
 
 /* 교회 로고 — BI 문서(ziniz design)의 방패 심벌과 워드마크를 그대로 옮긴 벡터.
-   로고 색은 화면 모드와 관계없이 고정이다. 글자는 currentColor라 어두운 바탕에서 흰색으로 바뀐다. */
-const SHIELD_COLORS = { red: '#F14624', green: '#59C134' };
+   주홍은 BI 원안이고, 초록은 원안 연두(#59C134) 대신 사이트 초록(--logo-green)을 쓴다(2026-12-24 사용자 결정).
+   글자는 currentColor라 어두운 바탕에서 흰색으로 바뀐다. */
+const SHIELD_COLORS = { red: '#F14624', green: 'var(--logo-green)' };
 const SHIELD_FIELDS = {
     green: 'M98.9 53.9C98.9 53.9 98.9 53.9 98.9 53.9L98.9 0L50.1 0L50.1 53.9ZM98.9 53.9M1.2 53.9C1.2 55.4 0 104.9 50.1 119.8L50.1 119.8L50.1 119.8L50.1 119.8C50.1 119.8 50.1 119.8 50.1 119.8L50.1 53.9ZM1.2 53.9',
     red: 'M50.1 0L1.2 0L1.2 53.9C1.2 53.9 1.2 53.9 1.2 53.9L50.1 53.9ZM50.1 0M50.1 53.9L50.1 119.8C100.1 104.9 98.9 55.4 98.9 53.9ZM50.1 53.9'
@@ -33,7 +34,7 @@ const WORDMARK_DENOMINATION = 'M121.1 11.1L121.1 3.1L97.1 3.1L97.1 6.7L117.1 6.7
 
 function shieldSVG() {
     return `<svg class="brand-shield" viewBox="0 0 100.1 119.8" aria-hidden="true" focusable="false">${
-        Object.entries(SHIELD_FIELDS).map(([key, d]) => `<path fill="${SHIELD_COLORS[key]}" d="${d}"/>`).join('')
+        Object.entries(SHIELD_FIELDS).map(([key, d]) => `<path style="fill:${SHIELD_COLORS[key]}" d="${d}"/>`).join('')
     }<path fill="#fff" d="${Object.values(SHIELD_SYMBOLS).map(s => s.d).join('')}"/></svg>`;
 }
 
