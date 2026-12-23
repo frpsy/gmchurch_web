@@ -51,6 +51,15 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(at('2027-01-10T09:00:00+09:00').home.worship.notices.at(-1).until).toBe('2027-01-24');
     });
 
+    it('희망터는 1월 31일까지 예정 안내가 붙고, 2월 1일부터 부천 지역 활동으로 소개한다', () => {
+        for (const iso of ['2026-12-23T09:00:00+09:00', '2027-01-10T00:00:00+09:00', '2027-01-31T23:59:00+09:00']) {
+            expect(at(iso).hopeCenter.weeklyIntro.match(/2월부터는 부천 지역 주민을 대상으로 활동할 예정/g), iso).toHaveLength(1);
+        }
+        const { weeklyIntro } = at('2027-02-01T00:00:00+09:00').hopeCenter;
+        expect(weeklyIntro).toMatch(/부천 지역에서.*10가정.*매주 토요일/);
+        expect(weeklyIntro).not.toContain('예정');
+    });
+
     it('옮겼다는 안내는 1월 10일부터 2월 28일까지 이어진다', () => {
         const { notices } = at('2027-01-10T00:00:00+09:00').home.worship;
         const moved = notices.find(n => n.href === 'visit.html#new-church');
