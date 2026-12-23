@@ -16,8 +16,8 @@ const TESTS = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(TESTS, '..');
 const BASELINE = join(TESTS, 'copy-style-baseline.json');
 // 설교·성서·기도서·악보 등 원문을 그대로 싣는 곳은 기준에서 뺀다.
-// dioceseMotto는 교구 포스터 원문(부제의 쉼표 두 개 포함)이라 그대로 싣는다.
-const SKIP = /^(sermons|bulletin|jubo|worship\.prayer|hymn|psalm|bible|readings|lectionary|dioceseMotto)/;
+// dioceseMotto는 교구 포스터 원문(부제의 쉼표 두 개 포함)이라 그대로 싣는다. logo.church는 BI 문서 원문이다.
+const SKIP = /^(sermons|bulletin|jubo|worship\.prayer|hymn|psalm|bible|readings|lectionary|dioceseMotto|logo\.church)/;
 const MAX_LEN = 80;
 const MAX_COMMA = 1;
 // 같은 뜻을 두 가지로 섞어 쓰면 어색해지는 어휘 묶음. 한 문단에 두 묶음 이상 나오면 막는다.

@@ -343,26 +343,26 @@ const CHURCH_DATA = {
 
     logo: {
         title: "교회 로고",
-        // 상징의 뜻은 BI 문서(ziniz design)를 따른다. 문서에는 색의 뜻이 따로 없어 어디에 쓴 색인지만 적는다. 조합 배열은 6쪽을 따른다. 그림은 app.js SHIELD_*
+        // 이 섹션은 BI 문서(ziniz design)를 사실대로 보인다. 색은 원안, 풀이와 순서는 4쪽, 조합은 6쪽·12쪽. 문서에 색의 뜻은 없어 어디에 쓴 색인지만 적는다
         church: {
             lead: "은혜와 사랑으로 모든 생명을 환대하는 교회",
             desc: [
-                "네 가지 상징을 하나의 방패에 담았습니다. 신앙의 전통 위에서 사랑과 환대를 실천하는 광명교회의 정체성을 나타냅니다."
+                "네 가지 상징을 하나의 방패 안에 통합하여, 신앙의 전통 위에서 사랑과 환대의 가치를 실천하는 광명교회의 정체성을 표현하였습니다."
             ],
             elements: [
                 { mark: "cup", label: "성찬의 잔", desc: "그리스도의 희생과 생명의 나눔을 상징합니다." },
-                { mark: "g", label: "G", desc: "광명교회의 이름과 네 가지 뜻을 담았습니다. 은혜(Grace)·영광(Glory)·복음(Gospel)·선함(Goodness)입니다." },
                 { mark: "cross", label: "십자가", desc: "구원과 믿음의 중심을 상징합니다." },
-                { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑을 나타냅니다." }
+                { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑을 담고 있습니다." },
+                { mark: "g", label: "G", desc: "광명교회의 이름과 은혜(Grace), 영광(Glory), 복음(Gospel), 선함(Goodness)을 담고 있습니다." }
             ],
             colors: [
                 { name: "주홍", hex: "#F14624", desc: "성찬의 잔과 하트" },
-                { name: "초록", hex: "#1C6637", desc: "G와 십자가" }
+                { name: "연두", hex: "#59C134", desc: "G와 십자가" }
             ],
             variants: [
-                { type: "horizontal", label: "가로형", desc: "안내문과 간판" },
-                { type: "vertical", label: "세로형", desc: "좁은 자리" },
-                { type: "dark", label: "어두운 바탕", desc: "흰 글자" }
+                { type: "horizontal", label: "가로형" },
+                { type: "vertical", label: "세로형" },
+                { type: "sign", label: "밤에 켜진 간판" }
             ]
         },
         // 세계성공회 상징

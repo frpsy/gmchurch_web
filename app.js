@@ -17,6 +17,7 @@ const CANTERBURY_CROSS_PATH = "M 25.6,23.2 C 25.4,14.56 22,8.22 20.8,4 Q 32,6.4 
 
 /* 교회 로고 — BI 문서(ziniz design)의 방패 심벌과 워드마크를 그대로 옮긴 벡터.
    주홍은 BI 원안이고, 초록은 원안 연두(#59C134) 대신 사이트 초록(--logo-green)을 쓴다(2026-12-24 사용자 결정).
+   로고 소개(#logo-intro)만 --logo-green을 원안 연두로 되돌려 BI 문서 그대로 보인다.
    글자는 currentColor라 어두운 바탕에서 흰색으로 바뀐다. */
 const SHIELD_COLORS = { red: '#F14624', green: 'var(--logo-green)' };
 const SHIELD_FIELDS = {
@@ -1445,11 +1446,11 @@ const ClergyRenderer = {
         const variant = v => `
                 <li class="logo-variant">
                     <div class="logo-variant-stage logo-variant-stage--${v.type}">
-                        <span class="logo-lockup logo-lockup--${v.type === 'horizontal' ? 'horizontal' : 'vertical'}">
+                        <span class="logo-lockup logo-lockup--${v.type}">
                             ${wordmarkSVG('denomination')}${shieldSVG()}${wordmarkSVG('name')}
                         </span>
                     </div>
-                    <p class="logo-variant-name"><strong>${v.label}</strong> ${v.desc}</p>
+                    <p class="logo-variant-name"><strong>${v.label}</strong></p>
                 </li>`;
 
         const churchHtml = church ? `
@@ -1512,8 +1513,8 @@ const ClergyRenderer = {
     },
 
     _logoElements(list) {
-        // 「은혜(Grace)·」처럼 뜻과 원어가 줄 사이에서 갈라지지 않게 묶는다
-        const keepPairs = s => s.replace(/[가-힣]+\([A-Za-z]+\)(?:·|[가-힣]+\.)?/g, '<span class="nowrap-pair">$&</span><wbr>');
+        // 「은혜(Grace),」처럼 뜻과 원어가 줄 사이에서 갈라지지 않게 묶는다
+        const keepPairs = s => s.replace(/[가-힣]+\([A-Za-z]+\)(?:,|[가-힣]+)?/g, '<span class="nowrap-pair">$&</span><wbr>');
         return list && list.length ? `
             <div class="logo-elements">
                 ${list.map(e => `

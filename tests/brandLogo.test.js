@@ -17,6 +17,12 @@ describe('교회 로고(BI 방패)', () => {
         }
     });
 
+    it('로고 소개는 BI 원안 색을 보인다', () => {
+        expect(css).toMatch(/#logo-intro \{ --logo-green: #59c134; \}/);
+        const hexes = [...read('data.js').matchAll(/name: "(?:주홍|연두)", hex: "(#\w{6})"/g)].map(m => m[1]);
+        expect(hexes).toEqual(['#F14624', '#59C134']);
+    });
+
     it('주홍은 메뉴 선택 선에만 쓴다', () => {
         expect(css.match(/var\(--accent\)/g)).toHaveLength(1);
         expect(css).toMatch(/\.nav-link\.active \{[^}]*inset 0 -2px 0 var\(--accent\)/);
@@ -24,7 +30,7 @@ describe('교회 로고(BI 방패)', () => {
 
     it('로고 설명의 상징은 모두 그림이 있다', () => {
         const marks = [...read('data.js').matchAll(/\{ mark: "(\w+)"/g)].map(m => m[1]);
-        expect(marks).toEqual(['cup', 'g', 'cross', 'heart']);
+        expect(marks).toEqual(['cup', 'cross', 'heart', 'g']);
         marks.forEach(m => expect(app).toMatch(new RegExp(`\\b${m}: \\{ color:`)));
     });
 
