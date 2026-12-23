@@ -2163,6 +2163,7 @@ const CHURCH_DATA = {
                 { label: "성공회란?",   short: "성공회", href: "about.html#what-is-anglican" },
                 { label: "대한성공회",  href: "about.html#ack" },
                 { label: "교회 연혁",   short: "연혁", href: "about.html#history" },
+                { label: "교회 로고",   short: "로고", href: "about.html#logo-intro" },
                 { label: "녹색교회",   href: "greenchurch.html" },
                 { label: "관련 기관",   href: "links.html" }
             ]

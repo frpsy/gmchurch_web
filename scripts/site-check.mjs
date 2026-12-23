@@ -133,7 +133,7 @@ async function smoke(browser, base) {
                     headings: [...footer.querySelectorAll('h2')].map(h => h.textContent).join('|')
                 };
             });
-            if (result.columns !== (width > 900 ? 4 : width > 600 ? 2 : 1) || (width <= 600 && !result.stacked) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '위치와 문의|예배 자료|채널') {
+            if (result.columns !== (width > 900 ? 4 : width > 600 ? 2 : 1) || (width <= 600 && !result.stacked) || result.overflow > 1 || result.minTarget < 35.5 || result.headings !== '대한성공회 광명교회|위치와 문의|예배 자료|채널') {
                 footerIssues.push(colorScheme + ' ' + width + 'px: ' + JSON.stringify(result));
             }
         }
