@@ -49,12 +49,12 @@ const LiturgicalCalendar = (() => {
     const SEASONS = {
         advent:    { key: "advent",    name: "대림절",       colorName: "자색", color: "#6b4f8f", colorLight: "#f0eaf7", onColor: "#fff",     symbol: "candle", note: "주님의 오심을 기다리는 시간" },
         christmas: { key: "christmas", name: "성탄절",       colorName: "백색", color: "#b8860b", colorLight: "#fbf3df", ink: "#80600a", onColor: "#1a1a1a", symbol: "star",   note: "말씀이 사람이 되시다"   },
-        epiphany:  { key: "epiphany",  name: "공현 후 연중 시기", colorName: "녹색", color: "#285a47", colorLight: "#e7eee8", onColor: "#fff",     symbol: "sparkle",   note: "주님이 세상에 드러나심" },
+        epiphany:  { key: "epiphany",  name: "공현 후 연중 시기", colorName: "녹색", color: "#1c6637", colorLight: "#eaf3e7", onColor: "#fff",     symbol: "sparkle",   note: "주님이 세상에 드러나심" },
         lent:      { key: "lent",      name: "사순절",       colorName: "자색", color: "#6b4f8f", colorLight: "#f0eaf7", onColor: "#fff",     symbol: "cross",  note: "회개와 절제의 시간"     },
         holyweek:  { key: "holyweek",  name: "성주간",       colorName: "홍색", color: "#c0390f", colorLight: "#fdf2ee", onColor: "#fff",     symbol: "palm",   note: "주님의 수난을 묵상"     },
         easter:    { key: "easter",    name: "부활절",       colorName: "백색", color: "#b8860b", colorLight: "#fbf3df", ink: "#80600a", onColor: "#1a1a1a", symbol: "sunrise",   note: "다시 살아나신 주님"     },
         pentecost: { key: "pentecost", name: "성령강림주일", colorName: "홍색", color: "#c0390f", colorLight: "#fdf2ee", onColor: "#fff",     symbol: "flame",   note: "성령께서 임하시다"      },
-        ordinary:  { key: "ordinary",  name: "성령강림 후 연중 시기", colorName: "녹색", color: "#285a47", colorLight: "#e7eee8", onColor: "#fff",     symbol: "leaf",   note: "그리스도인의 일상"      }
+        ordinary:  { key: "ordinary",  name: "성령강림 후 연중 시기", colorName: "녹색", color: "#1c6637", colorLight: "#eaf3e7", onColor: "#fff",     symbol: "leaf",   note: "그리스도인의 일상"      }
     };
 
     function compute(today = new Date()) {
@@ -98,7 +98,6 @@ const CHURCH_DATA = {
     info: {
         name: "대한성공회 광명교회",
         subName: "성 디모테오 성당",
-        tagline: "녹색교회",          // 로고 워드마크 부제 (서체 서브셋 fonts/brand-serif.woff2에 포함된 글자만 사용)
         slogan: "모든 생명을 환대하는 교회",
         vision: "하느님 나라를 살아가는 사랑의 공동체",   // 교구 표어(2027년 서울교구 포스터 표기, 부제·말씀은 dioceseMotto)
         motto: "함께 배우고, 함께 돌보는 교회",         // 교회 표어(소개 화면·순서지 공통)
@@ -344,24 +343,26 @@ const CHURCH_DATA = {
 
     logo: {
         title: "교회 로고",
-        // 광명교회 로고 '열린 빛' — 마크는 app.js ARCH_MARK_PATH
+        // 상징의 뜻은 BI 문서(ziniz design)를 따른다. 문서에는 색의 뜻이 따로 없어 어디에 쓴 색인지만 적는다. 조합 배열은 6쪽을 따른다. 그림은 app.js SHIELD_*
         church: {
-            name: "열린 빛",
-            subtitle: "Open Light",
+            lead: "은혜와 사랑으로 모든 생명을 환대하는 교회",
             desc: [
-                "광명교회의 로고 ‘열린 빛’은 예배당의 아치창 사이로 들어온 빛이 십자가를 이루는 모습을 담았습니다. 닫힌 벽이 아닌 열린 창처럼, 세상의 빛이신 그리스도(요한 8:12)를 바라보며 누구에게나 문을 여는 교회를 나타냅니다.",
-                "교회 이름과 함께 ‘녹색교회’를 새겼습니다. 모든 생명을 환대하고 하느님의 창조세계를 돌보는 광명교회의 부르심을 담은 이름입니다."
+                "네 가지 상징을 하나의 방패에 담았습니다. 신앙의 전통 위에서 사랑과 환대를 실천하는 광명교회의 정체성을 나타냅니다."
             ],
             elements: [
-                { label: "아치창", desc: "예배당의 창이자 문입니다. 하느님께 나아가는 자리이며, 세상을 향해 열린 교회를 뜻합니다." },
-                { label: "십자가 모양의 빛", desc: "그려 넣은 십자가가 아니라 열린 틈으로 드러나는 십자가입니다. 어둠 속에 비치는 그리스도의 빛을 나타냅니다." },
-                { label: "아래로 넓어지는 빛줄기", desc: "위에서 내려온 빛이 아래로 갈수록 넓게 퍼집니다. 받은 은총이 세상으로 흘러가는 모습을 뜻합니다." },
-                { label: "녹색교회", desc: "광명교회는 2023년 녹색교회로 선정되어 창조세계를 돌보는 사명을 이어 갑니다." }
+                { mark: "cup", label: "성찬의 잔", desc: "그리스도의 희생과 생명의 나눔을 상징합니다." },
+                { mark: "g", label: "G", desc: "광명교회의 이름과 네 가지 뜻을 담았습니다. 은혜(Grace)·영광(Glory)·복음(Gospel)·선함(Goodness)입니다." },
+                { mark: "cross", label: "십자가", desc: "구원과 믿음의 중심을 상징합니다." },
+                { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑을 나타냅니다." }
             ],
             colors: [
-                { name: "숲 녹색", hex: "#1c4336", desc: "생명과 창조세계" },
-                { name: "세이지", hex: "#b1b883", desc: "새싹과 자람" },
-                { name: "크림", hex: "#f0ece4", desc: "빛과 환대" }
+                { name: "주홍", hex: "#F14624", desc: "성찬의 잔과 하트" },
+                { name: "연두", hex: "#59C134", desc: "G와 십자가" }
+            ],
+            variants: [
+                { type: "horizontal", label: "가로형", desc: "안내문과 간판" },
+                { type: "vertical", label: "세로형", desc: "좁은 자리" },
+                { type: "dark", label: "어두운 바탕", desc: "흰 글자" }
             ]
         },
         // 세계성공회 상징
@@ -1650,7 +1651,7 @@ const CHURCH_DATA = {
                 name: "공현 후 연중 시기",
                 en: "Epiphany",
                 colorName: "녹색",
-                color: "#2f6a52",
+                color: "#1c6637",
                 symbol: "sparkle",
                 period: "주의 세례주일 ~ 재의 수요일 전날",
                 desc: "주님께서 세상에 자신을 드러내신 일을 되새기는 시기입니다."
@@ -1700,7 +1701,7 @@ const CHURCH_DATA = {
                 name: "성령강림 후 연중 시기",
                 en: "Ordinary Time",
                 colorName: "녹색",
-                color: "#2f6a52",
+                color: "#1c6637",
                 symbol: "leaf",
                 period: "성령강림 다음 주 ~ 대림절 전날",
                 desc: "그리스도인으로 일상을 살아가는 긴 계절입니다. 왕이신 그리스도 주일로 마무리됩니다."

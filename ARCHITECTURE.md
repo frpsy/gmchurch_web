@@ -41,11 +41,11 @@ gmchurch_web/
 ├── app.js            렌더러 모음 + App bootstrap
 ├── style.css         전체 스타일
 ├── images/icons.svg  ★ 아이콘 팩 — 사이트 전체 아이콘 SVG 스프라이트 (이모티콘 대신 사용)
-├── favicon.svg       교회 로고 '열린 빛' (숲 녹 배경 + 크림 아치 십자)
+├── favicon.svg       교회 로고 방패 네 칸(주홍·연두)
 ├── apple-touch-icon.png  180×180 (scripts/brand/icon.html에서 생성)
-├── images/brand/og-image-v3.png  소셜 공유 OG 이미지 1200×630 (scripts/brand/og.html에서 생성)
+├── images/brand/og-image-v4.png  소셜 공유 OG 이미지 1200×630 (scripts/brand/og.html에서 생성)
 ├── images/clergy/   성직자 초상 (원본 portrait jpg + 목록용 `-450` 썸네일, data.js `photoThumb`) · images/hero/ 페이지 상단 이미지(home.webp 포함) · images/gallery/ 갤러리 사진(영문 소문자·하이픈 파일명)
-├── fonts/            brand-serif.woff2 — 로고 워드마크 전용 3KB 서브셋 (고운바탕 Bold, OFL)
+├── fonts/            본문 서체 Pretendard (로고 글자는 app.js 벡터)
 ├── robots.txt
 ├── sitemap.xml
 ├── docs/             위원회 audit 보고서 · 작업 지시서
@@ -61,13 +61,11 @@ gmchurch_web/
 - 사용: `data.js`의 `icon`/`symbol` 값은 **심볼 이름**(예: `"church"`), `app.js`에서는 `icon('name')`, 정적 HTML에서는 `<svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=…#name"/></svg>`.
 - 새 아이콘: 같은 스타일로 `<symbol id="이름">`을 추가한다(XML 주석 안에 `--` 금지 — 스프라이트 전체가 깨진다).
 - 목록(46개): `church`, `dove`, `map`, `people`, `hands-heart`, `leaf`, `palm`, `cross`, `book`, `books`, `calendar`, `candle`, `star`, `sparkle`, `sunrise`, `sun`, `sunset`, `moon`, `flame`, `bulb`, `pillar`, `mitre`, `cap`, `globe`, `scales`, `drop`, `chalice`, `tabernacle`, `music`, `sprout`, `bowl`, `dish`, `house`, `film`, `camera`, `link`, `footsteps`, `pen`, `veg`, `paw`, `leaf-fall`, `phone`, `mail`, `boat`, `parking`, `question`
-- UI 조작용 SVG(화살표·검색·닫기·PDF)와 로고(`ARCH_MARK_PATH`, `CANTERBURY_CROSS_PATH`)는 팩에 넣지 않고 그대로 둔다. →·↗·✓·✕ 같은 글자 기호도 이모티콘이 아니므로 허용.
+- UI 조작용 SVG(화살표·검색·닫기·PDF)와 로고(`SHIELD_*`·`WORDMARK_*`, `CANTERBURY_CROSS_PATH`)는 팩에 넣지 않고 그대로 둔다. →·↗·✓·✕ 같은 글자 기호도 이모티콘이 아니므로 허용.
 
-**교회 로고 '열린 빛' 단일 소스**: `app.js` 상단의 `ARCH_MARK_PATH` + `archMarkSVG()`가 nav · footer 로고를 그린다
-(아치창 좌·우 두 조각 사이로 십자 빛이 열리는 형태, 마스크/ID 없이 인라인 재사용).
-워드마크(교회명 + `info.tagline`)는 `--font-brand`(BrandSerif 서브셋 → Pretendard 폴백). **교회명·부제 글자를 바꾸면
-`fonts/brand-serif.woff2` 서브셋을 다시 만들어야 한다** (없는 글자는 Pretendard로 표시되어 깨지지는 않음).
-favicon.svg · apple-touch-icon · OG 이미지는 작은 크기용으로 십자 틈을 넓힌 변형 경로를 쓴다 (`scripts/brand/`).
+**교회 로고 단일 소스(2026-12-24, BI 원안)**: `app.js` 상단의 `SHIELD_*`(방패·상징)와 `WORDMARK_*`(글자 도안)를 `shieldSVG()`·`wordmarkSVG()`·`brandLockup()`이 그린다.
+머리글·푸터·교회 소개가 함께 쓴다. 로고 색 주홍 `#F14624`·연두 `#59C134`는 모드와 관계없이 고정이고, 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
+favicon.svg는 작은 크기에서 뭉개지지 않게 상징을 빼고 네 칸 색만 남겼다. apple-touch-icon·OG 이미지는 `scripts/brand/`에서 만든다.
 캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`about.html#what-is-anglican`)에 있다.
 
 ---
@@ -176,7 +174,7 @@ const CHURCH_DATA = {
 
   logo: {                           // 로고 소개 (about.html#logo-intro)
     eyebrow, title,
-    church: { name, subtitle, desc[], elements[{label,desc}], colors[{name,hex,desc}] },  // 교회 로고 '열린 빛'
+    church: { lead, desc[], elements[{mark,label,desc}], colors[{name,hex,desc}], variants[{type,label,desc}] },  // 교회 로고(BI 방패)
     anglican: { lead, title, subtitle, desc, history, elements[], refs[] }               // 세계성공회 상징(캔터베리 십자가)
   },
 
@@ -409,7 +407,7 @@ window DOMContentLoaded
       │     _korea()   → #anglican-korea (2단 레이아웃: 텍스트 + 배지)
       │
       ├── ClergyRenderer.render()     → about.html 전용
-      │     _logo()       → #logo-content  (교회 로고 '열린 빛' + 세계성공회 상징 캔터베리 십자가)
+      │     _logo()       → #logo-content  (교회 로고: 방패, 상징 넷, 색, 조합 셋)
       │     _clergy()     → #clergy-full   (주교 + 카테고리별 성직자 clergy-card / 임원진 officer-card)
       │       _bioSection(bio) → 타임라인 + 소임 태그 + 교회 밖 활동 + 출처
       │     _philosophy() → #philosophy-full  (비전 소개 두 문단 + 맺음말)
@@ -611,15 +609,15 @@ window DOMContentLoaded
 ### CSS 변수
 
 ```css
-/* 팔레트: 숲 녹 #173a2e · 세이지 #a8bd9f · 크림 #f2f3ef (로고·OG 이미지 등 브랜드 에셋은 기존 #1c4336/#f0ece4 유지) */
---green-deep:   #173a2e   /* 주 브랜드 색 (nav, footer, 어두운 띠) */
---green-mid:    #285a47   /* 흰 글자 7.9:1, 크림 위 7.1:1 */
---green-light:  #e7eee8
---green-soft:   #c8d7c9
---gold:         #a8bd9f   /* 이름은 유지, 값은 세이지 — 장식선·어두운 배경 위 강조 전용 (밝은 배경 글자 금지) */
---gold-bg:      #edf2ea
---sage-ink:     #3f6046   /* 밝은 배경 위 세이지 계열 글자 */
---font-brand:   "BrandSerif", "Pretendard", …   /* 로고 워드마크 전용 */
+/* 팔레트: BI 문서의 짙은 초록 #1c6637을 중심으로 맞췄다(2026-12-24). 로고 원색은 로고와 --accent에만 쓴다 */
+--green-deep:   #123f25   /* 어두운 띠 */
+--green-mid:    #1c6637   /* 흰 글자 7.0:1, 크림 위 6.4:1 */
+--green-light:  #eaf3e7
+--green-soft:   #cadfc7
+--accent:       #f14624   /* 로고의 주홍 — 선택 표시 선에만 */
+--gold:         #a3c795   /* 이름은 유지, 값은 연한 초록 — 장식선·어두운 배경 위 강조 전용 (밝은 배경 글자 금지) */
+--gold-bg:      #eef5eb
+--sage-ink:     #2f6239   /* 밝은 배경 위 세이지 계열 글자 */
 --cream:        #f4f4f2   /* 기본 배경 — 중립에 가까운 밝은 회백색(2026-12-14) */
 --white:        #ffffff
 --text:         #1a1a1a
@@ -627,15 +625,15 @@ window DOMContentLoaded
 --heading:      #112f25
 --border:       #dde3dc
 --red:          #b53737
---nav-glass:    rgba(23, 58, 46, 0.94)  /* 네비게이션 글래스 배경 */
+--nav-glass:    rgba(18, 63, 37, 0.94)  /* 네비게이션 글래스 배경 */
 --surface-nav:  rgba(255, 255, 255, 0.96)
---theme:        #285a47   /* 사이트 대표 녹색 (고정 — 절기색은 --season) */
---theme-light:  #e7eee8
+--theme:        #1c6637   /* 사이트 대표 녹색 (고정 — 절기색은 --season) */
+--theme-light:  #eaf3e7
 --theme-on:     #fff      /* --theme 배경 위 텍스트 */
 --nav-h:        68px
 --section-pad:  6rem   /* ≤768px 2.5rem */
 /* Material 3 역할 토큰 (docs/design-material-plan.md). 새 컴포넌트는 색 이름보다 이 역할 토큰을 먼저 쓴다 */
---md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #285a47/#fff, 다크 #66a284/#0f1b16 */
+--md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #1c6637/#fff, 다크 #74bc7c/#0d1b12 */
 --md-secondary-container / --md-on-secondary-container  /* tonal 면 */
 --md-outline                              /* outlined 버튼 테두리 (면 대비 4.5:1) */
 --md-state-hover/focus/pressed            /* 상태 레이어 투명도 0.08/0.10/0.10 */
@@ -714,7 +712,8 @@ window DOMContentLoaded
 | `.anglican-pillars` | 성공회 3기둥 카드 그리드 |
 | `.anglican-korea-inner` | 대한성공회 2단 레이아웃 |
 | `.logo-intro-grid` | 로고 소개 그리드 (마크 + 설명) |
-| `.logo-lockup` / `.logo-swatches` | 교회 로고 가로형 조합 / 로고 색 칩 |
+| `.logo-stage` / `.logo-swatches` | 큰 방패 로고 칸 / 로고 색 칩 |
+| `.logo-symbol` / `.logo-variants` / `.logo-lockup` | 상징 하나 / 조합 세 칸 / 로고 조합(`--horizontal`·`--vertical`) |
 | `.logo-anglican` | 로고 소개 안 세계성공회 상징 단락 |
 | `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄. press.html에서는 `.press-summary`를 담은 카드, 매체·달은 `.press-source`로 묶음. `id`가 있으면 `press.html#id` 앵커와 오른쪽 위 `.share-btn`(아이콘만) |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |

@@ -51,10 +51,10 @@ gmchurch_web/
 ├── data.js           ★ 단일 콘텐츠 소스 (1081줄)
 ├── app.js            렌더러 모음 + App bootstrap (2211줄)
 ├── style.css         전체 스타일 (4128줄)
-├── favicon.svg       교회 로고 아이콘 ('열린 빛')
+├── favicon.svg       교회 로고 아이콘 (방패)
 ├── apple-touch-icon.png
 ├── images/           brand/(OG 이미지) · clergy/(성직자 사진) · hero/(상단 이미지) · gallery/(카테고리별 사진) · icons.svg
-├── fonts/            로고 워드마크 서체 서브셋
+├── fonts/            본문 서체 Pretendard 등(로고 글자는 app.js 벡터)
 ├── robots.txt
 ├── sitemap.xml
 ├── docs/             저장소 운영 구조(REPO-STRUCTURE.md) · 위키 · 용어집 · audit 보고서
