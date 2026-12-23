@@ -949,6 +949,8 @@ const CHURCH_DATA = {
             floorsLabel: "층 안내",
             floors: ["1층 마을거실", "2층 디모테오 성당", "3층 어린이 예배실", "옥상 개인 기도실"],
             mapLabel: "지도에서 새 성당 보기",
+            // 희망터 소개 끝에 until까지 붙는다. 10가정·매주 토요일은 그대로, 2월 시작(교회 확인, 2026-12-23)
+            hopeNotice: { text: "부천으로 옮긴 뒤에는 2027년 2월부터 활동을 시작할 예정입니다.", until: "2027-01-31" },
             info: {
                 mapQuery: "경기도 부천시 소사구 연동로 109",
                 address: "경기도 부천시 소사구 연동로 109",
@@ -2170,6 +2172,7 @@ const CHURCH_DATA = {
 function applyChurchMove(data, now = new Date()) {
     const { move } = data.visit;
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
+    if (move && today <= move.hopeNotice.until) data.hopeCenter.weeklyIntro += ` ${move.hopeNotice.text}`;
     if (!move || today < move.date) return data;
     const { after } = move;
     Object.assign(data.info, move.info);
