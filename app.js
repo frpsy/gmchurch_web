@@ -814,7 +814,7 @@ const ChildrenRenderer = {
                     <div><dt>${d.parentsAudienceLabel}</dt><dd>${d.parentsAudience}</dd></div>
                 </dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next" href="smallgroup.html#${parents.id}">${d.parentsLinkLabel}</a>
+                    <a class="btn-next btn-next--go" href="smallgroup.html#${parents.id}">${d.parentsLinkLabel}</a>
                 </div>
             </div></section>` : ''}`;
     }
@@ -889,7 +889,7 @@ function sundayServiceCard(main) {
             ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
             ${row(f.durationLabel, f.duration)}
             ${children ? row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${children.place}`) : ''}
-            ${children ? `<a class="btn-next" href="${children.href}">${children.linkLabel}</a>` : ''}
+            ${children ? `<a class="btn-next btn-next--go" href="${children.href}">${children.linkLabel}</a>` : ''}
         </div>`;
 }
 
@@ -953,7 +953,7 @@ const WorshipRenderer = {
                     <div class="space-grid newcomer-tips">
                         ${f.tips.map(t => tile(t.icon, t.title, t.text)).join('')}
                     </div>
-                    <div class="newcomer-actions"><a class="btn-next" href="#eucharist-order">${f.orderLink}</a></div>
+                    <div class="newcomer-actions"><a class="btn-next btn-next--go" href="#eucharist-order">${f.orderLink}</a></div>
                 </div>
             </section>
 
@@ -1244,7 +1244,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
                     <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
                 </div>
-                <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
+                <div class="newcomer-actions"><a class="btn-next btn-next--go" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
             </div>
             <div class="info-card info-card--wide" id="new-church-transport">
                 <h3>${move.newTransportTitle}</h3>
