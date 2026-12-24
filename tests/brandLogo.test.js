@@ -7,19 +7,18 @@ const app = read('app.js');
 const css = read('style.css');
 
 describe('교회 로고(BI 방패)', () => {
-    it('주홍은 원안, 초록은 버튼과 같은 숲녹이다', () => {
+    it('주홍과 연두 모두 BI 원안이고, 버튼은 먹색이다', () => {
         expect(app).toContain("{ red: '#F14624', green: 'var(--logo-green)' }");
-        expect(css).toMatch(/--logo-green:\s+#285a47/);
-        expect(css).toMatch(/--md-primary:\s+#285a47/);
-        expect(css).toMatch(/html\[data-theme="dark"\] \{\s*--logo-green:\s+#3f7f64/);
+        // 화면 모드나 구역에 따라 로고 색을 바꾸지 않는다
+        expect(css.match(/--logo-green:\s*[^;]+/g).map(v => v.replace(/\s+/g, ' '))).toEqual(['--logo-green: #59c134']);
+        expect(css).toMatch(/--md-primary:\s+#33322e/);
         for (const file of ['favicon.svg', 'scripts/brand/og.html', 'scripts/brand/icon.html']) {
             expect(read(file), file).toContain('#F14624');
-            expect(read(file), file).toContain('#285A47');
+            expect(read(file), file).toContain('#59C134');
         }
     });
 
     it('로고 소개는 BI 원안 색을 보인다', () => {
-        expect(css).toMatch(/#logo-intro \{ --logo-green: #59c134; \}/);
         const hexes = [...read('data.js').matchAll(/name: "(?:주홍|연두)", hex: "(#\w{6})"/g)].map(m => m[1]);
         expect(hexes).toEqual(['#F14624', '#59C134']);
     });
