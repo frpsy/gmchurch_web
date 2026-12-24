@@ -69,8 +69,8 @@ a,button,summary{touch-action:manipulation}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nw{white-space:nowrap}
 
-/* 첫 화면 머리: 날짜와 큰 제목, 글자 크기 단추 하나 */
-.appbar .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:calc(22px + var(--safe-t)) 20px 16px}
+/* 첫 화면 머리: 날짜와 글자 크기 단추 하나. 큰 제목은 표지 안에 있다 */
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(12px + var(--safe-t)) 20px 12px}
 .brand{min-width:0}
 .brand p{font-size:.94rem;font-weight:600;color:var(--ink-3)}
 .brand h1{font-size:2.1rem;font-weight:800;line-height:1.2;letter-spacing:-.045em;text-wrap:balance}
@@ -90,6 +90,9 @@ html[data-view="item"] .nav{background:var(--card)}
 .nav button{width:48px;height:48px;padding:0;background:none;display:grid;place-items:center;font-size:17px;font-weight:800;color:var(--ink-2)}
 .nav button svg{width:24px;height:24px}
 .nav b{font-size:1.05rem;font-weight:700}
+/* 예배 순서 화면: 목록만 볼지, 본문까지 펼쳐 죽 읽을지 고른다 */
+html[data-view="order"] .nav .wrap{grid-template-columns:48px 1fr auto 48px;text-align:left}
+.nav #flowBtn{width:auto;height:44px;padding:0 14px;border-radius:14px;background:var(--card);font-size:15px;font-weight:700;white-space:nowrap}
 
 main.wrap{padding-bottom:calc(130px + var(--safe-b))}
 html[data-view="order"] main.wrap{padding-bottom:calc(40px + var(--safe-b))}
@@ -101,12 +104,19 @@ html[data-view="order"] main.wrap{padding-bottom:calc(40px + var(--safe-b))}
 /* 표지: 그림은 잘라 내지 않고 원래 비율 그대로 보인다(2026-12-19).
    너비를 원래 크기(--w)와 비율(--r)로 미리 정해, 그림이 늦게 와도 아래 글이 밀리지 않는다(2026-12-22) */
 .cover img{display:block;width:min(100%,var(--w),calc(min(46vh,360px) * var(--r)));height:auto;margin:0 auto}
-.cover .in{padding:16px 22px 20px}
-.time{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.time + .time{margin-top:4px}
-.time b{flex:none;font-size:1.25rem;font-weight:800;letter-spacing:-.035em}
-.time span{color:var(--ink-3);font-size:.94rem;text-align:right}
-.cover .meta{margin-top:10px;color:var(--ink-3);font-size:.94rem}
+/* 표지 글은 주보 표지처럼 가운데에 둔다(2026-12-24 사용자 요청 「예전과 새것의 장점만」) */
+.cover .in{padding:18px 22px 22px;text-align:center}
+.cover h1{font-size:2rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
+.time{margin-top:6px}
+.time b{font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
+.time span{margin-left:8px;color:var(--ink-3);font-size:.94rem}
+.cover .meta{margin-top:10px;color:var(--ink-3);font-size:.94rem;text-wrap:balance}
+.cover .meta span{display:inline-block;margin:0 5px}
+/* 첫 화면에서 교회소식·교회 안내로 바로 간다 */
+.quick{display:flex;gap:8px;margin:12px 0}
+.quick a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:18px;background:var(--card);color:var(--ink-2);font-size:1rem;font-weight:700;text-decoration:none}
+.quick a:active{opacity:.6}
+.quick .ic{width:20px;height:20px;color:var(--ink-3)}
 .verse{padding:20px 22px;border-radius:24px;background:var(--tint)}
 .verse p{font-size:.86rem;font-weight:700;color:var(--tc)}
 .verse blockquote{margin:6px 0;font-size:1.15rem;line-height:1.65;font-weight:600}
@@ -133,6 +143,17 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .item.now .chip{background:var(--card)}
 /* 본문은 순서 하나 화면에서 읽는다. 목록 안의 본문은 인쇄할 때만 보이고, 악보를 미리 받아 두는 일도 한다 */
 .item > .body{display:none}
+/* 펼쳐 읽기: 순서마다 카드 하나로 펼쳐, 밀기만 하면 처음부터 끝까지 읽는다. 이름을 누르면 그 순서만 크게 본다 */
+@media screen{
+  html[data-flow] #order{animation:none}
+  html[data-flow] .items{padding:0;background:none;border-radius:0;overflow:visible}
+  html[data-flow] .item{border-radius:24px;background:var(--card);overflow:hidden}
+  html[data-flow] .item + .item{margin-top:12px}
+  html[data-flow] .item .lbl b{font-size:1.3rem;font-weight:800;letter-spacing:-.04em}
+  html[data-flow] .item > .body{display:block;padding:0 12px 22px}
+  html[data-flow] .item.now > a{background:none}
+  html[data-flow] .item.now .chip{background:var(--tint);color:var(--tc)}
+}
 
 /* 예배 순서 화면: 구역 고르기(개회·말씀·성찬·파송) */
 .tabs{position:sticky;top:calc(var(--nav) + var(--safe-t));z-index:19;margin:0 calc(var(--gutter) * -1);padding:4px var(--gutter) 10px;background:var(--bg)}
@@ -150,7 +171,7 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 /* 설교처럼 읽을 본문이 없는 순서는 제목을 크게 둔다 */
 .itop.solo p{margin-top:10px;color:var(--ink-2);font-size:1.3rem;font-weight:600;line-height:1.5}
 .body{font-size:1.08rem;color:var(--ink-2)}
-#item .body > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
+:is(#item,#order) .body > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
 .row{margin-top:14px}
 .row .who{display:block;font-size:.92rem;font-weight:600;color:var(--ink-3)}
 .row .tx{display:block;line-height:1.62}
@@ -165,8 +186,8 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .hint{margin-top:14px;color:var(--ink-3);font-size:.94rem}
 .gap{height:10px}
 .after{margin-top:16px}
-#item .body > .after{margin-left:0;margin-right:0}
-#item .after > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
+:is(#item,#order) .body > .after{margin-left:0;margin-right:0}
+:is(#item,#order) .after > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
 .prayer{margin-top:18px;font-size:1.18rem;font-weight:500;line-height:1.75;color:var(--ink)}
 .prayer small{display:block;margin-bottom:4px;color:var(--ink-3);font-size:.92rem;font-weight:700}
 .psalm .ln{display:grid;grid-template-columns:1.4em 1fr;gap:8px;margin-top:6px;font-size:1.12rem;line-height:1.65}
@@ -215,7 +236,7 @@ h2.h{margin:34px 6px 12px;font-size:1.45rem;font-weight:800;letter-spacing:-.04e
 .news a{font-weight:600;text-underline-offset:3px}
 .news .nowrap{white-space:nowrap}
 .news .empty{padding:20px 22px;border-radius:24px;background:var(--card);color:var(--ink-3)}
-#item .news article{margin-top:12px;background:var(--bg)}
+:is(#item,#order) .news article{margin-top:12px;background:var(--bg)}
 /* 교회소식을 다 읽은 뒤 파송성가로 돌아가는 작은 단추(2026-12-13) */
 .news-end{display:flex;justify-content:flex-end;margin:14px 6px 0}
 #home .jmp{background:var(--card)}
@@ -293,9 +314,10 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 @media print{
   /* 인쇄는 다크모드 기기에서도 밝은 종이 색으로, 어느 화면에서 눌러도 주보 전체가 본문까지 나온다 */
   :root:root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--mute:#999;--seg:#ccc;--fill:#173a2e;--tc:#173a2e;--tint:#f2f2f2;color-scheme:light}
-  .nav,.tabs,.links,.cta,.viewbtn,.go,.jmp,.cpy,.zm,#readings,#item{display:none!important}
+  .nav,.tabs,.links,.quick,.news-in,.cta,.viewbtn,.go,.jmp,.cpy,.zm,#readings,#item{display:none!important}
   #home,#order,.appbar{display:block!important}
   .item > .body{display:block;padding:0 20px 14px}
+  .item > .news-in{display:none}
   .score{break-inside:avoid}
 }
   </style>
@@ -312,6 +334,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     <div class="wrap">
       <button type="button" id="navBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
       <b id="navTitle"></b>
+      <button type="button" id="flowBtn" hidden>펼쳐 읽기</button>
       <button type="button" id="navSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="글자 크기">가</button>
     </div>
   </nav>
@@ -543,10 +566,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   const rowHtml = it => `<span class="lbl"><b>${esc(it.label)}</b>${itemText(it) ? `<small>${esc(itemText(it))}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
   // 목록 한 줄. 누르면 그 순서 화면으로 간다. 본문(.body)은 인쇄용이며 악보도 여기서 미리 받는다
   function itemHtml(it, n, ctx) {
-    const body = itemBody(it, ctx);
+    // 교회소식은 첫 화면에도 있어 인쇄에서는 뺀다(.news-in)
+    const news = it.label === '교회소식' && ctx.hasNews;
+    const body = news ? newsHtml(ctx.news) : itemBody(it, ctx);
     // 파송성가는 교회소식 끝의 「파송성가로」 단추가 찾아오는 자리다
     const sid = it.label === '파송성가' ? ' id="sendoff"' : '';
-    return `<div class="item" data-n="${n}"${sid}><a href="#item-${n}">${rowHtml(it)}</a>${body ? `<div class="body">${body}</div>` : ''}</div>`;
+    return `<div class="item" data-n="${n}"${sid}><a href="#item-${n}">${rowHtml(it)}</a>${body ? `<div class="body${news ? ' news-in' : ''}">${body}</div>` : ''}</div>`;
   }
 
   // 교회소식은 주보에서 자동으로 들어와 손으로 줄을 다듬지 않는다. 줄바꿈은 여기서 정한다(2026-11-30,
@@ -630,17 +655,19 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     // 주보에 인쇄되지 않은 순서(회중 응답 등)는 싣지 않는다
     const extra = new Set(orderItems.map((o, i) => o.extra ? i + 1 : 0).filter(Boolean));
     const sections = book.sections.map(s => ({ ...s, items: s.items.filter(it => !extra.has(it.no)) })).filter(s => s.items.length);
-    const ctx = { jubo, readings, hasNews: !!news?.length };
+    const ctx = { jubo, readings, news, hasNews: !!news?.length };
     // 교회소식은 파송성가 바로 앞 순서다. 소식을 다 읽으면 파송성가로 바로 돌아갈 수 있게 한다(2026-12-13 사용자 요청)
     const sendoff = ctx.hasNews && sections.some(s => s.items.some(it => it.label === '파송성가'));
     const title = jubo.title.replace(/^\((.+?)\)\s*/, '');
     const year = /^\((.+?)\)/.exec(jubo.title)?.[1];
     const date = kDate(jubo.date);
     document.title = `${date} 주보 | 대한성공회 광명교회`;
-    { const [, mm, dd] = jubo.date.split('-').map(Number); document.getElementById('sub').textContent = `${mm}월 ${dd}일 ${dayName(jubo.date)} · 광명교회 주보`; document.getElementById('ttl').textContent = title.replace(/\s*감사성찬례$/, ''); }
+    { const [, mm, dd] = jubo.date.split('-').map(Number); document.getElementById('sub').textContent = `${mm}월 ${dd}일 ${dayName(jubo.date)} · 광명교회`; document.getElementById('ttl').remove(); }
     const clergy = [book.celebrant && `집전 ${book.celebrant}`, book.preacher && book.preacher !== book.celebrant && `설교 ${book.preacher}`].filter(Boolean);
     if (book.preacher && book.preacher === book.celebrant) clergy[0] = `집전·설교 ${book.celebrant}`;
 
+    // 표지 글은 가운데 정렬이라 가운뎃점 대신 간격으로 나눈다(점이 줄 끝에 걸리지 않게)
+    const metaHtml = list => list.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(' ');
     const app = document.getElementById('app');
     const latest = currentKey(dates), key = jubo.date.replaceAll('-', '');
     const flat = sections.flatMap((s, part) => s.items.map(it => ({ it, part })));
@@ -651,11 +678,13 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       <article class="card cover">
         ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
         <div class="in">
+          <h1 id="ttl" tabindex="-1">${esc(title.replace(/\s*감사성찬례$/, ''))}</h1>
           ${timesHtml(jubo.services || [])}
-          <p class="meta">${esc([...clergy, ...String(book.form || '').split(' · ')].filter(Boolean).map(keep).join(' · '))}<br>${esc([`전례색 ${LIT_NAME[lit.lit]}`, year, `제${jubo.issue}호`].filter(Boolean).join(' · '))}</p>
+          <p class="meta">${metaHtml([...clergy, ...String(book.form || '').split(' · ')])}<br>${metaHtml([`전례색 ${LIT_NAME[lit.lit]}`, year, `제${jubo.issue}호`])}</p>
         </div>
       </article>
       ${verse ? `<figure class="verse card"><p>이번 주 말씀</p><blockquote>${esc(verse.text)}</blockquote><figcaption>${esc(verse.ref)} · 공동번역</figcaption></figure>` : ''}
+      <div class="quick">${ctx.hasNews ? `<a href="#news">${use('mail')}교회소식</a>` : ''}<a href="#info">${use('church')}교회 안내</a></div>
       ${flat.some(x => x.it.kind) ? `<section class="card list" id="readings" aria-label="오늘의 말씀">${flat.map((x, i) => x.it.kind ? `<a class="go-row" href="#item-${i + 1}"><span class="tile">${use('book')}</span><span class="lbl"><b>${esc(x.it.label)}</b><small>${esc(shortRef(x.it.ref))}</small></span>${GO}</a>` : '').join('')}</section>` : ''}
 
       <section id="news" aria-labelledby="h-news">
@@ -741,14 +770,14 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 
     // 구역 고르기(Ⅰ 개회예식 → 개회). 지금 보는 구역에 불이 켜진다
     const short = t => t.replace(/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX\d.\s]+/, '').replace(/(예식|의 전례|전례)$/, '').trim() || t;
-    document.getElementById('tabs').innerHTML = sections.map((s, i) => `<a class="tab" href="#part-${i + 1}">${esc(short(s.title))}</a>`).join('');
+    document.getElementById('tabs').innerHTML = sections.map((s, i) => `<a class="tab" href="#part-${i + 1}">${esc(short(s.title))}</a>`).join('') + (ctx.hasNews ? '<a class="tab" href="#news">소식</a>' : '');
     const tabs = [...document.querySelectorAll('.tab')];
     // 스크롤이 멈춘 뒤에만 불을 옮긴다. 관성 스크롤 도중 화면을 건드리면 iOS에서 멈추거나 튄다.
     // 구역을 골라 누르면 손으로 다시 밀기 전까지 그 구역에 불을 둔다. 끝 구역은 짧아서 화면 위까지 올라오지 못한다
     const parts = [...app.querySelectorAll('[data-part]')];
     let picked = -1, timer = 0;
     const lightTab = pick => {
-      if (pick >= 0) picked = pick;
+      if (pick !== undefined) picked = pick; // -1이면 지금 보이는 자리로 다시 고른다
       let i = picked;
       if (i < 0) {
         const end = window.scrollY > 8 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
@@ -768,12 +797,33 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const $ = id => document.getElementById(id);
     const views = { home: $('home'), order: $('order'), item: $('item') };
     const bar = document.querySelector('.appbar'), nav = $('nav'), cta = $('cta'), main = $('ctaMain'), prevBtn = $('ctaPrev');
-    const at = {};
+    const at = {}, flowBtn = $('flowBtn'), rows = [...app.querySelectorAll('.item')];
+    // 펼쳐 읽기: 고른 방식은 이 기기에 기억한다. 바꿀 때는 보던 순서가 같은 자리에 남는다
+    let flow = false;
+    try { flow = localStorage.getItem('jubo-flow') === '1'; } catch {}
+    const headH = () => views.order.querySelector('.tabs').getBoundingClientRect().height + nav.getBoundingClientRect().height;
+    const topRow = () => Math.max(0, rows.findIndex(x => x.getBoundingClientRect().bottom > headH() + 24));
+    const applyFlow = () => { const d = document.documentElement; if (flow) d.dataset.flow = '1'; else delete d.dataset.flow; flowBtn.textContent = flow ? '목록만 보기' : '펼쳐 읽기'; };
+    applyFlow();
+    flowBtn.addEventListener('click', () => {
+      const row = rows[topRow()], top = window.scrollY > 8 ? Math.max(headH() + 8, row.getBoundingClientRect().top) : null;
+      flow = !flow; applyFlow();
+      if (!flow) forget();
+      try { localStorage.setItem('jubo-flow', flow ? '1' : '0'); } catch {}
+      window.scrollTo(0, top === null ? 0 : window.scrollY + row.getBoundingClientRect().top - top);
+      lightTab(-1);
+    });
     let view = '', cur = -1, here = null, movedAt = -1e9;
     // 읽던 순서와 자리를 이 기기에 세 시간만 기억한다. 화면이 꺼졌다 켜지며 주보가 다시 열려도 이어서 읽는다
     const LAST = 'jubo-last', KEEP = 3 * 3600e3;
     const last = () => { try { const l = JSON.parse(localStorage.getItem(LAST)); return l && l.key === key && flat[l.i] && Date.now() - l.t < KEEP ? l : null; } catch { return null; } };
-    const remember = () => { if (view === 'item') try { localStorage.setItem(LAST, JSON.stringify({ key, i: cur, y: Math.round(window.scrollY), t: Date.now() })); } catch {} };
+    // f는 펼쳐 읽던 자리라는 표시, d는 그 순서가 화면 위에서 떨어진 거리다. 위쪽 악보가 늦게 떠도 같은 자리를 찾는다
+    const remember = () => {
+      const f = view === 'order' && flow;
+      const i = f ? topRow() : cur;
+      if (view === 'item' || f) try { localStorage.setItem(LAST, JSON.stringify({ key, i, y: Math.round(window.scrollY), t: Date.now(), f, d: f ? Math.round(rows[i].getBoundingClientRect().top) : 0 })); } catch {}
+    };
+    const placeOf = l => (l.f ? window.scrollY + rows[l.i].getBoundingClientRect().top - l.d : l.y);
     const forget = () => { try { localStorage.removeItem(LAST); } catch {} };
     const parse = hash => {
       const id = String(hash || '').slice(1);
@@ -791,14 +841,16 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       views.item.querySelectorAll('.score').forEach(c => { if (c.querySelectorAll('img').length > 1) joinScore(c); });
     };
     const show = first => {
-      const r = parse(location.hash), from = view, saved = last();
+      const from = view;
+      if (from === 'order') remember();
+      const r = parse(location.hash), saved = last();
       here = { state: history.state, url: location.href };
       if (from) at[from] = window.scrollY;
-      if (from === 'item' && saved?.i === cur) remember(); // 순서를 떠날 때 읽던 자리까지 남긴다
+      if (from === 'item' && saved?.i === cur && !saved.f) remember(); // 순서를 떠날 때 읽던 자리까지 남긴다
       view = r.view;
       document.documentElement.dataset.view = view;
       Object.entries(views).forEach(([k, el]) => { el.hidden = k !== view; });
-      bar.hidden = view !== 'home'; nav.hidden = view === 'home'; cta.hidden = view === 'order'; prevBtn.hidden = view !== 'item' || r.i === 0;
+      bar.hidden = view !== 'home'; nav.hidden = view === 'home'; cta.hidden = view === 'order'; flowBtn.hidden = view !== 'order' || !rows.length; prevBtn.hidden = view !== 'item' || r.i === 0;
       prevBtn.textContent = '이전';
       let y = 0;
       if (view === 'item') {
@@ -806,7 +858,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         const next = flat[cur + 1];
         $('navTitle').textContent = `${names[flat[cur].part]} ${cur + 1}/${flat.length}`;
         main.textContent = next ? `다음 · ${next.it.label}` : '첫 화면으로';
-        if (first === true && saved?.i === cur) y = saved.y;
+        if (first === true && saved?.i === cur && !saved.f) y = saved.y;
       } else {
         views.item.replaceChildren();
         $('navTitle').textContent = '예배 순서';
@@ -815,22 +867,26 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         if (view === 'home') {
           y = at.home || 0;
           // 예배 순서를 읽다 나왔거나 주보를 다시 열었으면 읽던 순서로 바로 간다
-          if (saved && saved.i > 0) { main.textContent = `이어서 · ${flat[saved.i].it.label}`; prevBtn.textContent = '전체 순서'; prevBtn.hidden = false; }
+          if (saved && saved.i > 0) { main.textContent = `이어서 · ${flat[saved.i].it.label}`; prevBtn.textContent = saved.f ? '처음부터' : '전체 순서'; prevBtn.hidden = false; }
         }
         // 순서를 읽다 목록으로 오면 읽던 줄을 가운데에 두고 표시한다
         const row = view === 'order' && from === 'item' ? app.querySelector(`.item[data-n="${cur + 1}"]`) : null;
-        if (view === 'order') lightTab(row ? flat[cur].part : 0);
-        if (row) { row.classList.add('now'); y = window.scrollY + row.getBoundingClientRect().top - innerHeight / 2; }
+        if (view === 'order' && !row) y = flow ? (saved?.f ? placeOf(saved) : 0) : first === true ? 0 : at.order || 0;
+        if (view === 'order') lightTab(row ? flat[cur].part : y ? -1 : 0);
+        if (row) { row.classList.add('now'); y = window.scrollY + row.getBoundingClientRect().top - (flow ? headH() + 8 : innerHeight / 2); }
       }
       window.scrollTo(0, y);
       // 다시 열 때는 악보가 다 뜬 뒤 한 번 더 맞춘다. 그사이 손으로 움직였으면 그대로 둔다
       if (first === true && y) {
-        const got = window.scrollY, imgs = [...views.item.querySelectorAll('img')];
+        let moved = false;
+        ['touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+        const imgs = [...views[view].querySelectorAll('img')];
         Promise.all(imgs.map(i => i.complete || new Promise(done => { i.addEventListener('load', done); i.addEventListener('error', done); })))
-          .then(() => setTimeout(() => { if (Math.abs(window.scrollY - got) < 2) window.scrollTo(0, y); }, 80));
+          .then(() => setTimeout(() => { if (!moved && view === (saved.f ? 'order' : 'item')) window.scrollTo(0, placeOf(saved)); }, 80));
       }
       if (r.to) { r.to.scrollIntoView(); if (view === 'order') lightTab(+r.to.id.slice(5) - 1); }
-      if (from !== 'home') remember();
+      // 다시 연 직후에는 악보가 아직 없어 자리가 어긋나므로 저장하지 않는다
+      if (from !== 'home' && !(first === true && saved)) remember();
       movedAt = performance.now();
       if (first !== true) (view === 'item' ? views.item.querySelector('h2') : view === 'home' ? $('ttl') : $('navBack')).focus({ preventScroll: true });
     };
@@ -858,19 +914,20 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       e.preventDefault();
       const hash = a.getAttribute('href');
       // 같은 화면 안의 구역 이동은 기록을 남기지 않고 그 자리로 간다
-      if (a.classList.contains('tab')) { lightTab(+hash.slice(6) - 1); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+      if (hash.startsWith('#part-')) { lightTab(+hash.slice(6) - 1); $(hash.slice(1)).scrollIntoView({ behavior: flow || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
       else go(hash);
     });
     $('navBack').addEventListener('click', () => { if (history.state?.inApp) history.back(); else go(view === 'item' ? '#order' : '', true); });
     main.addEventListener('click', () => {
       const l = view === 'home' && last();
       // 이어서 볼 때는 목록을 거쳐 온 것으로 두어, 뒤로 가면 예배 순서가 나온다
-      if (l && l.i > 0) { history.pushState({ inApp: true }, '', '#order'); cur = l.i; go(`#item-${l.i + 1}`); window.scrollTo(0, l.y); remember(); }
+      if (l && l.i > 0 && l.f) { flow = true; applyFlow(); go('#order'); }
+      else if (l && l.i > 0) { history.pushState({ inApp: true }, '', '#order'); cur = l.i; go(`#item-${l.i + 1}`); window.scrollTo(0, l.y); remember(); }
       else if (view === 'home') go('#order');
       else if (flat[cur + 1]) go(`#item-${cur + 2}`, true);
-      else { view = ''; forget(); at.home = 0; go(''); }
+      else { view = ''; forget(); at.home = 0; at.order = 0; go(''); }
     });
-    prevBtn.addEventListener('click', () => (view === 'home' ? go('#order') : go(`#item-${cur}`, true)));
+    prevBtn.addEventListener('click', () => { if (view === 'home') { if (last()?.f) forget(); go('#order'); } else go(`#item-${cur}`, true); });
     show(true);
   }
 
