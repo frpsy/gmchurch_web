@@ -5009,8 +5009,19 @@ const MenuOverlay = {
 
     // 한 번에 한 묶음만 펼친다. null이면 모두 접는다
     _toggleGroup(toggle) {
-        this._sitemap.querySelectorAll('.menu-sitemap-toggle').forEach(btn =>
+        const flip = () => this._sitemap.querySelectorAll('.menu-sitemap-toggle').forEach(btn =>
             btn.setAttribute('aria-expanded', String(btn === toggle && btn.getAttribute('aria-expanded') !== 'true')));
+        if (!toggle || matchMedia('(prefers-reduced-motion: reduce)').matches) { flip(); return; }
+        // 자리는 한 번에 바꾸고, 밀린 줄은 전 자리에서 새 자리로 미끄러지게 한다. 높이를 움직이면 매 순간 배치를 다시 해 버벅인다
+        const rows = [...this._sitemap.querySelectorAll('.menu-sitemap-group')];
+        const before = rows.map(row => row.getBoundingClientRect().top);
+        this._slides?.forEach(slide => slide.cancel());
+        this._overlay.classList.remove('is-entering');
+        flip();
+        const moved = rows.map((row, i) => before[i] - row.getBoundingClientRect().top);
+        this._slides = rows.flatMap((row, i) => Math.abs(moved[i]) < 1 ? [] : [row.animate(
+            [{ transform: `translateY(${moved[i]}px)` }, { transform: 'none' }],
+            { duration: 280, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' })]);
     },
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
