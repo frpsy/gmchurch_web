@@ -642,14 +642,15 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 .iona-link-card__icon { font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
 /* 글줄 속 작은 아이콘은 글자보다 한 단계 가볍게 — 글자가 주인공 (대비는 3:1 이상 유지) */
-.btn-next .ico, .resource-desc .ico, .emmaus-contact-link .ico,
+.resource-desc .ico, .emmaus-contact-link .ico,
 .season-pop-period .ico, .clergy-card p > .ico, .lit-cal-hd-season .ico, .liturgy-season-badge .ico {
     opacity: 0.8;
 }
 .season-ribbon-mark { color: #fff; }
 .bishop-portrait-fallback { color: #fff; }
 .emmaus-contact-link .ico { margin-right: 0.3rem; }
-.btn-next .ico { width: 1.2em; height: 1.2em; }
+/* 버튼 속 아이콘은 글자와 같은 진하기로 20px 안팎. 흐리게 깔면 가는 선이 묻힌다(2026-12-24) */
+.btn-next .ico { width: 1.4em; height: 1.4em; }
 
 /* ── Page Hero (sub-pages) ───────────────────────────────── */
 main:has(.page-hero) {
@@ -1544,7 +1545,7 @@ html[data-theme="dark"] .lit-current-tag {
 
 #main-nav {
     background: var(--white);
-    border-color: transparent;
+    border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
 }
 #main-nav.scrolled { box-shadow: none; }
 /* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
