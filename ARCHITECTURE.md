@@ -41,9 +41,9 @@ gmchurch_web/
 ├── app.js            렌더러 모음 + App bootstrap
 ├── style.css         전체 스타일
 ├── images/icons.svg  ★ 아이콘 팩 — 사이트 전체 아이콘 SVG 스프라이트 (이모티콘 대신 사용)
-├── favicon.svg       교회 로고 방패 네 칸(주홍·초록)
+├── favicon.svg       교회 로고 방패 네 칸(주홍·연두)
 ├── apple-touch-icon.png  180×180 (scripts/brand/icon.html에서 생성)
-├── images/brand/og-image-v7.png  소셜 공유 OG 이미지 1200×630 (scripts/brand/og.html에서 생성)
+├── images/brand/og-image-v8.png  소셜 공유 OG 이미지 1200×630 (scripts/brand/og.html에서 생성)
 ├── images/clergy/   성직자 초상 (원본 portrait jpg + 목록용 `-450` 썸네일, data.js `photoThumb`) · images/hero/ 페이지 상단 이미지(home.webp 포함) · images/gallery/ 갤러리 사진(영문 소문자·하이픈 파일명)
 ├── fonts/            본문 서체 Pretendard (로고 글자는 app.js 벡터)
 ├── robots.txt
@@ -64,7 +64,7 @@ gmchurch_web/
 - UI 조작용 SVG(화살표·검색·닫기·PDF)와 로고(`SHIELD_*`·`WORDMARK_*`, `CANTERBURY_CROSS_PATH`)는 팩에 넣지 않고 그대로 둔다. →·↗·✓·✕ 같은 글자 기호도 이모티콘이 아니므로 허용.
 
 **교회 로고 단일 소스(2026-12-24, BI 원안)**: `app.js` 상단의 `SHIELD_*`(방패·상징)와 `WORDMARK_*`(글자 도안)를 `shieldSVG()`·`wordmarkSVG()`·`brandLockup()`이 그린다.
-머리글과 교회 소개가 함께 쓴다. 푸터는 이름을 글자로만 적는다. 주홍 `#F14624`는 고정이고, 초록은 `--logo-green`(밝은 바탕 `#285a47`, 어두운 바탕 `#3f7f64`)이다. 로고 소개(`#logo-intro`)만 BI 원안 연두 `#59C134`로 보인다. 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
+머리글과 교회 소개가 함께 쓴다. 푸터는 이름을 글자로만 적는다. 주홍 `#F14624`는 고정이고, 연두는 `--logo-green`(`#59c134`)이다. 둘 다 BI 원안이고 화면 모드와 관계없이 같다. 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
 favicon.svg는 작은 크기에서 뭉개지지 않게 상징을 빼고 네 칸 색만 남겼다. apple-touch-icon·OG 이미지는 `scripts/brand/`에서 만든다.
 캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`about.html#what-is-anglican`)에 있다.
 
@@ -608,7 +608,7 @@ window DOMContentLoaded
 ### CSS 변수
 
 ```css
-/* 팔레트: 숲 녹 #173a2e · 세이지 #a8bd9f. 로고 초록은 --logo-green, 로고 주홍은 로고와 --accent에만 쓴다 */
+/* 팔레트: 먹색 #33322e · 밝은 회백 #efefec. 변수 이름 --green-*는 옛 초록 시절 그대로다. 로고 연두는 --logo-green, 로고 주홍은 로고와 --accent에만 쓴다 */
 --green-deep:   #173a2e   /* 어두운 띠 */
 --green-mid:    #285a47   /* 흰 글자 7.9:1, 크림 위 7.1:1 */
 --green-light:  #e7eee8
