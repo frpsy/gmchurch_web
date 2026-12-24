@@ -4943,7 +4943,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px; height: 40px;
+    width: 44px; height: 44px;
     flex-shrink: 0;
     border: none;
     background: none;
@@ -4957,6 +4957,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 
 .menu-overlay-scroll {
     overflow-y: auto;
+    overscroll-behavior: contain;   /* 끝까지 밀어도 뒤의 본문이 따라 움직이지 않는다 */
     -webkit-overflow-scrolling: touch;
     padding: 1.25rem;
 }
@@ -6492,13 +6493,20 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
     .menu-sitemap { display: block; }
     .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; }
-    .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0; padding: 0 0.25rem; border: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+    .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0 0 0 -0.5rem; padding: 0 0.75rem; border: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
     .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
     .menu-sitemap-toggle::before { content: ""; width: 10px; height: 16px; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--dur) var(--ease-out); }
     .menu-sitemap-toggle[aria-expanded="true"]::before { transform: rotate(-90deg); }
     .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
     .menu-sitemap-toggle[aria-expanded="true"] + .menu-sitemap-list { display: block; }
-    .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; padding: 0 0.25rem; color: var(--text); font-size: 1.0625rem; }
+    .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; margin: 0 -0.5rem; padding: 0 0.75rem; color: var(--text); font-size: 1.0625rem; }
+    /* 지금 보는 쪽: 머리글·목차와 같은 회백 알약 */
+    .menu-sitemap a[aria-current] { background: color-mix(in srgb, var(--heading) 6%, transparent); color: var(--heading); }
+    /* 누른 뒤 남는 hover가 지금 쪽 표시처럼 보이거나 글자를 밀지 않게 한다 */
+    .menu-overlay .menu-sitemap-list li a:hover { padding-left: 0.75rem; }
+    .menu-overlay .menu-sitemap-list li a:not([aria-current], .is-going, :active):hover { background: none; }
+    .menu-sitemap-list a[aria-current] { font-weight: 700; }
+    .menu-sitemap-title[aria-current="true"]:has(+ .menu-sitemap-toggle[aria-expanded="true"]) { background: none; }   /* 펼치면 그 안의 항목 하나만 표시한다 */
     /* 손가락이 닿는 순간 눌린 표시 */
     .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list a, .menu-sitemap-toggle):active { background: var(--cream); }
     .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list a) { border-radius: var(--radius-sm); }

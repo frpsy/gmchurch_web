@@ -141,6 +141,8 @@ describe('사이트 검색에서 설교와 강연 찾기', () => {
     search._buildIndex();
     search._results = {};
     search._sitemap = {};
+    search._scroller = {};
+    search._status = {};
     const pages = sermonPages();
     // 본문은 검색을 처음 할 때 받으므로, 받기 전에는 본문 문장으로 설교가 잡히지 않는다
     search._search('바빌론 유배 시대');
