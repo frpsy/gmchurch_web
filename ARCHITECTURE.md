@@ -61,12 +61,11 @@ gmchurch_web/
 - 사용: `data.js`의 `icon`/`symbol` 값은 **심볼 이름**(예: `"church"`), `app.js`에서는 `icon('name')`, 정적 HTML에서는 `<svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=…#name"/></svg>`.
 - 새 아이콘: 같은 스타일로 `<symbol id="이름">`을 추가한다(XML 주석 안에 `--` 금지 — 스프라이트 전체가 깨진다).
 - 목록(46개): `church`, `dove`, `map`, `people`, `hands-heart`, `leaf`, `palm`, `cross`, `book`, `books`, `calendar`, `candle`, `star`, `sparkle`, `sunrise`, `sun`, `sunset`, `moon`, `flame`, `bulb`, `pillar`, `mitre`, `cap`, `globe`, `scales`, `drop`, `chalice`, `tabernacle`, `music`, `sprout`, `bowl`, `dish`, `house`, `film`, `camera`, `link`, `footsteps`, `pen`, `veg`, `paw`, `leaf-fall`, `phone`, `mail`, `boat`, `parking`, `question`
-- UI 조작용 SVG(화살표·검색·닫기·PDF)와 로고(`SHIELD_*`·`WORDMARK_*`, `CANTERBURY_CROSS_PATH`)는 팩에 넣지 않고 그대로 둔다. →·↗·✓·✕ 같은 글자 기호도 이모티콘이 아니므로 허용.
+- UI 조작용 SVG(화살표·검색·닫기·PDF)와 로고(`SHIELD_*`·`WORDMARK_*`)는 팩에 넣지 않고 그대로 둔다. →·↗·✓·✕ 같은 글자 기호도 이모티콘이 아니므로 허용.
 
 **교회 로고 단일 소스(2026-12-24, BI 원안)**: `app.js` 상단의 `SHIELD_*`(방패·상징)와 `WORDMARK_*`(글자 도안)를 `shieldSVG()`·`wordmarkSVG()`·`brandLockup()`이 그린다.
 머리글과 교회 소개가 함께 쓴다. 푸터는 이름을 글자로만 적는다. 주홍 `#F14624`는 고정이고, 연두는 `--logo-green`(`#59c134`)이다. 둘 다 BI 원안이고 화면 모드와 관계없이 같다. 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
 favicon.svg는 작은 크기에서 뭉개지지 않게 상징을 빼고 네 칸 색만 남겼다. apple-touch-icon·OG 이미지는 `scripts/brand/`에서 만든다.
-캔터베리 십자가(`CANTERBURY_CROSS_PATH`)는 성공회 소개 섹션(`about.html#what-is-anglican`)에 있다.
 
 ---
 
@@ -175,7 +174,6 @@ const CHURCH_DATA = {
   logo: {                           // 로고 소개 (about.html#logo-intro)
     eyebrow, title,
     church: { lead, desc[], elements[{mark,label,desc}], colors[{name,hex,desc}], variants[{type,label,desc}] },  // 교회 로고(BI 방패)
-    anglican: { lead, title, subtitle, desc, history, elements[], refs[] }               // 세계성공회 상징(캔터베리 십자가)
   },
 
   ministerSection: {
@@ -470,7 +468,7 @@ window DOMContentLoaded
       │     이달의 교회력(#monthly) · 전례독서(#lectionary) · 절기 안내(#seasons) · 특별 주일(#special)
       │     ※ worship.html의 #worship-calendar / #worship-special 위젯도 담당
       │
-      ├── MoreToggle.init()           (clergy 사제 이력·캔터베리 십자가 / worship 공동기도서와 성가 / sundays 특별 주일 / 휴대폰: 녹색교회 본문·참고 자료, 주교 약력)
+      ├── MoreToggle.init()           (clergy 사제 이력 / worship 공동기도서와 성가 / sundays 특별 주일 / 휴대폰: 녹색교회 본문·참고 자료, 주교 약력)
       │     _TARGETS 목록의 블록에 토글 버튼(.more-toggle) 하나를 붙여 보조 설명을 접음
       │     버튼은 항상 보이는 부분 바로 아래·숨긴 부분(.more-body) 바로 위 → 눌러도 제자리에서 아래로 펼침
       │     text 모드: 앞 keep개 자식만 보이고 나머지를 블록 안 .more-body[hidden=until-found]로 묶음 (Ctrl+F로 찾으면 자동 펼침)
@@ -713,7 +711,6 @@ window DOMContentLoaded
 | `.logo-intro-grid` | 로고 소개 그리드 (마크 + 설명) |
 | `.logo-stage` / `.logo-swatches` | 큰 방패 로고 칸 / 로고 색 칩 |
 | `.logo-symbol` / `.logo-variants` / `.logo-lockup` | 상징 하나 / 조합 세 칸 / 로고 조합(`--horizontal`·`--vertical`) |
-| `.logo-anglican` | 로고 소개 안 세계성공회 상징 단락 |
 | `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄. press.html에서는 `.press-summary`를 담은 카드, 매체·달은 `.press-source`로 묶음. `id`가 있으면 `press.html#id` 앵커와 오른쪽 위 `.share-btn`(아이콘만) |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |

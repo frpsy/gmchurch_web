@@ -9,12 +9,6 @@
  *  D — App이 구체 DOM에 직접 의존하지 않고 ID 기반 접근
  */
 
-/* ── 캔터베리 십자가 ─────────────────────────────────────────
- * 단일 소스: nav · footer · 로고 소개 · 지도 핀이 모두 이 경로를 공유.
- * 트럼펫형(오목) 4팔 + 계단형 중앙 사각 + 중앙 점(evenodd 구멍).
- * viewBox 0 0 64 64, 중심 32,32. 흰색 단색 마크로 다크 배경 위에서 사용. */
-const CANTERBURY_CROSS_PATH = "M 25.6,23.2 C 25.4,14.56 22,8.22 20.8,4 Q 32,6.4 43.2,4 C 42,8.22 38.6,14.56 38.4,23.2 L 40.8,23.2 40.8,25.6 C 49.44,25.4 55.78,22 60,20.8 Q 57.6,32 60,43.2 C 55.78,42 49.44,38.6 40.8,38.4 L 40.8,40.8 38.4,40.8 C 38.6,49.44 42,55.78 43.2,60 Q 32,57.6 20.8,60 C 22,55.78 25.4,49.44 25.6,40.8 L 23.2,40.8 23.2,38.4 C 14.56,38.6 8.22,42 4,43.2 Q 6.4,32 4,20.8 C 8.22,22 14.56,25.4 23.2,25.6 L 23.2,23.2 25.6,23.2 Z M 28.9,32 a 3.1,3.1 0 1,0 6.2,0 a 3.1,3.1 0 1,0 -6.2,0 Z";
-
 /* 교회 로고 — BI 문서(ziniz design)의 방패 심벌과 워드마크를 그대로 옮긴 벡터.
    주홍(#F14624)과 연두(#59C134, --logo-green) 모두 BI 원안 그대로다. 사이트의 다른 색을 로고에 맞춘다(2026-12-24 사용자 결정).
    글자는 currentColor라 어두운 바탕에서 흰색으로 바뀐다. */
@@ -1440,7 +1434,6 @@ const ClergyRenderer = {
         this._clergy();
         this._philosophy();
         this._logo();
-        this._anglicanSymbol();
     },
 
     _logo() {
@@ -1486,36 +1479,6 @@ const ClergyRenderer = {
             </div>
             ${churchHtml}
         `;
-    },
-
-    _anglicanSymbol() {
-        // 세계성공회 상징 — 캔터베리 십자가
-        const el = document.getElementById('anglican-symbol');
-        const a = CHURCH_DATA.logo?.anglican;
-        if (!el || !a) return;
-        el.innerHTML = `
-            <div class="logo-anglican">
-                <div class="logo-anglican-heading">
-                    <div class="logo-badge logo-badge--sm" aria-hidden="true">
-                        <svg viewBox="0 0 64 64" focusable="false">
-                            <path d="${CANTERBURY_CROSS_PATH}" fill="#ffffff" fill-rule="evenodd"/>
-                        </svg>
-                    </div>
-                    <div>
-                        ${a.lead ? `<p class="section-eyebrow">${a.lead}</p>` : ''}
-                        <h3 class="logo-anglican-title">${a.title}</h3>
-                    </div>
-                </div>
-                <div class="logo-meaning">
-                    <p class="logo-desc">${a.desc}</p>
-                    ${a.history ? `<p class="logo-history">${a.history}</p>` : ''}
-                    ${this._logoElements(a.elements)}
-                </div>
-                ${a.refs && a.refs.length ? `
-                <ol class="logo-refs">
-                    ${a.refs.map((r, i) => `<li class="logo-ref-item"><span class="logo-ref-num" aria-hidden="true">${i + 1}</span><span class="logo-ref-text">${r}</span></li>`).join('')}
-                </ol>` : ''}
-            </div>`;
     },
 
     _logoElements(list) {
@@ -2149,7 +2112,6 @@ const FaqRenderer = {
 const MoreToggle = {
     _TARGETS: [
         { sel: '.clergy-card .bio-section', keep: 0, label: '주요 이력 보기' },
-        { sel: '#anglican-symbol .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
         { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
         // 전례 공간과 감사성찬례 순서는 흐름이 끊기지 않게 접지 않고 쭉 보여 준다(상열님 요청, 2026-12-11)
@@ -4199,7 +4161,7 @@ const TapFeedback = {
 const TextFit = {
     SELECTOR: '.story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc, ' +
         '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, ' +
-        '.worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
+        '.worship-card-detail, .logo-desc, .bio-ministry-note',
     CANDIDATES: [0, -0.01, -0.02, 0.01, 0.015],
     _isMobile() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 480px)').matches; },
 
@@ -4764,13 +4726,11 @@ const MenuOverlay = {
         if (d.history) add(d.history.title, 'about.html#history', '교회 소개',
             join(d.history.sub, d.history.items.map(m => join(m.year + '년', m.date, m.text))));
         if (d.logo) {
-            const ch = d.logo.church || {}, an = d.logo.anglican || {};
+            const ch = d.logo.church || {};
             add('교회 로고', 'about.html#logo-intro', '교회 소개',
                 join(d.logo.title, ch.name, ch.subtitle, ch.desc,
                      (ch.elements || []).map(e => join(e.label, e.desc)),
-                     (ch.colors || []).map(c => join(c.name, c.desc)),
-                     an.title, an.subtitle, an.desc, an.history,
-                     (an.elements || []).map(e => join(e.label, e.desc))));
+                     (ch.colors || []).map(c => join(c.name, c.desc))));
         }
         (d.press || []).forEach(p => add(p.title, 'press.html', '언론보도', join(p.media, p.year)));
 
