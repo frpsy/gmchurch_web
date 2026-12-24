@@ -16,4 +16,8 @@ describe('CI 검사 구성', () => {
         expect(last).toContain('if: always()');
         expect(last).toContain('[ "${{ needs.unit.result }}" = "success" ] && [ "${{ needs.smoke.result }}" = "success" ]');
     });
+
+    it('브라우저 점검은 멈추면 5분에서 끊는다', () => {
+        expect(yml.slice(yml.indexOf('  smoke:'), yml.indexOf('  test:'))).toMatch(/^    timeout-minutes: 5$/m);
+    });
 });

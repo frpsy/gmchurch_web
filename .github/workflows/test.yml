@@ -28,6 +28,8 @@ jobs:
   # (scripts/site-check.mjs, docs/perf-refactor-plan.md 0단계). Playwright는 package.json에 넣지 않는다.
   smoke:
     runs-on: ubuntu-latest
+    # 평소 1분 안에 끝난다. 한 번 6분 넘게 멈춰 병합이 끝없이 기다린 일이 있어 5분에서 끊는다(2026-12-24)
+    timeout-minutes: 5
     strategy:
       matrix:
         part: [pages-1, pages-2, rest]
