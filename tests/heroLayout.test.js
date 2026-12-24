@@ -104,4 +104,8 @@ describe('광명 희망터 그림과 사진', () => {
         expect(data.hopeCenter.kitchenImage.src).toBe('kitchen');
         expect(data.photoGallery.photos.some(i => /hopecenter/.test(i.src))).toBe(false);
     });
+
+    it('홈 구역 카드는 어느 구역에서나 흰 면이다(예배 안내 카드가 배경에 묻힌 적이 있다)', () => {
+        expect(read('style.css')).toMatch(/\.home main > \.section > \.container \{[^}]*background: var\(--white\)/);
+    });
 });
