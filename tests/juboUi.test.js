@@ -107,7 +107,7 @@ describe('순서지 지난 주보 이동', () => {
         expect(html).toMatch(/class="pastnote"[^>]*>지난 주보입니다\.<a href="\.\/">최신 주보 보기<\/a>/);
     });
     it('맨 위로 한 번에 올라가도 첫 구역 탭이 켜진다', () => {
-        expect(html).toContain("getElementById('part-1')");
+        expect(html).toContain('window.scrollY <= 8 ? 0');
     });
 });
 
