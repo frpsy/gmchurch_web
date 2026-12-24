@@ -343,7 +343,7 @@ const CHURCH_DATA = {
 
     logo: {
         title: "교회 로고",
-        // 이 섹션은 BI 문서(ziniz design)를 사실대로 보인다. 색은 원안, 풀이와 순서는 4쪽, 조합은 6쪽. 문서에 색의 뜻은 없어 어디에 쓴 색인지만 적는다
+        // 이 섹션은 BI 문서(ziniz design)를 사실대로 보인다. 색은 원안, 풀이와 순서는 4쪽, 조합은 6쪽. 하트의 성령과 G의 녹색은 작가와 나눈 이야기를 홈페이지팀이 더했다(2026-12-24). 문서에 색의 뜻은 없어 어디에 쓴 색인지만 적는다
         church: {
             lead: "은혜와 사랑으로 모든 생명을 환대하는 교회",
             desc: [
@@ -352,8 +352,8 @@ const CHURCH_DATA = {
             elements: [
                 { mark: "cup", label: "성찬의 잔", desc: "그리스도의 희생과 생명의 나눔을 상징합니다." },
                 { mark: "cross", label: "십자가", desc: "구원과 믿음의 중심을 상징합니다." },
-                { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑을 담고 있습니다." },
-                { mark: "g", label: "G", desc: "광명교회의 이름과 은혜(Grace), 영광(Glory), 복음(Gospel), 선함(Goodness)을 담고 있습니다." }
+                { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑과 비둘기처럼 내리신 성령을 의미합니다." },
+                { mark: "g", label: "G", desc: "광명교회의 이름과 녹색(Green), 은혜(Grace), 영광(Glory), 복음(Gospel), 선함(Goodness)을 담고 있습니다." }
             ],
             colors: [
                 { name: "주홍", hex: "#F14624", desc: "성찬의 잔과 하트" },
