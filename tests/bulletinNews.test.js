@@ -8,10 +8,11 @@ const news = JSON.parse(readFileSync(new URL('../data/bulletin-news.json', impor
 describe('bulletin-news.json', () => {
     const entries = Object.entries(news.weeks || {});
 
-    it('날짜 키는 YYYY-MM-DD 형식의 일요일이다', () => {
+    it('날짜 키는 YYYY-MM-DD 형식의 일요일이다(성탄 예배는 예외)', () => {
         for (const [date] of entries) {
             expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-            expect(new Date(date + 'T00:00:00').getDay()).toBe(0);
+            // 성탄밤·성탄대축일은 요일과 상관없이 드린다(2026-12-24)
+            if (!/-12-2[45]$/.test(date)) expect(new Date(date + 'T00:00:00').getDay()).toBe(0);
         }
     });
 
