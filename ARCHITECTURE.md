@@ -56,7 +56,7 @@ gmchurch_web/
 `data.js`가 먼저 로드되어 `CHURCH_DATA` / `LiturgicalCalendar` 전역 변수를 정의하고, `app.js`가 이를 참조해 렌더링함.
 
 **아이콘 팩 (`images/icons.svg`)**: 사이트의 모든 그림 아이콘은 이 스프라이트 하나로 통일한다 — **이모티콘 직접 사용 금지**(테스트 `tests/icons.test.js`가 검사).
-- 스타일: 24px 격자 · 1.35 가는 단색 선(글자색 `currentColor`)만 쓰는 미니멀 아이콘. 색면·다색 금지.
+- 스타일: 24px 격자 · 1.7 단색 선(글자색 `currentColor`)만 쓰는 미니멀 아이콘. 색면·다색 금지.
 - 크기: `.ico`가 `1em`이라 아이콘 자리의 `font-size`가 곧 크기다. 카드 속 큰 아이콘 자리(`.story-value-icon`, `.resource-icon`, `.card-icon` 등)는 가는 원 테두리 배지(1.7em) 안에 테마색 선으로 놓인다 — 규칙은 style.css 맨 끝.
 - 사용: `data.js`의 `icon`/`symbol` 값은 **심볼 이름**(예: `"church"`), `app.js`에서는 `icon('name')`, 정적 HTML에서는 `<svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=…#name"/></svg>`.
 - 새 아이콘: 같은 스타일로 `<symbol id="이름">`을 추가한다(XML 주석 안에 `--` 금지 — 스프라이트 전체가 깨진다).
