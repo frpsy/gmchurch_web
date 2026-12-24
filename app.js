@@ -246,7 +246,7 @@ const NavRenderer = {
             const dark = root.dataset.theme === 'dark';
             btn.setAttribute('aria-pressed', String(dark));
             btn.setAttribute('aria-label', dark ? '밝은 화면으로 보기' : '어두운 화면으로 보기');
-            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1d1f22' : '#ffffff');
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1f1e1c' : '#ffffff');
         };
         sync();
         btn.addEventListener('click', () => {
@@ -849,7 +849,7 @@ const HopeCenterRenderer = {
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/hopecenter.webp" srcset="images/hero/wide/hopecenter-800.webp 800w, images/hero/wide/hopecenter.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
+                    <img class="hero-illustration" src="images/hero/wide/hopecenter-v7.webp" srcset="images/hero/wide/hopecenter-v7-800.webp 800w, images/hero/wide/hopecenter-v7.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}

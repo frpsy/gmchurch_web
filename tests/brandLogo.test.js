@@ -11,7 +11,7 @@ describe('교회 로고(BI 방패)', () => {
         expect(app).toContain("{ red: '#F14624', green: 'var(--logo-green)' }");
         // 화면 모드나 구역에 따라 로고 색을 바꾸지 않는다
         expect(css.match(/--logo-green:\s*[^;]+/g).map(v => v.replace(/\s+/g, ' '))).toEqual(['--logo-green: #59c134']);
-        expect(css).toMatch(/--md-primary:\s+#33322e/);
+        expect(css).toMatch(/--md-primary:\s+#2d2a27/);
         for (const file of ['favicon.svg', 'scripts/brand/og.html', 'scripts/brand/icon.html']) {
             expect(read(file), file).toContain('#F14624');
             expect(read(file), file).toContain('#59C134');
@@ -23,8 +23,9 @@ describe('교회 로고(BI 방패)', () => {
         expect(hexes).toEqual(['#F14624', '#59C134']);
     });
 
-    it('주홍은 메뉴 선택 선과 홈 달력 아이콘에만 쓴다', () => {
-        expect(css.match(/var\(--accent\)/g)).toHaveLength(2);
+    it('주홍은 메뉴·탭의 「지금 보는 곳」 선과 홈 달력 아이콘에만 쓴다', () => {
+        expect(css.match(/var\(--accent\)/g)).toHaveLength(3);
+        expect(css).toMatch(/\.gc-nav-link\.is-active::after \{ background: var\(--accent\)/);
         expect(css).toMatch(/\.nav-link\.active \{[^}]*inset 0 -2px 0 var\(--accent\)/);
         expect(css).toMatch(/\.home-hero-when \.ico \{[^}]*color: var\(--accent\)/);
     });
