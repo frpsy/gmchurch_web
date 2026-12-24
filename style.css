@@ -2004,6 +2004,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 
 @media (max-width: 768px) {
+    :root { --nav-h: 60px; }   /* 휴대폰은 로고(40px) 위아래 여백만 10px로 줄여 본문을 넓힌다. PC는 68px(2026-12-24) */
     .nav-inner { gap: 0.55rem; }
     .nav-logo { flex-shrink: 1; min-width: 0; }
 }
