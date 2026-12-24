@@ -604,7 +604,8 @@ const CHURCH_DATA = {
                 { label: "섬기는 이들", href: "#priest-section", summary: "서울교구 주교와 광명교회 사제·사역자를 소개합니다." },
                 { label: "성공회", href: "#what-is-anglican", summary: "가톨릭의 전례 전통과 개신교의 성서 중심 신앙을 함께 품습니다." },
                 { label: "대한성공회", href: "#ack", summary: "1890년에 시작해 선교 초기부터 병원과 학교를 세웠습니다." },
-                { label: "교회 연혁", href: "#history", summary: "1989년 교회 개척을 다짐한 때부터 오늘까지 걸어온 길입니다." }
+                { label: "교회 연혁", href: "#history", summary: "1989년 교회 개척을 다짐한 때부터 오늘까지 걸어온 길입니다." },
+                { label: "교회 로고", href: "#logo-intro", summary: "방패 안의 네 가지 상징에 담긴 뜻을 소개합니다." }
             ]
         },
         greenchurch: {
