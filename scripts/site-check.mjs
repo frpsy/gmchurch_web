@@ -4,7 +4,7 @@
  *
  *   node scripts/site-check.mjs smoke              모든 페이지: 콘솔 오류·404·요청 실패·가로 넘침(390·1280)·화면 흔들림(CLS 0.1)·페이지 전환 리스너 누적
  *                                                 + 순서지(jubo) 날짜별: 준비 중 문구·빈 본문·뜨지 않는 악보(2026-11-29)
- *     smoke --part pages | rest                  둘로 나눠 돌린다(pages=페이지별 점검, rest=푸터·순서지·전환). CI가 두 묶음을 동시에 돌린다
+ *     smoke --part pages-1 | pages-2 | rest       셋으로 나눠 돌린다(pages-1·2=페이지를 번갈아 반씩, rest=푸터·순서지·전환). CI가 동시에 돌린다
  *   검사 범위는 루트 HTML과 jubo/index.html이다. presentation/(예배 화면)은 프로젝터용이라 넣지 않는다.
  *   node scripts/site-check.mjs shots <폴더>        모든 페이지 스크린샷(390·1280 × 라이트·다크, 전체 길이)
  *   node scripts/site-check.mjs compare <기준> <비교> [차이폴더]   픽셀 비교, 다르면 종료 코드 1
@@ -39,7 +39,7 @@ const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : null; };
 const onlyPages = opt('--pages');
 const part = opt('--part');
-if (part && !['pages', 'rest'].includes(part)) { console.error(`--part는 pages 또는 rest입니다: ${part}`); process.exit(2); }
+if (part && !['pages-1', 'pages-2', 'rest'].includes(part)) { console.error(`--part는 pages-1, pages-2, rest 중 하나입니다: ${part}`); process.exit(2); }
 const [cmd, ...rest] = args;
 
 const listPages = () => listSitePages(ROOT, { only: onlyPages });
@@ -80,7 +80,7 @@ const pool = (items, fn, n = CONCURRENCY) => runPool(items, fn, n);
 /* ---------- smoke ---------- */
 async function smoke(browser, base) {
     const problems = [];
-    const pageResults = part === 'rest' ? [] : await pool(listPages(), async p => {
+    const pageResults = part === 'rest' ? [] : await pool(listPages().filter((_, i) => !part || i % 2 === Number(part.at(-1)) - 1), async p => {
         const ctx = await browser.newContext({ viewport: VIEWPORTS.m });
         await blockExternal(ctx, base);
         const page = await ctx.newPage();
@@ -113,7 +113,7 @@ async function smoke(browser, base) {
         if (r.issues.length) problems.push(r);
         console.log(`${r.issues.length ? '✗' : '✓'} ${r.page}${r.issues.length ? '\n    ' + r.issues.join('\n    ') : ''}`);
     }
-    if (part === 'pages') return problems;
+    if (part?.startsWith('pages')) return problems;
     // 공통 푸터: 휴대폰·태블릿·PC와 라이트/다크 모드에서 링크·그리드 검증.
     const footerIssues = [];
     for (const colorScheme of ['light', 'dark']) {
