@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* 첫 화면 그림(images/hero/wide)의 초록만 로고 연두(#59c134) 쪽 잎 초록으로 옮긴다(2026-12-24).
+ * 지금은 쓰지 않는다: 명암이 줄고 얼룩이 생겨 처음 그림으로 되돌렸다(2026-12-24, docs/dev-guide.md).
  *
  *   PW_MODULE=<playwright 경로> node scripts/hero-green.mjs <입력.webp> <출력.webp>   (cwebp 필요)
  *
