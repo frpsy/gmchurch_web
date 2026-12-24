@@ -25,8 +25,8 @@
     --text:         #30343a;
     --text-muted:   #555d66;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
     --border:       #dce0e4;
-    /* 로고의 주홍 — 선택 표시처럼 작은 선에만 쓴다. 버튼·글자·넓은 면에는 쓰지 않는다 */
-    --logo-green:   #1c6637;  /* 로고 방패의 초록. 어두운 바탕에서는 #2e8b3d */
+    /* 로고의 주홍 — 메뉴 선택 선과 홈 예배 시각의 달력 아이콘에만 쓴다. 버튼·글자·넓은 면에는 쓰지 않는다 */
+    --logo-green:   #285a47;  /* 로고 방패의 초록. 주 버튼(--md-primary)과 같은 숲녹, 어두운 바탕에서는 #3f7f64 */
     --accent:       #f14624;
     /* 표면 위 제목 텍스트 — 모드별로 분기 (green-deep은 배경 전용으로 유지) */
     --heading:      #1b1d21;
@@ -1638,7 +1638,7 @@ html[data-theme="dark"] .lit-current-tag {
 }
 .home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--md-primary) 40%, transparent); text-underline-offset: 0.3em; }
 .home-hero-when-link:hover { text-decoration-color: var(--md-primary); }
-.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
+.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--accent); }
 .home-hero-visit .home-actions { max-width: 22rem; }
 .home-hero-notice {
     display: flex;
@@ -4539,7 +4539,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 /* 기본은 늘 밝은 화면이다. 휴대폰이 다크 모드여도 따라가지 않고,
    머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
 html[data-theme="dark"] {
-    --logo-green:   #2e8b3d;   /* 진초록은 어두운 머리글에 묻힌다 */
+    --logo-green:   #3f7f64;   /* 숲녹 그대로는 어두운 머리글에 묻히고, 버튼의 #66a284는 흰 상징이 흐려진다 */
     color-scheme: dark;
     --cream:        #151719;
     --white:        #1d1f22;
