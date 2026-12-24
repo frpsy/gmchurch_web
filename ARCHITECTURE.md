@@ -608,31 +608,31 @@ window DOMContentLoaded
 ### CSS 변수
 
 ```css
-/* 팔레트: 먹색 #33322e · 밝은 회백 #efefec. 변수 이름 --green-*는 옛 초록 시절 그대로다. 로고 연두는 --logo-green, 로고 주홍은 로고와 --accent에만 쓴다 */
---green-deep:   #173a2e   /* 어두운 띠 */
---green-mid:    #285a47   /* 흰 글자 7.9:1, 크림 위 7.1:1 */
---green-light:  #e7eee8
---green-soft:   #c8d7c9
---accent:       #f14624   /* 로고의 주홍 — 메뉴 선택 선, 홈 달력 아이콘에만 */
---gold:         #a8bd9f   /* 이름은 유지, 값은 세이지 — 장식선·어두운 배경 위 강조 전용 (밝은 배경 글자 금지) */
---gold-bg:      #edf2ea
---sage-ink:     #3f6046   /* 밝은 배경 위 세이지 계열 글자 */
---cream:        #f4f4f2   /* 기본 배경 — 중립에 가까운 밝은 회백색(2026-12-14) */
+/* 팔레트: 먹색 #2d2a27 · 밝은 회백 #edecea. 변수 이름 --green-*는 옛 초록 시절 그대로다. 로고 연두는 --logo-green, 로고 주홍은 로고와 --accent에만 쓴다 */
+--green-deep:   #1c1a18   /* 어두운 띠 */
+--green-mid:    #2d2a27   /* 먹색 */
+--green-light:  #edecea   /* 안쪽 면: 안내 상자·보조 버튼·바닥글 */
+--green-soft:   #d6d4d1
+--accent:       #f14624   /* 로고의 주홍 — 메뉴·탭의 「지금 보는 곳」 선, 홈 달력 아이콘에만 */
+--gold:         #bdbab6   /* 이름은 유지, 값은 회백 — 장식선·어두운 배경 위 강조 전용 (밝은 배경 글자 금지) */
+--gold-bg:      #f1f0ee
+--sage-ink:     #55524e   /* 밝은 배경 위 보조 강조 글자 */
+--cream:        #f5f4f3   /* 구역 배경 */
 --white:        #ffffff
---text:         #1a1a1a
---text-muted:   #4d4c46   /* WCAG AA(4.5:1) 충족 */
---heading:      #112f25
---border:       #dde3dc
+--text:         #302e2b
+--text-muted:   #5f5c58   /* WCAG AA(4.5:1) 충족 */
+--heading:      #1c1a18
+--border:       #dedbd8
 --red:          #b53737
---nav-glass:    rgba(23, 58, 46, 0.94)  /* 네비게이션 글래스 배경 */
+--nav-glass:    rgba(28, 26, 24, 0.94)  /* 네비게이션 글래스 배경 */
 --surface-nav:  rgba(255, 255, 255, 0.96)
---theme:        #285a47   /* 사이트 대표 녹색 (고정 — 절기색은 --season) */
---theme-light:  #e7eee8
+--theme:        #2d2a27   /* 사이트 대표 색(고정 — 절기색은 --season) */
+--theme-light:  #edecea
 --theme-on:     #fff      /* --theme 배경 위 텍스트 */
 --nav-h:        68px
 --section-pad:  6rem   /* ≤768px 2.5rem */
 /* Material 3 역할 토큰 (docs/design-material-plan.md). 새 컴포넌트는 색 이름보다 이 역할 토큰을 먼저 쓴다 */
---md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #285a47/#fff, 다크 #66a284/#0f1b16 */
+--md-primary / --md-on-primary            /* filled 버튼 면·글자. 라이트 #2d2a27/#fff, 다크 #e4e1dd/#1c1a18 */
 --md-secondary-container / --md-on-secondary-container  /* tonal 면 */
 --md-outline                              /* outlined 버튼 테두리 (면 대비 4.5:1) */
 --md-state-hover/focus/pressed            /* 상태 레이어 투명도 0.08/0.10/0.10 */
