@@ -629,7 +629,7 @@ window DOMContentLoaded
 --nav-h:        68px
 --section-pad:  6rem   /* ≤768px 2.5rem */
 /* Material 3 역할 토큰 (docs/design-material-plan.md). 새 컴포넌트는 색 이름보다 이 역할 토큰을 먼저 쓴다 */
---md-primary / --md-on-primary            /* filled 버튼 면·글자. 글자 라이트 #383737, 다크 #dbdad9. 버튼 면은 --md-fill/--md-on-fill 라이트 #d9d9d8/#1b1b1a, 다크 #4b4b4a/#f4f4f3 */
+--md-primary / --md-fill / --md-on-fill   /* 강조 글자 / 주 버튼 면·글자. 글자 라이트 #383737, 다크 #dbdad9. 버튼 면은 --md-fill/--md-on-fill 라이트 #d9d9d8/#1b1b1a, 다크 #4b4b4a/#f4f4f3 */
 --md-secondary-container / --md-on-secondary-container  /* tonal 면 */
 --md-outline                              /* outlined 버튼 테두리 (면 대비 4.5:1) */
 --md-state-hover/focus/pressed            /* 상태 레이어 투명도 0.08/0.10/0.10 */
