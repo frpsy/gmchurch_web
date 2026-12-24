@@ -6,8 +6,10 @@ on:
   push:
     branches: [main]
 
+# 서로 기대지 않는 검사는 동시에 돌린다(2026-12-24, 한 줄로 세워 약 2분 걸리던 것). 검사 항목은 줄이지 않았다.
+# 병합 스크립트(scripts/merge-when-green.sh)는 마지막 `test` 하나만 본다. 셋 중 하나라도 통과하지 못하면 `test`가 실패한다.
 jobs:
-  test:
+  unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,10 +23,31 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow
           python3 scripts/hero-tone.py check
-      # 모든 페이지를 브라우저로 열어 콘솔 오류·404·가로 넘침·페이지 전환 리스너 누적을 막는다
-      # (scripts/site-check.mjs, docs/perf-refactor-plan.md 0단계). Playwright는 package.json에 넣지 않는다.
+
+  # 모든 페이지를 브라우저로 열어 콘솔 오류·404·가로 넘침·페이지 전환 리스너 누적을 막는다
+  # (scripts/site-check.mjs, docs/perf-refactor-plan.md 0단계). Playwright는 package.json에 넣지 않는다.
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        part: [pages, rest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Browser smoke
         run: |
-          npm i --no-save playwright@1.65.1
-          npx playwright install --with-deps chromium
-          node scripts/site-check.mjs smoke
+          npm i --no-save --ignore-scripts playwright@1.65.1
+          npx playwright install --with-deps --only-shell chromium
+          node scripts/site-check.mjs smoke --part ${{ matrix.part }}
+
+  test:
+    needs: [unit, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: 모든 검사가 통과했는지 확인
+        run: |
+          echo "unit=${{ needs.unit.result }} smoke=${{ needs.smoke.result }}"
+          [ "${{ needs.unit.result }}" = "success" ] && [ "${{ needs.smoke.result }}" = "success" ]

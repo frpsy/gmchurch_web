@@ -22,7 +22,7 @@ case "$*" in
   "api repos/o/r/commits/abc123/check-runs --jq .check_runs | map"*) echo "${CHECK_STATE-pass}" ;;
   "api repos/o/r/commits/abc123/check-runs --jq .check_runs[]"*) echo "  test: failure" ;;
   "api -X PUT repos/o/r/pulls/5/merge -f merge_method=squash -f sha=abc123") : > "$T/merged" ;;
-  "api repos/o/r/branches/"*) [ -n "${BRANCH_STAYS:-}" ] ;;
+  "api repos/o/r/branches/"*) [ -n "${BRANCH_STAYS:-}" ] && echo "${BRANCH_TIP:-abc123}" ;;
   "api -X DELETE repos/o/r/git/refs/heads/"*) [ -z "${DELETE_DENIED:-}" ] ;;
   *) echo "모르는 gh 호출: $*" >&2; exit 1 ;;
 esac
@@ -40,6 +40,8 @@ expect() { # expect <이름> <기대 종료 코드> <실제> [출력에 있어�
 rc=$(run);                                    expect "통과 → 머지 → 브랜치 자동 정리" 0 "$rc" "머지했습니다" "정리됨"
 rc=$(run BRANCH_STAYS=1);                     expect "브랜치가 남으면 지운다" 0 "$rc" "정리됨"
 rc=$(run BRANCH_STAYS=1 DELETE_DENIED=1);     expect "삭제가 막혀도 머지는 성공, 남았다고 알림" 0 "$rc" "머지했습니다" "남아 있습니다"
+rc=$(run BRANCH_STAYS=1 BRANCH_TIP=def456);   expect "병합 뒤 새 커밋이 있는 브랜치는 남긴다" 0 "$rc" "지우지 않았습니다"
+grep -q "DELETE" "$CALLS" && { fail=$((fail+1)); echo "실패: 새 커밋이 있는 브랜치를 지우려 함"; }
 rc=$(run CHECK_STATE=fail);                   expect "검사 실패: 머지 안 함(1)" 1 "$rc" "실패했습니다"
 [ -f "$T/merged" ] && { fail=$((fail+1)); echo "실패: 검사 실패인데 머지함"; }
 rc=$(run CHECK_STATE= MERGEABLE=CONFLICTING); expect "충돌: 멈춤(3)" 3 "$rc" "충돌"

@@ -25,7 +25,7 @@ set -uo pipefail
 PR="${1:?PR 번호를 주세요}"
 REPO="${2:-frpsy/gmchurch_web}"
 CHECK="test"
-POLL="${MWG_POLL:-10}"   # 시험에서만 줄인다
+POLL="${MWG_POLL:-5}"   # 시험에서만 줄인다
 
 pr_field() { # PR의 REST 필드 하나를 읽는다(GraphQL 금지)
     retry gh api "repos/$REPO/pulls/$PR" --jq "$1"
@@ -77,10 +77,10 @@ fi
 
 echo "[$REPO #$PR] '$CHECK' 검사를 기다립니다."
 bucket=""
-for n in $(seq 1 60); do            # 최대 약 10분
+for n in $(seq 1 120); do           # 최대 약 10분
     bucket=$(state_of_test || true)
     # 검사가 아직 없으면 충돌 여부를 먼저 본다. 충돌이면 검사가 끝내 뜨지 않으니 10분을 기다리지 않는다(2026-12-09, #1237)
-    if [ -z "$bucket" ] && [ $((n % 3)) -eq 1 ]; then
+    if [ -z "$bucket" ] && [ $((n % 6)) -eq 1 ]; then
         [ "$(mergeable_of || true)" = "CONFLICTING" ] && conflict_exit
     fi
     case "$bucket" in
@@ -118,17 +118,19 @@ if [ "$(pr_field .merged || true)" != "true" ]; then
 fi
 echo "  머지했습니다."
 
-# 브랜치 정리: 저장소 설정이 지우는 데 몇 초 걸린다. 남았으면 한 번 지워 보고, 결과를 그대로 알린다
+# 브랜치 정리: 기다리지 않고 바로 지운다(공식 저장소는 자동 삭제가 꺼져 있어 30초를 헛기다렸다, 2026-12-24).
+# 저장소 설정이 먼저 지웠거나 삭제가 막힌 환경이면 남았는지 확인해 그대로 알린다
 if [ "$same_repo" = "true" ] && [ -n "$ref" ]; then
-    gone=""
-    for _ in 1 2 3 4 5 6; do
-        gh api "repos/$REPO/branches/$ref" >/dev/null 2>&1 || { gone=1; break; }
-        sleep "$((POLL > 5 ? 5 : POLL))"
+    gone=""; moved=""
+    for _ in 1 2 3; do
+        tip=$(gh api "repos/$REPO/branches/$ref" --jq .commit.sha 2>/dev/null) || { gone=1; break; }
+        # 병합 뒤 새 커밋이 올라온 브랜치는 지우지 않는다
+        [ "$tip" = "$head" ] || { moved=1; break; }
+        gh api -X DELETE "repos/$REPO/git/refs/heads/$ref" >/dev/null 2>&1 && { gone=1; break; }
+        sleep "$((POLL > 2 ? 2 : POLL))"
     done
-    if [ -z "$gone" ]; then
-        gh api -X DELETE "repos/$REPO/git/refs/heads/$ref" >/dev/null 2>&1 && gone=1
-    fi
     if [ -n "$gone" ]; then echo "  브랜치 $ref 정리됨."
+    elif [ -n "$moved" ]; then echo "  브랜치 $ref에 병합 뒤 새 커밋이 있어 지우지 않았습니다."
     else
         case "$ref" in
             # 공식 반영 브랜치는 ship.sh 끝 정리 단계가 지운다(권한 있는 맥 클로드 코드에서 쌓인 것까지)
