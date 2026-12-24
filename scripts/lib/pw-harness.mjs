@@ -81,6 +81,21 @@ export function startServer(root) {
     return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
 
+/* 사이트의 화면 모드는 기기 설정(colorScheme)이 아니라 localStorage의 gm-theme로 켠다(2026-12-07).
+   colorScheme만 바꾸면 「다크」 캡처가 라이트와 똑같이 찍힌다(2026-12-24에 발견). */
+export const setTheme = (ctx, scheme) => ctx.addInitScript(t => {
+    try { localStorage.setItem('gm-theme', t); } catch { /* 저장소가 없는 빈 문서 */ }
+}, scheme);
+
+/* 화면 모드를 쓰는 쪽이 정말 그 모드로 떴는지 확인한다. 다르면 점검이 통과하지 않게 멈춘다. */
+export async function assertTheme(page, scheme) {
+    const { uses, dark } = await page.evaluate(() => ({
+        uses: [...document.scripts].some(s => s.textContent.includes('gm-theme')),
+        dark: document.documentElement.dataset.theme === 'dark'
+    }));
+    if (uses && dark !== (scheme === 'dark')) throw new Error(`${page.url()}: ${scheme} 화면으로 바뀌지 않음`);
+}
+
 /* base 밖으로 나가는 요청은 모두 막는다(글꼴도 자체 제공). allowed는 예외 정규식 */
 export async function blockExternal(ctx, base, allowed = /^$/) {
     await ctx.route('**/*', route => {

@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright, launchBrowser, listPages as listSitePages, startServer, blockExternal as block, pool as runPool } from './lib/pw-harness.mjs';
+import { loadPlaywright, launchBrowser, listPages as listSitePages, startServer, blockExternal as block, pool as runPool, setTheme, assertTheme } from './lib/pw-harness.mjs';
 
 // SITE_ROOT로 다른 폴더(예: main 체크아웃)를 같은 방식으로 찍어 비교할 수 있다
 const ROOT = path.resolve(process.env.SITE_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
@@ -118,9 +118,11 @@ async function smoke(browser, base) {
     const footerIssues = [];
     for (const colorScheme of ['light', 'dark']) {
         const ctx = await browser.newContext({ viewport: VIEWPORTS.m, colorScheme });
+        await setTheme(ctx, colorScheme);
         await blockExternal(ctx, base);
         const page = await ctx.newPage();
         await page.goto(base + 'index.html', { waitUntil: 'networkidle' });
+        await assertTheme(page, colorScheme);
         await page.locator('#main-footer .footer-inner').waitFor();
         await page.evaluate(() => document.fonts.ready);
         for (const width of [320, 390, 600, 768, 900, 1280]) {
@@ -254,10 +256,12 @@ async function shots(browser, base, outDir) {
         for (const [vk, vp] of Object.entries(VIEWPORTS)) {
             for (const scheme of ['light', 'dark']) {
                 const ctx = await browser.newContext({ viewport: vp, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+                await setTheme(ctx, scheme);
                 await blockExternal(ctx, base);
                 const page = await ctx.newPage();
                 await page.clock.setFixedTime(FIXED_NOW);
                 await page.goto(base + p, { waitUntil: 'networkidle' });
+                await assertTheme(page, scheme);
                 await page.addStyleTag({ content: FREEZE_CSS });
                 await settle(page);
                 const name = `${p.replace(/\//g, '__')}.${vk}.${scheme}.png`;

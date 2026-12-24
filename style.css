@@ -429,13 +429,13 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         margin-right: 0.35rem;
         padding: 0 1rem;
         border-radius: var(--radius-pill);
-        background: var(--md-fill);
-        color: var(--md-on-fill);
+        border: 1.5px solid var(--md-primary);   /* 회색 면은 꺼진 버튼처럼 보였다. 검은 면은 첫 화면 핵심 버튼 하나로 남긴다(2026-12-24) */
+        color: var(--md-primary);
         font-size: var(--fs-sm);
-        font-weight: 600;
+        font-weight: 700;
         white-space: nowrap;
     }
-    .nav-cta:hover { background: color-mix(in srgb, var(--md-fill) 90%, var(--heading)); color: var(--md-on-fill); }
+    .nav-cta:hover { background: var(--green-light); color: var(--md-primary); }
 }
 
 /* 메뉴 배지 (임시/준비중 등 상태 표시) */
@@ -1669,6 +1669,16 @@ html[data-theme="dark"] .lit-current-tag {
     grid-area: image;
     display: block;
 }
+#hero-image-note { grid-area: note; text-align: center; }
+.home-hero-image-note {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    text-decoration: none;
+}
+.home-hero-image-note:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 /* 홈 그림은 하위 쪽 히어로와 같은 3:2다(2026-12-12 사용자 확정, 원본 1344×896, 바탕색은 하위 쪽 그림에 맞췄다).
    자르지 않는다. 그림자·테두리 없이 연한 바탕으로 경계를 만든다. 색은 조금 차분하게 눌러 흰 화면과 맞춘다(새 성당 낮·밤 그림도 이 색으로 보고 골랐다, 2026-12-24). */
 .home .home-hero-image { filter: saturate(0.82); }
@@ -1683,8 +1693,9 @@ html[data-theme="dark"] .home .home-hero-image { filter: saturate(0.82) brightne
 html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 @media (min-width: 800px) {
     .home .hero-content {
-        grid-template-areas: "copy image";
+        grid-template-areas: "copy image" ". note";
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        row-gap: 0;
         column-gap: clamp(2rem, 5vw, 4rem);
         max-width: 66rem;
     }
@@ -1693,6 +1704,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     .home .home-hero-when { justify-content: flex-start; }
     .home .home-hero-visit .home-actions, .home-hero-notice { margin-inline: 0; }
     .home-hero-image { align-self: center; justify-self: end; max-width: 33rem; }   /* 오른쪽 칸을 채운다. 작게 그리면 1배 PC 화면에서 창살과 벽돌이 뭉개진다(2026-12-24 사용자 지적) */
+    #hero-image-note { justify-self: end; width: 100%; max-width: 33rem; }
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 /* 휴대폰 홈은 제목·소개·그림을 하위 쪽 첫 화면과 같은 높이에 둔다. 스와이프로 넘겨도 그림이 오르내리지 않는다.

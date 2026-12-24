@@ -899,6 +899,7 @@ const CHURCH_DATA = {
             title: "1월 10일, 새 성당으로 옮깁니다",
             linkTitle: "새 성당으로 옮깁니다",   // 맨 위 한 줄. 지금 성당 주소와 길찾기가 먼저 보이게 자세한 안내는 아래에 둔다
             linkWhen: "1월 10일(주일)부터",
+            imageNote: "새 성당 예상 모습",   // 홈 첫 화면 그림 설명. 옮기는 날부터 저절로 빠진다
             locationTitle: "지금 성당 주소와 연락처",
             transportTitle: "지금 성당 교통·주차 안내",
             newTransportTitle: "새 성당 교통·주차 안내",

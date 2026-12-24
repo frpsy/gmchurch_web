@@ -105,6 +105,8 @@ def main():
                                           color_scheme=scheme, reduced_motion='reduce',
                                           is_mobile=width < 700, has_touch=width < 700)
                 ctx.add_init_script(CLS)
+                # 이 사이트의 화면 모드는 기기 설정이 아니라 gm-theme로 켠다
+                ctx.add_init_script("try { localStorage.setItem('gm-theme', '%s') } catch {}" % scheme)
                 for label, url in urls:
                     page = ctx.new_page(); errors = []
                     page.on('pageerror', lambda e: errors.append(str(e)[:120]))

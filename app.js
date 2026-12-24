@@ -619,6 +619,7 @@ const IndexRenderer = {
         if (sub)   sub.textContent   = vision;
         this._visit();
         this._heroNotice();
+        this._imageNote();
     },
 
     // 성탄처럼 주일이 아닌 날의 예배는 첫 화면 버튼 바로 아래 한 줄로도 알린다. 날짜에 따라 바뀌므로 정적 HTML에는 넣지 않는다(2026-12-22)
@@ -634,6 +635,17 @@ const IndexRenderer = {
                 <strong>${active[0].hero || noticeTitle}</strong>
                 <span>${active.map(n => `<span class="nowrap">${n.when}</span>`).join(' · ')}</span>
             </a>` : '';
+    },
+
+    // 그림은 새 성당인데 옮기기 전까지는 지금 성당에서 예배하므로, 그림 바로 아래에 언제부터인지 밝힌다(2026-12-24).
+    // 버튼 아래 한 줄이 이미 이전 날짜를 알리는 동안에는 날짜를 되풀이하지 않는다.
+    _imageNote() {
+        const el = document.getElementById('hero-image-note');
+        if (!el) return;
+        const { move } = CHURCH_DATA.visit;
+        const href = 'visit.html#new-church';
+        const told = this._activeNotices(CHURCH_DATA.home.worship.notices)[0]?.href === href;
+        el.innerHTML = move ? `<a class="home-hero-image-note" href="${href}">${move.imageNote}${told ? '' : ` · <span class="nowrap">${move.linkWhen}</span>`}</a>` : '';
     },
 
     // 처음 온 사람이 먼저 찾는 예배 시각과 두 갈래 길을 첫 화면에 둔다. 주소는 「오시는 길」과 푸터에 있다(2026-12-05)
