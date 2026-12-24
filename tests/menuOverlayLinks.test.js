@@ -34,3 +34,12 @@ describe('전체 메뉴 링크', () => {
         expect(tap('https://example.com/')).toEqual(['close']);
     });
 });
+
+describe('전체 메뉴 등장 효과', () => {
+    // 흐림(filter)으로 나타나게 하면 아이폰 사파리에서 마지막 줄이 흐린 채 남았다(2026-12-24).
+    it('filter를 쓰지 않는다', () => {
+        const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+        const frames = css.match(/@keyframes menu-row-in \{[\s\S]*?\n\}/)[0];
+        expect(frames).not.toMatch(/filter/);
+    });
+});
