@@ -1,5 +1,6 @@
 // 첫 화면이 자바스크립트를 기다리지 않게 하는 장치들(2026-12-09)
 import { describe, expect, it } from 'vitest';
+import { PAGES } from '../scripts/build-page-static.js';
 import { readFileSync } from 'node:fs';
 import { build } from '../scripts/build-home-static.js';
 
@@ -21,13 +22,11 @@ describe('홈 첫 화면을 HTML에 미리 넣기', () => {
     });
 });
 
-describe('자바스크립트가 넣는 첫 그림은 미리 받는다', () => {
-    const app = read('app.js');
-    const heroes = [...app.matchAll(/<img class="hero-illustration" src="(images\/hero\/wide\/([a-z0-9-]+)\.webp)" srcset="([^"]+)" sizes="([^"]+)"/g)];
-    it.each(heroes.map(m => [m[2].replace(/-v\d+$/, ''), m[1], m[3], m[4]]))('%s.html', (page, src, srcset, sizes) => {
-        expect(read(`${page}.html`)).toContain(`<link rel="preload" as="image" fetchpriority="high" href="${src}" imagesrcset="${srcset}" imagesizes="${sizes}">`);
+describe('그림 없는 쪽은 첫 화면 본문을 HTML에 미리 넣는다', () => {
+    // 자바스크립트가 나중에 그리면 가장 큰 글이 1초 넘게 늦게 떴다(2026-12-24 측정)
+    it.each(['children', 'faq', 'giving', 'hopecenter', 'press', 'sermons', 'smallgroup'])('%s.html', page => {
+        expect(Object.keys(PAGES)).toContain(`${page}.html`);
     });
-    it('대상이 있다', () => expect(heroes.length).toBeGreaterThanOrEqual(2));
 });
 
 it('빈 「다음 걸음」 상자는 채워지기 전에 보이지 않는다(흔들림 방지)', () => {

@@ -189,7 +189,7 @@ site:gmskh.or.kr
 | 쪽 | 만드는 명령 | 어긋남을 잡는 테스트 |
 |---|---|---|
 | 홈 첫 화면 | `node scripts/build-home-static.js` | `tests/firstPaint.test.js` |
-| 소개·어린이 예배·공동체·질문과 답·희망터·소그룹·오시는 길·예배 | `node scripts/build-page-static.js` | `tests/pageStatic.test.js` |
+| 소개·어린이 예배·공동체·질문과 답·희망터·소그룹·오시는 길·예배·헌금·언론보도·설교 목록 | `node scripts/build-page-static.js` | `tests/pageStatic.test.js` |
 | 설교와 강연 | `node scripts/build-sermons.js` | `tests/sermons.test.js` |
 
 `data.js`나 `app.js`의 해당 부분을 고치면 명령을 다시 돌린다. 안 돌리면 테스트가 실패한다.
