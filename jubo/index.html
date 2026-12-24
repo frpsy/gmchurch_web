@@ -112,9 +112,12 @@ html[data-view="order"] main.wrap{padding-bottom:calc(40px + var(--safe-b))}
 .cover h1{font-size:2rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
 .time{margin-top:6px}
 .time b{font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
-.time span{margin-left:8px;color:var(--ink-3);font-size:.94rem}
-.cover .meta{margin-top:10px;color:var(--ink-3);font-size:.94rem;text-wrap:balance}
-.cover .meta span{display:inline-block;margin:0 5px}
+.time span{display:inline-block;margin:0 4px;color:var(--ink-3);font-size:.94rem}
+/* 누가 어떤 예식으로 드리는지는 이름표와 값으로 줄을 나눈다. 전례색·해·호수는 맨 아래 작게 한 줄 */
+.facts{display:grid;grid-template-columns:auto auto;justify-content:center;gap:5px 14px;margin-top:16px;font-size:1rem;line-height:1.5;text-align:left}
+.facts dt{color:var(--ink-3)}
+.facts dd{color:var(--ink);font-weight:600}
+.cover .meta{margin-top:16px;color:var(--ink-3);font-size:.86rem}
 /* 첫 화면에서 교회소식·교회 안내로 바로 간다 */
 .quick{display:flex;gap:8px;margin:12px 0}
 .quick a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:18px;background:var(--card);color:var(--ink-2);font-size:1rem;font-weight:700;text-decoration:none}
@@ -570,7 +573,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     return [it.title && norm(it.title) !== norm(it.label) ? it.title : '', it.page, refText, keep(it.by)].filter(Boolean).join(' · ');
   }
   // 줄이 바뀌는 자리의 가운뎃점은 보이지 않게 한다. 점은 조각 앞에 그리고, 줄 맨 앞에 온 점은 바깥 상자가 가린다
-  const dots = it => { const t = itemText(it); return t ? `<span class="dots"><span>${t.split(' · ').map(x => `<i>${esc(x)}</i>`).join(' ')}</span></span>` : ''; };
+  const dotted = t => (t ? `<span class="dots"><span>${t.split(' · ').map(x => `<i>${esc(x)}</i>`).join(' ')}</span></span>` : '');
+  const dots = it => dotted(itemText(it));
   const STAND = '<span class="chip">일어섭니다</span>';
   const rowHtml = it => `<span class="lbl"><b>${esc(it.label)}</b>${itemText(it) ? `<small>${dots(it)}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
   // 목록 한 줄. 누르면 그 순서 화면으로 간다. 본문(.body)은 인쇄용이며 악보도 여기서 미리 받는다
@@ -670,15 +674,14 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     // 교회소식은 파송성가 바로 앞 순서다. 소식을 다 읽으면 파송성가로 바로 돌아갈 수 있게 한다(2026-12-13 사용자 요청)
     const sendoff = ctx.hasNews && sections.some(s => s.items.some(it => it.label === '파송성가'));
     const title = jubo.title.replace(/^\((.+?)\)\s*/, '');
+    const name = title.replace(/\s*감사성찬례$/, ''); // 시간 옆에서는 제목과 겹치는 이름을 뺀다
     const year = /^\((.+?)\)/.exec(jubo.title)?.[1];
     const date = kDate(jubo.date);
     document.title = `${date} 주보 | 대한성공회 광명교회`;
     { const [, mm, dd] = jubo.date.split('-').map(Number); document.getElementById('sub').textContent = `${mm}월 ${dd}일 ${dayName(jubo.date)} · 광명교회`; document.getElementById('ttl').remove(); }
-    const clergy = [book.celebrant && `집전 ${book.celebrant}`, book.preacher && book.preacher !== book.celebrant && `설교 ${book.preacher}`].filter(Boolean);
-    if (book.preacher && book.preacher === book.celebrant) clergy[0] = `집전·설교 ${book.celebrant}`;
+    const same = book.preacher && book.preacher === book.celebrant;
+    const who = [[same ? '집전·설교' : '집전', book.celebrant], ['설교', same ? '' : book.preacher], ['예식', String(book.form || '').split(' · ').map(keep).join(' · ')]].filter(x => x[1]);
 
-    // 표지 글은 가운데 정렬이라 가운뎃점 대신 간격으로 나눈다(점이 줄 끝에 걸리지 않게)
-    const metaHtml = list => list.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(' ');
     const app = document.getElementById('app');
     const latest = currentKey(dates), key = jubo.date.replaceAll('-', '');
     const flat = sections.flatMap((s, part) => s.items.map(it => ({ it, part })));
@@ -689,9 +692,10 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       <article class="card cover">
         ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${(jubo.cover.width || 616) / (jubo.cover.height || 410) < 1.05 ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)};--h:${Math.round(Math.min(innerHeight * .46, 360))}px" fetchpriority="high">` : ''}
         <div class="in">
-          <h1 id="ttl" tabindex="-1">${esc(title.replace(/\s*감사성찬례$/, ''))}</h1>
-          ${timesHtml(jubo.services || [])}
-          <p class="meta">${metaHtml([...clergy, ...String(book.form || '').split(' · ')])}<br>${metaHtml([`전례색 ${LIT_NAME[lit.lit]}`, year, `제${jubo.issue}호`])}</p>
+          <h1 id="ttl" tabindex="-1">${esc(name)}</h1>
+          ${timesHtml((jubo.services || []).map(x => ({ ...x, name: x.name.replace(`${name} `, '') })))}
+          <dl class="facts">${who.map(([k, v]) => `<dt>${k}</dt><dd>${dotted(v)}</dd>`).join('')}</dl>
+          <p class="meta">${esc([`전례색 ${LIT_NAME[lit.lit]}`, year, `제${jubo.issue}호`].filter(Boolean).map(keep).join(' · '))}</p>
         </div>
       </article>
       ${verse ? `<figure class="verse card"><p>이번 주 말씀</p><blockquote>${esc(verse.text)}</blockquote><figcaption>${esc(verse.ref)} · 공동번역</figcaption></figure>` : ''}
