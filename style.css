@@ -5014,20 +5014,24 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 /* 검색 결과 */
 /* 누른 항목: 새 쪽이 뜰 때까지 눌린 표시를 남긴다 */
 .menu-overlay a.is-going { color: var(--md-primary); background: var(--cream); border-radius: var(--radius-sm); }
-/* 휴대폰에서 메뉴를 열면 토스 모바일처럼 한 줄씩 나타난다(2026-12-24 사용자 지시). 0.2초, 0.1초 간격은 toss.im에서 잰 값.
-   흐림(filter: blur)은 쓰지 않는다. 아이폰 사파리에서 마지막 줄이 흐린 채 남았다(2026-12-24). 대신 살짝 떠오른다 */
+/* 휴대폰에서 메뉴를 열면 토스 모바일처럼 한 줄씩 착착 올라온다(2026-12-24 사용자 지시).
+   0.1초 간격은 느리다는 의견으로 0.035초 간격으로 겹쳐 잇고, 처음에 빠르고 끝에서 부드럽게 멎는 곡선을 쓴다. 모두 0.5초 남짓에 끝난다.
+   창 자체는 움직이지 않는다. 창은 내려오고 줄은 올라와 두 움직임이 어긋났다.
+   흐림(filter: blur)은 쓰지 않는다. 아이폰 사파리에서 마지막 줄이 흐린 채 남았다 */
 @keyframes menu-row-in {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: none; }
 }
 @media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .menu-overlay.is-entering :is(.menu-sitemap-group, .menu-overlay-foot) { animation: menu-row-in 0.2s cubic-bezier(0.6, 0, 0, 0.6) backwards; }
-    .menu-overlay.is-entering .menu-sitemap-group:nth-child(2) { animation-delay: 0.1s; }
-    .menu-overlay.is-entering .menu-sitemap-group:nth-child(3) { animation-delay: 0.2s; }
-    .menu-overlay.is-entering .menu-sitemap-group:nth-child(4) { animation-delay: 0.3s; }
-    .menu-overlay.is-entering .menu-sitemap-group:nth-child(5) { animation-delay: 0.4s; }
-    .menu-overlay.is-entering .menu-sitemap-group:nth-child(6) { animation-delay: 0.5s; }
-    .menu-overlay.is-entering .menu-overlay-foot { animation-delay: 0.6s; }
+    .menu-overlay.is-entering { transition-duration: 0.1s; }
+    .menu-overlay .menu-overlay-panel { transform: none; transition: none; }
+    .menu-overlay.is-entering :is(.menu-sitemap-group, .menu-overlay-foot) { animation: menu-row-in 0.32s var(--ease-out) backwards; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(2) { animation-delay: 0.035s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(3) { animation-delay: 0.07s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(4) { animation-delay: 0.105s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(5) { animation-delay: 0.14s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(6) { animation-delay: 0.175s; }
+    .menu-overlay.is-entering .menu-overlay-foot { animation-delay: 0.21s; }
 }
 .menu-results-list { list-style: none; }
 .menu-results-list li a {
