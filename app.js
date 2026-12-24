@@ -240,7 +240,7 @@ const NavRenderer = {
             const dark = root.dataset.theme === 'dark';
             btn.setAttribute('aria-pressed', String(dark));
             btn.setAttribute('aria-label', dark ? '밝은 화면으로 보기' : '어두운 화면으로 보기');
-            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1f1e1c' : '#ffffff');
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1e1e1e' : '#ffffff');
         };
         sync();
         btn.addEventListener('click', () => {
