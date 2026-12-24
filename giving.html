@@ -29,7 +29,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.91.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-    <link rel="stylesheet" href="style.css?v=3a3f253">
+    <link rel="stylesheet" href="style.css?v=05eaaed">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -47,19 +47,31 @@
     <nav id="main-nav" class="nav-header"></nav>
 
     <main id="main-content">
-    <div class="page-hero page-hero--illustrated">
-        <div class="container page-hero-layout">
+    <div class="page-hero">
+        <div class="container">
             <div>
                 <h1>헌금</h1>
                 <p>헌금 계좌와 기부금 영수증을 안내합니다.</p>
             </div>
-            <img class="hero-illustration" src="images/hero/wide/giving.webp" srcset="images/hero/wide/giving-800.webp 800w, images/hero/wide/giving.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
         </div>
     </div>
 
     <section class="section">
         <div class="container">
-            <div id="giving-full"></div>
+            <div id="giving-full">
+<h2 class="sr-only">헌금 안내</h2>
+<div class="info-card" id="offering" style="max-width:640px; margin:0 auto;">
+<h3>헌금 계좌</h3>
+<div class="bank-card">
+<p style="font-size:var(--fs-md); color:var(--green-mid); margin-bottom:0.3rem;">국민은행</p>
+<p class="account"><span class="account-number">2680-100-14008</span><button class="map-copy-btn" type="button" data-copy="국민은행 2680-100-14008" data-copy-kind="account" aria-label="헌금 계좌번호 복사">복사</button></p>
+<p class="map-copy-status" role="status"></p>
+<p class="sub">예금주 대한성공회 광명교회</p>
+</div>
+<p style="font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8;" id="report">분기별로 재정 운영 결과를 투명하게 공개합니다.</p>
+<p style="margin-top:0.8rem; font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8; padding-top:0.8rem; border-top:1px solid var(--border);">기부금 영수증을 발급해 드립니다.<br>필요하신 분은 교회 사무실로 문의해 주세요.</p>
+</div>
+</div><!-- /giving-full -->
         </div>
     </section>
 
@@ -69,8 +81,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=3a3f253" defer></script>
-    <script src="app.js?v=3a3f253" defer></script>
+    <script src="data.js?v=05eaaed" defer></script>
+    <script src="app.js?v=05eaaed" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>

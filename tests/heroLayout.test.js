@@ -6,13 +6,13 @@ import { withoutStatic } from '../scripts/build-page-static.js';
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const data = vm.runInNewContext(`${read('data.js')}\n;CHURCH_DATA`, {});
-// 읽는 문서는 그림 없이 글이 먼저다.
-const textOnly = new Set(['privacy.html']);
+// 첫 화면 그림은 대표 일곱 쪽에만 둔다(2026-12-24 사용자 확정). 나머지는 제목과 설명만 두고 본문을 바로 보인다.
+const withPicture = ['about.html', 'community.html', 'greenchurch.html', 'media.html', 'sundays.html', 'visit.html', 'worship.html'];
 const heroPages = readdirSync(root).filter(f => f.endsWith('.html') && /class="page-hero[ "]/.test(read(f)));
 const heroOf = html => html.slice(html.indexOf('class="page-hero'), html.search(/<(nav|section)\b[^>]*class="(gc-page-nav|section)/));
 
 describe('페이지 히어로', () => {
-    it.each(heroPages.filter(f => !textOnly.has(f)))('%s: 그림과 한 줄 설명이 있다', file => {
+    it.each(withPicture)('%s: 그림과 한 줄 설명이 있다', file => {
         const hero = heroOf(read(file));
         expect(hero).toContain('page-hero--illustrated');
         expect(hero).toContain('hero-illustration');
@@ -20,13 +20,9 @@ describe('페이지 히어로', () => {
         for (const [, src] of hero.matchAll(/(?:src|srcset)="(images\/[^" ]+)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
 
-    it('코드에서 그리는 어린이 예배·희망터 히어로도 그림형이다', () => {
-        const app = read('app.js');
-        for (const name of ['ChildrenRenderer', 'HopeCenterRenderer']) {
-            const body = app.slice(app.indexOf(`const ${name}`)).split('</section>')[0];
-            expect(body, name).toContain('page-hero page-hero--illustrated');
-            expect(body, name).toContain('hero-illustration');
-        }
+    it('그림은 대표 일곱 쪽에만 있다', () => {
+        expect(heroPages.filter(f => heroOf(read(f)).includes('hero-illustration')).sort()).toEqual(withPicture);
+        expect(read('app.js')).not.toContain('<img class="hero-illustration"');
     });
 
     it.each(heroPages)('%s: 페이지 안 탭은 히어로 바로 아래에 있다', file => {
@@ -82,22 +78,18 @@ describe('히어로 그림은 자르지 않는다', () => {
 
 describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', () => {
     // 홈은 낮·밤으로 바뀌는 새 성당 그림(church-day·night)이라 3:2 검사에서 뺀다.
-    const sources = [...heroPages.filter(f => !textOnly.has(f)), 'app.js'];
-    const tags = sources.flatMap(f => (withoutStatic(read(f)).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
+    const tags = withPicture.flatMap(f => (withoutStatic(read(f)).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
     it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
         const w = Number(tag.match(/ width="(\d+)"/)[1]);
         const h = Number(tag.match(/ height="(\d+)"/)[1]);
-        // 어린이 예배만 2:1(허벅지 위로 자른 그림, 2026-12-11 사용자 지시). 나머지는 3:2.
-        if (tag.includes('hero/wide/children-')) expect(w).toBe(h * 2);
-        else expect(w * 2).toBe(h * 3);
+        expect(w * 2).toBe(h * 3);
         const set = tag.match(/ srcset="([^"]+)"/)[1];
         expect(set).toContain('-800.webp 800w');
         expect(set).toContain(`.webp ${w}w`);
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
-    // 참여 안내는 예배 안내로 합쳐 옛 주소만 남겼다(2026-12-09).
-    it('하위 쪽은 19장이고 홈은 새 성당 건물 그림이다', () => {
-        expect(tags).toHaveLength(19);
+    it('하위 쪽은 일곱 장이고 홈은 새 성당 건물 그림이다', () => {
+        expect(tags).toHaveLength(7);
         expect(read('index.html')).toContain('images/hero/church-day-672.webp');
     });
 });
@@ -105,8 +97,7 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
 describe('광명 희망터 그림과 사진', () => {
     const body = read('app.js').slice(read('app.js').indexOf('const HopeCenterRenderer')).split('\n};')[0];
     const [hero, rest] = body.split("siblingTabs('community.html'");
-    it('첫 화면은 일러스트, 원본 사진은 본문에 두고 갤러리에는 희망터 사진을 두지 않는다', () => {
-        expect(hero).toContain('images/hero/wide/hopecenter.webp');
+    it('첫 화면은 글만, 원본 사진은 본문에 두고 갤러리에는 희망터 사진을 두지 않는다', () => {
         expect(hero).not.toContain('d.kitchenImage');
         expect(rest).toContain('<figure class="hope-intro-photo">');
         expect(rest).toContain('picture(d.kitchenImage');
