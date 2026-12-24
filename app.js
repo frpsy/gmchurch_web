@@ -5021,7 +5021,7 @@ const MenuOverlay = {
         const moved = rows.map((row, i) => before[i] - row.getBoundingClientRect().top);
         this._slides = rows.flatMap((row, i) => Math.abs(moved[i]) < 1 ? [] : [row.animate(
             [{ transform: `translateY(${moved[i]}px)` }, { transform: 'none' }],
-            { duration: 280, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' })]);
+            { duration: 300, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' })]);
     },
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
