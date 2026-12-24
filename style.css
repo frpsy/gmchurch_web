@@ -419,25 +419,6 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     .nav-mega a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
 }
 
-/* 머리글 단일 행동 버튼: 넓은 PC에서만(좁으면 메뉴가 밀린다) */
-.nav-cta { display: none; }
-@media (min-width: 1100px) {
-    .nav-cta {
-        display: inline-flex;
-        align-items: center;
-        min-height: 40px;
-        margin-right: 0.35rem;
-        padding: 0 1rem;
-        border-radius: var(--radius-pill);
-        border: 1.5px solid var(--md-primary);   /* 회색 면은 꺼진 버튼처럼 보였다. 검은 면은 첫 화면 핵심 버튼 하나로 남긴다(2026-12-24) */
-        color: var(--md-primary);
-        font-size: var(--fs-sm);
-        font-weight: 700;
-        white-space: nowrap;
-    }
-    .nav-cta:hover { background: var(--green-light); color: var(--md-primary); }
-}
-
 /* 메뉴 배지 (임시/준비중 등 상태 표시) */
 .nav-badge {
     display: inline-block;
