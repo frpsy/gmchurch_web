@@ -2116,40 +2116,12 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--chip);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);   /* 크림 칩이 밝은 배경에 묻히지 않게 */
 }
-.logo-badge--sm { width: 3rem; height: 3rem; flex: 0 0 auto; border-radius: var(--radius-sm); box-shadow: none; }
-
-/* 성공회 소개의 캔터베리 십자가 */
-.logo-anglican {
-    max-width: 900px;
-    margin: 3.5rem auto 0;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--border);
-}
-.logo-anglican-heading {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-.logo-anglican-title {
-    font-size: var(--fs-sub);
-    font-weight: 700;
-    color: var(--heading);
-    margin: 0.25rem 0 0;
-}
 
 .logo-desc {
     font-size: var(--fs-body);
     line-height: 1.9;
     color: var(--text);
     margin-bottom: 1.25rem;
-}
-.logo-history {
-    font-size: var(--fs-desc);
-    line-height: 1.9;
-    color: var(--text);
-    opacity: 0.85;
-    margin-bottom: 1.75rem;
 }
 .logo-elements {
     display: grid;
@@ -6011,7 +5983,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
        줄은 어절 단위로 바꾼다. 음절 단위(break-all)는 「띕니 / 다.」처럼 낱말 중간을 끊어 읽기 어렵다(2026-11-27 사용자 지적) */
     .story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc,
     .emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc,
-    .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note {
+    .worship-card-detail, .logo-desc, .bio-ministry-note {
         text-align: left;
         word-break: keep-all;
         overflow-wrap: break-word;

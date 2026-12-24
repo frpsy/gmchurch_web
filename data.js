@@ -363,26 +363,6 @@ const CHURCH_DATA = {
                 { type: "horizontal", label: "가로형" },
                 { type: "vertical", label: "세로형" }
             ]
-        },
-        // 세계성공회 상징
-        anglican: {
-            title: "캔터베리 십자가",
-            subtitle: "Canterbury Cross",
-            lead: "성공회를 대표하는 상징",
-            desc: "1867년 영국 캔터베리에서 발굴된 십자가 모양 브로치에서 유래했습니다. 이 브로치는 850년경 앵글로색슨 시대에 만들어졌습니다. 캔터베리 십자가는 세계 곳곳의 성공회를 나타내는 상징으로 널리 쓰입니다.",
-            history: "원형인 브로치는 1867년 캔터베리 세인트조지 거리(St George's Street)에서 발굴되었습니다.¹ 은 장식을 박은 청동(구리 합금) 브로치이며,³ 원본은 현재 캔터베리의 박물관인 비니 하우스(The Beaney House of Art & Knowledge)에 소장되어 있습니다.²³ 1935년 캔터베리 대성당은 이 십자가를 청동으로 본떠 대성당의 돌에 붙인 기념 십자가를 만들었습니다. 이를 세계 여러 성공회 대성당에 선물로 보내 성공회 공동체의 일치를 나타냈습니다.¹ 다만 세계성공회(Anglican Communion)의 공식 문장은 별도의 ‘컴퍼스 로즈(Compass Rose)’입니다.⁴",
-            elements: [
-                { label: "십자가", desc: "그리스도의 십자가를 나타냅니다." },
-                { label: "네 팔", desc: "바깥으로 갈수록 넓어지는 네 팔의 끝이 하나의 원을 이룹니다. 그래서 전체가 둥근 바퀴처럼 보입니다." },
-                { label: "세 갈래 매듭", desc: "각 팔에 새겨진 세 갈래 매듭 무늬(트리케트라)는 성부·성자·성령, 삼위일체를 나타냅니다." },
-                { label: "가운데", desc: "원래 브로치에서는 가운데의 작은 사각형이 네 팔을 하나로 잇습니다." }
-            ],
-            refs: [
-                "Canterbury Archaeological Trust, “Canterbury cross” (1867년 St George's Street 발굴, 850년경 제작, 1935년 복제 십자가 배포) — <a href=\"https://www.canterbury-archaeology.org.uk/canterbury-cross-cathedral\" target=\"_blank\" rel=\"noopener\">canterbury-archaeology.org.uk</a>",
-                "Wikipedia, “Canterbury cross” (원본 소장처: Beaney House of Art and Knowledge) — <a href=\"https://en.wikipedia.org/wiki/Canterbury_cross\" target=\"_blank\" rel=\"noopener\">en.wikipedia.org</a>",
-                "100 Objects Kent, “Canterbury cross brooch” (재질·소장처) — <a href=\"https://100objectskent.co.uk/object/canterbury-cross-brooch\" target=\"_blank\" rel=\"noopener\">100objectskent.co.uk</a>",
-                "The Episcopal Church, “Compass Rose” (세계성공회 공식 문장) — <a href=\"https://www.episcopalchurch.org/glossary/compass-rose/\" target=\"_blank\" rel=\"noopener\">episcopalchurch.org</a>"
-            ]
         }
     },
 
