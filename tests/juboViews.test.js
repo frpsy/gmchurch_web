@@ -62,4 +62,14 @@ describe('순서지 새 디자인', () => {
         expect(html).toMatch(/class="quick">.*href="#news"/);
         expect(css.slice(css.indexOf('@media print'))).toContain('.item > .news-in{display:none}');
     });
+
+    it('줄 끝에 가운뎃점이 매달리지 않고, 쪽수는 순서 이름에서 뺀다', () => {
+        expect(html).toContain('<small>${dots(it)}</small>');
+        expect(html).toContain('(기도서 \\d+쪽)');
+    });
+
+    it('설정·악보 창을 열 때 초점은 제목에 두어 단추에 테두리가 겹치지 않는다', () => {
+        expect(html).toContain('id="sheetTitle" tabindex="-1" autofocus');
+        expect(html).toContain('id="viewerTitle" tabindex="-1" autofocus');
+    });
 });

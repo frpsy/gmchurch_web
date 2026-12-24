@@ -105,6 +105,8 @@ html[data-view="order"] main.wrap{padding-bottom:calc(40px + var(--safe-b))}
    너비를 원래 크기(--w)와 비율(--r)로 미리 정해, 그림이 늦게 와도 아래 글이 밀리지 않는다(2026-12-22) */
 .cover img{display:block;width:min(100%,var(--w),calc(min(46vh,360px) * var(--r)));height:auto;margin:0 auto}
 /* 표지 글은 주보 표지처럼 가운데에 둔다(2026-12-24 사용자 요청 「예전과 새것의 장점만」) */
+/* 세로로 긴 표지는 카드 폭을 다 채우지 못한다. 위를 띄우고 모서리를 둥글려 액자처럼 둔다 */
+.cover img.tall{width:min(100% - 40px,var(--w),calc(min(46vh,360px) * var(--r)));margin-top:20px;border-radius:16px}
 .cover .in{padding:18px 22px 22px;text-align:center}
 .cover h1{font-size:2rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
 .time{margin-top:6px}
@@ -129,6 +131,10 @@ html[data-view="order"] main.wrap{padding-bottom:calc(40px + var(--safe-b))}
 .lbl{flex:1;min-width:0}
 .lbl b{display:block;font-size:1.08rem;font-weight:700;line-height:1.38;letter-spacing:-.03em}
 .lbl small{display:block;color:var(--ink-3);font-size:.9rem;line-height:1.42}
+.dots{display:block;overflow:hidden}
+.dots > span{display:block;margin-left:-.5em}
+.dots i{display:inline-block;padding-left:.5em;font-style:normal;text-indent:0}
+.dots i::before{content:"·";display:inline-block;width:.5em;margin-left:-.5em}
 .chip{flex:none;display:inline-block;padding:5px 9px;border-radius:9px;background:var(--tint);color:var(--tc);font-size:.86rem;font-weight:700;line-height:1.3;white-space:nowrap}
 .go{width:18px;height:18px;flex:none;color:var(--mute);margin-right:-4px}
 .tile{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--bg);color:var(--ink-2)}
@@ -190,11 +196,11 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 :is(#item,#order) .after > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
 .prayer{margin-top:18px;font-size:1.18rem;font-weight:500;line-height:1.75;color:var(--ink)}
 .prayer small{display:block;margin-bottom:4px;color:var(--ink-3);font-size:.92rem;font-weight:700}
+.psalm{margin-top:16px}
 .psalm .ln{display:grid;grid-template-columns:1.4em 1fr;gap:8px;margin-top:6px;font-size:1.12rem;line-height:1.65}
 .psalm .n{padding-top:.2em;color:var(--ink-3);font-size:.8rem;font-weight:700;text-align:right}
-.psalm .cph{display:flex;justify-content:flex-end}
 .reading{margin-top:16px;color:var(--ink);font-size:1.14rem;line-height:1.85}
-.reading .rt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;color:var(--ink-3);font-size:.94rem;font-weight:700;line-height:1.4}
+:is(.reading,.psalm) .rt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;color:var(--ink-3);font-size:.94rem;font-weight:700;line-height:1.4}
 .reading sup{margin-right:2px;color:var(--ink-3);font-size:.66em;font-weight:700}
 /* 말씀 복사(2026-12-13 사용자 요청 「본문 말씀 복사 버튼 작게」): 성서 본문(독서·복음·성시)에만 둔다. 주소·계좌 복사는 여전히 두지 않는다.
    보이는 크기는 작게, 누르는 곳은 위아래로 넓혀 44px를 맞춘다 */
@@ -347,7 +353,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   <!-- 설정 창: 글자 크기 세 칸(원하는 크기를 바로 누른다)과 링크 보내기 -->
   <dialog id="sheet" aria-labelledby="sheetTitle">
     <div class="grab" aria-hidden="true"></div>
-    <h2 id="sheetTitle">보기 설정</h2>
+    <h2 id="sheetTitle" tabindex="-1" autofocus>보기 설정</h2>
     <p class="sl" id="sizeLabel">글자 크기</p>
     <div class="seg" id="sizeSeg" role="group" aria-labelledby="sizeLabel">
       <button type="button" data-size="0"><span class="g" aria-hidden="true">가</span><small>보통</small></button>
@@ -362,7 +368,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   <!-- 악보 크게 보기: 악보를 누르면 화면 가득 연다. 두 손가락으로 더 키울 수 있다 -->
   <dialog id="viewer" aria-labelledby="viewerTitle">
     <div class="vbar">
-      <span class="vtitle"><b id="viewerTitle"></b><small>악보나 빈 곳을 누르면 돌아갑니다</small></span>
+      <span class="vtitle"><b id="viewerTitle" tabindex="-1" autofocus></b><small>악보나 빈 곳을 누르면 돌아갑니다</small></span>
       <button type="button" class="vbtn" id="viewerZoom" aria-pressed="false">더 크게</button>
       <button type="button" class="vbtn primary" id="viewerClose">닫기</button>
     </div>
@@ -465,7 +471,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     }
     return `${ref} (공동번역)\n${out.join('\n')}`;
   };
-  const psalmHtml = (lines, ref) => `<div class="psalm">${ref ? `<div class="cph">${copyBtn(ref, psalmCopy(ref, lines))}</div>` : ''}${lines.map(l => `<div class="ln"><span class="n">${l.n || ''}</span><span class="t">${esc(churchPrayerText(l.text))}</span></div>`).join('')}</div>`;
+  const psalmHtml = (lines, ref) => `<div class="psalm">${ref ? `<div class="rt"><span>${esc(ref)}</span>${copyBtn(ref, psalmCopy(ref, lines))}</div>` : ''}${lines.map(l => `<div class="ln"><span class="n">${l.n || ''}</span><span class="t">${esc(churchPrayerText(l.text))}</span></div>`).join('')}</div>`;
   // 독서 본문(공동번역, data/worship-texts/readings.json — PDF 글자 대조본)
   const refKey = ref => { const m = /^(.+?)\s+(\d+.*)$/.exec(String(ref || '').trim()); return m && BIBLE[m[1]] ? `${BIBLE[m[1]]} ${m[2]}` : ''; };
   const readingCopy = (it, p) => `${it.ref} (공동번역)\n${p.verses.map(v => `${v.v} ${v.text}`).join('\n')}`;
@@ -560,10 +566,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   function itemText(it) {
     const refText = /^성가 |^기도서 /.test(it.ref || '') ? it.ref : (it.ref ? shortRef(it.ref) : (it.label === '영성체후기도' && !it.lines.length ? '기도서 271쪽' : ''));
     const norm = s => String(s || '').replace(/\s+/g, '');
-    return [it.title && norm(it.title) !== norm(it.label) ? it.title : '', refText, keep(it.by)].filter(Boolean).join(' · ');
+    return [it.title && norm(it.title) !== norm(it.label) ? it.title : '', it.page, refText, keep(it.by)].filter(Boolean).join(' · ');
   }
+  // 줄이 바뀌는 자리의 가운뎃점은 보이지 않게 한다. 점은 조각 앞에 그리고, 줄 맨 앞에 온 점은 바깥 상자가 가린다
+  const dots = it => { const t = itemText(it); return t ? `<span class="dots"><span>${t.split(' · ').map(x => `<i>${esc(x)}</i>`).join(' ')}</span></span>` : ''; };
   const STAND = '<span class="chip">일어섭니다</span>';
-  const rowHtml = it => `<span class="lbl"><b>${esc(it.label)}</b>${itemText(it) ? `<small>${esc(itemText(it))}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
+  const rowHtml = it => `<span class="lbl"><b>${esc(it.label)}</b>${itemText(it) ? `<small>${dots(it)}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
   // 목록 한 줄. 누르면 그 순서 화면으로 간다. 본문(.body)은 인쇄용이며 악보도 여기서 미리 받는다
   function itemHtml(it, n, ctx) {
     // 교회소식은 첫 화면에도 있어 인쇄에서는 뺀다(.news-in)
@@ -655,6 +663,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     // 주보에 인쇄되지 않은 순서(회중 응답 등)는 싣지 않는다
     const extra = new Set(orderItems.map((o, i) => o.extra ? i + 1 : 0).filter(Boolean));
     const sections = book.sections.map(s => ({ ...s, items: s.items.filter(it => !extra.has(it.no)) })).filter(s => s.items.length);
+    // 「영성체 (기도서 270쪽)」의 쪽수는 다른 순서처럼 이름 아래로 내린다
+    sections.forEach(s => { s.items = s.items.map(it => { const m = /^(.+?)\s*\((기도서 \d+쪽)\)$/.exec(it.label); return m ? { ...it, label: m[1], page: m[2] } : it; }); });
     const ctx = { jubo, readings, news, hasNews: !!news?.length };
     // 교회소식은 파송성가 바로 앞 순서다. 소식을 다 읽으면 파송성가로 바로 돌아갈 수 있게 한다(2026-12-13 사용자 요청)
     const sendoff = ctx.hasNews && sections.some(s => s.items.some(it => it.label === '파송성가'));
@@ -676,7 +686,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       <div class="view" id="home">
       ${latest && key < latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       <article class="card cover">
-        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
+        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${(jubo.cover.width || 616) / (jubo.cover.height || 410) < 1.05 ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
         <div class="in">
           <h1 id="ttl" tabindex="-1">${esc(title.replace(/\s*감사성찬례$/, ''))}</h1>
           ${timesHtml(jubo.services || [])}
@@ -684,7 +694,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         </div>
       </article>
       ${verse ? `<figure class="verse card"><p>이번 주 말씀</p><blockquote>${esc(verse.text)}</blockquote><figcaption>${esc(verse.ref)} · 공동번역</figcaption></figure>` : ''}
-      <div class="quick">${ctx.hasNews ? `<a href="#news">${use('mail')}교회소식</a>` : ''}<a href="#info">${use('church')}교회 안내</a></div>
+      ${ctx.hasNews ? `<div class="quick"><a href="#news">${use('mail')}교회소식</a><a href="#info">${use('church')}교회 안내</a></div>` : ''}
       ${flat.some(x => x.it.kind) ? `<section class="card list" id="readings" aria-label="오늘의 말씀">${flat.map((x, i) => x.it.kind ? `<a class="go-row" href="#item-${i + 1}"><span class="tile">${use('book')}</span><span class="lbl"><b>${esc(x.it.label)}</b><small>${esc(shortRef(x.it.ref))}</small></span>${GO}</a>` : '').join('')}</section>` : ''}
 
       <section id="news" aria-labelledby="h-news">
@@ -836,8 +846,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       return { view: 'home' };
     };
     const drawItem = i => {
-      const { it } = flat[i], text = itemText(it), body = bodyOf(i);
-      views.item.innerHTML = `<div class="view"><header class="itop${body ? '' : ' solo'}">${it.stand ? STAND : ''}<h2 tabindex="-1">${esc(it.label)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</header>${body ? `<div class="body">${body}</div>` : ''}</div>`;
+      const { it } = flat[i], text = dots(it), body = bodyOf(i);
+      views.item.innerHTML = `<div class="view"><header class="itop${body ? '' : ' solo'}">${it.stand ? STAND : ''}<h2 tabindex="-1">${esc(it.label)}</h2>${text ? `<p>${text}</p>` : ''}</header>${body ? `<div class="body">${body}</div>` : ''}</div>`;
       views.item.querySelectorAll('.score').forEach(c => { if (c.querySelectorAll('img').length > 1) joinScore(c); });
     };
     const show = first => {
