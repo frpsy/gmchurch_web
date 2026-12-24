@@ -15,6 +15,9 @@ WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.
 # .cpy·.jmp는 보이는 크기는 작지만 ::after로 위아래 8px씩 더 눌린다. 글 속 링크는 뺀다
 SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.quick a')].filter(e=>e.getClientRects().length&&!e.matches('.cpy')&&(e.offsetHeight<44||e.offsetWidth<44)).map(e=>(e.id||e.className)+e.offsetWidth+'x'+e.offsetHeight).slice(0,3)"""
 
+# 「크게」 표지가 악보 그림 위에 얹히면 음표와 가사를 가린다
+COVER = """()=>[...document.querySelectorAll('.score')].filter(s=>s.getClientRects().length&&s.querySelector('.zm').getBoundingClientRect().top<Math.max(...[...s.querySelectorAll('img')].map(i=>i.getBoundingClientRect().bottom))-1).map(s=>s.dataset.title)"""
+
 
 def run(job):
     from playwright.sync_api import sync_playwright
@@ -57,6 +60,7 @@ def run(job):
         def look(where):
             ok(not (x := js(WIDE)), f'{where} 가로 넘침 {x}')
             ok(not (x := js(SMALL)), f'{where} 누르는 곳이 작음 {x}')
+            ok(not (x := js(COVER)), f'{where} 「크게」가 악보를 가림 {x}')
 
         try:
             open_page()
