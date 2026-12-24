@@ -4947,6 +4947,7 @@ const MenuOverlay = {
                 <div class="menu-overlay-scroll">
                     <div class="menu-sitemap">${this._sitemapHtml()}</div>
                     <div class="menu-results" hidden></div>
+                    <p class="sr-only menu-results-status" role="status"></p>
                 </div>
                 <div class="menu-overlay-foot">
                     <button class="nav-theme-toggle" id="nav-theme-toggle" type="button">
@@ -4962,6 +4963,8 @@ const MenuOverlay = {
         this._input   = el.querySelector('#menu-search-input');
         this._sitemap = el.querySelector('.menu-sitemap');
         this._results = el.querySelector('.menu-results');
+        this._scroller = el.querySelector('.menu-overlay-scroll');
+        this._status = el.querySelector('.menu-results-status');
         NavRenderer._bindTheme();
     },
 
@@ -4981,7 +4984,7 @@ const MenuOverlay = {
 
         // Enter → 첫 결과로 이동
         this._input.addEventListener('keydown', (e) => {
-            if (e.key !== 'Enter') return;
+            if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;   // 한글을 조합하는 중의 Enter는 글자를 맺는 키다
             const first = this._results.querySelector('a');
             if (!this._results.hidden && first) { e.preventDefault(); first.click(); }
         });
@@ -4999,7 +5002,7 @@ const MenuOverlay = {
             if (!focusables.length) return;
             const first = focusables[0];
             const last  = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
+            if (e.shiftKey && (document.activeElement === first || !focusables.includes(document.activeElement))) {   // 막 열었을 때는 초점이 창 자체에 있다
                 e.preventDefault(); last.focus();
             } else if (!e.shiftKey && document.activeElement === last) {
                 e.preventDefault(); first.focus();
@@ -5011,17 +5014,41 @@ const MenuOverlay = {
     _toggleGroup(toggle) {
         const flip = () => this._sitemap.querySelectorAll('.menu-sitemap-toggle').forEach(btn =>
             btn.setAttribute('aria-expanded', String(btn === toggle && btn.getAttribute('aria-expanded') !== 'true')));
-        if (!toggle || matchMedia('(prefers-reduced-motion: reduce)').matches) { flip(); return; }
+        if (!toggle || matchMedia('(prefers-reduced-motion: reduce)').matches) { flip(); this._revealGroup(toggle); return; }
         // 자리는 한 번에 바꾸고, 밀린 줄은 전 자리에서 새 자리로 미끄러지게 한다. 높이를 움직이면 매 순간 배치를 다시 해 버벅인다
         const rows = [...this._sitemap.querySelectorAll('.menu-sitemap-group')];
         const before = rows.map(row => row.getBoundingClientRect().top);
         this._slides?.forEach(slide => slide.cancel());
         this._overlay.classList.remove('is-entering');
         flip();
+        this._revealGroup(toggle);
         const moved = rows.map((row, i) => before[i] - row.getBoundingClientRect().top);
         this._slides = rows.flatMap((row, i) => Math.abs(moved[i]) < 1 ? [] : [row.animate(
             [{ transform: `translateY(${moved[i]}px)` }, { transform: 'none' }],
             { duration: 300, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' })]);
+    },
+
+    // 위 묶음이 접히면 누른 줄이 화면 위로 사라지고, 아래쪽 묶음은 펼친 목록이 화면 밖에 남았다. 누른 묶음이 보이게 맞춘다
+    _revealGroup(toggle) {
+        if (toggle?.getAttribute('aria-expanded') !== 'true') return;
+        const view = this._scroller.getBoundingClientRect();
+        const group = toggle.closest('.menu-sitemap-group').getBoundingClientRect();
+        const above = group.top - view.top;
+        const below = group.bottom - view.bottom;
+        if (above < 0) this._scroller.scrollTop += above;
+        else if (below > 0) this._scroller.scrollTop += Math.min(below, above);
+    },
+
+    // 지금 보는 쪽을 메뉴에 표시한다. 하위 쪽이면 묶음 제목과 그 항목을 함께 표시한다
+    _markCurrent() {
+        const page = NavRenderer._currentPage();
+        const top = NavRenderer._resolveActiveHref(page, window.location.hash.replace('#', ''));
+        this._sitemap.querySelectorAll('a').forEach(a => {
+            const href = a.getAttribute('href');
+            if (href === page) a.setAttribute('aria-current', 'page');
+            else if (href === top && a.matches('.menu-sitemap-title')) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
     },
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
@@ -5074,7 +5101,9 @@ const MenuOverlay = {
 
     _search(raw) {
         const q = raw.trim();
+        this._scroller.scrollTop = 0;   // 검색어가 바뀌면 첫 결과부터 보인다
         if (!q) {
+            this._status.textContent = '';
             this._results.hidden = true;
             this._sitemap.hidden = false;
             this._results.innerHTML = '';
@@ -5100,6 +5129,7 @@ const MenuOverlay = {
 
         this._sitemap.hidden = true;
         this._results.hidden = false;
+        this._status.textContent = hits.length ? `검색 결과 ${Math.min(hits.length, 40)}개` : '검색 결과 없음';
 
         if (!hits.length) {
             this._results.innerHTML = `<p class="menu-results-empty">'${this._escape(q)}'에 대한 결과가 없습니다.</p>`;
@@ -5130,11 +5160,12 @@ const MenuOverlay = {
     open() {
         this._search('');
         this._toggleGroup(null);
+        this._markCurrent();
         this._overlay.querySelector('.is-going')?.classList.remove('is-going');
         this._input.value = '';
         this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
         this._overlay.setAttribute('aria-hidden', 'false');
-        this._overlay.querySelector('.menu-overlay-scroll').scrollTop = 0;   // 다시 열면 이전에 내린 자리부터 보였다
+        this._scroller.scrollTop = 0;   // 다시 열면 이전에 내린 자리부터 보였다
         this._trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         // 트랜지션 시작 후 포커스 (모바일 키보드 자동 노출 방지 위해 약간 지연)

@@ -43,3 +43,24 @@ describe('전체 메뉴 등장 효과', () => {
         expect(frames).not.toMatch(/filter/);
     });
 });
+
+describe('전체 메뉴 펼침 자리', () => {
+    const reveal = (group, scrollTop = 300) => {
+        const menu = vm.runInNewContext(app.slice(app.indexOf('const MenuOverlay = {')) + '\nMenuOverlay;', {});
+        menu._scroller = { scrollTop, getBoundingClientRect: () => ({ top: 100, bottom: 500 }) };
+        menu._revealGroup({ getAttribute: () => 'true', closest: () => ({ getBoundingClientRect: () => group }) });
+        return menu._scroller.scrollTop;
+    };
+    it('위로 사라진 묶음과 아래로 넘친 묶음을 화면 안으로 옮긴다', () => {
+        expect(reveal({ top: -100, bottom: 200 })).toBe(100);
+        expect(reveal({ top: 400, bottom: 560 })).toBe(360);
+        expect(reveal({ top: 150, bottom: 700 })).toBe(350);   // 화면보다 길면 제목을 맨 위에 둔다
+        expect(reveal({ top: 150, bottom: 400 })).toBe(300);
+    });
+});
+
+describe('전체 메뉴 검색 Enter', () => {
+    it('한글을 조합하는 중에는 첫 결과로 넘어가지 않는다', () => {
+        expect(app).toMatch(/e\.key !== 'Enter' \|\| e\.isComposing/);
+    });
+});
