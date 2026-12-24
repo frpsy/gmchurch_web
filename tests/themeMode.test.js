@@ -23,9 +23,10 @@ describe('화면 모드', () => {
         }
     });
 
-    it('머리글에 화면 모드 단추가 있다', () => {
+    it('화면 모드 단추는 머리글이 아니라 전체 메뉴 창에 있다', () => {
         const app = read('app.js');
-        expect(app).toContain('id="nav-theme-toggle"');
+        expect(app.match(/id="nav-theme-toggle"/g)).toHaveLength(1);
+        expect(app.indexOf('id="nav-theme-toggle"')).toBeGreaterThan(app.indexOf('class="menu-overlay-foot"'));
         expect(app).toContain("localStorage.setItem('gm-theme', 'dark')");
     });
 });

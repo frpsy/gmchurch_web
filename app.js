@@ -210,10 +210,6 @@ const NavRenderer = {
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
                     <a class="nav-cta" href="worship.html#firsttime">처음 오셨나요?</a>
-                    <button class="nav-menu-trigger nav-theme-toggle" id="nav-theme-toggle" type="button" aria-pressed="false" aria-label="어두운 화면으로 보기">
-                        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                    </button>
                     <button class="nav-menu-trigger" id="nav-menu-trigger" aria-label="전체 메뉴 보기 및 검색" aria-haspopup="dialog">
                         <svg class="icon-search" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
                         <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -226,10 +222,10 @@ const NavRenderer = {
             <div class="nav-mega" id="nav-mega"><div class="container nav-mega-inner">${mega}</div></div>
         `;
 
-        this._bindTheme();
         this._bindEvents();
     },
 
+    // 화면 모드 단추는 머리글이 아니라 전체 메뉴 창 안에 있다(2026-12-24 사용자 지시). MenuOverlay가 창을 만든 뒤 부른다.
     // 화면 모드: 기본은 밝은 화면이고 시스템 설정을 따르지 않는다(2026-12-07 사용자 지시 「네이버 앱처럼」).
     // 단추로 고른 값만 저장하고, 각 페이지 <head> 첫 스크립트가 그려지기 전에 다시 붙인다.
     _bindTheme() {
@@ -238,8 +234,7 @@ const NavRenderer = {
         const root = document.documentElement;
         const sync = () => {
             const dark = root.dataset.theme === 'dark';
-            btn.setAttribute('aria-pressed', String(dark));
-            btn.setAttribute('aria-label', dark ? '밝은 화면으로 보기' : '어두운 화면으로 보기');
+            btn.querySelector('.nav-theme-label').textContent = dark ? '밝은 화면으로' : '어두운 화면으로';
             document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1e1e1e' : '#ffffff');
         };
         sync();
@@ -4915,10 +4910,12 @@ const MenuOverlay = {
     },
 
     _sitemapHtml() {
-        return CHURCH_DATA.navigation.map(top => `
+        // 휴대폰에서는 큰 글자 여섯 줄이 먼저 보이고 꺾쇠를 누르면 그 묶음만 펼쳐진다. PC는 늘 다 보인다(2026-12-24).
+        return CHURCH_DATA.navigation.map((top, i) => `
             <div class="menu-sitemap-group">
                 <a class="menu-sitemap-title" href="${top.href}">${top.label}</a>
-                <ul class="menu-sitemap-list">
+                ${(top.items || []).length ? `<button class="menu-sitemap-toggle" type="button" aria-expanded="false" aria-controls="menu-group-${i}" aria-label="${top.label} 하위 메뉴"></button>` : ''}
+                <ul class="menu-sitemap-list" id="menu-group-${i}">
                     ${(top.items || []).map(sub =>
                         `<li><a href="${sub.href}">${sub.label}${this._badgeHtml(sub.badge)}</a></li>`
                     ).join('')}
@@ -4939,6 +4936,7 @@ const MenuOverlay = {
             <div class="menu-overlay-backdrop" data-close></div>
             <div class="menu-overlay-panel" tabindex="-1">
                 <div class="menu-overlay-bar">
+                    <a href="index.html" class="menu-overlay-logo" aria-label="${CHURCH_DATA.info.name}">${brandLockup()}</a>
                     <div class="menu-search-box">
                         <svg class="menu-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
                         <input id="menu-search-input" class="menu-search-input" type="search" inputmode="search"
@@ -4952,6 +4950,13 @@ const MenuOverlay = {
                     <div class="menu-sitemap">${this._sitemapHtml()}</div>
                     <div class="menu-results" hidden></div>
                 </div>
+                <div class="menu-overlay-foot">
+                    <button class="nav-theme-toggle" id="nav-theme-toggle" type="button">
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <span class="nav-theme-label">어두운 화면</span>
+                    </button>
+                </div>
             </div>
         `;
         document.body.appendChild(el);
@@ -4959,6 +4964,7 @@ const MenuOverlay = {
         this._input   = el.querySelector('#menu-search-input');
         this._sitemap = el.querySelector('.menu-sitemap');
         this._results = el.querySelector('.menu-results');
+        NavRenderer._bindTheme();
     },
 
     _bindEvents() {
@@ -4966,6 +4972,8 @@ const MenuOverlay = {
 
         this._overlay.addEventListener('click', (e) => {
             if (e.target.closest('[data-close]')) { this.close(); return; }
+            const toggle = e.target.closest('.menu-sitemap-toggle');
+            if (toggle) { this._toggleGroup(toggle); return; }
             const a = e.target.closest('a');
             if (a) this._handleLinkClick(e, a);
         });
@@ -4998,6 +5006,12 @@ const MenuOverlay = {
                 e.preventDefault(); first.focus();
             }
         });
+    },
+
+    // 한 번에 한 묶음만 펼친다. null이면 모두 접는다
+    _toggleGroup(toggle) {
+        this._sitemap.querySelectorAll('.menu-sitemap-toggle').forEach(btn =>
+            btn.setAttribute('aria-expanded', String(btn === toggle && btn.getAttribute('aria-expanded') !== 'true')));
     },
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
@@ -5100,6 +5114,7 @@ const MenuOverlay = {
     open() {
         this._loadStaticPages();
         this._search('');
+        this._toggleGroup(null);
         this._input.value = '';
         this._overlay.classList.add('is-open');
         this._overlay.setAttribute('aria-hidden', 'false');

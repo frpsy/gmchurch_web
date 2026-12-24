@@ -7,11 +7,13 @@ const app = read('app.js');
 const css = read('style.css');
 
 describe('교회 로고(BI 방패)', () => {
-    it('주홍과 연두 모두 BI 원안이고, 주 버튼은 밝은 회색이다', () => {
+    it('주홍과 연두 모두 BI 원안이고, 핵심 버튼만 검정이다', () => {
         expect(app).toContain("{ red: '#F14624', green: 'var(--logo-green)' }");
         // 화면 모드나 구역에 따라 로고 색을 바꾸지 않는다
         expect(css.match(/--logo-green:\s*[^;]+/g).map(v => v.replace(/\s+/g, ' '))).toEqual(['--logo-green: #59c134']);
         expect(css).toMatch(/--md-fill:\s+#d9d9d8/);
+        expect(css).toMatch(/--md-cta:\s+#2b2a2a/);
+        expect(css.match(/background: var\(--md-cta\)/g)).toHaveLength(2);
         for (const file of ['favicon.svg', 'scripts/brand/og.html', 'scripts/brand/icon.html']) {
             expect(read(file), file).toContain('#F14624');
             expect(read(file), file).toContain('#59C134');
