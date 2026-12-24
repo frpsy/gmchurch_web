@@ -31,3 +31,13 @@ describe('캐시 번호', () => {
         expect(read('.github/workflows/cache-bust.yml')).not.toMatch(/HEAD~1/);
     });
 });
+
+describe('캐시 번호 작업은 파일 번호만 바꾼다', () => {
+    it('유튜브 주소의 영상 번호는 그대로 둔다', () => {
+        const yml = readFileSync(new URL('../.github/workflows/cache-bust.yml', import.meta.url), 'utf8');
+        const [, from, to] = yml.match(/sed -i -E "s\/(.+?)\/(\\1\?v=)\$\{SHA\}\/g" \*\.html jubo\/\*\.html/);
+        const bust = text => text.replace(new RegExp(from, 'g'), to.replace('\\1', '$1') + 'abc1234');
+        expect(bust('app.js?v=old style.css?v=old images/icons.svg?v=old#link')).toBe('app.js?v=abc1234 style.css?v=abc1234 images/icons.svg?v=abc1234#link');
+        expect(bust('https://www.youtube.com/watch?v=s4iwGUB4-ic')).toBe('https://www.youtube.com/watch?v=s4iwGUB4-ic');
+    });
+});

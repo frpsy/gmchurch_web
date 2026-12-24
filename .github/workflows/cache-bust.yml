@@ -25,7 +25,8 @@ jobs:
         run: |
           SHA=$(git rev-parse --short HEAD)
           # 순서지(jubo/)도 ../data.js를 불러오므로 같은 번호를 붙인다
-          sed -i "s/?v=[A-Za-z0-9_-]*/?v=${SHA}/g" *.html jubo/*.html
+          # 파일 이름 뒤의 번호만 바꾼다. 유튜브 주소(watch?v=영상)까지 바꾸면 링크가 깨진다(2026-12-24)
+          sed -i -E "s/(\.[a-z0-9]+)\?v=[A-Za-z0-9_-]*/\1?v=${SHA}/g" *.html jubo/*.html
 
       - name: Commit if changed
         run: |
