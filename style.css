@@ -5,21 +5,22 @@
 
 /* ── Variables ───────────────────────────────────────────── */
 :root {
-    /* 바탕 색 — 로고 원안(주홍·연두)이 주인공이 되도록 화이트·먹색·밝은 회백만 쓴다(2026-12-24).
+    /* 바탕 색 — 로고 원안(주홍·연두)이 주인공이 되도록 화이트·밝은 회백 바탕에 로고 연두의 그늘 색인 잎 초록으로 강조한다(2026-12-24).
+       먹색은 제목과 본문 글자에만 쓴다.
        회백과 먹색은 그림의 종이·벽돌과 같은 따뜻한 쪽으로 아주 조금만 기울인다. 면은 바탕(--cream)·안쪽(--green-light)·흰 카드 셋이다 */
-    --green-deep:   #1c1a18;  /* 어두운 띠·바닥글의 먹색. 이름은 옛 초록 시절 그대로다 */
-    --green-mid:    #2d2a27;
+    --green-deep:   #34522a;  /* 짙은 띠의 잎 초록 */
+    --green-mid:    #456c33;
     --green-light:  #edecea;  /* 밝은 회백 면 */
     --green-soft:   #d6d4d1;
     /* 대표 색 — 링크·아이콘·선택 표시. 절기색은 --season이 따로 맡는다 */
-    --theme:        #2d2a27;
-    --theme-light:  #edecea;
+    --theme:        #456c33;
+    --theme-light:  #eaf1e5;
     --theme-on:     #fff;     /* --theme 배경 위 텍스트 색 (금색 절기엔 어두운 값) */
     /* Accent — luminous amber gold */
     --brand-sub:    #d1cecb;  /* 항상 먹색 바탕 위 보조 글자 */
-    --gold:         #bdbab6;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
-    --gold-bg:      #f1f0ee;
-    --sage-ink:     #55524e;  /* 밝은 배경 위 보조 강조 글자. 이름은 옛 세이지 시절 그대로다 */
+    --gold:         #a3c192;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
+    --gold-bg:      #eef4ea;
+    --sage-ink:     #4a6040;  /* 밝은 배경 위 보조 강조 글자. 이름은 옛 세이지 시절 그대로다 */
     /* Neutrals */
     --cream:        #f5f4f3;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
     --white:        #ffffff;
@@ -94,7 +95,7 @@
     /* 모드와 무관하게 고정인 색 — 항상 어두운/밝은 면 위에 얹는 글자·호버용 */
     --ink-on-light: #2d2a27;   /* 항상 흰 버튼 위 글자 */
     --ink-on-sage:  #1c1a18;   /* 회백(--gold) 위 글자 */
-    --brand-mid:    #403d3a;   /* 항상 어두운 띠 위 그라데이션 */
+    --brand-mid:    #456c33;   /* 항상 어두운 띠 위 그라데이션 */
     --green-hover:  #e4e2e0;   /* 밝은 버튼·배지 호버 */
     --red-hover:    #9b1c1c;
     /* 어두운 면 위 흰 글자 투명도 3단계 */
@@ -113,9 +114,9 @@
     --external-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     /* ── Material 3 역할 토큰 (docs/design-material-plan.md 1단계) ──
-       색 이름이 아니라 "쓰임"으로 부른다. 절기색(--theme)과 달리 늘 먹색이다.
+       색 이름이 아니라 "쓰임"으로 부른다. 절기색(--season)과 달리 늘 잎 초록이다.
        다크 값은 아래 다크 :root에 함께 둔다. */
-    --md-primary:                #2d2a27;  /* 먹색 */
+    --md-primary:                #456c33;  /* 잎 초록 — 흰 글자 6:1 */
     --md-on-primary:             #ffffff;
     --md-secondary-container:    var(--green-light);
     --md-on-secondary-container: var(--heading);
@@ -751,7 +752,7 @@ main:has(.page-hero) {
     /* 포인트(2026-12-14 사용자 요청): 새 색을 들이지 않고 밝은 회백 면 위 먹색 글자로 머리말을 살짝 띄운다.
        테라코타·고금색은 초록과 어울리지 않는다는 말씀으로 뺐다. 글자 대비 6.2:1. */
     display: inline-block;
-    background: var(--green-light);
+    background: var(--theme-light);
     padding: 0.3em 0.85em;
     border-radius: var(--radius-pill);
 }
@@ -1064,7 +1065,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     border-bottom: 1px solid var(--border);
-    background: var(--theme-light);
+    background: var(--green-light);
 }
 .lit-cal-wds span {
     text-align: center;
@@ -4522,17 +4523,17 @@ html[data-theme="dark"] {
     /* Green scale — 다크 배경에서 가독성 확보
        green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
     --green-deep:   #2a2826;  /* 페이지 바탕(--cream)과 구분되는 어두운 띠 */
-    --green-mid:    #e4e1dd;
+    --green-mid:    #a9cd97;
     --green-light:  #2a2826;
     --green-soft:   #4c4946;
     /* Theme — green-mid/green-light 값으로 자동 추종 */
-    --theme:        #e4e1dd;
-    --theme-light:  #2a2826;
-    --theme-on:     #1c1a18;  /* 밝은 면 위 어두운 글자 */
+    --theme:        #a9cd97;
+    --theme-light:  #2a3324;
+    --theme-on:     #18210f;  /* 밝은 면 위 어두운 글자 */
     /* Gold — 다크 배경 대비 밝게 조정 */
-    --gold:         #bdbab6;
-    --gold-bg:      #242220;
-    --sage-ink:     #c8c4bf;
+    --gold:         #8fb37d;
+    --gold-bg:      #262c21;
+    --sage-ink:     #b9cfad;
     /* Nav */
     --nav-glass:    rgba(21, 20, 19, 0.96);
     /* Skeleton */
@@ -4543,8 +4544,8 @@ html[data-theme="dark"] {
     --shadow-md:    0 3px 14px rgba(0, 0, 0, 0.50);
     --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
     /* Material 3 역할 토큰 — 다크 */
-    --md-primary:                #e4e1dd;  /* 밝은 회백 */
-    --md-on-primary:             #1c1a18;
+    --md-primary:                #a9cd97;  /* 밝은 잎 초록 */
+    --md-on-primary:             #18210f;
     --md-outline:                #918d88;  /* 카드 면 5.1:1 */
 }
 /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
@@ -5680,7 +5681,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     line-height: 1;
     border-radius: 50%;
     /* 반투명 틴트 — 흰 카드·크림 구역·다크모드 어디서든 아래 배경이 비쳐 자연스럽게 섞인다 */
-    border: 1px solid color-mix(in srgb, var(--theme) 24%, transparent);
+    border: 1px solid transparent;
     background: var(--theme-light);
 }
 .story-value-icon .ico, .resource-icon .ico, .card-icon .ico, .anglican-pillar-icon .ico,
