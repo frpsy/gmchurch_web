@@ -1162,7 +1162,7 @@ const GivingRenderer = {
                     <p class="sub">예금주 ${holder}</p>
                 </div>
                 <p style="font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8;" id="report">${report}</p>
-                ${receiptInfo ? `<p style="margin-top:0.8rem; font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8; padding-top:0.8rem; border-top:1px solid var(--border);">${receiptInfo.replace(/\. (?=\S)/g, '.<br>')}</p>` : ''}
+                ${receiptInfo ? `<p style="margin-top:0.8rem; font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8;">${receiptInfo.replace(/\. (?=\S)/g, '.<br>')}</p>` : ''}
             </div>
         `;
     }
@@ -1336,7 +1336,7 @@ const AnglicanRenderer = {
             <p class="anglican-pillar-note">${what.pillarNote}</p>
 
             ${m ? `
-            <div style="max-width:var(--content-read); margin:3rem auto 0; padding-top:2.5rem; border-top:1px solid var(--border);">
+            <div style="max-width:var(--content-read); margin:4rem auto 0;">
                 <div class="section-header" style="margin-bottom:1.5rem;">
                     ${m.eyebrow ? `<p class="section-eyebrow">${m.eyebrow}</p>` : ''}
                     <h2 class="section-title section-title--sub">${m.title}</h2>
@@ -3916,7 +3916,7 @@ const SundaysRenderer = {
                     <p class="section-eyebrow" style="margin-bottom:0.4rem;">현재 절기 — ${cs.dateLabel}</p>
                     <p style="font-size:1.45rem; font-weight:700; color:var(--heading); margin:0 0 0.3rem;">${icon(cs.symbol)} ${cs.name}</p>
                     <p style="font-size:var(--fs-desc); color:var(--text-muted);">${cs.note}</p>
-                    ${range ? `<p style="font-size:var(--fs-md); color:var(--text-muted); margin-top:0.75rem; padding-top:0.65rem; border-top:1px solid var(--border);">${advYear}-${advYear + 1} 교회력 · <span style="display:inline-block;">${range}</span></p>` : ''}
+                    ${range ? `<p style="font-size:var(--fs-md); color:var(--text-muted); margin-top:0.75rem;">${advYear}-${advYear + 1} 교회력 · <span style="display:inline-block;">${range}</span></p>` : ''}
                 </div>
             </div>`;
     },
