@@ -83,7 +83,7 @@ scripts/merge-when-green.sh <PR번호> lmkhkm/GMSKH_Homepage
 5. 루트 `.html`·`.xml`·`.txt`에 `frpsy.github.io/gmchurch_web`이 남지 않았는지 확인한다
 6. `npm ci && npm test`가 통과해야 커밋·push 한다
 7. `scripts/merge-when-green.sh <PR번호> lmkhkm/GMSKH_Homepage`로 머지한다. `test` 검사가 뜨고 통과할 때까지 기다리고, 충돌이면 머지하지 않고 멈춘다(종료 코드 3 → PR을 닫고 이 스크립트를 다시 실행) → 공식 저장소 cache-bust가 `?v=` 갱신 → 2시간 안에 서버가 받아 감
-   - 속도(2026-12-24): CI는 단위 테스트와 화면 점검 두 묶음(`site-check.mjs smoke --part pages|rest`)을 동시에 돌리고, 셋이 모두 통과해야 `test`가 통과한다. 공식 저장소는 `~/.cache/gmchurch-release`(약 440MB)에 두고 바뀐 것만 받는다.
+   - 속도(2026-12-24): CI는 단위 테스트와 화면 점검 세 묶음(`site-check.mjs smoke --part pages-1|pages-2|rest`)을 동시에 돌리고, 모두 통과해야 `test`가 통과한다. 공식 저장소는 `~/.cache/gmchurch-release`(약 440MB)에 두고 바뀐 것만 받는다.
 
 ### 매번 생기는 충돌 (정상)
 
