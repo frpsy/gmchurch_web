@@ -215,11 +215,12 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .cpy:active,.jmp:active{opacity:.6}
 .cpy.done{background:var(--tint);color:var(--tc)}
 /* 악보: 어두운 화면에서도 흰 종이 위에 둔다 */
-.score{position:relative;display:block;width:100%;margin-top:14px;padding:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--seg);cursor:zoom-in}
+.score{display:block;width:100%;margin-top:14px;padding:6px 0 0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--seg);cursor:zoom-in}
 .score img{display:block;width:100%;height:auto}
 /* 이어 붙인 쪽은 여백이 겹친다. darken은 겹친 흰 바탕이 앞 쪽 악보를 가리거나 어두워지지 않게 한다 */
 .score img+img,#viewerPages img+img{position:relative;mix-blend-mode:darken}
-.score .zm{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 11px 0 9px;border-radius:999px;background:rgba(25,31,40,.68);color:#fff;font-size:.8rem;font-weight:700;line-height:1;pointer-events:none}
+/* 「크게」는 악보 아래 빈 줄에 둔다. 악보 위에 얹으면 마지막 줄 음표와 가사를 가린다(2026-12-25) */
+.score .zm{display:flex;align-items:center;gap:4px;width:max-content;min-height:32px;margin:6px 10px 10px auto;padding:0 11px 0 9px;border-radius:999px;background:rgba(25,31,40,.08);color:#333d4b;font-size:.8rem;font-weight:700;line-height:1;pointer-events:none}
 .score .zm svg{width:14px;height:14px}
 
 /* 아래 큰 단추: 화면마다 할 일 하나 */
@@ -250,7 +251,7 @@ h2.h{margin:34px 6px 12px;font-size:1.45rem;font-weight:800;letter-spacing:-.04e
 /* 교회소식을 다 읽은 뒤 파송성가로 돌아가는 작은 단추(2026-12-13) */
 .news-end{display:flex;justify-content:flex-end;margin:14px 6px 0}
 #home .jmp{background:var(--card)}
-.kv{display:grid;grid-template-columns:5.2em 1fr;padding:12px 22px}
+.kv{display:grid;grid-template-columns:auto 1fr;column-gap:18px;padding:12px 22px}
 .kv dt,.kv dd{padding:8px 0}
 .kv dt{color:var(--ink-3);font-weight:600}
 .kv dd a{font-weight:700;text-decoration:none}
@@ -319,7 +320,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 .vbody.z #viewerPages{width:200%}
 
 /* 다크 모드에서는 하얀 악보가 눈부시지 않게 밝기만 조금 낮춘다(악보 색을 뒤집지는 않는다) */
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score img{filter:brightness(.88)}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score{background:#e0e0e0}:root:not([data-theme="light"]) .score img{filter:brightness(.88)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
   /* 인쇄는 다크모드 기기에서도 밝은 종이 색으로, 어느 화면에서 눌러도 주보 전체가 본문까지 나온다 */
@@ -726,9 +727,9 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
             <a class="btn" href="${ROOT}bulletin.html">${use('book')}주보 원본·PDF${GO}</a>
             <a class="btn" href="${ROOT}index.html">${use('church')}홈페이지${GO}</a>
         </div>
-        <div class="foot"><p>성경: 공동번역성서(개정판) — <a href="${BIBLE_URL}/" target="_blank" rel="noopener">bible.anglican.kr</a></p>
-          <p>성가: 대한성공회 성가집(2015) — <a href="${HYMN_URL}" target="_blank" rel="noopener">성가 2015 모바일 성가집</a></p>
-          <p>기도서: 대한성공회 기도서 — <a href="${BCP_URL}" target="_blank" rel="noopener">감사성찬례 1형식</a></p></div>
+        <div class="foot"><p>성경: 공동번역성서(개정판) <a href="${BIBLE_URL}/" target="_blank" rel="noopener">bible.anglican.kr</a></p>
+          <p>성가: 대한성공회 성가집(2015) <a href="${HYMN_URL}" target="_blank" rel="noopener">성가 2015 모바일 성가집</a></p>
+          <p>기도서: 대한성공회 기도서 <a href="${BCP_URL}" target="_blank" rel="noopener">감사성찬례 1형식</a></p></div>
       </section>
       </div>
 
