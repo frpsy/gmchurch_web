@@ -155,7 +155,7 @@ async function smoke(browser, base) {
 }
 
 /* 순서지: 등록된 날짜마다 열어 빈 칸·준비 중 문구·깨진 악보를 본다(2026-11-29 렌더링 실수 재발 방지).
- * 접힌 항목(성서 본문)은 본문 글자가 있는지만 보고, 펼친 항목의 악보는 실제로 뜬 것만 인정한다. */
+ * 본문은 순서 하나 화면(#item-n)에서 읽는다. 목록 안의 숨은 본문이 같은 내용이라 그것으로 빈 칸과 악보를 본다(2026-12-24). */
 async function juboSmoke(browser, base) {
     const dates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/jubo/index.json'), 'utf8')).dates;
     const problems = [];
@@ -172,7 +172,7 @@ async function juboSmoke(browser, base) {
         await settle(page);
         // 악보는 지연 로딩이라 펼친 항목의 이미지를 바로 받게 한 뒤 기다린다
         await page.evaluate(async () => {
-            const imgs = [...document.querySelectorAll('details[open] .score img')];
+            const imgs = [...document.querySelectorAll('.item .score img')];
             imgs.forEach(i => { i.loading = 'eager'; });
             await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; })));
         });
@@ -182,14 +182,15 @@ async function juboSmoke(browser, base) {
             const out = [];
             const hint = /(준비 중입니다|불러오지 못했습니다)/.exec(text);
             if (hint) out.push(`문구 "${hint[1]}"가 보입니다`);
-            const items = [...document.querySelectorAll('details.item, .item.static')];
+            const items = [...document.querySelectorAll('.item')];
             if (!items.length) out.push('순서 항목이 하나도 없습니다');
-            document.querySelectorAll('details.item').forEach(el => {
+            document.querySelectorAll('.item').forEach(el => {
                 const body = el.querySelector('.body');
+                if (!body) return; // 설교·교회소식처럼 본문이 없는 순서
                 const name = el.querySelector('.lbl b')?.textContent || '?';
-                if (!body || (!body.textContent.trim() && !body.querySelector('img'))) out.push(`본문이 비었습니다: ${name}`);
+                if (!body.textContent.trim() && !body.querySelector('img')) out.push(`본문이 비었습니다: ${name}`);
             });
-            document.querySelectorAll('details[open] .score img').forEach(i => {
+            document.querySelectorAll('.item .score img').forEach(i => {
                 if (!(i.complete && i.naturalWidth > 0)) out.push(`악보가 뜨지 않습니다: ${(i.getAttribute('src') || '').slice(-40)}`);
             });
             return out;
