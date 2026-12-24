@@ -36,4 +36,15 @@ describe('순서지 새 디자인', () => {
     it('링크를 보낼 때는 읽던 순서가 아니라 첫 화면 주소를 보낸다', () => {
         expect(html).toContain("location.href.replace(/#.*$/, '')");
     });
+
+    it('읽던 순서는 같은 주보에서 세 시간만 이어지고, 끝까지 보면 지운다', () => {
+        expect(html).toContain('KEEP = 3 * 3600e3');
+        expect(html).toContain('l.key === key && flat[l.i] && Date.now() - l.t < KEEP');
+        expect(html).toMatch(/view = ''; forget\(\); at\.home = 0;/);
+    });
+
+    it('창이 열린 채 뒤로 가면 창만 닫고, 두 번 누름은 한 번으로 받는다', () => {
+        expect(html).toContain("document.querySelector('dialog[open]')");
+        expect(html).toContain('e.detail && e.timeStamp - movedAt < 350');
+    });
 });
