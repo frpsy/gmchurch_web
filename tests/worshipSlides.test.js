@@ -26,10 +26,11 @@ const TYPES = ['hymn', 'bcp', 'dialog', 'reading', 'psalm', 'intercession', 'ser
 describe('worship-order.json', () => {
     const weeks = Object.entries(order.weeks);
 
-    it('날짜 키는 YYYY-MM-DD 형식의 일요일이다', () => {
+    it('날짜 키는 YYYY-MM-DD 형식의 일요일이다(성탄 예배는 예외)', () => {
         for (const [date] of weeks) {
             expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-            expect(new Date(date + 'T00:00:00').getDay()).toBe(0);
+            // 성탄밤·성탄대축일은 요일과 상관없이 드린다(2026-12-24)
+            if (!/-12-2[45]$/.test(date)) expect(new Date(date + 'T00:00:00').getDay()).toBe(0);
         }
     });
 
@@ -55,7 +56,8 @@ describe('worship-order.json', () => {
                 if (item.section) continue;
                 expect(TYPES, `${date} ${item.label}`).toContain(item.type);
                 expect(item.label, date).toBeTruthy();
-                expect(item.by, `${date} ${item.label}`).toBeTruthy();
+                // 주보에 담당자가 인쇄되지 않은 교회소식은 비워 둔다
+                if (item.type !== 'notice') expect(item.by, `${date} ${item.label}`).toBeTruthy();
                 expect(STAGES, `${date} ${item.label}`).toContain(item.stage);
                 if (item.sub) expect(SUBS, `${date} ${item.label}`).toContain(item.sub);
             }

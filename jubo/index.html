@@ -359,7 +359,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   const HYMN_URL = 'https://dulkuka12.github.io/khymn/';
   const BCP_URL = 'https://dulkuka12.github.io/kbcp/ucharist-form1.html';
   const ROOT = '../';
-  const WHO = { p: '사제', k: '기도자', l: '독서자', a: '회중' };
+  const WHO = { p: '사제', g: '인도자', k: '기도자', l: '독서자', a: '회중' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const use = (name, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="${ROOT}images/icons.svg#${name}"/></svg>`;
   const GO = '<svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>';
@@ -371,6 +371,13 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     return short ? `${short} ${m[2]}` : ref;
   };
   const kDate = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일`; };
+  // 주일이 아닌 예배(성탄밤 등)는 요일을 적는다
+  const dayName = d => { const w = new Date(`${d}T00:00:00`).getDay(); return w ? `${'일월화수목금토'[w]}요일` : '주일'; };
+  // 여러 날 주보를 미리 올려 두어도 오늘 것부터 보여 준다. 오늘 이후가 없으면 가장 최근 것이다(2026-12-24)
+  const currentKey = (dates, now = new Date()) => {
+    const today = String(now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate());
+    return [...dates].reverse().find(d => d >= today) || dates[0];
+  };
   const toast = t => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); };
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch {
@@ -630,17 +637,17 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const year = /^\((.+?)\)/.exec(jubo.title)?.[1];
     const date = kDate(jubo.date);
     document.title = `${date} 주보 | 대한성공회 광명교회`;
-    { const [, mm, dd] = jubo.date.split('-').map(Number); document.getElementById('sub').textContent = `${mm}월 ${dd}일 주일 · 광명교회 주보`; document.getElementById('ttl').textContent = title.replace(/\s*감사성찬례$/, ''); }
+    { const [, mm, dd] = jubo.date.split('-').map(Number); document.getElementById('sub').textContent = `${mm}월 ${dd}일 ${dayName(jubo.date)} · 광명교회 주보`; document.getElementById('ttl').textContent = title.replace(/\s*감사성찬례$/, ''); }
     const clergy = [book.celebrant && `집전 ${book.celebrant}`, book.preacher && book.preacher !== book.celebrant && `설교 ${book.preacher}`].filter(Boolean);
     if (book.preacher && book.preacher === book.celebrant) clergy[0] = `집전·설교 ${book.celebrant}`;
 
     const app = document.getElementById('app');
-    const latest = dates[0], key = jubo.date.replaceAll('-', '');
+    const latest = currentKey(dates), key = jubo.date.replaceAll('-', '');
     const flat = sections.flatMap((s, part) => s.items.map(it => ({ it, part })));
     let n = 0;
     app.innerHTML = `
       <div class="view" id="home">
-      ${latest && key !== latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
+      ${latest && key < latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       <article class="card cover">
         ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
         <div class="in">
@@ -916,7 +923,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     try {
       const q = (new URLSearchParams(location.search).get('date') || '').replaceAll('-', '');
       const dates = (await tryJson('data/jubo/index.json'))?.dates || [];
-      const key = /^\d{8}$/.test(q) ? q : dates[0];
+      const key = /^\d{8}$/.test(q) ? q : currentKey(dates);
       if (!key) throw new Error('index');
       const iso = `${key.slice(0, 4)}-${key.slice(4, 6)}-${key.slice(6)}`;
       const [jubo, book, orderAll, newsAll, versesAll, readingsAll] = await Promise.all([
