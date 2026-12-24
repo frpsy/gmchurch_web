@@ -3578,7 +3578,7 @@ const SundaysRenderer = {
         const header = `
             <div class="section-header">
                 <h2 class="section-title">전례독서</h2>
-                <p class="section-sub">교회력에 따라 정해진 주일 본문입니다. 제1독서·제2독서·복음을 봉독합니다.</p>
+                <p class="section-sub">교회력에 따라 정해진 주일 본문입니다. 제1독서·성시·제2독서·복음 순서입니다.</p>
             </div>`;
         el.innerHTML = header + '<p class="lectionary-loading">불러오는 중…</p>';
 
@@ -3606,8 +3606,8 @@ const SundaysRenderer = {
             const o = overrides[s.date];
             if (!o) return;
             if (o.track) s.bulletinTrack = o.track;
-            // 트랙 A 주간은 표준 시편(트랙 B값)과 어긋나므로 주보 성시로 교체
-            if (o.psalm && !o.readings) s.readings.psalm = o.psalm;
+            // 표준 시편은 트랙 B값이라 지우지 않고 따로 둔다(_psalmOf가 트랙에 맞춰 고른다)
+            if (o.psalm && !o.readings) s.bulletinPsalm = o.psalm;
             if (o.readings) {
                 s.bulletinReadings = true;
                 if (o.koreanName) {                      // 특별 주일명을 쓰고 표준 주일명은 부제로 이동
@@ -3622,6 +3622,13 @@ const SundaysRenderer = {
                 };
             }
         });
+    },
+
+    /* 보고 있는 트랙의 성시. 표준 시편은 짝 독서(B)의 것이라 연속 독서(A)는 주보 기록이 있을 때만 안다. 모르면 null */
+    _psalmOf(s, track) {
+        const hasB = !!s.readings.firstReadingB;
+        if (!hasB || track === s.bulletinTrack) return s.bulletinPsalm || s.readings.psalm;
+        return track === 'B' ? s.readings.psalm : null;
     },
 
     /* 표준 독서(연도별 파일 병합) + 주보 기록(overrides). 실패 시 빈 배열 — 홈(IndexRenderer)도 사용 */
@@ -3715,8 +3722,8 @@ const SundaysRenderer = {
         const useB = hasB && track === 'B';
         const firstRef = useB ? s.readings.firstReadingB : s.readings.firstReadingA;
 
-        const roles = ['제1독서', '제2독서', '복음'];
-        const refs  = [firstRef, s.readings.secondReading, s.readings.gospel];
+        const roles = ['제1독서', '성시', '제2독서', '복음'];
+        const refs  = [firstRef, this._psalmOf(s, useB ? 'B' : 'A') || '주보에서 확인해 주세요', s.readings.secondReading, s.readings.gospel];
         const rows = roles.map((r, i) => `
             <div class="lectionary-row">
                 <span class="lectionary-role">${r}</span>
