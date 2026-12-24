@@ -118,6 +118,7 @@
     --md-fill:                   #d9d9d8;  /* 머리글 버튼·선택 표시의 면 */
     --md-on-fill:                #1b1b1a;
     --md-cta:                    #2b2a2a;  /* 한 화면에 하나뿐인 핵심 버튼(.btn-next--primary·.btn-hero-primary). 넓은 면에는 쓰지 않는다 */
+    --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");   /* --md-cta 위 화살표 */
     --md-on-cta:                 #ffffff;
     --card:                      var(--white); /* 카드 면. 흰 구역(.section--white 등)에서는 회백으로 바뀐다. 카드는 선 없이 면으로만 나눈다 */
     --md-secondary-container:    var(--green-light);
@@ -655,7 +656,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 /* ── Page Hero (sub-pages) ───────────────────────────────── */
 main:has(.page-hero) {
     --content-max: 66rem;
-    --section-pad: clamp(2rem, 5vw, 4.25rem);
+    --section-pad: clamp(3rem, 7vw, 5.5rem);
 }
 .page-hero {
     padding: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) 1rem clamp(1.5rem, 4vw, 3rem);
@@ -760,7 +761,7 @@ html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-re
 .sundays-season-hero .section-eyebrow,
 .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { background: none; padding: 0; }
 .section-title {
-    font-size: clamp(1.6rem, 3vw, 2rem);   /* 구역 32px · 카드 24px · 소제목 20px 척도(2026-12-18) */
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);   /* 휴대폰 28px · PC 40px. 소제목은 20px(2026-12-24) */
     font-weight: 720;
     color: var(--heading);
     letter-spacing: -0.03em;
@@ -776,7 +777,7 @@ html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-re
     word-break: keep-all;
     overflow-wrap: break-word;
 }
-.section-header { margin-bottom: clamp(1.25rem, 3vw, 2rem); text-align: center; }
+.section-header { margin-bottom: clamp(1.75rem, 3.4vw, 2.75rem); text-align: center; }
 .section-header .section-sub { margin-inline: auto; }
 /* 세 문장 이상 설명을 담은 구역 소개: 한 줄이면 가운데, 여러 줄이면 왼쪽(docs/dev-guide.md 정렬 규칙 3) */
 .section-header .section-sub--read { width: fit-content; max-width: var(--content-read); text-align: start; }
@@ -789,9 +790,9 @@ html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-re
 .liturgy-section > .section-eyebrow { display: table; margin-inline: auto; }
 /* 예배 페이지 전례 단락 제목과 본문 사이: 다른 구역 머리(.section-header, 제목 아래 2rem)와 같은 간격.
    1rem이면 「영성체 안내」 카드·「감사성찬례란?」 글이 큰 제목에 붙어 보였다(2026-12-11 PC 점검) */
-.liturgy-section > .section-title { margin-bottom: var(--space-6); }
+.liturgy-section > .section-title { margin-bottom: clamp(1.75rem, 3.2vw, var(--space-7)); }
 /* 서브 문구가 없는 헤더는 본문과의 간격을 줄여 리듬 정돈 */
-.section-header:not(:has(.section-sub)) { margin-bottom: var(--space-6); }
+.section-header:not(:has(.section-sub)) { margin-bottom: clamp(1.75rem, 3.2vw, var(--space-7)); }
 /* 페이지 히어로가 이미 제목을 보여 주는 페이지(영상·사진 갤러리): 제목을 되풀이하지 않고 소개 문장만 둔다 */
 
 /* ── Grid ────────────────────────────────────────────────── */
@@ -1723,7 +1724,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .home .hero-illustration { border-radius: 28px; }
 .home main > .section > .container {
     max-width: 52rem;
-    padding: clamp(1.35rem, 4vw, 2rem) clamp(1.15rem, 4.5vw, 2.25rem);
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4.5vw, 3rem);
     background: var(--white);   /* 홈은 구역마다 흰 카드 하나. 흰 구역 규칙(--card)을 따르지 않는다 */
     border-radius: 28px;
 }
@@ -1754,12 +1755,12 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     .home main > .section > .container { max-width: min(61rem, calc(100% - 2rem)); }
 }
 .home main > .section .section-header {
-    margin-bottom: clamp(0.9rem, 2.2vw, 1.35rem);
+    margin-bottom: clamp(1.4rem, 2.4vw, 1.75rem);
     text-align: center;
 }
 .home main > .section .section-title {
     margin-bottom: 0;
-    font-size: clamp(1.375rem, 4vw, 1.5rem);   /* 카드 안 제목 22~24px(2026-11-29) */
+    font-size: clamp(1.625rem, 2.5vw, 2rem);   /* 카드 안 제목 26~32px(2026-12-24) */
     font-weight: 700;
 }
 
@@ -1800,7 +1801,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: center;
     gap: 0.4em;
     min-height: var(--md-button-height);
-    padding: 0 1.25rem;
+    padding: 0;
     border-radius: var(--radius-pill);
     background: var(--green-light);
     color: var(--md-primary);
@@ -1808,7 +1809,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     font-weight: 600;
     text-decoration: none;
 }
-.home-detail-link::after { content: "→" / ""; }
 @media (hover: hover) {
     .home-detail-link:hover { background: color-mix(in srgb, var(--md-primary) 16%, var(--white)); }
 }
@@ -1831,7 +1831,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     margin: 0 auto 0.5rem;
     text-align: center;
 }
-.home-facts div { display: flex; flex-direction: column-reverse; }
+.home-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }   /* 설명이 두 줄이어도 숫자는 한 줄에 선다 */
 .home-facts dd {
     margin: 0;
     color: var(--md-primary);
@@ -1858,8 +1858,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     width: 100%;
     max-width: 34rem;
     margin-inline: auto;
-    margin-top: 0;   /* 마지막 줄 아래도 다른 줄과 같은 간격(항목 안쪽 여백 0.9rem만) */
-    padding-top: 0.6rem;
+    margin-top: 0;
+    padding-top: 1.1rem;   /* 마지막 줄의 안쪽 여백 0.9rem에 더해 2rem */
 }
 /* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
@@ -2461,6 +2461,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 /* press.html 기사 카드: 요약까지 한 장에 담는다. greenchurch의 정적 목록은 줄 모양 그대로다(2026-12-12 다듬음)
    회색 바탕 위 흰 면으로 카드를 세우고, 연도 묶음의 굵은 줄은 카드와 겹쳐 뺀다 */
+#press .press-group, #press .press-item:last-child { padding-block: 0; }   /* 녹색교회: 구역 여백에 한 번 더 더하지 않는다 */
 #press-table .press-group { border: 0; padding-block: 0 var(--space-7); }
 #press-table .press-group:last-child { padding-bottom: 0; }
 #press-table .press-year { padding-top: var(--space-4); }
@@ -2763,14 +2764,14 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     text-align: center;
 }
 /* 제목 없이 「다음 걸음」만 둔다. 영역의 유일한 글이라 작은 머리말 대신
-   카드 소제목보다 한 단계 가벼운 크기·굵기로 쓴다(2026-11-29) */
+   구역 제목보다 한 단계 작게 쓴다(2026-12-24) */
 .next-step-cta-eyebrow {
-    font-size: var(--fs-lead);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
     font-weight: 700;
     line-height: 1.4;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: var(--heading);
-    margin: 0 0 1.1rem;
+    margin: 0 0 1.5rem;
 }
 .next-step-cta-actions {
     display: flex;
@@ -2818,6 +2819,23 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 @media (max-width: 560px) {
     .btn-next { width: 100%; max-width: 320px; justify-content: center; }
 }
+/* 다른 쪽으로 넘어가는 단추: 회백 알약 끝에 검은 동그라미 화살표(2026-12-24 사용자 선택, 토스 참고).
+   앞에 아이콘이 있는 단추와 둘씩 짝지은 「다음 걸음」에는 쓰지 않는다. 폭은 글자만큼만 */
+:is(.home-detail-link, .btn-next.btn-next--go) { gap: 0.7rem; min-height: var(--md-button-height); padding: 0 0.55rem 0 1.25rem; border: 0; color: var(--heading); font-size: var(--fs-body); }
+.btn-next.btn-next--go { flex: none; width: auto; justify-self: center; align-self: center; }
+/* 왼쪽 정렬 카드 안에서는 글과 같은 선에 선다 */
+.info-card .btn-next--go { align-self: flex-start; }
+.info-card .newcomer-actions:has(.btn-next--go) { justify-content: flex-start; }
+:is(.home-detail-link, .btn-next--go)::after {
+    content: "";
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 50%;
+    background: var(--go-arrow) center / 1rem no-repeat var(--md-cta);
+    transition: transform var(--dur) var(--md-ease-standard);
+}
+.btn-next--go[target="_blank"]::after { transform: rotate(-45deg); }   /* 새 창은 오른쪽 위 */
 
 .liturgy-section { margin-bottom: 3.5rem; }
 .liturgy-body {
@@ -4477,6 +4495,7 @@ html[data-theme="dark"] {
     --md-fill:                   #4b4b4a;
     --md-on-fill:                #f4f4f3;
     --md-cta:                    #eceaea;
+    --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6' fill='none' stroke='%231e1e1e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");   /* --md-cta 위 화살표 */
     --md-on-cta:                 #1b1b1a;
     --md-outline:                #8e8d8c;  /* 카드 면 5.1:1 */
 }
@@ -5426,7 +5445,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 @media (min-width: 769px) {
     .page-hero + .section,
     .gc-page-nav + .section,
-    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 2.5rem; }
+    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 3.5rem; }
     .page-hero + .section > .container > :first-child,
     .page-hero + .section > .container > [id$="-full"] > :first-child,
     .gc-page-nav + .section > .container > :first-child { margin-top: 0; }
@@ -5453,21 +5472,21 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 /* ── 모바일 세로 리듬 ─────────────────────────────────────────
    데스크톱용 여백(섹션 96px·카드 40px·푸터 96px 등)이 모바일에 그대로 남아
    여백이 겹겹이 쌓이던 문제(첫 화면→첫 카드 160px 등)를 한곳에서 정리한다.
-   기준: 섹션 40px · 섹션 제목 아래 24~28px · 카드 안쪽 24px · 블록 사이 28px */
+   기준: 섹션 48px · 섹션 제목 아래 28~32px · 카드 안쪽 24px · 블록 사이 28px (구역 여백은 2026-12-24에 키움) */
 @media (max-width: 768px) {
-    :root { --section-pad: 2.5rem; }
+    :root { --section-pad: 3rem; }
 
     /* 페이지 첫 화면과 바로 다음 섹션 — 하단·상단 여백이 겹치지 않게 */
     .page-hero + .section,
     .gc-page-nav + .section,
-    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 1.75rem; }
+    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 2.25rem; }
     /* 섹션 맨 앞 블록의 위쪽 margin이 섹션 여백에 한 번 더 더해지지 않게 */
     .section > .container > :first-child,
     .section > .container > [id$="-full"] > :first-child { margin-top: 0; }
     .guide-banner { margin-top: 1.25rem; }
 
-    .section-header { margin-bottom: 1.75rem; }
-    .section-header:not(:has(.section-sub)) { margin-bottom: 1.25rem; }
+    .section-header { margin-bottom: 2rem; }
+    .section-header:not(:has(.section-sub)) { margin-bottom: 1.75rem; }
 
     /* 카드 안쪽 여백 */
     .card, .info-card, .bishop-card { padding: 1.5rem 1.25rem; }
@@ -5476,7 +5495,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 
     /* 블록 사이 간격 */
     .liturgy-guide { margin-top: 1.5rem; }
-    .liturgy-section { margin-bottom: 2.25rem; }
+    .liturgy-section { margin-bottom: 3rem; }
     .anglican-body, .minister-category, .philosophy-intro { margin-bottom: 1.75rem; }
     .philosophy-closing, .logo-refs, .emmaus-stages { margin-top: 1.75rem; }
     .logo-anglican { margin-top: 2.25rem; padding-top: 1.75rem; }
@@ -5485,7 +5504,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     .placeholder-wrap { margin: 2.5rem auto; }
 
     /* 마무리 안내 띠 */
-    .next-step-cta { padding: 2.5rem 0; }
+    .next-step-cta { padding: 3rem 0; }
 
 }
 #main-footer a:focus-visible {
@@ -5890,7 +5909,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .news-post-meta dd { margin: 0; color: var(--text); }
 
 /* ── 공용 보조 클래스 (인라인 style 대체) ───────────────────── */
-.section--tight-bottom { padding-bottom: var(--space-8); }
+.section--tight-bottom { padding-bottom: clamp(2.25rem, 4.4vw, 3.5rem); }
 .text-note { font-size: var(--fs-md); color: var(--text-muted); }
 .prose-list { margin: 0.75rem 0 0.75rem 1.2rem; font-size: var(--fs-desc); line-height: var(--lh-relaxed); color: var(--text); }
 
@@ -5953,16 +5972,16 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .children-service-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .65rem; }
 .children-service-summary dt { font-size: var(--fs-sm); color: var(--text-muted); }
 .children-service-summary dd { margin: 0; color: var(--heading); font-weight: 650; }
-.children-rhythm { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+.children-rhythm { padding-block: clamp(2.25rem, 4.4vw, 3.5rem) var(--section-pad); }
 .children-rhythm > .container > .section-title { text-align: center; }
-.children-rhythm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 2rem; }
+.children-rhythm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: clamp(1.75rem, 3.2vw, var(--space-7)); }
 .children-rhythm-grid article { padding-top: 1.5rem; }
 .children-rhythm-grid article > div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; margin-bottom: .85rem; }
 .children-rhythm-grid .section-eyebrow { margin: 0; padding: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: var(--fs-sm); }
 .children-rhythm-grid h3 { font-size: var(--fs-sub); color: var(--heading); margin: 0; line-height: 1.35; }
 .children-rhythm-grid article > p:last-child { max-width: 34rem; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
-.children-story { padding-block: clamp(3rem, 6vw, 5rem); }
-.children-story-heading { max-width: var(--content-read); margin: 0 auto 2.25rem; text-align: center; }
+.children-story { padding-block: var(--section-pad); }
+.children-story-heading { max-width: var(--content-read); margin: 0 auto clamp(2rem, 3.4vw, 2.75rem); text-align: center; }
 .children-photo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 1.5rem; max-width: 960px; margin-inline: auto; }
 .children-photo-grid figure { margin: 0; min-width: 0; }
 .children-photo-grid img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
@@ -5982,8 +6001,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 #children-full .children-intro { padding-block: 1.25rem 0; }
 #children-full .page-hero { border-bottom: 0; }
 #children-full .children-service-summary { border: 0; background: var(--white); border-radius: var(--radius-card); padding: .9rem 1.5rem; margin: 0 auto; width: fit-content; max-width: 100%; }
-#children-full .children-rhythm { padding-block: clamp(2.75rem, 5vw, 3.75rem) clamp(3rem, 5vw, 4rem); }
-#children-full .children-rhythm-grid { gap: .75rem; margin-top: 1.5rem; }
+#children-full .children-rhythm-grid { gap: .75rem; }
 #children-full .children-rhythm-grid article { border: 0; background: var(--white); border-radius: var(--radius-card); padding: 1.15rem 1.25rem 1.25rem; }
 #children-full .children-rhythm-grid article > div { flex-direction: row; align-items: center; gap: .7rem; margin-bottom: .5rem; }
 #children-full .children-rhythm-grid .section-eyebrow { width: 2rem; height: 2rem; font-size: .8rem; }
@@ -5993,7 +6011,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 #children-full .children-parents .children-service { background: var(--cream); box-shadow: none; }
 .children-service > p { line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); text-align: center; }
 /* 광명 희망터 (hopecenter.html) — 어린이 예배 페이지의 lead·요약·참여 블록을 재사용 */
-.hope-intro { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .hope-facts { max-width: 560px; margin-inline: auto; }
 .hope-intro-photo { max-width: 1000px; margin: 2rem auto 0; border-radius: var(--radius-md); overflow: hidden; }
 .hope-intro-photo img { display: block; width: 100%; height: auto; }
@@ -6005,7 +6022,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-step-num { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .7rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); font-size: var(--fs-sm); font-weight: 650; }
 .hope-step h3 { margin: 0 0 .5rem; font-size: var(--fs-lead); line-height: 1.35; color: var(--heading); }
 .hope-step p { margin: 0; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
-.hope-history { padding-block: clamp(3rem, 6vw, 5rem); }
+.hope-history { padding-block: var(--section-pad); }
 .hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
 .hope-history-photo { margin: 0; min-width: 0; }
 .hope-history-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
@@ -6015,10 +6032,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-programs { list-style: none; margin: 0; padding: 0; }
 .hope-programs li { display: flex; align-items: center; gap: .85rem; padding: .7rem 0; color: var(--heading); font-weight: 600; }
 .hope-program-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); }
-.hope-vision { padding-block: clamp(3rem, 6vw, 4.5rem); }
+.hope-vision { padding-block: var(--section-pad); }
 .hope-vision-quote { max-width: var(--content-read); margin: 0 auto; padding: 0; border: 0; text-align: center; }
 .hope-vision-quote p { margin: 0; color: var(--heading); font-size: clamp(1.125rem, 2.2vw, 1.35rem); line-height: 1.75; font-weight: 500; word-break: keep-all; }
-.hope-vision-quote::before { content: ""; display: block; width: 2.5rem; height: 2px; margin: 0 auto 1.5rem; background: currentColor; color: var(--heading); opacity: .35; }
 .hope-join .children-service dl > div { grid-template-columns: 5.5rem minmax(0,1fr); }
 @media (max-width: 900px) {
     .hope-steps { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 1.25rem; }
@@ -6029,7 +6045,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .children-rhythm-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; max-width: 560px; margin-inline: auto; }
     .children-rhythm-grid h3 { font-size: var(--fs-lead); }
     .children-photo-grid { gap: 1.5rem .75rem; }
-    .children-story-heading { margin-bottom: 1.75rem; }
+    .children-story-heading { margin-bottom: 2rem; }
     .children-service-summary { gap: .5rem 1.25rem; }
 }
 
