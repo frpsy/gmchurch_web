@@ -32,7 +32,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 
 CB_DISPATCH_AFTER="${CB_DISPATCH_AFTER:-180}"   # 초
 CB_TIMEOUT="${CB_TIMEOUT:-720}"
-POLL="${SHIP_POLL:-10}"
+POLL="${SHIP_POLL:-5}"
 
 say() { printf '\n== %s\n' "$*"; }
 die() { local code="$1"; shift; echo "중단: $*" >&2; exit "$code"; }

@@ -13,7 +13,10 @@
 #     grep 하다 「생성 완료: 비공개」 줄이 걸려 PR 만들기가 실패했다).
 #
 # 속도와 용량(2026-12-10)
-#   - 공식 저장소 복제는 로컬 복제의 객체를 빌려(--reference-if-able) 바뀐 것만 받는다.
+#   - 두 저장소 main을 전용 캐시(~/.cache/gmchurch-release/repo.git, 약 440MB)에 두고 바뀐 것만 받는다
+#     (2026-12-24, 매번 통째로 받아 26초 → 3초). 지워도 다음에 다시 만든다. RELEASE_CACHE=off면 쓰지 않는다.
+#     개발 로컬 저장소는 얕은 복제라 이 용도로 쓸 수 없다.
+#   - 복제할 때는 로컬 복제의 객체를 빌려(--reference-if-able) 바뀐 것만 받는다.
 #   - 개발 저장소 package-lock.json이 같으면 개발 폴더의 node_modules를 링크해 쓴다. 다를 때만 npm ci.
 #
 # 모든 홈페이지 작업(주보·교회소식 포함)은 개발 저장소에 머지한 뒤 같은 작업 안에서 이 스크립트로 공식에도 반영합니다(2026-11-05).
@@ -26,6 +29,7 @@ OFFICIAL_SITE="https://gmskh.or.kr"
 DEV_LOCAL="$(cd "$(dirname "$0")/.." && pwd)"
 OFFICIAL_REF="${OFFICIAL_REF:-$HOME/Claude/gmskh_homepage}"
 DRY_RUN="${DRY_RUN:-0}"
+CACHE="${RELEASE_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/gmchurch-release/repo.git}"
 DEV_SITE="https://frpsy.github.io/gmchurch_web"
 
 if [ -n "${1:-}" ]; then
@@ -44,7 +48,17 @@ result() { [ -z "$RESULT" ] || printf '%s=%s\n' "$1" "$2" >> "$RESULT"; }
 say() { printf '\n== %s\n' "$*"; }
 
 say "공식 저장소 받기 → $WORK/official"
-if [ -d "$WORK/official/.git" ]; then
+# 두 저장소의 main만 담는 전용 캐시. 실패하면 캐시를 쓰지 않고 예전처럼 복제한다
+if [ -z "${1:-}" ] && [ "$CACHE" != "off" ] \
+   && { [ -d "$CACHE/objects" ] || { mkdir -p "$CACHE" && git init --quiet --bare "$CACHE"; }; } \
+   && git -C "$CACHE" fetch --quiet --no-tags "$OFFICIAL_URL" +refs/heads/main:refs/heads/official \
+   && git -C "$CACHE" fetch --quiet --no-tags "$DEV_URL" +refs/heads/main:refs/heads/dev \
+   && git clone --quiet --shared --no-checkout "$CACHE" "$WORK/official" 2>/dev/null; then
+  # 이 폴더는 끝나면 지우므로 캐시의 객체를 빌려 써도 안전하다. 받기·올리기 주소는 공식 저장소다
+  git -C "$WORK/official" remote set-url origin "$OFFICIAL_URL"
+  git -C "$WORK/official" fetch --quiet --no-tags origin main:refs/remotes/origin/main
+  git -C "$WORK/official" checkout --quiet --detach origin/main
+elif [ -d "$WORK/official/.git" ]; then
   git -C "$WORK/official" fetch --quiet origin main
 else
   if [ -d "$OFFICIAL_REF/.git" ]; then
@@ -55,7 +69,7 @@ else
 fi
 cd "$WORK/official"
 # 임시 폴더일 때만 개발 로컬 저장소의 객체도 빌린다(지울 폴더라 빌린 객체에 오래 묶이지 않는다)
-if [ -z "${1:-}" ] && [ -d "$DEV_LOCAL/.git/objects" ]; then
+if [ -z "${1:-}" ] && [ -d "$DEV_LOCAL/.git/objects" ] && [ ! -f .git/objects/info/alternates ]; then
   echo "$DEV_LOCAL/.git/objects" >> .git/objects/info/alternates
 fi
 git fetch --quiet "$DEV_URL" main
