@@ -673,7 +673,9 @@ const IndexRenderer = {
         const { established } = CHURCH_DATA.info;
         const { about } = CHURCH_DATA.home;
         this._header('about-brief-header', about);
+        const { photo } = about;
         el.innerHTML = `
+            ${photo ? `<img class="home-about-photo" src="${photo.src}-660.webp" srcset="${photo.src}-660.webp 660w, ${photo.src}-900.webp 900w" sizes="(max-width: 600px) calc(100vw - 4rem), (max-width: 959px) 34rem, 27rem" width="900" height="600" alt="${photo.alt}" loading="lazy" decoding="async">` : ''}
             ${about.facts ? `<dl class="home-facts">${about.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>`
                 : `<p class="home-worship-time">${icon('calendar')}<span>설립 ${established}</span></p>`}
             <ul class="home-worship-list">

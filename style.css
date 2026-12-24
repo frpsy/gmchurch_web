@@ -1893,29 +1893,39 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 특별한 날의 예배(성탄 등)는 주일 시각보다 위에 두고, 밝은 회백 면으로 묶어 주일 시각과 섞이지 않게 한다 */
 .home-worship-notices { margin-bottom: 1.25rem; padding-inline: 1rem; border-radius: var(--radius-md); background: var(--md-primary-container, var(--green-light)); }
 /* 특별한 날의 안내가 있는 동안 PC에서는 두 카드를 위아래로 두고 안쪽을 두 칸으로 나눈다.
-   나란히 두면 예배 안내만 길어져 「광명교회」 카드 가운데가 300px쯤 비었다. 안내가 끝나면 나란한 배치로 돌아간다(2026-12-22) */
+   나란히 두면 예배 안내만 길어져 「광명교회」 카드 가운데가 300px쯤 비었다(2026-12-22).
+   「광명교회」에 사진이 들어간 뒤로는 반대쪽이 비므로 안내가 없을 때도 위아래로 둔다(2026-12-25) */
 @media (min-width: 960px) {
-    .home main:has(.home-worship-notices) > :is(#worship, #about-brief) { grid-column: 2 / 4; padding-inline: 0; }
-    .home main:has(.home-worship-notices) > #about-brief { grid-row: 4; }
-    .home main:has(.home-worship-notices) :is(#worship-grid, #about-brief-content) {
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) > :is(#worship, #about-brief) { grid-column: 2 / 4; padding-inline: 0; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) > #about-brief { grid-row: 4; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) :is(#worship-grid, #about-brief-content) {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 2rem;
         align-items: center;
     }
-    .home main:has(.home-worship-notices) #worship-grid { grid-template-rows: auto 1fr; }
-    .home main:has(.home-worship-notices) .home-worship-notices { grid-row: 1 / 3; align-self: start; margin: 0; }
-    .home main:has(.home-worship-notices) :is(#worship-grid, #about-brief-content) > .home-worship-list { max-width: none; }
-    .home main:has(.home-worship-notices) :is(#worship-grid, #about-brief-content) > .home-about-more { grid-column: 1 / -1; width: 100%; max-width: none; margin-top: 1.25rem; }
-    .home main:has(.home-worship-notices) #worship-grid > .home-worship-time { justify-content: flex-start; margin: 0; padding-top: 0.9rem; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) #worship-grid { grid-template-rows: auto 1fr; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) .home-worship-notices { grid-row: 1 / 3; align-self: start; margin: 0; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) :is(#worship-grid, #about-brief-content) > .home-worship-list { max-width: none; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) :is(#worship-grid, #about-brief-content) > .home-about-more { grid-column: 1 / -1; width: 100%; max-width: none; margin-top: 1.25rem; }
+    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) #worship-grid > .home-worship-time { justify-content: flex-start; margin: 0; padding-top: 0.9rem; }
+}
+/* 「광명교회」 카드의 사진: 휴대폰은 제목 아래 폭 가득, PC는 왼쪽 칸(2026-12-25) */
+.home-about-photo { display: block; width: 100%; max-width: 34rem; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0 auto 1.5rem; border-radius: var(--radius-md); }
+html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
+@media (min-width: 960px) {
+    .home main #about-brief-content > .home-about-photo { grid-column: 1; grid-row: 1 / 3; margin: 0; }
+    .home main #about-brief-content > .home-about-photo ~ :is(.home-facts, .home-worship-list) { grid-column: 2; }
+    .home main #about-brief-content > .home-about-photo ~ .home-facts { align-self: end; }
+    .home main #about-brief-content > .home-about-photo ~ .home-worship-list { align-self: start; }
 }
 /* 안내가 하나뿐이면 왼쪽 칸이 비므로 안내를 가로로 펴고 예배 세 줄은 세 칸으로 나눈다 */
 @media (min-width: 960px) {
-    .home #worship-grid:has(.home-worship-notices li:only-child) > * { grid-column: 1 / -1; }
-    .home main #worship-grid:has(.home-worship-notices li:only-child) > .home-worship-notices { grid-row: 1; }
-    .home main #worship-grid:has(.home-worship-notices li:only-child) > .home-worship-time { justify-content: center; }
-    .home #worship-grid:has(.home-worship-notices li:only-child) > .home-worship-list:not(.home-worship-notices) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
-    .home #worship-grid:has(.home-worship-notices li:only-child) > .home-worship-list:not(.home-worship-notices) li + li { padding-left: 1.5rem; border-top: 0; border-left: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
+    .home #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > * { grid-column: 1 / -1; }
+    .home main #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-notices { grid-row: 1; }
+    .home main #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-time { justify-content: center; }
+    .home #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-list:not(.home-worship-notices) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
+    .home #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-list:not(.home-worship-notices) li + li { padding-left: 1.5rem; border-top: 0; border-left: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 }
 /* 예배와 기도: 주일 예배 카드 바로 아래에 특별한 날의 예배를 둔다. 없으면 자리를 차지하지 않는다 */
 .worship-notices { margin-top: 1rem; }
