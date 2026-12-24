@@ -7,13 +7,14 @@ const app = read('app.js');
 const css = read('style.css');
 
 describe('교회 로고(BI 방패)', () => {
-    it('주홍은 원안, 초록은 홈페이지용 진초록이다', () => {
+    it('주홍은 원안, 초록은 버튼과 같은 숲녹이다', () => {
         expect(app).toContain("{ red: '#F14624', green: 'var(--logo-green)' }");
-        expect(css).toMatch(/--logo-green:\s+#1c6637/);
-        expect(css).toMatch(/html\[data-theme="dark"\] \{\s*--logo-green:\s+#2e8b3d/);
+        expect(css).toMatch(/--logo-green:\s+#285a47/);
+        expect(css).toMatch(/--md-primary:\s+#285a47/);
+        expect(css).toMatch(/html\[data-theme="dark"\] \{\s*--logo-green:\s+#3f7f64/);
         for (const file of ['favicon.svg', 'scripts/brand/og.html', 'scripts/brand/icon.html']) {
             expect(read(file), file).toContain('#F14624');
-            expect(read(file), file).toContain('#1C6637');
+            expect(read(file), file).toContain('#285A47');
         }
     });
 
@@ -23,9 +24,10 @@ describe('교회 로고(BI 방패)', () => {
         expect(hexes).toEqual(['#F14624', '#59C134']);
     });
 
-    it('주홍은 메뉴 선택 선에만 쓴다', () => {
-        expect(css.match(/var\(--accent\)/g)).toHaveLength(1);
+    it('주홍은 메뉴 선택 선과 홈 달력 아이콘에만 쓴다', () => {
+        expect(css.match(/var\(--accent\)/g)).toHaveLength(2);
         expect(css).toMatch(/\.nav-link\.active \{[^}]*inset 0 -2px 0 var\(--accent\)/);
+        expect(css).toMatch(/\.home-hero-when \.ico \{[^}]*color: var\(--accent\)/);
     });
 
     it('로고 설명의 상징은 모두 그림이 있다', () => {
