@@ -2639,16 +2639,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     padding: 0 1.4rem 1.3rem;
     border-top: 1px solid var(--border);
 }
-.faq-a-lead {
-    margin: 1rem 0 0;
-    font-size: var(--fs-body);
-    font-weight: 600;
-    line-height: var(--lh-relaxed);
-    color: var(--heading);
-    word-break: keep-all;
-}
-.faq-a-lead a, .faq-a-lead strong { color: inherit; }
-.faq-a-lead em { font-style: normal; font-weight: inherit; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
+/* 답변은 보통 굵기로 읽히고, 강조는 답변마다 핵심 한 곳만 둔다(2026-12-24, tests/faqEmphasis.test.js) */
+.faq-a-lead,
 .faq-a-text {
     margin: 0.55rem 0 0;
     font-size: var(--fs-body);
@@ -2656,14 +2648,14 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     color: var(--text);
     word-break: keep-all;
 }
-.faq-a-text a {
+.faq-a-lead { margin-top: 1rem; }
+.faq-a :is(.faq-a-lead, .faq-a-text) a {
     color: var(--theme);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
-.faq-a-text strong { color: var(--heading); }
-.faq-a-text em { font-style: normal; font-weight: inherit; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
+.faq-a strong { color: var(--heading); font-weight: 600; }
 
 .faq-refs {
     display: flex;
@@ -4071,7 +4063,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 /* 새 성당 이전 안내(2026-12-22): 맨 위 한 줄과 자세한 안내는 PC 두 칸 배치에서도 가로를 다 쓴다 */
 #visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; }
-#visit-full > #new-church { grid-column: 1 / -1; max-width: none; }
+/* 새 성당 카드 둘(이전 안내, 교통·주차)은 지금 성당 카드 둘과 같은 두 칸에 높이를 맞춰 둔다(2026-12-24) */
+@media (min-width: 900px) { #visit-full > #new-church:not(.visit-dedication), #visit-full > #new-church-transport { align-self: stretch; } }
 #new-church > p + p { margin-top: 0.5rem; }
 #new-church .newcomer-actions { margin-top: 1.25rem; }
 @media (min-width: 900px) { #new-church .newcomer-actions { justify-content: flex-start; } }
