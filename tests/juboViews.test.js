@@ -47,4 +47,19 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain("document.querySelector('dialog[open]')");
         expect(html).toContain('e.detail && e.timeStamp - movedAt < 350');
     });
+
+    // 2026-12-24 사용자 요청 「예전과 새것의 장점만 뽑아서」
+    it('예배 순서를 본문까지 펼쳐 죽 읽을 수 있고, 고른 방식을 기억한다', () => {
+        expect(html).toContain('id="flowBtn"');
+        expect(css).toContain('html[data-flow] .item > .body{display:block');
+        expect(html).toContain("localStorage.getItem('jubo-flow') === '1'");
+        // 악보가 늦게 떠도 같은 자리를 찾도록 순서 번호와 거리로 기억한다
+        expect(html).toContain('rows[l.i].getBoundingClientRect().top - l.d');
+    });
+
+    it('교회소식은 첫 화면과 예배 순서에서 바로 가고, 인쇄에는 한 번만 나온다', () => {
+        expect(html).toContain('<a class="tab" href="#news">소식</a>');
+        expect(html).toMatch(/class="quick">.*href="#news"/);
+        expect(css.slice(css.indexOf('@media print'))).toContain('.item > .news-in{display:none}');
+    });
 });
