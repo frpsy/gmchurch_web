@@ -5,39 +5,35 @@
 
 /* ── Variables ───────────────────────────────────────────── */
 :root {
-    /* 바탕 색 — 로고 원안(주홍·연두)이 주인공이 되도록 화이트·밝은 회백 바탕에 로고 연두의 그늘 색인 잎 초록으로 강조한다(2026-12-24).
-       먹색은 제목과 본문 글자에만 쓴다.
-       회백과 먹색은 그림의 종이·벽돌과 같은 따뜻한 쪽으로 아주 조금만 기울인다. 면은 바탕(--cream)·안쪽(--green-light)·흰 카드 셋이다 */
-    --green-deep:   #34522a;  /* 짙은 띠의 잎 초록 */
-    --green-mid:    #456c33;
-    --green-light:  #edecea;  /* 밝은 회백 면 */
-    --green-soft:   #d6d4d1;
+    /* 색 — 화이트·회색·검정만 쓴다(2026-12-24). 로고와 그림만 색을 갖는다. 갈색·푸른 기 없는 회색이라 어떤 로고와도 부딪히지 않는다.
+       강조는 색이 아니라 명도와 굵기로 한다: 글자는 --md-primary, 버튼 면은 밝은 회색 --md-fill. 변수 이름 --green-*는 옛 이름 그대로다. */
+    --green-deep:   #494848;  /* 사진 없는 자리 등 짙은 회색 면 */
+    --green-mid:    #383737;
+    --green-light:  #ececec;  /* 밝은 회백 면 */
+    --green-soft:   #d5d4d4;
     /* 대표 색 — 링크·아이콘·선택 표시. 절기색은 --season이 따로 맡는다 */
-    --theme:        #456c33;
-    --theme-light:  #eaf1e5;
-    --theme-on:     #fff;     /* --theme 배경 위 텍스트 색 (금색 절기엔 어두운 값) */
+    --theme:        #383737;
+    --theme-light:  #ececec;
     /* Accent — luminous amber gold */
-    --brand-sub:    #d1cecb;  /* 항상 먹색 바탕 위 보조 글자 */
-    --gold:         #a3c192;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
-    --gold-bg:      #eef4ea;
-    --sage-ink:     #4a6040;  /* 밝은 배경 위 보조 강조 글자. 이름은 옛 세이지 시절 그대로다 */
+    --brand-sub:    #cfcece;  /* 항상 먹색 바탕 위 보조 글자 */
+    --gold:         #bbbab9;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
+    --gold-bg:      #f0f0f0;
+    --sage-ink:     #535251;  /* 밝은 배경 위 보조 강조 글자. 이름은 옛 세이지 시절 그대로다 */
     /* Neutrals */
-    --cream:        #f5f4f3;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
+    --cream:        #f4f4f4;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
     --white:        #ffffff;
-    --text:         #302e2b;
-    --text-muted:   #5f5c58;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
-    --border:       #dedbd8;
-    /* 로고의 주홍 — 「지금 보는 곳」 선(머리글 메뉴·하위 쪽 탭)과 홈 예배 시각의 달력 아이콘에만 쓴다. 버튼·글자·넓은 면에는 쓰지 않는다 */
+    --text:         #2f2e2e;
+    --text-muted:   #5d5c5b;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
+    --border:       #dcdbdb;
     --logo-green:   #59c134;  /* 로고 방패의 초록. BI 원안 연두 그대로, 화면 모드와 관계없이 같다 */
-    --accent:       #f14624;
     /* 표면 위 제목 텍스트 — 모드별로 분기 (green-deep은 배경 전용으로 유지) */
-    --heading:      #1c1a18;
+    --heading:      #1b1a1a;
     /* Skeleton 로더 — 모드 대응 */
-    --skeleton-base: #e4e2e0;
-    --skeleton-mid:  #d6d4d1;
+    --skeleton-base: #e3e2e2;
+    --skeleton-mid:  #d5d4d4;
     --red:          #b53737;
     /* Nav glass */
-    --nav-glass:    rgba(28, 26, 24, 0.94);
+    --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
@@ -51,16 +47,16 @@
     --radius-xl:    28px;   /* XL: 시트·큰 패널 */
     --radius-pill:  999px;
     /* Shadows — lighter, less decorative */
-    --shadow-sm:    0 1px 3px rgba(28, 26, 24, 0.06);
-    --shadow-md:    0 3px 14px rgba(28, 26, 24, 0.08);
-    --shadow-lg:    0 12px 40px rgba(28, 26, 24, 0.11);
+    --shadow-sm:    0 1px 3px rgba(27, 27, 26, 0.06);
+    --shadow-md:    0 3px 14px rgba(27, 27, 26, 0.08);
+    --shadow-lg:    0 12px 40px rgba(27, 27, 26, 0.11);
     /* Motion — shared language for hover/reveal across all pages */
     --ease-out:        cubic-bezier(0.05, 0.7, 0.1, 1);  /* M3 emphasized decelerate — 나타나는 요소 */
     --dur-fast:        0.15s;
     --dur:             0.2s;
     --dur-slow:        0.3s;
-    --hover-shadow:    0 12px 36px rgba(28, 26, 24, 0.14);
-    --hover-shadow-sm: 0 8px 26px rgba(28, 26, 24, 0.11);
+    --hover-shadow:    0 12px 36px rgba(27, 27, 26, 0.14);
+    --hover-shadow-sm: 0 8px 26px rgba(27, 27, 26, 0.11);
     /* Type scale — 본문·컴포넌트 공통. 13·14·15·16·18·20px 여섯 단계만 쓴다(2026-12-22, 소수점 크기 정리) */
     --fs-label:  0.8125rem;   /* 소형 라벨·캡션 */
     --fs-md:     0.875rem;  /* 14px. 중간 캡션·부가 본문 */
@@ -93,10 +89,10 @@
     --content-narrow: 820px;
     --content-read:   760px;
     /* 모드와 무관하게 고정인 색 — 항상 어두운/밝은 면 위에 얹는 글자·호버용 */
-    --ink-on-light: #2d2a27;   /* 항상 흰 버튼 위 글자 */
-    --ink-on-sage:  #1c1a18;   /* 회백(--gold) 위 글자 */
-    --brand-mid:    #456c33;   /* 항상 어두운 띠 위 그라데이션 */
-    --green-hover:  #e4e2e0;   /* 밝은 버튼·배지 호버 */
+    --ink-on-light: #2b2a2a;   /* 항상 흰 버튼 위 글자 */
+    --ink-on-sage:  #1b1a1a;   /* 회백(--gold) 위 글자 */
+    --brand-mid:    #676666;   /* 항상 어두운 띠 위 그라데이션 */
+    --green-hover:  #e3e2e2;   /* 밝은 버튼·배지 호버 */
     --red-hover:    #9b1c1c;
     /* 어두운 면 위 흰 글자 투명도 3단계 */
     --on-dark-1: rgba(255, 255, 255, 0.92);
@@ -114,13 +110,14 @@
     --external-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     /* ── Material 3 역할 토큰 (docs/design-material-plan.md 1단계) ──
-       색 이름이 아니라 "쓰임"으로 부른다. 절기색(--season)과 달리 늘 잎 초록이다.
+       색 이름이 아니라 "쓰임"으로 부른다. 절기색(--season)과 달리 늘 무채색이다.
        다크 값은 아래 다크 :root에 함께 둔다. */
-    --md-primary:                #456c33;  /* 잎 초록 — 흰 글자 6:1 */
-    --md-on-primary:             #ffffff;
+    --md-primary:                #383737;  /* 강조 글자·아이콘·화살표의 짙은 회색 */
+    --md-fill:                   #d9d9d8;  /* 주 버튼 면. 검은 버튼을 쓰지 않는다 */
+    --md-on-fill:                #1b1b1a;
     --md-secondary-container:    var(--green-light);
     --md-on-secondary-container: var(--heading);
-    --md-outline:                #75726e;  /* 버튼 테두리 — 흰 면 4.5:1 이상 */
+    --md-outline:                #737271;  /* 버튼 테두리 — 흰 면 4.5:1 이상 */
     /* 상태 레이어 투명도 (M3: hover 8%, focus·pressed 10%) */
     --md-state-hover:   0.08;
     --md-state-focus:   0.10;
@@ -347,7 +344,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .nav-item:hover > .nav-link { color: #fff; }
 .nav-link.active {
     color: #fff;
-    box-shadow: inset 0 -2px 0 var(--accent);
+    box-shadow: inset 0 -2px 0 var(--heading);
 }
 
 /* Dropdown — M3 메뉴: 떠 있는 표면(높이 2단계), 네 모서리 둥금, 구분선 없이 상태 레이어로 구분 */
@@ -429,13 +426,13 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         margin-right: 0.35rem;
         padding: 0 1rem;
         border-radius: var(--radius-pill);
-        background: var(--md-primary);
-        color: var(--md-on-primary);
+        background: var(--md-fill);
+        color: var(--md-on-fill);
         font-size: var(--fs-sm);
         font-weight: 600;
         white-space: nowrap;
     }
-    .nav-cta:hover { background: color-mix(in srgb, var(--md-primary) 88%, var(--text)); color: var(--md-on-primary); }
+    .nav-cta:hover { background: color-mix(in srgb, var(--md-fill) 90%, var(--heading)); color: var(--md-on-fill); }
 }
 
 /* 메뉴 배지 (임시/준비중 등 상태 표시) */
@@ -610,13 +607,12 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--md-primary);
-    color: var(--md-on-primary);
+    background: var(--md-fill);
+    color: var(--md-on-fill);
     padding: 0 1.75rem;
     font-size: var(--fs-sm);
     font-weight: 600;
     letter-spacing: 0.01em;
-    box-shadow: var(--md-elevation-1);
     transition: box-shadow var(--dur) var(--md-ease-standard);
 }
 
@@ -1358,7 +1354,7 @@ html[data-theme="dark"] .lit-current-tag {
     overflow: hidden;
     flex-shrink: 0;
     border: 3px solid var(--border);
-    box-shadow: 0 4px 14px rgba(28, 26, 24, 0.10);
+    box-shadow: 0 4px 14px rgba(27, 27, 26, 0.10);
 }
 /* 초상 그림 — 원 안을 가득 채우고 얼굴이 잘리지 않게 위쪽 기준으로 맞춘다 */
 .clergy-avatar-img, .bishop-portrait {
@@ -1640,7 +1636,7 @@ html[data-theme="dark"] .lit-current-tag {
 }
 .home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--md-primary) 40%, transparent); text-underline-offset: 0.3em; }
 .home-hero-when-link:hover { text-decoration-color: var(--md-primary); }
-.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--accent); }
+.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--heading); }
 .home-hero-visit .home-actions { max-width: 22rem; }
 .home-hero-notice {
     display: flex;
@@ -1782,19 +1778,19 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 .home-actions .btn-next:not(.btn-next--primary) {
     background: var(--white);
-    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+    border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
 }
-/* 첫 화면 보조 버튼: 흰 바탕 + 초록 테두리·글자. 연한 녹색 면은 배경과 섞여 들어가 보였다(2026-12-09 사용자 지적) */
+/* 첫 화면 보조 버튼: 흰 바탕 + 옅은 회색 테두리. 연한 녹색 면은 배경과 섞여 들어가 보였다(2026-12-09 사용자 지적) */
 .home-actions .btn-next.btn-next--tonal {
     background: var(--white);
-    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+    border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
     color: var(--md-primary);
     white-space: nowrap;
 }
 /* 어린이 예배 쪽 「양육자모임 안내 보기」는 보조 버튼이다. 바로 아래 「다음 걸음」의 녹색 주 버튼과 겹쳐 진하게 두 개가 보이지 않게 한다(2026-12-09) */
 .children-parents .btn-next {
     background: var(--white);
-    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+    border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
 }
 /* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
 .home-about-more { margin-top: 1.5rem; text-align: center; }
@@ -2340,7 +2336,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     box-sizing: border-box;
 }
 .iona-link-card--hover,
-.iona-link-card:hover { background: var(--theme); color: var(--theme-on); }
+.iona-link-card:hover { background: var(--md-fill); color: var(--md-on-fill); }
 .iona-link-card__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .iona-link-card__label { font-size: var(--fs-sm); font-weight: 700; }
 .iona-link-card__desc  { font-size: var(--fs-md); margin-top: 0.15rem; }
@@ -2356,7 +2352,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     border-radius: var(--radius-md);
     transition: box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
-.mission-mark__num { flex-shrink: 0; width: 1.75rem; height: 1.75rem; background: var(--theme); color: var(--theme-on); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 700; }
+.mission-mark__num { flex-shrink: 0; width: 1.75rem; height: 1.75rem; background: var(--white); color: var(--heading); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 700; }
 .mission-mark__body { flex: 1; min-width: 0; }
 .mission-mark__title { font-size: var(--fs-body); font-weight: 700; color: var(--heading); margin: 0 0 0.25rem; }
 .mission-mark__en { font-size: var(--fs-desc); color: var(--text-muted); font-style: italic; margin: 0; }
@@ -2662,7 +2658,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     transition: background var(--dur), color var(--dur);
     word-break: keep-all;
 }
-.faq-ref:hover { background: var(--theme); color: var(--theme-on); border-color: var(--theme); }
+.faq-ref:hover { background: var(--md-fill); color: var(--md-on-fill); border-color: var(--theme); }
 
 @media (max-width: 600px) {
     .faq-q { padding: 1rem 1.1rem; font-size: var(--fs-body); }
@@ -2825,9 +2821,9 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 /* M3 filled 버튼 — primary 면. hover 때 높이 1단계 */
 .btn-next--primary {
-    background: var(--md-primary);
+    background: var(--md-fill);
     border-color: transparent;
-    color: var(--md-on-primary);
+    color: var(--md-on-fill);
 }
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
@@ -2917,7 +2913,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     display: flex; align-items: center; justify-content: center;
     font-size: var(--fs-md);
     font-weight: 700;
-    color: var(--theme-on);
+    color: var(--md-on-fill);
 }
 .step-body { flex: 1; min-width: 0; }
 .step-title {
@@ -3208,8 +3204,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 .lect-track-btn:hover:not(.is-active) { color: var(--heading); }
 .lect-track-btn.is-active {
-    background: var(--theme);
-    color: var(--theme-on);
+    background: var(--md-fill);
+    color: var(--md-on-fill);
     box-shadow: var(--hover-shadow-sm);
 }
 /* 선택 상태의 트랙 원(흰 글자)은 밝은 틴트 대신 어둡게 — 라이트 전용(다크는 글자가 어두움) */
@@ -3449,7 +3445,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
         height: 100vh;
         height: 100lvh;
         z-index: 999;
-        background: rgba(28, 26, 24, 0.55);
+        background: rgba(27, 27, 26, 0.55);
         /* 검색 창 막과 같은 흐림. 열려 있는 동안 스크롤을 멈추므로 다시 그리는 부담이 없다. */
         backdrop-filter: blur(2px);
         -webkit-backdrop-filter: blur(2px);
@@ -3685,8 +3681,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .emmaus-badge {
     font-size: var(--fs-label);
     font-weight: 700;
-    background: var(--theme);
-    color: var(--theme-on);
+    background: var(--md-fill);
+    color: var(--md-on-fill);
     padding: 0.15rem 0.55rem;
     border-radius: var(--radius-pill);
     letter-spacing: 0.03em;
@@ -3807,7 +3803,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     font-weight: 600;
     transition: background var(--dur-fast), color var(--dur-fast);
 }
-.placeholder-contact:hover { background: var(--theme); color: var(--theme-on); }
+.placeholder-contact:hover { background: var(--md-fill); color: var(--md-on-fill); }
 
 /* ── 교회 이야기 (about.html#philosophy, greenchurch.html) ─── */
 
@@ -3973,8 +3969,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--md-primary);
-    color: var(--md-on-primary);
+    background: var(--md-fill);
+    color: var(--md-on-fill);
     font-weight: 800;
     font-size: var(--fs-label);
     letter-spacing: -0.04em;
@@ -3999,7 +3995,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     letter-spacing: 0.02em;
     line-height: 1.6;
 }
-.map-copy-btn:hover { background: var(--md-primary); color: var(--md-on-primary); }
+.map-copy-btn:hover { background: var(--md-fill); color: var(--md-on-fill); }
 
 /* Compact variant (index card) */
 
@@ -4189,7 +4185,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     font-size: 2.2rem;
     color: #fff;
     opacity: 0;
-    background: rgba(28, 26, 24, 0.6);
+    background: rgba(27, 27, 26, 0.6);
     transition: opacity var(--dur);
 }
 .video-card:hover .video-play-btn {
@@ -4397,8 +4393,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .photo-placeholder-badge {
     display: inline-block;
-    background: var(--green-mid);
-    color: var(--theme-on);
+    background: var(--md-fill);
+    color: var(--md-on-fill);
     font-size: var(--fs-label);
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -4412,7 +4408,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(28, 26, 24, 0.93);
+    background: rgba(27, 27, 26, 0.93);
     align-items: center;
     justify-content: center;
     padding: 2rem;
@@ -4513,40 +4509,40 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
    머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
 html[data-theme="dark"] {
     color-scheme: dark;
-    --cream:        #151413;
-    --white:        #1f1e1c;
-    --text:         #e0ddda;
-    --text-muted:   #aeaaa5;
-    --heading:      #f4f2f0;
+    --cream:        #141414;
+    --white:        #1e1e1e;
+    --text:         #dedddd;
+    --text-muted:   #abaaa9;
+    --heading:      #f3f2f2;
     /* Borders */
-    --border:       #393633;
+    --border:       #373636;
     /* Green scale — 다크 배경에서 가독성 확보
        green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
-    --green-deep:   #2a2826;  /* 페이지 바탕(--cream)과 구분되는 어두운 띠 */
-    --green-mid:    #a9cd97;
-    --green-light:  #2a2826;
-    --green-soft:   #4c4946;
+    --green-deep:   #292828;  /* 페이지 바탕(--cream)과 구분되는 어두운 띠 */
+    --green-mid:    #dbdad9;
+    --green-light:  #292828;
+    --green-soft:   #4a4949;
     /* Theme — green-mid/green-light 값으로 자동 추종 */
-    --theme:        #a9cd97;
-    --theme-light:  #2a3324;
-    --theme-on:     #18210f;  /* 밝은 면 위 어두운 글자 */
+    --theme:        #dbdad9;
+    --theme-light:  #292828;
     /* Gold — 다크 배경 대비 밝게 조정 */
-    --gold:         #8fb37d;
-    --gold-bg:      #262c21;
-    --sage-ink:     #b9cfad;
+    --gold:         #8c8b8a;
+    --gold-bg:      #232222;
+    --sage-ink:     #c5c4c3;
     /* Nav */
-    --nav-glass:    rgba(21, 20, 19, 0.96);
+    --nav-glass:    rgba(20, 20, 20, 0.96);
     /* Skeleton */
-    --skeleton-base: #242220;
-    --skeleton-mid:  #312f2c;
+    --skeleton-base: #232222;
+    --skeleton-mid:  #302f2f;
     /* Shadows */
     --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.40);
     --shadow-md:    0 3px 14px rgba(0, 0, 0, 0.50);
     --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
     /* Material 3 역할 토큰 — 다크 */
-    --md-primary:                #a9cd97;  /* 밝은 잎 초록 */
-    --md-on-primary:             #18210f;
-    --md-outline:                #918d88;  /* 카드 면 5.1:1 */
+    --md-primary:                #dbdad9;  /* 밝은 회색 */
+    --md-fill:                   #4b4b4a;
+    --md-on-fill:                #f4f4f3;
+    --md-outline:                #8e8d8c;  /* 카드 면 5.1:1 */
 }
 /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
 html[data-theme="dark"] .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
@@ -4577,7 +4573,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     color: var(--md-primary);
     border: 1px solid var(--border);
     border-radius: 50%;
-    box-shadow: 0 4px 16px rgba(28, 26, 24, 0.18);
+    box-shadow: 0 4px 16px rgba(27, 27, 26, 0.18);
     opacity: 0;
     transform: translateY(10px);
     will-change: transform, opacity;
@@ -4646,7 +4642,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     overscroll-behavior: contain;
     overflow: auto;
 }
-.reading-contents::backdrop { background: rgba(28, 26, 24, 0.38); }
+.reading-contents::backdrop { background: rgba(27, 27, 26, 0.38); }
 .reading-contents-head {
     position: sticky;
     top: 0;
@@ -4698,7 +4694,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 }
 #back-to-top:hover, #back-to-top:focus-visible {
     background: var(--cream);
-    box-shadow: 0 6px 24px rgba(28, 26, 24, 0.30);
+    box-shadow: 0 6px 24px rgba(27, 27, 26, 0.30);
 }
 #back-to-top svg {
     width: 20px;
@@ -4739,7 +4735,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     overflow: hidden;
     flex-shrink: 0;
     border: 3px solid rgba(191, 191, 184, 0.7);   /* 회백 링으로 주교 초상 강조 */
-    box-shadow: 0 6px 22px rgba(28, 26, 24, 0.14);
+    box-shadow: 0 6px 22px rgba(27, 27, 26, 0.14);
 }
 .bishop-portrait-fallback {
     width: 100%;
@@ -4812,7 +4808,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     position: fixed;
     inset: 0;
     z-index: 9999;   /* 고정 헤더(1000)보다 위 */
-    background: rgba(28, 26, 24, 0.88);
+    background: rgba(27, 27, 26, 0.88);
     align-items: center;
     justify-content: center;
     cursor: zoom-out;
@@ -4879,7 +4875,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     transition: color var(--dur);
     white-space: nowrap;
 }
-/* 현재 탭은 글자 폭만큼의 주홍 밑줄로 표시(사진 갤러리 분류 탭과 같은 모양) */
+/* 현재 탭은 글자 폭만큼의 짙은 밑줄로 표시(사진 갤러리 분류 탭과 같은 모양) */
 .gc-nav-link::after {
     content: "";
     position: absolute;
@@ -4889,7 +4885,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     transition: background-color var(--dur);
 }
 .gc-nav-link.is-active { color: var(--heading); }
-.gc-nav-link.is-active::after { background: var(--accent); }
+.gc-nav-link.is-active::after { background: var(--heading); }
 /* 터치 기기에서 sticky-hover 오작동 방지 — 마우스 환경에서만 hover 적용 */
 @media (hover: hover) {
     .gc-nav-link:hover { color: var(--heading); }
@@ -4936,7 +4932,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     bottom: auto;
     min-height: 100%;
     height: 100lvh;
-    background: rgba(28, 26, 24, 0.55);
+    background: rgba(27, 27, 26, 0.55);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
 }
@@ -5164,8 +5160,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     font-size: var(--fs-label);
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: var(--theme-on);
-    background: var(--theme);
+    color: var(--md-on-fill);
+    background: var(--md-fill);
     border-radius: 4px;
     padding: 0.1rem 0.45rem;
     vertical-align: middle;
@@ -5376,9 +5372,9 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 .bulletin-news-toggle[aria-expanded="true"] { border-color: var(--theme); }
 .bulletin-news { margin-bottom: 1.25rem; }
 .bulletin-pdf-btn:hover {
-    background: var(--theme);
+    background: var(--md-fill);
     border-color: var(--theme);
-    color: var(--theme-on);
+    color: var(--md-on-fill);
 }
 
 .bulletin-pagination {
@@ -5401,8 +5397,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 .bulletin-pag-btn:hover:not(:disabled) {
-    background: var(--theme);
-    color: var(--theme-on);
+    background: var(--md-fill);
+    color: var(--md-on-fill);
     border-color: var(--theme);
 }
 .bulletin-pag-btn:disabled { opacity: 0.35; cursor: default; }
@@ -6172,13 +6168,13 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     inset-inline-start: 4px;
     width: calc((100% - 8px) / 2);
     border-radius: 999px;
-    background: var(--md-primary);
+    background: var(--md-fill);
     view-transition-name: page-switch-pill;
     transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .page-switch:has(.page-switch-link:last-of-type[aria-current="page"]) .page-switch-pill { transform: translateX(100%); }
 .page-switch-link { position: relative; z-index: 1; transition: color 240ms ease; }
-.page-switch-link[aria-current="page"] { color: var(--md-on-primary); font-weight: 600; }
+.page-switch-link[aria-current="page"] { color: var(--md-on-fill); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
     .page-switch-pill, .page-switch-link { transition: none; }
 }
