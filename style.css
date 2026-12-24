@@ -5032,6 +5032,12 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     .menu-overlay.is-entering .menu-sitemap-group:nth-child(5) { animation-delay: 0.14s; }
     .menu-overlay.is-entering .menu-sitemap-group:nth-child(6) { animation-delay: 0.175s; }
     .menu-overlay.is-entering .menu-overlay-foot { animation-delay: 0.21s; }
+    /* 꺾쇠로 펼친 하위 메뉴도 같은 움직임으로 이어 나타난다 */
+    .menu-sitemap-list li { animation: menu-row-in 0.26s var(--ease-out) backwards; }
+    .menu-sitemap-list li:nth-child(2) { animation-delay: 0.025s; }
+    .menu-sitemap-list li:nth-child(3) { animation-delay: 0.05s; }
+    .menu-sitemap-list li:nth-child(4) { animation-delay: 0.075s; }
+    .menu-sitemap-list li:nth-child(n+5) { animation-delay: 0.1s; }
 }
 .menu-results-list { list-style: none; }
 .menu-results-list li a {
@@ -6493,6 +6499,9 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
     .menu-sitemap-toggle[aria-expanded="true"] + .menu-sitemap-list { display: block; }
     .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; padding: 0 0.25rem; color: var(--text); font-size: 1.0625rem; }
+    /* 손가락이 닿는 순간 눌린 표시 */
+    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list a, .menu-sitemap-toggle):active { background: var(--cream); }
+    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list a) { border-radius: var(--radius-sm); }
     .menu-overlay-foot { padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-top: 0; }
     .menu-overlay-foot .nav-theme-toggle { background: color-mix(in srgb, var(--heading) 7%, transparent); }
 }
