@@ -90,7 +90,7 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
     });
     it('하위 쪽은 일곱 장이고 홈은 새 성당 건물 그림이다', () => {
         expect(tags).toHaveLength(7);
-        expect(read('index.html')).toContain('images/hero/church-day-672.webp');
+        expect(read('index.html')).toContain('images/hero/church-day-720.webp');
     });
 });
 
