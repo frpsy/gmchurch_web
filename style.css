@@ -6487,7 +6487,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
     .menu-sitemap { display: block; }
     .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; }
-    .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0 0 0 -0.5rem; padding: 0 0.75rem; border: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+    .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0 0 0 -0.5rem; padding: 0 0.75rem; border: 0; font-size: var(--fs-sub); font-weight: 700; letter-spacing: -0.02em; }
     .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
     .menu-sitemap-toggle::before { content: ""; width: 10px; height: 16px; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--dur) var(--ease-out); }
     .menu-sitemap-toggle[aria-expanded="true"]::before { transform: rotate(-90deg); }
