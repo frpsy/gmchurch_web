@@ -223,8 +223,11 @@ function readingsBlock(key, resolved, standardYear, withNote) {
         });
 
     // 보관하지 않는 주보의 교회소식은 원본 파일에서도 지운다 (data.js와 같은 기준)
-    const keptNews = Object.fromEntries(
-        newItems.filter(it => it.news.length).map(it => [it.date, it.news]));
+    // 성탄밤처럼 주보 이미지 없이 순서지만 있는 날의 소식은 가장 오래된 주보보다 새로우면 남긴다(2026-12-24)
+    const oldest = newItems.map(it => it.date).sort()[0] || '';
+    const keptNews = Object.fromEntries(Object.entries(newsByWeek)
+        .filter(([date, list]) => list.length && date >= oldest)
+        .sort(([a], [b]) => b.localeCompare(a)));
     if (fs.existsSync(NEWS) && JSON.stringify(keptNews) !== JSON.stringify(
         Object.fromEntries(Object.entries(newsByWeek).sort(([a], [b]) => b.localeCompare(a))))) {
         const weeksJson = Object.entries(keptNews).map(([date, list]) =>
