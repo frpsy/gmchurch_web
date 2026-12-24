@@ -2557,16 +2557,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .container--narrow { max-width: var(--content-narrow); }
 .container--read { max-width: var(--content-read); }
 
-.faq-lead {
-    font-size: var(--fs-lead);
-    line-height: var(--lh-relaxed);
-    color: var(--text);
-    width: fit-content;
-    text-align: start;
-    word-break: keep-all;
-    margin: 0 auto 3rem;
-    max-width: 660px;
-}
 
 .faq-cat { margin-bottom: 3rem; }
 .faq-cat:last-child { margin-bottom: 0; }
@@ -3080,8 +3070,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 @media (max-width: 374px) {
     .liturgy-guide--brand .resource-card { column-gap: 0.625rem; padding-inline: 0.75rem; }
-    .gc-nav-link[data-about-section] { padding-inline: 0.2rem; }
-    .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
 }
 
 /* 허브 카드(공동체·미디어): 아이콘 옆에 글을 두고 네 장을 2×2로 놓는다 */
@@ -4909,42 +4897,45 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 /* 가운데 정렬은 auto 여백으로 — justify-content:center는 넘칠 때 왼쪽이 잘려 스크롤로도 못 본다 */
 .gc-page-nav .container > :first-child { margin-left: auto; }
 .gc-page-nav .container > :last-child  { margin-right: auto; }
+/* 글자 사이 간격은 모든 쪽이 같다. 휴대폰에서 칸을 늘려 채우면 탭 수에 따라 21~84px로 달라졌다(2026-12-24) */
 .gc-nav-link {
+    --tab-pad: 1.2rem;
+    position: relative;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.85rem 1.2rem;
+    padding: 0.85rem var(--tab-pad);
     font-size: var(--fs-md);
     font-weight: 600;
     color: var(--text-muted);
     text-decoration: none;
     border-bottom: 2px solid transparent;
-    transition: color var(--dur), border-color var(--dur);
+    transition: color var(--dur);
     white-space: nowrap;
 }
-/* 현재 탭은 중립 면과 브랜드색 밑줄로 표시 */
-.gc-nav-link.is-active {
-    color: var(--heading);
-    border-bottom-color: var(--md-primary);
-    background: var(--md-secondary-container);
+/* 현재 탭은 글자 폭만큼의 브랜드색 밑줄로 표시(사진 갤러리 분류 탭과 같은 모양) */
+.gc-nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--tab-pad) -2px;
+    height: 2px;
+    background: transparent;
+    transition: background-color var(--dur);
 }
+.gc-nav-link.is-active { color: var(--heading); }
+.gc-nav-link.is-active::after { background: var(--md-primary); }
 /* 터치 기기에서 sticky-hover 오작동 방지 — 마우스 환경에서만 hover 적용 */
 @media (hover: hover) {
-    .gc-nav-link:hover {
-        color: var(--heading);
-        border-bottom-color: color-mix(in srgb, var(--md-primary) 45%, transparent);
-    }
+    .gc-nav-link:hover { color: var(--heading); }
+    .gc-nav-link:not(.is-active):hover::after { background: color-mix(in srgb, var(--md-primary) 45%, transparent); }
 }
 @media (max-width: 640px) {
-    .gc-page-nav .container { padding-left: 0.25rem; padding-right: 0.25rem; }
-    .gc-nav-link {
-        /* 글자보다 좁아지지 않게 — 넘치면 겹치지 않고 가로 스크롤 */
-        flex: 1 0 auto;
-        justify-content: center;
-        padding: 0.75rem 0.45rem;
-        font-size: var(--fs-label);
-    }
+    .gc-page-nav .container { padding-inline: 0; }
+    /* 좁은 화면에서는 네 칸이 한 줄에 들어갈 만큼만 줄인다. 넘치면 겹치지 않고 가로로 스크롤된다 */
+    .gc-nav-link { --tab-pad: clamp(0.6875rem, calc((100vw - 14.25rem) / 8), 1rem); padding-block: 0.75rem; font-size: var(--fs-label); }
+    /* 교회 소개는 여섯 칸 */
+    .gc-nav-link[data-about-section] { --tab-pad: clamp(0.25rem, calc((100vw - 16.5rem) / 12), 1rem); }
 }
 
 /* 주소의 #구역으로 바로 열면 브라우저의 기본 이동과 App._scrollToHash가 겹친다. 어느 쪽이 나중이어도 같은 자리에
@@ -4958,10 +4949,6 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 
 /* 교회 소개 목차는 코드가 감싼 칸 안에 그린다. 칸을 없는 것처럼 두어야 목차가 본문 위에 붙는다. */
 .side-nav-host { display: contents; }
-
-@media (max-width: 380px) {
-    .gc-nav-link { padding-left: 0.35rem; padding-right: 0.35rem; }
-}
 
 /* ── MenuOverlay (전체 메뉴 + 검색) ──────────────────────── */
 .menu-overlay {
@@ -5591,7 +5578,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     .anglican-body, .minister-category, .philosophy-intro { margin-bottom: 1.75rem; }
     .philosophy-closing, .logo-refs, .emmaus-stages { margin-top: 1.75rem; }
     .logo-anglican { margin-top: 2.25rem; padding-top: 1.75rem; }
-    .faq-lead, .faq-cat, .links-group { margin-bottom: 2rem; }
+    .faq-cat, .links-group { margin-bottom: 2rem; }
     .video-grid { margin-bottom: 1.75rem; }
     .placeholder-wrap { margin: 2.5rem auto; }
 
@@ -6004,24 +5991,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 
 /* ── 공용 보조 클래스 (인라인 style 대체) ───────────────────── */
 .section--tight-bottom { padding-bottom: var(--space-8); }
-/* 긴 소개 쪽 맨 위 「한눈에 보기」: 홈 카드의 항목 줄을 그대로 쓰고, 읽는 폭(760px) 안에 둔다(2026-12-10) */
-.page-glance { max-width: 760px; margin-inline: auto; padding: 1.75rem 2.25rem 1rem; }
-.story-lead + [data-page-glance] { margin-top: var(--space-6); }
-.page-glance-title {
-    text-align: center;
-    font-size: var(--md-title-l);
-    font-weight: 700;
-    color: var(--heading);
-    margin-bottom: var(--space-2);
-}
-.page-glance .home-worship-list { max-width: none; }
-.page-glance .home-worship-list a:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
-@media (hover: hover) {
-    .page-glance .home-worship-list a:hover strong { color: var(--md-primary); }
-}
-@media (max-width: 768px) {
-    .page-glance { padding: 1.5rem 1.25rem 0.5rem; }
-}
 .text-note { font-size: var(--fs-md); color: var(--text-muted); }
 .prose-list { margin: 0.75rem 0 0.75rem 1.2rem; font-size: var(--fs-desc); line-height: var(--lh-relaxed); color: var(--text); }
 

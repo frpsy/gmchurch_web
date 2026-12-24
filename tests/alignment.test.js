@@ -10,7 +10,6 @@ const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8').repla
 const READING = [
     '.children-lead',
     '.story-lead',
-    '.faq-lead',
     '.anglican-pillar',
     '.emmaus-join-card',
     '.hope-step-body',
@@ -38,7 +37,7 @@ describe('정렬 규칙', () => {
     }
 
     it('소개 문단은 한 줄이면 가운데로 보이고 여러 줄이면 왼쪽으로 읽히게 폭을 글에 맞춘다', () => {
-        for (const sel of ['.children-lead', '.story-lead', '.faq-lead']) {
+        for (const sel of ['.children-lead', '.story-lead']) {
             const body = rulesFor(sel).join('\n');
             expect(body, sel).toMatch(/width\s*:\s*fit-content/);
             expect(body, sel).toMatch(/text-align\s*:\s*start/);
