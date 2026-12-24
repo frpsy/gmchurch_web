@@ -78,4 +78,9 @@ describe('순서지 새 디자인', () => {
         expect(rules).not.toMatch(/\dd?vh/);
         expect(html).toContain('--h:${Math.round(Math.min(innerHeight * .46, 360))}px');
     });
+
+    it('표지의 집전·설교·예식은 이름표를 붙여 한 줄씩 나눈다', () => {
+        expect(html).toContain('<dl class="facts">');
+        for (const k of ['집전·설교', '설교', '예식']) expect(html).toContain(`'${k}'`);
+    });
 });
