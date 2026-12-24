@@ -71,7 +71,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
             expect(at(iso).hopeCenter.weeklyIntro.match(/2월부터는 부천 지역 주민을 대상으로 활동할 예정/g), iso).toHaveLength(1);
         }
         const { weeklyIntro } = at('2027-02-01T00:00:00+09:00').hopeCenter;
-        expect(weeklyIntro).toMatch(/부천 지역에서.*10가정.*매주 토요일/);
+        expect(weeklyIntro).toMatch(/매주 토요일 부천 지역에서.*10가정/);
         expect(weeklyIntro).not.toContain('예정');
     });
 

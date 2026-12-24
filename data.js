@@ -188,7 +188,7 @@ const CHURCH_DATA = {
         "timeLabel": "시간",
         "joinIntro": "궁금한 점은 교회로 문의해 주세요.",
         "contactLabel": "어린이 예배 문의",
-        "parentsIntro": "매달 모여 가정의 신앙 교육을 이야기하고 서로를 위해 기도합니다.",
+        "parentsIntro": "가정의 신앙 교육을 이야기하고 서로를 위해 기도합니다.",
         "parentsScheduleLabel": "일정",
         "parentsPlaceLabel": "장소",
         "parentsPlace": "교회 내 소모임 공간",
@@ -211,7 +211,7 @@ const CHURCH_DATA = {
             { label: "활동", value: "매주 토요일" }
         ],
         weeklyTitle: "토요일의 나눔",
-        weeklyIntro: "광명 희망터는 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다. 매주 토요일 봉사자들이 모여 반찬을 만들고 각 가정에 직접 배달합니다.",
+        weeklyIntro: "광명 희망터는 매주 토요일 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다.",
         steps: [
             { title: "한자리에 모입니다", desc: "봉사자들이 매주 토요일 희망터 주방에 모입니다.", image: { src: "prayer", alt: "주방 조리대 앞에서 두 손을 모으고 기도하는 봉사자들" } },
             { title: "반찬을 만듭니다", desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
@@ -243,7 +243,7 @@ const CHURCH_DATA = {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
             { label: "공동체", href: "community.html", icon: "people" },
-            { label: "설교와 강연", href: "sermons.html", icon: "book" },
+            { label: "영상 갤러리", href: "videos.html", icon: "film" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
             { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
@@ -594,31 +594,6 @@ const CHURCH_DATA = {
         navLabel: "교회 소개 목차"
     },
 
-    // 긴 소개 쪽 맨 위 「한눈에 보기」: 섹션마다 한 줄 요약 + 바로가기(2026-12-10 사용자 요청).
-    // 요약은 각 섹션 본문에 이미 있는 내용만 줄여 쓴다. 섹션을 고치면 여기도 함께 본다.
-    pageGlance: {
-        about: {
-            title: "한눈에 보기",
-            items: [
-                { label: "교회 이야기", href: "#philosophy", summary: "모든 생명을 환대하는 평등한 교회를 지향합니다." },
-                { label: "섬기는 이들", href: "#priest-section", summary: "서울교구 주교와 광명교회 사제·사역자를 소개합니다." },
-                { label: "성공회", href: "#what-is-anglican", summary: "가톨릭의 전례 전통과 개신교의 성서 중심 신앙을 함께 품습니다." },
-                { label: "대한성공회", href: "#ack", summary: "1890년에 시작해 선교 초기부터 병원과 학교를 세웠습니다." },
-                { label: "교회 연혁", href: "#history", summary: "1989년 교회 개척을 다짐한 때부터 오늘까지 걸어온 길입니다." },
-                { label: "교회 로고", href: "#logo-intro", summary: "방패 안의 네 가지 상징에 담긴 뜻을 소개합니다." }
-            ]
-        },
-        greenchurch: {
-            title: "한눈에 보기",
-            items: [
-                { label: "기후위기", href: "#climate", summary: "기후정의를 예배와 행동으로 실천합니다." },
-                { label: "비건 식탁", href: "#vegan", summary: "주일 애찬은 비건 지향 공동 식사입니다." },
-                { label: "동물복지", href: "#animals", summary: "모든 피조물을 존중하며 반려동물 축복식을 드립니다." },
-                { label: "언론보도", href: "#press", summary: "2023년 녹색교회 선정 당시의 기사입니다." }
-            ]
-        }
-    },
-
     worship: {
         lectionaryError: {
             description: "전례독서를 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.",
@@ -917,10 +892,10 @@ const CHURCH_DATA = {
                     schedule: "매월 셋째 주일 애찬 후",
                     desc: "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 모입니다. 가정의 신앙 교육을 두고 솔직하게 이야기하고 서로를 위해 기도합니다.",
                     details: [
-                        "매월 셋째 주일 애찬을 마친 뒤 교회 소모임 공간에서 모입니다.",
+                        "교회 소모임 공간에서 모입니다.",
                         "그달의 관심사와 고민을 자유롭게 나눕니다.",
                         "모임은 한 시간 안팎이며 기도와 나눔으로 마칩니다.",
-                        "어린이 예배에 자녀를 보내는 양육자라면 누구나 참여할 수 있습니다."
+                        "양육자라면 누구나 참여할 수 있습니다."
                     ]
                 }
             ]
@@ -956,7 +931,7 @@ const CHURCH_DATA = {
             hope: {
                 text: "2027년 2월부터는 부천 지역 주민을 대상으로 활동할 예정입니다.",
                 until: "2027-01-31",
-                weeklyIntro: "광명 희망터는 부천 지역에서 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다. 매주 토요일 봉사자들이 모여 반찬을 만들고 각 가정에 직접 배달합니다."
+                weeklyIntro: "광명 희망터는 매주 토요일 부천 지역에서 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다."
             },
             info: {
                 mapQuery: "경기도 부천시 소사구 연동로 109",
@@ -1441,7 +1416,6 @@ const CHURCH_DATA = {
     // 답변은 대한성공회 공식 자료·세계성공회 문헌을 근거로 광명교회가 정리. refs는 출처 링크.
     faq: {
         title: "자주 묻는 질문",
-        lead: "성공회에 관한 답에는 출처를 달았습니다.",
         note: "답변은 대한성공회의 공식 자료와 세계성공회 문헌을 바탕으로 광명교회가 정리했습니다. 신학의 세부 내용과 공식 입장은 교단 문헌을 따릅니다.",
         categories: [
             {

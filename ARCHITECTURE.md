@@ -532,7 +532,6 @@ window DOMContentLoaded
 ```html
 <div class="page-hero">
 #about-section-nav                          ← AboutNavRenderer.render()
-<div data-page-glance="about">              한눈에 보기 (data.js pageGlance)
 <section id="philosophy">                   흰 바탕
   #philosophy-full                          ← ClergyRenderer._philosophy()
   .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
@@ -556,7 +555,7 @@ window DOMContentLoaded
 <div class="page-hero">                       자주 묻는 질문 (FAQ)
 <section id="faq"> .container--narrow
   #faq-full                                 ← FaqRenderer.render()
-     guide-banner(안내문) + .faq-lead + .faq-cat × 4 (정체성·신앙·사회참여·함께하기)
+     guide-banner(안내문) + .faq-cat × 4 (정체성·신앙·사회참여·함께하기)
      각 항목 <details.faq-item> → .faq-q(summary) / .faq-a / .faq-refs(출처 링크)
 ※ 콘텐츠는 CHURCH_DATA.faq (카테고리 4 · 질문 12 · 출처 링크 17)
 ```
