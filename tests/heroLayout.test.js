@@ -81,7 +81,7 @@ describe('히어로 그림은 자르지 않는다', () => {
 });
 
 describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', () => {
-    // 홈은 2026-12-12 복구한 16:10 십자가·풀잎 그림이라 3:2 검사에서 뺀다.
+    // 홈은 낮·밤으로 바뀌는 새 성당 그림(church-day·night)이라 3:2 검사에서 뺀다.
     const sources = [...heroPages.filter(f => !textOnly.has(f)), 'app.js'];
     const tags = sources.flatMap(f => (withoutStatic(read(f)).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
     it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
@@ -96,9 +96,9 @@ describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', (
         for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
     // 참여 안내는 예배 안내로 합쳐 옛 주소만 남겼다(2026-12-09).
-    it('하위 쪽은 19장이고 홈은 십자가·풀잎 그림이다', () => {
+    it('하위 쪽은 19장이고 홈은 새 성당 건물 그림이다', () => {
         expect(tags).toHaveLength(19);
-        expect(read('index.html')).toContain('images/hero/about-paper-cross-v4-672.webp');
+        expect(read('index.html')).toContain('images/hero/church-day-672.webp');
     });
 });
 

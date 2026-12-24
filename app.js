@@ -2514,6 +2514,56 @@ const SwipePageTransition = {
 
 SwipePageTransition.init();
 
+/* ── ChurchSky — 홈 첫 화면 건물 그림을 해가 떠 있으면 낮, 지면 밤으로 바꾼다(2026-12-24 사용자 지시) ── */
+// 새 성당 자리에서 본 해의 높이를 계산하므로 계절마다 다른 일출·일몰을 따르고, 보는 사람의 시간대와 상관없다.
+// index.html 머리의 짧은 스크립트가 같은 계산으로 첫 그림을 고른다. 계산을 바꾸면 양쪽을 함께 고친다(tests/churchSky.test.js).
+const ChurchSky = {
+    isNight(time) {
+        const r = Math.PI / 180, d = time / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r;
+        const l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r;
+        const dec = Math.asin(Math.sin(e) * Math.sin(l)), ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
+        const h = (280.4606 + 360.9856473 * d + 126.82) * r - ra, lat = 37.46 * r;
+        return Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h) < -.01454;
+    },
+
+    // 아직 화면에 없는 문서(PageSwitch가 받은 쪽)는 바로 바꾼다.
+    apply(root, time = Date.now()) {
+        const img = root.querySelector?.('.home-hero-image');
+        if (!img) return;
+        const sky = this.isNight(time) ? 'night' : 'day';
+        for (const name of ['srcset', 'src']) {
+            const now = img.getAttribute(name);
+            if (now) img.setAttribute(name, now.replace(/church-(?:day|night)-/g, `church-${sky}-`));
+        }
+        img.removeAttribute('loading');
+    },
+
+    // 보이는 그림은 새 그림을 다 받은 뒤에 바꾼다. 연결이 끊겨 못 받으면 지금 그림을 두고 다음 차례에 다시 해 본다.
+    _loading: null,
+    async refresh(time = Date.now()) {
+        const img = document.querySelector('.home-hero-image');
+        const sky = this.isNight(time) ? 'night' : 'day';
+        if (!img || this._loading || img.getAttribute('srcset').includes(`church-${sky}-`)) return;
+        const next = this._loading = new Image();
+        next.sizes = img.getAttribute('sizes');
+        next.srcset = img.getAttribute('srcset').replace(/church-(?:day|night)-/g, `church-${sky}-`);
+        try {
+            await next.decode();
+            for (const { name, value } of img.attributes) if (!['src', 'srcset', 'sizes'].includes(name)) next.setAttribute(name, value);
+            img.replaceWith(next);
+        } catch { /* 다음 차례에 다시 */ }
+        finally { this._loading = null; }
+    },
+
+    // 열어 둔 화면도 해가 지면 바뀐다. 다른 앱에 다녀오거나 뒤로 가기로 돌아왔을 때는 바로 맞춘다.
+    init() {
+        const update = () => { if (!document.hidden) this.refresh(); };
+        setInterval(update, 60000);
+        document.addEventListener('visibilitychange', update);
+        window.addEventListener('pageshow', update);
+    },
+};
+
 /* ── PageSwitch (전체 새로고침 없이 본문만 전환) ─────────────── */
 // 화면을 밀어 메뉴를 오갈 때 쓴다. 링크의 새 페이지를 받아
 // <main>만 바꿔 끼우고, 그 페이지의 렌더러를 다시 돌린다. 주소와 뒤로 가기도 따라간다.
@@ -2575,7 +2625,9 @@ const PageSwitch = {
     async _load(file, signal) {
         const res = await fetch(file, { signal });
         if (!res.ok) throw new Error(String(res.status));
-        return new DOMParser().parseFromString(await res.text(), 'text/html');
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        ChurchSky.apply(doc);
+        return doc;
     },
 
     isReady(target) {
@@ -4279,6 +4331,7 @@ const App = {
         // 등장 효과는 해시 이동으로 스크롤 위치가 정해진 뒤에 고른다(처음 보이는 요소는 건드리지 않는다)
         run('ScrollReveal', () => ScrollReveal.init(this._page?.signal));
         run('ScrollProgress', () => ScrollProgress.init());
+        run('ChurchSky.init', () => ChurchSky.init());
         run('PageSwitch', () => PageSwitch.init());
         run('SwipeNavigation', () => SwipeNavigation.init());
         run('BackToTop', () => BackToTop.init());
@@ -4309,6 +4362,7 @@ const App = {
         const run = this._run;
         run('ContactBinder', () => ContactBinder.render());
         run('IndexRenderer', () => IndexRenderer.render());
+        run('ChurchSky', () => ChurchSky.refresh());
         run('BcpRenderer', () => BcpRenderer.render());
         run('WorshipRenderer', () => WorshipRenderer.render());
         run('ChildrenRenderer', () => ChildrenRenderer.render());
