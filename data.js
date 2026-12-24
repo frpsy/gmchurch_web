@@ -252,6 +252,8 @@ const CHURCH_DATA = {
         bulletinLabel: "주보 보기",
         heroWhen: "주일 예배",
         about: {
+            // 홈에 사람과 예배의 모습을 한 장 둔다(2026-12-25 사용자 선택). 원본은 사진 갤러리의 「예배와 기도」다
+            photo: { src: "images/home/outdoor-eucharist", alt: "숲속에서 드리는 감사성찬례" },
             title: "광명교회",
             // 확인된 연도만 크게(교회 설립 info.established, 희망터 hopecenter.intro, 녹색교회 award.year). 2026-12-12 발도르프 시안
             facts: [
