@@ -1,0 +1,39 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+// 순서지 새 디자인(2026-12-24 사용자 확정 「절기색을 테마로, 토스와 애플의 조화」)
+const html = readFileSync(new URL('../jubo/index.html', import.meta.url), 'utf8');
+const css = /<style>([\s\S]*?)<\/style>/.exec(html)[1];
+
+const lum = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+describe('순서지 새 디자인', () => {
+    it('첫 화면·예배 순서·순서 하나, 세 화면이 있다', () => {
+        for (const id of ['home', 'order', 'item']) expect(html).toMatch(new RegExp(`<(div|section)[^>]* id="${id}"`));
+        expect(html).toContain('href="#item-${n}"');
+        expect(html).toContain("addEventListener('popstate'");
+    });
+
+    it('절기색마다 단추 글자와 옅은 면 글자가 4.5:1을 넘는다', () => {
+        const sets = [...css.matchAll(/--fill:(#[0-9a-f]{6});\s*--tc:(#[0-9a-f]{6});\s*--tint:(#[0-9a-f]{6})/g)];
+        expect(sets.length).toBeGreaterThanOrEqual(8); // 네 가지 색 × 밝은·어두운 화면
+        for (const [, fill, tc, tint] of sets) {
+            expect(contrast(fill, '#ffffff'), `단추 ${fill}`).toBeGreaterThanOrEqual(4.5);
+            expect(contrast(tc, tint), `면 위 글자 ${tc}/${tint}`).toBeGreaterThanOrEqual(4.5);
+        }
+    });
+
+    it('인쇄하면 순서마다 본문이 함께 나온다', () => {
+        const print = css.slice(css.indexOf('@media print'));
+        expect(print).toContain('.item > .body{display:block');
+        expect(print).toContain('#home,#order,.appbar{display:block!important}');
+    });
+
+    it('링크를 보낼 때는 읽던 순서가 아니라 첫 화면 주소를 보낸다', () => {
+        expect(html).toContain("location.href.replace(/#.*$/, '')");
+    });
+});
