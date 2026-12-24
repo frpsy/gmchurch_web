@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 # 서로 기대지 않는 검사는 동시에 돌린다(2026-12-24, 한 줄로 세워 약 2분 걸리던 것). 검사 항목은 줄이지 않았다.
-# 병합 스크립트(scripts/merge-when-green.sh)는 마지막 `test` 하나만 본다. 셋 중 하나라도 통과하지 못하면 `test`가 실패한다.
+# 병합 스크립트(scripts/merge-when-green.sh)는 마지막 `test` 하나만 본다. 하나라도 통과하지 못하면 `test`가 실패한다.
 jobs:
   unit:
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        part: [pages, rest]
+        part: [pages-1, pages-2, rest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
