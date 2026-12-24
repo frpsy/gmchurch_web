@@ -6,7 +6,8 @@
 /* ── Variables ───────────────────────────────────────────── */
 :root {
     /* 색 — 화이트·회색·검정만 쓴다(2026-12-24). 로고와 그림만 색을 갖는다. 갈색·푸른 기 없는 회색이라 어떤 로고와도 부딪히지 않는다.
-       강조는 색이 아니라 명도와 굵기로 한다: 글자는 --md-primary, 버튼 면은 밝은 회색 --md-fill. 변수 이름 --green-*는 옛 이름 그대로다. */
+       강조는 색이 아니라 명도와 굵기로 한다: 글자는 --md-primary, 선택·보조 버튼 면은 밝은 회색 --md-fill, 핵심 버튼 하나만 검정 --md-cta.
+       화이트를 겹쳐 쓴다: 첫 화면은 흰 바탕, 본문 구역은 옅은 회백, 그 위 카드는 선 없는 흰 면. 변수 이름 --green-*는 옛 이름 그대로다. */
     --green-deep:   #494848;  /* 사진 없는 자리 등 짙은 회색 면 */
     --green-mid:    #383737;
     --green-light:  #ececec;  /* 밝은 회백 면 */
@@ -16,15 +17,15 @@
     --theme-light:  #ececec;
     /* Accent — luminous amber gold */
     --brand-sub:    #cfcece;  /* 항상 먹색 바탕 위 보조 글자 */
-    --gold:         #bbbab9;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
+    --gold:         #a9a8a7;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
     --gold-bg:      #f0f0f0;
     --sage-ink:     #535251;  /* 밝은 배경 위 보조 강조 글자. 이름은 옛 세이지 시절 그대로다 */
     /* Neutrals */
-    --cream:        #f4f4f4;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
+    --cream:        #f5f5f5;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
     --white:        #ffffff;
     --text:         #2f2e2e;
     --text-muted:   #5d5c5b;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
-    --border:       #dcdbdb;
+    --border:       #dfdfde;
     --logo-green:   #59c134;  /* 로고 방패의 초록. BI 원안 연두 그대로, 화면 모드와 관계없이 같다 */
     /* 표면 위 제목 텍스트 — 모드별로 분기 (green-deep은 배경 전용으로 유지) */
     --heading:      #1b1a1a;
@@ -35,6 +36,7 @@
     /* Nav glass */
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
+    --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
     --nav-h:        68px;
@@ -102,8 +104,8 @@
     --radius-xs: 4px;
     --lift-1: -2px;   /* 작은 컨트롤 hover 이동 */
     --lift-2: -4px;   /* 카드 hover 이동 */
-    /* 하위 쪽 카드는 모서리를 하나로 쓴다. 카드 안 상자는 --radius-md, 홈 카드는 28px 체계 그대로(2026-12-22) */
-    --radius-card: var(--radius-lg);
+    /* 하위 쪽 카드는 모서리를 하나(20px)로 쓴다. 카드 안 상자는 --radius-md, 홈 카드는 28px 체계 그대로(2026-12-22) */
+    --radius-card: 20px;
     --accent-line: 3px;   /* 인용·안내 상자 왼쪽 선 */
     /* 누르면 넘어가는 줄의 오른쪽 꺾쇠. 글자 「›」는 기기 글꼴마다 굵기와 높이가 달라 그림으로 통일한다 */
     --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M1 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -113,8 +115,11 @@
        색 이름이 아니라 "쓰임"으로 부른다. 절기색(--season)과 달리 늘 무채색이다.
        다크 값은 아래 다크 :root에 함께 둔다. */
     --md-primary:                #383737;  /* 강조 글자·아이콘·화살표의 짙은 회색 */
-    --md-fill:                   #d9d9d8;  /* 주 버튼 면. 검은 버튼을 쓰지 않는다 */
+    --md-fill:                   #d9d9d8;  /* 머리글 버튼·선택 표시의 면 */
     --md-on-fill:                #1b1b1a;
+    --md-cta:                    #2b2a2a;  /* 한 화면에 하나뿐인 핵심 버튼(.btn-next--primary·.btn-hero-primary). 넓은 면에는 쓰지 않는다 */
+    --md-on-cta:                 #ffffff;
+    --card-line:                 transparent;  /* 회백 바탕 위 흰 카드는 선 없이 면으로 나눈다. 흰 구역에서만 선을 되살린다 */
     --md-secondary-container:    var(--green-light);
     --md-on-secondary-container: var(--heading);
     --md-outline:                #737271;  /* 버튼 테두리 — 흰 면 4.5:1 이상 */
@@ -276,8 +281,6 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     position: fixed;
     top: 0; left: 0; right: 0;
     height: var(--nav-h);
-    /* backdrop-filter는 스크롤 중 매 프레임 다시 흐리게 그려 진행 막대와 함께 버벅인다(PR #614·#615).
-       배경은 이미 94% 불투명이라 흐림 효과 없이도 같은 모습이다. */
     background: var(--nav-glass);
     border-bottom: 1px solid rgba(255,255,255,0.08);
     z-index: 1000;
@@ -304,8 +307,8 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .nav-logo-mark { width: 34px; flex-shrink: 0; }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
 .nav-logo-text { display: flex; flex-direction: column; gap: 4px; }
-.nav-logo .brand-denomination { width: 45px; }
-.nav-logo .brand-name { width: 74px; }
+:is(.nav-logo, .menu-overlay-logo) .brand-denomination { width: 45px; }
+:is(.nav-logo, .menu-overlay-logo) .brand-name { width: 74px; }
 
 .nav-menu { display: flex; list-style: none; height: 100%; align-items: center; margin-left: auto; }
 
@@ -352,7 +355,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     position: absolute;
     top: calc(100% - 6px); left: 0.35rem;
     background: var(--md-surface-container);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-lg);
     min-width: 200px;
     padding: 0.5rem 0;
     list-style: none;
@@ -361,7 +364,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     transform: translateY(-4px);
     transform-origin: top left;
     transition: opacity var(--dur) var(--md-ease-standard), transform var(--dur) var(--md-ease-emphasized-decel), visibility var(--dur);
-    box-shadow: var(--md-elevation-2);
+    box-shadow: var(--shadow-lg);
 }
 /* 키보드 사용자도 상위 링크 포커스 시 하위 메뉴 접근 가능 (focus-within) */
 .nav-item:hover .dropdown,
@@ -389,8 +392,8 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         position: absolute;
         top: 100%; left: 0; right: 0;
         background: var(--md-surface-container);
-        box-shadow: var(--md-elevation-2);
-        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        box-shadow: var(--shadow-lg);
+        border-radius: 0 0 var(--radius-card) var(--radius-card);
     }
     .nav-header.mega-open .nav-mega { display: block; }
     .nav-mega-inner {
@@ -406,7 +409,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         align-items: center;
         min-height: 2.5rem;
         padding: 0 0.5rem;
-        border-radius: var(--radius-sm);
+        border-radius: var(--radius-md);
         color: var(--text-muted);
         font-size: var(--fs-sm);
         word-break: keep-all;
@@ -496,8 +499,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 /* ── Hero ────────────────────────────────────────────────── */
 .hero {
     padding-top: var(--nav-h);
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
+    background: var(--white);
     text-align: center;
 }
 .hero-content {
@@ -607,8 +609,8 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--md-fill);
-    color: var(--md-on-fill);
+    background: var(--md-cta);
+    color: var(--md-on-cta);
     padding: 0 1.75rem;
     font-size: var(--fs-sm);
     font-weight: 600;
@@ -658,8 +660,7 @@ main:has(.page-hero) {
 .page-hero {
     padding: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) 1rem clamp(1.5rem, 4vw, 3rem);
     text-align: center;
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
+    background: var(--white);
 }
 .page-hero h1 {
     font-size: clamp(2rem, 4.5vw, 3.25rem);
@@ -736,7 +737,9 @@ main:has(.page-hero) {
 
 /* ── Sections ────────────────────────────────────────────── */
 .section { padding: var(--section-pad) 0; }
-.section.gc-section-alt { background: var(--white); }
+.section.gc-section-alt { background: var(--white); --card-line: var(--border); }
+/* 흰 면 위에 놓이는 카드는 선이 없으면 묻히므로 되살린다 */
+.sermon-reading, .info-card .map-card { --card-line: var(--border); }
 
 .section-eyebrow {
     font-size: var(--fs-label);
@@ -803,7 +806,7 @@ main:has(.page-hero) {
     padding: 2.5rem 2.25rem;
     background: var(--white);
     border-radius: var(--radius-xl);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
     will-change: transform, opacity;
 }
@@ -841,7 +844,7 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
 .info-card {
     background: var(--white);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     padding: 2.5rem 2.25rem;
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
@@ -1296,7 +1299,7 @@ html[data-theme="dark"] .lit-current-tag {
 /* 평신도 임원진 명단 — 성직자 카드보다 가벼운 직분·이름 표시 */
 .officer-card {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.9rem;
 }
@@ -1338,7 +1341,7 @@ html[data-theme="dark"] .lit-current-tag {
 .clergy-card {
     background: var(--white);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     padding: 2.5rem 2rem;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1498,7 +1501,7 @@ html[data-theme="dark"] .lit-current-tag {
     padding: 1.5rem 1.75rem;
     background: var(--white);
     border-radius: var(--radius-md);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     margin: 0 0 2rem;
     text-align: left;
     display: grid;
@@ -1560,9 +1563,25 @@ html[data-theme="dark"] .lit-current-tag {
     background: var(--white);
     border-color: var(--border);
 }
-#main-nav.scrolled {
-    background: var(--white);   /* 반투명이면 뒤 글줄이 로고와 겹쳐 보인다 */
-    box-shadow: none;
+#main-nav.scrolled { box-shadow: none; }
+/* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
+   흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #main-nav:not(.mega-open) { background: transparent; }
+    #main-nav:not(.mega-open)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--bar-glass);
+        -webkit-backdrop-filter: saturate(180%) blur(18px);
+        backdrop-filter: saturate(180%) blur(18px);
+    }
+    .gc-page-nav {
+        background: var(--bar-glass);
+        -webkit-backdrop-filter: saturate(180%) blur(18px);
+        backdrop-filter: saturate(180%) blur(18px);
+    }
 }
 #main-nav :is(.nav-link, .nav-menu-trigger, .nav-toggle) { color: var(--text); }
 #main-nav .nav-toggle span { background: currentColor; }
@@ -1595,8 +1614,7 @@ html[data-theme="dark"] .lit-current-tag {
 
 /* 첫 화면은 종이 공예 십자가와 풀잎 그림이다(2026-12-12 사용자 확정). */
 .home .hero {
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
+    background: var(--white);
     text-align: left;
 }
 /* 첫 화면 다듬기(2026-12-12 사용자 확정): 제목 강약, 예배 시각·두 버튼, 넉넉한 여백, 그림 카드의 옅은 그림자 */
@@ -1719,7 +1737,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     max-width: 52rem;
     padding: clamp(1.35rem, 4vw, 2rem) clamp(1.15rem, 4.5vw, 2.25rem);
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: 28px;
 }
 /* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드와 맞춘다(2026-11-29) */
@@ -2248,8 +2266,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     margin-bottom: 1.25rem;
 }
 .anglican-pillar {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--cream);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.25rem;
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
@@ -2327,7 +2345,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     margin-top: 1.5rem;
     padding: 1rem 1.25rem;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-md);
     color: var(--theme);
     text-decoration: none;
@@ -2487,7 +2505,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 #press-table .press-item {
     padding: var(--space-5);
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     transition: background var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
@@ -2546,7 +2564,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 .faq-item {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     overflow: hidden;
     transition: border-color var(--dur), box-shadow var(--dur);
@@ -2804,7 +2822,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     justify-content: center;
     gap: 0.8rem;
 }
-/* M3 outlined 버튼 — 투명 면 + outline 테두리 + primary 글자.
+/* 보조 버튼 — 선 없는 회백 알약(2026-12-24).
    상태 레이어는 위 "M3 공통 버튼 문법"에서 함께 정의한다. */
 .btn-next {
     display: inline-flex;
@@ -2814,16 +2832,16 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     padding: 0.6rem 1.5rem;
     font-size: var(--md-label-l);
     font-weight: 600;
-    background: var(--cream);
-    border: 1px solid var(--border);
+    background: var(--green-light);
+    border: 1px solid transparent;
     color: var(--heading);
     transition: box-shadow var(--dur) var(--md-ease-standard);
 }
 /* M3 filled 버튼 — primary 면. hover 때 높이 1단계 */
 .btn-next--primary {
-    background: var(--md-fill);
+    background: var(--md-cta);
     border-color: transparent;
-    color: var(--md-on-fill);
+    color: var(--md-on-cta);
 }
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
@@ -2903,7 +2921,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--white);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.75rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
 .step-num {
@@ -2972,7 +2990,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     display: flex;
     flex-direction: column;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     padding: 1.6rem 1.6rem 1.4rem;
     text-decoration: none;
@@ -3107,7 +3125,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 전례독서 카드 */
 .lectionary-card {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     overflow: hidden;
     max-width: 560px;
@@ -3298,7 +3316,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     gap: 1.1rem;
     align-items: flex-start;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.6rem;
 }
@@ -3649,7 +3667,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     background: var(--white);
     border-radius: var(--radius-card);
     padding: 2rem 1.75rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
 }
 .emmaus-stage--featured {
     border-color: var(--theme);
@@ -3715,7 +3733,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .nurture-part {
     background: var(--white);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     padding: 1.5rem;
 }
 .nurture-part-label {
@@ -3831,8 +3849,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     display: flex;
     gap: 1.3rem;
     align-items: flex-start;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--cream);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     padding: 1.6rem 1.8rem;
     will-change: transform, opacity;
@@ -3878,7 +3896,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .map-card {
     background: var(--white);
     border-radius: var(--radius-md);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     overflow: hidden;
     margin-bottom: 1rem;
 }
@@ -4102,7 +4120,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     flex-direction: column;
     gap: 0.3rem;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     padding: 1.2rem 2.9rem 1.2rem 1.4rem;   /* 오른쪽은 ↗ 자리 */
     text-decoration: none;
@@ -4153,7 +4171,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     display: flex;
     flex-direction: column;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-lg);
     overflow: hidden;
     text-decoration: none;
@@ -4506,7 +4524,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 /* ── Dark Mode ────────────────────────────────────────── */
 /* 기본은 늘 밝은 화면이다. 휴대폰이 다크 모드여도 따라가지 않고,
-   머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
+   전체 메뉴의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
 html[data-theme="dark"] {
     color-scheme: dark;
     --cream:        #141414;
@@ -4542,6 +4560,8 @@ html[data-theme="dark"] {
     --md-primary:                #dbdad9;  /* 밝은 회색 */
     --md-fill:                   #4b4b4a;
     --md-on-fill:                #f4f4f3;
+    --md-cta:                    #eceaea;
+    --md-on-cta:                 #1b1b1a;
     --md-outline:                #8e8d8c;  /* 카드 면 5.1:1 */
 }
 /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
@@ -4712,7 +4732,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     padding: 2.5rem 2rem;
     background: var(--white);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
 }
 .bishop-eyebrow {
     font-size: var(--fs-label);
@@ -4840,9 +4860,6 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     position: sticky;
     top: var(--nav-h);
     z-index: 900;
-    background: var(--surface-nav);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     padding: 0;
 }
@@ -5034,6 +5051,23 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 }
 .menu-sitemap-title:hover { color: var(--theme); }
 .menu-sitemap-list { list-style: none; }
+.menu-sitemap-toggle, .menu-overlay-logo { display: none; }
+.menu-overlay-foot { flex-shrink: 0; padding: 0.75rem 1.25rem; border-top: 1px solid var(--border); }
+.nav-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--green-light);
+    color: var(--heading);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+}
 .menu-sitemap-list li a {
     display: block;
     padding: 0.45rem 0.5rem;
@@ -5106,7 +5140,7 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     max-width: 760px;
     margin: 0 auto;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
@@ -5785,7 +5819,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     gap: 0.6rem;
     padding: clamp(1.1rem, 3vw, 1.5rem);
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-lg);
     color: inherit;
     text-decoration: none;
@@ -5927,7 +5961,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     margin: 0;
     padding: 1rem 1.15rem 1.1rem;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-md);
 }
 .news-grid .news-post + .news-post { margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
@@ -6062,7 +6096,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-intro-photo { max-width: 1000px; margin: 2rem auto 0; border-radius: var(--radius-md); overflow: hidden; }
 .hope-intro-photo img { display: block; width: 100%; height: auto; }
 .hope-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; max-width: 1080px; margin: 0 auto; padding: 0; counter-reset: none; }
-.hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--card-line); border-radius: var(--radius-card); overflow: hidden; }
 .hope-step figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }
 .hope-step img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hope-step-body { padding: 1.25rem 1.25rem 1.5rem; }
@@ -6139,7 +6173,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .shorts-more-btn:hover { background: var(--cream); }
 .shorts-all {
     list-style: decimal inside; text-align: left; margin: 1rem 0 0; padding: 0.5rem 1rem;
-    max-height: 22rem; overflow-y: auto; border: 1px solid var(--border);
+    max-height: 22rem; overflow-y: auto; border: 1px solid var(--card-line);
     border-radius: var(--radius-lg); background: var(--white);
 }
 .shorts-all[hidden] { display: none; }
@@ -6379,7 +6413,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     flex-direction: column;
     gap: 0.3rem;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-md);
     background: var(--white);
     color: inherit;
@@ -6442,7 +6476,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .emmaus-stage-note { grid-column: 1 / -1; }
     .emmaus-stage-desc:last-child { margin-bottom: 0; }
 
-    .nurture-grid { gap: 0; padding: 0.5rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card); }
+    .nurture-grid { gap: 0; padding: 0.5rem 1.25rem; background: var(--white); border: 1px solid var(--card-line); border-radius: var(--radius-card); }
     .nurture-part { padding: 1rem 0; background: none; border: 0; border-radius: 0; }
     .nurture-part + .nurture-part { border-top: 1px solid var(--border); }
     .nurture-part-label { margin-bottom: 0.15rem; }
@@ -6508,6 +6542,28 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     #main-nav .nav-toggle { display: none; }
     #nav-menu-trigger .icon-search { display: none; }
     #nav-menu-trigger .icon-menu { display: block; }
+}
+
+/* 휴대폰 전체 메뉴(2026-12-24 사용자 지시, 토스 메뉴 구성): 반투명한 화면 전체에 큰 글자 여섯 줄, 꺾쇠로 하위 메뉴, 맨 아래 화면 모드 단추 */
+@media (max-width: 768px) {
+    .menu-overlay-backdrop { background: color-mix(in srgb, var(--white) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px); }
+    .menu-overlay-panel { width: 100%; height: 100vh; height: 100svh; max-height: none; margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .menu-overlay-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0 1rem; border-bottom: 0; }
+    .menu-overlay-logo { display: flex; align-items: center; gap: 0.7rem; height: var(--nav-h); color: var(--heading); }
+    .menu-overlay-close { margin-right: -0.25rem; color: var(--heading); }
+    .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
+    .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
+    .menu-sitemap { display: block; }
+    .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; }
+    .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0; padding: 0 0.25rem; border: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+    .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
+    .menu-sitemap-toggle::before { content: ""; width: 10px; height: 16px; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--dur) var(--ease-out); }
+    .menu-sitemap-toggle[aria-expanded="true"]::before { transform: rotate(-90deg); }
+    .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
+    .menu-sitemap-toggle[aria-expanded="true"] + .menu-sitemap-list { display: block; }
+    .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; padding: 0 0.25rem; font-size: var(--fs-body); }
+    .menu-overlay-foot { padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-top: 0; }
+    .menu-overlay-foot .nav-theme-toggle { background: color-mix(in srgb, var(--heading) 7%, transparent); }
 }
 
 /* 손가락으로 누르는 기기: 글자 크기와 배치는 그대로 두고 누르는 자리만 44px 안팎으로 넓힌다(2026-12-22) */
