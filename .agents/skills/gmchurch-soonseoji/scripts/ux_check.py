@@ -37,7 +37,7 @@ def run(job):
 
     with sync_playwright() as p:
         br = p.webkit.launch()
-        cx = br.new_context(viewport={'width': width, 'height': 760}, has_touch=True, is_mobile=True, color_scheme='dark' if dark else 'light')
+        cx = br.new_context(viewport={'width': width, 'height': 660}, has_touch=True, is_mobile=True, color_scheme='dark' if dark else 'light')
         cx.add_init_script(f"try{{localStorage.getItem('jubo-size')||localStorage.setItem('jubo-size','{size}')}}catch{{}}")
         pg = cx.new_page()
         pg.set_default_timeout(8000)
@@ -61,6 +61,12 @@ def run(job):
         try:
             open_page()
             look('첫 화면')
+            # 스크롤로 주소창이 접혀 화면이 길어져도 첫 화면의 크기는 그대로여야 한다
+            size_of = "(()=>{const h=document.getElementById('home'),i=h.querySelector('.cover img');return [i?i.offsetHeight:0,h.offsetHeight]})()"
+            before = js(size_of)
+            pg.set_viewport_size({'width': width, 'height': 860}); w(150)
+            ok(js(size_of) == before, f'화면 높이가 바뀌면 첫 화면이 출렁임 {before}→{js(size_of)}')
+            pg.set_viewport_size({'width': width, 'height': 660}); w(100)
             broken = js("[...document.images].filter(i=>i.getAttribute('src')&&!i.naturalWidth).map(i=>i.src)")
             ok(not broken, f'깨진 그림 {broken}')
             ok('준비 중' not in js("document.getElementById('app').textContent"), '「준비 중」 문구')

@@ -103,10 +103,11 @@ html[data-view="order"] main.wrap{padding-bottom:calc(40px + var(--safe-b))}
 
 /* 표지: 그림은 잘라 내지 않고 원래 비율 그대로 보인다(2026-12-19).
    너비를 원래 크기(--w)와 비율(--r)로 미리 정해, 그림이 늦게 와도 아래 글이 밀리지 않는다(2026-12-22) */
-.cover img{display:block;width:min(100%,var(--w),calc(min(46vh,360px) * var(--r)));height:auto;margin:0 auto}
+.cover img{display:block;width:min(100%,var(--w),calc(var(--h,360px) * var(--r)));height:auto;margin:0 auto}
 /* 표지 글은 주보 표지처럼 가운데에 둔다(2026-12-24 사용자 요청 「예전과 새것의 장점만」) */
+/* 높이 한도(--h)는 열 때 px로 한 번만 정한다. vh로 두면 스크롤로 주소창이 접힐 때 그림이 커지며 버벅거린다(2026-12-24 사용자 지적) */
 /* 세로로 긴 표지는 카드 폭을 다 채우지 못한다. 위를 띄우고 모서리를 둥글려 액자처럼 둔다 */
-.cover img.tall{width:min(100% - 40px,var(--w),calc(min(46vh,360px) * var(--r)));margin-top:20px;border-radius:16px}
+.cover img.tall{width:min(100% - 40px,var(--w),calc(var(--h,360px) * var(--r)));margin-top:20px;border-radius:16px}
 .cover .in{padding:18px 22px 22px;text-align:center}
 .cover h1{font-size:2rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
 .time{margin-top:6px}
@@ -686,7 +687,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       <div class="view" id="home">
       ${latest && key < latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       <article class="card cover">
-        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${(jubo.cover.width || 616) / (jubo.cover.height || 410) < 1.05 ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
+        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${(jubo.cover.width || 616) / (jubo.cover.height || 410) < 1.05 ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)};--h:${Math.round(Math.min(innerHeight * .46, 360))}px" fetchpriority="high">` : ''}
         <div class="in">
           <h1 id="ttl" tabindex="-1">${esc(title.replace(/\s*감사성찬례$/, ''))}</h1>
           ${timesHtml(jubo.services || [])}

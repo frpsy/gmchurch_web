@@ -72,4 +72,10 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain('id="sheetTitle" tabindex="-1" autofocus');
         expect(html).toContain('id="viewerTitle" tabindex="-1" autofocus');
     });
+
+    it('표지 그림은 스크롤로 주소창이 접혀도 크기가 바뀌지 않는다', () => {
+        const rules = [...css.matchAll(/\.cover[^{}]*\{([^}]*)\}/g)].map(m => m[1]).join(';');
+        expect(rules).not.toMatch(/\dd?vh/);
+        expect(html).toContain('--h:${Math.round(Math.min(innerHeight * .46, 360))}px');
+    });
 });
