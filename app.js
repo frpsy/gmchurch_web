@@ -770,14 +770,13 @@ const ChildrenRenderer = {
             ? `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 480w, images/children/${name}.webp 640w" sizes="(max-width: 768px) 50vw, 400px" alt="${alt}" width="640" height="914" loading="lazy" decoding="async">`
             : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="(max-width: 1040px) 50vw, 40vw" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
         el.innerHTML = `
-            <div class="page-hero page-hero--illustrated">
-                <div class="container page-hero-layout">
+            <div class="page-hero">
+                <div class="container">
                     <div>
                         ${d.heroEyebrow ? `<p class="section-eyebrow">${d.heroEyebrow}</p>` : ''}
                         <h1>${service.title}</h1>
                         <p>${d.heroLead}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/children-v3.webp" srcset="images/hero/wide/children-v3-800.webp 800w, images/hero/wide/children-v3.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="540" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <section class="section children-intro">
@@ -831,14 +830,13 @@ const HopeCenterRenderer = {
         const picture = (img, sizes, w = 1440, h = 960, eager = false) => `<img src="images/hopecenter/${img.src}.webp?v=${d.imageVersion}" srcset="images/hopecenter/${img.src}-sm.webp?v=${d.imageVersion} 720w, images/hopecenter/${img.src}.webp?v=${d.imageVersion} ${w}w" sizes="${sizes}" alt="${img.alt}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
         const stepSize = { prayer: [960, 640], dishes: [1440, 960], handoff: [1055, 703] };
         el.innerHTML = `
-            <div class="page-hero page-hero--illustrated">
-                <div class="container page-hero-layout">
+            <div class="page-hero">
+                <div class="container">
                     <div>
                         ${d.heroEyebrow ? `<p class="section-eyebrow">${d.heroEyebrow}</p>` : ''}
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <img class="hero-illustration" src="images/hero/wide/hopecenter.webp" srcset="images/hero/wide/hopecenter-800.webp 800w, images/hero/wide/hopecenter.webp 1080w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1080" height="720" alt="" fetchpriority="high">
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
@@ -847,7 +845,7 @@ const HopeCenterRenderer = {
                 <dl class="children-service-summary hope-facts">
                     ${d.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
                 </dl>
-                <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height)}</figure>
+                <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height, true)}</figure>
             </div></section>
             <section class="section gc-section-alt hope-weekly" id="weekly"><div class="container">
                 <div class="children-story-heading">${d.weeklyEyebrow ? `<p class="section-eyebrow">${d.weeklyEyebrow}</p>` : ''}<h2 class="section-title">${d.weeklyTitle}</h2><p class="children-lead">${d.weeklyIntro}</p></div>

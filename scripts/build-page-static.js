@@ -25,7 +25,10 @@ export const PAGES = {
     'children.html': [['ChildrenRenderer', ['children-full']]],
     'community.html': [['CommunityRenderer', ['community-full']]],
     'faq.html': [['FaqRenderer', ['faq-full']]],
+    'giving.html': [['GivingRenderer', ['giving-full']]],
     'hopecenter.html': [['HopeCenterRenderer', ['hopecenter-full']]],
+    'press.html': [['PressRenderer', ['press-table']]],
+    'sermons.html': [['SermonsRenderer', ['sermons-full']]],
     'smallgroup.html': [['SmallGroupRenderer', ['smallgroup-full']]],
     'visit.html': [['VisitRenderer', ['visit-full', 'visit-contact']]],
     'worship.html': [['BcpRenderer', ['worship-bcp']], ['WorshipRenderer', ['worship-services', 'worship-eucharist', 'worship-prayer']]],
@@ -75,7 +78,7 @@ export function build(file, html, now) {
     for (const [name, ids] of PAGES[file] || []) {
         for (const [id, body] of Object.entries(render(html, name, ids, now))) {
             if (!body) throw new Error(`${file}: ${name}이(가) #${id}를 채우지 않았습니다.`);
-            const slot = new RegExp(`(<div id="${id}">)(?:</div>|[\\s\\S]*?</div><!-- /${id} -->)`);
+            const slot = new RegExp(`(<div id="${id}"[^>]*>)(?:</div>|[\\s\\S]*?</div><!-- /${id} -->)`);
             if (!slot.test(html)) throw new Error(`${file}: #${id} 칸을 찾지 못했습니다.`);
             html = html.replace(slot, (_, open) => `${open}\n${body}\n</div><!-- /${id} -->`);
         }
@@ -85,7 +88,7 @@ export function build(file, html, now) {
 
 // 문구·연락처 검사처럼 원본만 볼 때, 미리 넣은 구간을 비운 HTML을 돌려준다
 export const withoutStatic = html => Object.values(PAGES).flat().flatMap(([, ids]) => ids)
-    .reduce((out, id) => out.replace(new RegExp(`(<div id="${id}">)[\\s\\S]*?(</div><!-- /${id} -->)`), '$1$2'), html);
+    .reduce((out, id) => out.replace(new RegExp(`(<div id="${id}"[^>]*>)[\\s\\S]*?(</div><!-- /${id} -->)`), '$1$2'), html);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const check = process.argv.includes('--check');
