@@ -4884,8 +4884,6 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     min-height: 100%;
     height: 100lvh;
     background: rgba(27, 27, 26, 0.55);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
 }
 
 .menu-overlay-panel {
@@ -5014,6 +5012,23 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 }
 
 /* 검색 결과 */
+/* 누른 항목: 새 쪽이 뜰 때까지 눌린 표시를 남긴다 */
+.menu-overlay a.is-going { color: var(--md-primary); background: var(--cream); border-radius: var(--radius-sm); }
+/* 휴대폰에서 메뉴를 열면 토스 모바일처럼 한 줄씩 또렷해지며 나타난다(2026-12-24 사용자 지시).
+   값은 toss.im에서 잰 것: 0.2초, 0.1초 간격, 투명·흐림에서 선명하게 */
+@keyframes menu-row-in {
+    from { opacity: 0; filter: blur(10px); }
+    to   { opacity: 1; filter: blur(0); }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .menu-overlay.is-entering :is(.menu-sitemap-group, .menu-overlay-foot) { animation: menu-row-in 0.2s cubic-bezier(0.6, 0, 0, 0.6) both; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(2) { animation-delay: 0.1s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(3) { animation-delay: 0.2s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(4) { animation-delay: 0.3s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(5) { animation-delay: 0.4s; }
+    .menu-overlay.is-entering .menu-sitemap-group:nth-child(6) { animation-delay: 0.5s; }
+    .menu-overlay.is-entering .menu-overlay-foot { animation-delay: 0.6s; }
+}
 .menu-results-list { list-style: none; }
 .menu-results-list li a {
     display: flex;
@@ -6455,9 +6470,10 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     #nav-menu-trigger .icon-menu { display: block; }
 }
 
-/* 휴대폰 전체 메뉴(2026-12-24 사용자 지시, 토스 메뉴 구성): 반투명한 화면 전체에 큰 글자 여섯 줄, 꺾쇠로 하위 메뉴, 맨 아래 화면 모드 단추 */
+/* 휴대폰 전체 메뉴(2026-12-24 사용자 지시, 토스 메뉴 구성): 화면 전체에 큰 글자 여섯 줄, 꺾쇠로 하위 메뉴, 맨 아래 화면 모드 단추.
+   바탕은 불투명하게 둔다. 전체 화면 흐림(blur 28px)은 열고 펼칠 때마다 다시 그려 휴대폰에서 버벅였다(2026-12-24) */
 @media (max-width: 768px) {
-    .menu-overlay-backdrop { background: color-mix(in srgb, var(--white) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px); }
+    .menu-overlay-backdrop { background: var(--white); }
     .menu-overlay-panel { width: 100%; height: 100vh; height: 100svh; max-height: none; margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
     .menu-overlay-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0 1rem; border-bottom: 0; }
     .menu-overlay-logo { display: flex; align-items: center; gap: 0.7rem; height: var(--nav-h); color: var(--heading); }
