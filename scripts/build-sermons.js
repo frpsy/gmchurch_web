@@ -97,6 +97,13 @@ function articleData(item, head) {
     <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>\n`;
 }
 
+// 카톡 등에 공유할 때 뜨는 그림. scripts/sermon-share-image.py로 만든 파일이 없으면 교회 기본 그림을 그대로 둔다
+function shareImage(pageId, head) {
+    const file = `images/sermons/share/${pageId}.jpg`;
+    if (!fs.existsSync(new URL(file, root))) return head;
+    return head.replace(/((?:og|twitter):image" content=")([^"]*\/)images\/brand\/[^"]+/g, (_, tag, base) => `${tag}${base}${file}`);
+}
+
 export function renderSermon(item, { prev, next } = {}) {
     const { pageId, paragraphs, title, kind = '설교' } = item;
     const sections = paragraphs.map(section);
@@ -157,7 +164,7 @@ export function renderSermon(item, { prev, next } = {}) {
         .replaceAll(listSummary, () => summary)
         .replaceAll('/sermons.html', `/sermon-${pageId}.html`)
         .replace('og:type" content="website"', 'og:type" content="article"');
-    const head = pageHead.replace('</head>', () => `${articleData(item, pageHead)}</head>`);
+    const head = shareImage(pageId, pageHead).replace('</head>', () => `${articleData(item, pageHead)}</head>`);
     const scripts = template.slice(template.indexOf('    <footer id="main-footer">'));
     return `${head}<body>
     <!-- node scripts/build-sermons.js 로 생성한 페이지 -->
