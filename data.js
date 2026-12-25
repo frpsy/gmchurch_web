@@ -1841,8 +1841,8 @@ const CHURCH_DATA = {
                 desc: "주일마다 공동체가 모여 말씀과 성찬을 나눕니다.",
                 category: "예배",
                 date: "2026.06",
-                src: "images/gallery/worship/outdoor-eucharist.webp",
-                thumb: "images/gallery/worship/outdoor-eucharist-thumb.webp",
+                src: "images/gallery/worship/outdoor-eucharist-v2.webp",
+                thumb: "images/gallery/worship/outdoor-eucharist-v2-thumb.webp",
                 alt: "광명교회 예배와 기도"
             },
             {
