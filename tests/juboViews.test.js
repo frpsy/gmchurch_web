@@ -84,6 +84,21 @@ describe('순서지 새 디자인', () => {
         expect(css.slice(css.indexOf('@media print'))).not.toContain('data-fold');
     });
 
+    it('자료나 악보를 놓치면 다시 받고, 끝내 못 받으면 사실대로 알린다', () => {
+        expect(html).toContain("sureJson('data/worship-texts/readings.json')");
+        expect(html).toContain('일부 내용을 불러오지 못했습니다.');
+        expect(html).toContain('교회소식을 불러오지 못했습니다.');
+        expect(html).toContain("ctx.lost.readings ? '불러오지 못했습니다' : '준비 중입니다'");
+        // 사파리는 같은 주소로는 놓친 그림을 다시 받지 않는다
+        expect(html).toContain("split('?')[0]}?r=${++tries}`");
+        expect(html).toContain('.score.bad::before');
+    });
+
+    it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
+        expect(html).toContain('vBody.scrollTop = at * vBody.scrollHeight');
+        expect(html).toContain('width:max(100%,min(200%,1100px))');
+    });
+
     it('표지는 카드 폭을 채우거나 액자로 둔다(양옆이 어중간하게 비지 않는다)', () => {
         expect(html).toContain("${framed(jubo.cover) ? ' class=\"tall\"' : ''}");
         expect(html).toContain("img.classList.toggle('tall', framed(jubo.cover))");
