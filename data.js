@@ -1836,6 +1836,26 @@ const CHURCH_DATA = {
         categories: ["전체", "예배", "어린이 예배", "공동체", "교회 풍경"],
         photos: [
             {
+                id: "christmas-eve-2026",
+                title: "성탄 밤 감사성찬례",
+                desc: "",
+                category: "예배",
+                date: "2026.12",
+                src: "images/gallery/worship/christmas-eve-2026.webp",
+                thumb: "images/gallery/worship/christmas-eve-2026-thumb.webp",
+                alt: "성탄 밤 감사성찬례를 위해 촛불과 꽃, 성탄 나무로 꾸민 제대"
+            },
+            {
+                id: "yui-in-church",
+                title: "예배당에서 유이와 함께",
+                desc: "",
+                category: "공동체",
+                date: "",
+                src: "images/gallery/community/yui-in-church.webp",
+                thumb: "images/gallery/community/yui-in-church-thumb.webp",
+                alt: "예배당에서 사제가 하얀 개 유이의 턱을 쓰다듬는 모습"
+            },
+            {
                 id: "p01",
                 title: "예배와 기도",
                 desc: "주일마다 공동체가 모여 말씀과 성찬을 나눕니다.",
@@ -1846,6 +1866,16 @@ const CHURCH_DATA = {
                 alt: "광명교회 예배와 기도"
             },
             {
+                id: "harvest-altar",
+                title: "추수감사 제대",
+                desc: "",
+                category: "교회 풍경",
+                date: "",
+                src: "images/gallery/scenery/harvest-altar.webp",
+                thumb: "images/gallery/scenery/harvest-altar-thumb.webp",
+                alt: "추수감사 때 제대 앞에 봉헌한 햇곡식과 과일, 채소"
+            },
+            {
                 id: "p04",
                 title: "공동체 모임",
                 desc: "광명교회 공동체가 모여 말씀과 삶을 나눕니다.",
@@ -1853,7 +1883,7 @@ const CHURCH_DATA = {
                 date: "2026.06",
                 src: "images/gallery/community/community-01.webp",
                 thumb: "images/gallery/community/community-01-thumb.webp",
-                alt: "광명교회 공동체 모임"
+                alt: "숲에서 사제가 하얀 개 유이에게 손을 내미는 모습"
             },
             {
                 id: "p11",
