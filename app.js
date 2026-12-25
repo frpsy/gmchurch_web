@@ -2627,7 +2627,7 @@ const HeroPictures = {
 };
 
 /* ── PageSwitch (전체 새로고침 없이 본문만 전환) ─────────────── */
-// 화면을 밀어 메뉴를 오갈 때 쓴다. 링크의 새 페이지를 받아
+// 화면을 밀어 메뉴를 오가거나 전체 메뉴에서 쪽을 고를 때 쓴다. 링크의 새 페이지를 받아
 // <main>만 바꿔 끼우고, 그 페이지의 렌더러를 다시 돌린다. 주소와 뒤로 가기도 따라간다.
 const PageSwitch = {
     _request: null,
@@ -2637,6 +2637,7 @@ const PageSwitch = {
         'index.html', 'about.html', 'worship.html', 'bulletin.html',
         'sundays.html', 'community.html', 'media.html', 'visit.html',
         'gallery.html', 'links.html', 'videos.html', 'press.html', 'sermons.html',
+        'children.html', 'emmaus.html', 'faq.html', 'greenchurch.html', 'hopecenter.html', 'smallgroup.html',
     ]),
 
     _file(href) {
@@ -2651,20 +2652,32 @@ const PageSwitch = {
         return this._routes.has(file) ? file + url.hash : null;
     },
 
+    // 설교 읽기처럼 따로 만든 쪽에서는 쓰지 않는다. 그 쪽만의 스타일과 스크립트가 남는다
+    canSwitch() {
+        return this._routes.has(this._currentFile);
+    },
+
     preload(link) {
         const file = this.targetFor(link)?.split('#')[0];
         if (!file || file === this._currentFile || this._preloaded.has(file)) return;
-        while (this._preloaded.size >= 4) this._preloaded.delete(this._preloaded.keys().next().value);
+        while (this._preloaded.size >= 12) this._preloaded.delete(this._preloaded.keys().next().value);
         const entry = { doc: null };
         this._preloaded.set(file, entry);
         entry.ready = this._load(file).then(doc => {
             entry.doc = doc;
             entry.hero = this._preloadHero(doc);
+            this._preloadFont(doc);
             return doc;
         }).catch(() => {
             if (this._preloaded.get(file) === entry) this._preloaded.delete(file);
             return null;
         });
+    },
+
+    // 글꼴은 글자 묶음별로 나뉜 조각을 쓸 때 받는다. 첫 화면 글자의 조각을 미리 받지 않으면 넘어간 뒤 글자 모양이 바뀐다
+    _preloadFont(doc) {
+        const text = doc.querySelector('main')?.textContent.replace(/\s+/g, '').slice(0, 300);
+        if (text) document.fonts?.load?.('16px "Pretendard Variable"', text).catch(() => {});
     },
 
     // 본문만 미리 받으면 전환 뒤에야 머리 그림을 받기 시작해 빈 자리가 잠시 보인다.
@@ -2730,6 +2743,7 @@ const PageSwitch = {
         });
     },
 
+    // push: true면 뒤로 가기 칸을 더하고, 'replace'면 지금 칸(메뉴가 쌓아 둔 칸)을 새 주소로 바꾼다. 본문을 바꿨으면 true를 돌려준다
     async go(target, push, travel = 0, scrollTop, velocity = 0) {
         const hashIndex = target.indexOf('#');
         const file = hashIndex < 0 ? target : target.slice(0, hashIndex);
@@ -2755,10 +2769,12 @@ const PageSwitch = {
             else update();
             if (!controller.signal.aborted) setTimeout(() => {
                 if (this._currentFile === file) TextFit.run();
-            }, 0);
+            }, 250);   // 메뉴가 걷히는 동안은 쉬었다가 화면 밖 문단까지 맞춘다
+            return !controller.signal.aborted;
         } catch {
             if (!controller.signal.aborted) {
                 if (location.pathname.endsWith('/' + file)) location.reload();
+                else if (push === 'replace') location.replace(target);
                 else location.href = target;
             }
         } finally {
@@ -2769,7 +2785,8 @@ const PageSwitch = {
     _replaceMain(doc, newMain, oldMain, file, hash, push, scrollTop) {
         if (!oldMain.isConnected) return;
         const tabWasFocused = oldMain.querySelector('.page-switch')?.contains(document.activeElement);
-        if (push) {
+        if (push === 'replace') history.replaceState({}, '', file + hash);
+        else if (push) {
             history.replaceState({ ...history.state, swipeScroll: window.scrollY }, '');
             history.pushState({}, '', file + hash);
         }
@@ -2788,10 +2805,14 @@ const PageSwitch = {
         if (tabWasFocused) document.querySelector('.page-switch [aria-current="page"]')?.focus({ preventScroll: true });
         else if (!hash) this._focusHeading();
         if (Number.isFinite(scrollTop)) window.scrollTo({ top: scrollTop, behavior: 'instant' });
-        else if (hash) App._scrollToHash(hash, { focus: !tabWasFocused });
+        else if (hash) {
+            App._scrollToHash(hash, { focus: !tabWasFocused, instant: true });
+            App._keepAtHash(hash);   // 그림이 늦게 떠 밀려도 제자리로 돌아온다
+        }
         else window.scrollTo({ top: 0, behavior: 'instant' });
+        TextFit.runVisible();
         ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
-        SwipeNavigation.warm();
+        setTimeout(() => SwipeNavigation.warm(), 400);   // 이웃 쪽 미리 받기는 화면이 다 바뀐 뒤에
     },
 
     // 본문만 바뀌면 화면 낭독기가 새 페이지를 알 수 없으므로 새 제목으로 포커스를 옮긴다.
@@ -3081,6 +3102,7 @@ const BackClose = {
     _close: null,
     opened(close) {
         this._close = close;
+        history.replaceState({ ...history.state, swipeScroll: window.scrollY }, '');   // 메뉴에서 다른 쪽으로 갔다가 돌아오면 읽던 자리로
         history.pushState({ ...history.state, overlay: true }, '');
     },
     closed() {
@@ -4267,7 +4289,6 @@ const TextFit = {
 
     // 줄 끝 편차(글자 크기 대비) 제곱합 + 마지막 줄이 한두 글자뿐인 경우 + 0에서 벗어난 정도
     _score(el, ls) {
-        el.style.letterSpacing = ls ? `${ls}em` : '';
         const cs = getComputedStyle(el);
         const fs = parseFloat(cs.fontSize) || 16;
         const lh = parseFloat(cs.lineHeight) || fs * 1.6;
@@ -4295,17 +4316,38 @@ const TextFit = {
         return score;
     },
 
-    fit(el) {
-        const width = Math.round(el.getBoundingClientRect().width);
-        if (!width || el.dataset.fitWidth === String(width)) return;
-        if (el.querySelector('br')) return;
-        let best = 0, bestScore = Infinity;
+    // 문단마다 자간을 바꾸고 재면 그때마다 화면 배치를 다시 계산해 넘어가는 순간이 버벅였다(2026-12-26).
+    // 같은 자간을 모든 문단에 먼저 주고 한꺼번에 재어, 배치 계산을 후보 수만큼만 한다
+    fit(els) {
+        const todo = els.map(el => ({ el, width: Math.round(el.getBoundingClientRect().width), best: 0, score: Infinity }))
+            .filter(({ el, width }) => width && el.dataset.fitWidth !== String(width) && !el.querySelector('br'));
+        if (!todo.length) return;
+        const space = (el, ls) => { el.style.letterSpacing = ls ? `${ls}em` : ''; };
         this.CANDIDATES.forEach(ls => {
-            const sc = this._score(el, ls);
-            if (sc < bestScore - 1e-9) { best = ls; bestScore = sc; }
+            todo.forEach(({ el }) => space(el, ls));
+            todo.forEach(item => {
+                const score = this._score(item.el, ls);
+                if (score < item.score - 1e-9) { item.best = ls; item.score = score; }
+            });
         });
-        el.style.letterSpacing = best ? `${best}em` : '';
-        el.dataset.fitWidth = String(width);
+        todo.forEach(({ el, width, best }) => {
+            space(el, best);
+            el.dataset.fitWidth = String(width);
+        });
+    },
+
+    _targets(scope) {
+        return Array.from(scope.querySelectorAll(this.SELECTOR))
+            .filter(el => el.offsetParent !== null && el.textContent.trim().length >= 30);
+    },
+
+    // 지금 보이는 문단만 맞춘다. 본문을 바꿔 끼운 직후, 그리기 전에 불러 글자가 나중에 움직이지 않게 한다
+    runVisible() {
+        if (!this._isMobile()) return;
+        this.fit(this._targets(document).filter(el => {
+            const box = el.getBoundingClientRect();
+            return box.bottom > 0 && box.top < window.innerHeight;
+        }));
     },
 
     run(root) {
@@ -4317,9 +4359,14 @@ const TextFit = {
             });
             return;
         }
-        scope.querySelectorAll(this.SELECTOR).forEach(el => {
-            if (el.offsetParent !== null && el.textContent.trim().length >= 30) this.fit(el);
-        });
+        // 여러 번에 나눠 한다. 한 번에 다 하면 그동안 화면이 손가락을 따라오지 못한다
+        const rest = this._targets(scope);
+        clearTimeout(this._next);
+        const step = () => {
+            this.fit(rest.splice(0, 12).filter(el => el.isConnected));
+            if (rest.length) this._next = setTimeout(step, 16);
+        };
+        step();
     },
 
     init() {
@@ -4445,6 +4492,7 @@ const App = {
         run('SermonsRenderer', () => SermonsRenderer.render(signal));
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
         run('VisitSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-visit-section]'), 'visitSection', signal));
+        run('GreenChurchSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-gc-section]'), 'gcSection', signal));
         run('WorshipSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-worship-section]'), 'worshipSection', signal));
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());
@@ -4509,19 +4557,26 @@ const App = {
         const ready = (document.fonts && document.fonts.ready)
             ? document.fonts.ready
             : Promise.resolve();
-        // 처음 열 때는 바로 옮기고, 잠시 뒤 몇 번 다시 맞춘다. 늦게 끝나는 브라우저 이동이나 레이아웃 변화로
-        // 밀려도 제자리로 돌아온다. 방문자가 화면을 건드리면 곧바로 그만둔다.
+        const settle = this._hashSettler(hash);
+        ready.then(() => requestAnimationFrame(() => this._keepAtHash(hash, settle)));
+        window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
+    },
+
+    // 처음 열 때는 바로 옮기고, 잠시 뒤 몇 번 다시 맞춘다. 늦게 끝나는 브라우저 이동이나 레이아웃 변화로
+    // 밀려도 제자리로 돌아온다. 방문자가 화면을 건드리면 곧바로 그만둔다.
+    _hashSettler(hash) {
         let touched = false;
+        const file = window.location.pathname;
         ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
             window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
-        const settle = () => {
-            if (!touched && window.location.hash === hash) this._scrollToHash(hash, { instant: true });
+        return () => {
+            if (!touched && window.location.hash === hash && window.location.pathname === file) this._scrollToHash(hash, { instant: true });
         };
-        ready.then(() => requestAnimationFrame(() => {
-            settle();
-            [250, 800, 1800].forEach(ms => setTimeout(settle, ms));
-        }));
-        window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
+    },
+
+    _keepAtHash(hash, settle = this._hashSettler(hash)) {
+        settle();
+        [250, 800, 1800].forEach(ms => setTimeout(settle, ms));
     }
 };
 
@@ -4776,7 +4831,6 @@ const MenuOverlay = {
     init() {
         this._trigger = document.getElementById('nav-menu-trigger');
         if (!this._trigger) return;
-        this._buildIndex();
         this._buildOverlay();
         this._bindEvents();
     },
@@ -5090,13 +5144,27 @@ const MenuOverlay = {
     },
 
     _bindEvents() {
+        this._trigger.addEventListener('pointerdown', () => this._prepare());
+        this._fastTap(this._trigger, () => this._trigger);
         this._trigger.addEventListener('click', () => this.open());
 
-        this._overlay.addEventListener('pointerup', (e) => this._holdPress(e));
+        this._fastTap(this._overlay, target => {
+            const el = target.closest('button, a');
+            return el && (el.matches('button') || this._leaves(el) || this._samePage(el.getAttribute('href') || '')) ? el : null;
+        });
+        // 손가락이 닿은 쪽부터 받는다. 떼기까지 걸리는 시간만큼 먼저 준비된다
+        this._overlay.addEventListener('pointerdown', (e) => {
+            const a = e.target.closest('a');
+            if (a && this._leaves(a)) PageSwitch.preload(a);
+        });
         this._overlay.addEventListener('click', (e) => {
             if (e.target.closest('[data-close]')) { this.close(); return; }
             const toggle = e.target.closest('.menu-sitemap-toggle');
-            if (toggle) { this._toggleGroup(toggle); return; }
+            if (toggle) {
+                this._toggleGroup(toggle);
+                if (toggle.getAttribute('aria-expanded') === 'true') this._warmPages([...toggle.nextElementSibling.querySelectorAll('a')]);
+                return;
+            }
             const a = e.target.closest('a');
             if (a) this._handleLinkClick(e, a);
         });
@@ -5130,6 +5198,36 @@ const MenuOverlay = {
                 e.preventDefault(); first.focus();
             }
         });
+    },
+
+    // 아이폰은 손을 뗀 뒤 click을 늦게 보낸다. 제자리에서 짧게 눌렀다 뗐으면 기다리지 않고 바로 누른 것으로 친다(2026-12-26).
+    // preventDefault로 뒤따르는 click을 막는다. 두면 메뉴 단추를 눌렀을 때 같은 자리에 뜬 닫기 단추가 눌린다.
+    // 목록을 밀거나, 미끄러지는 목록을 멈추려고 댄 손가락은 누른 것이 아니다
+    _fastTap(root, pick) {
+        let start = null, scrolled = -Infinity;
+        root.addEventListener('scroll', () => { scrolled = performance.now(); }, { capture: true, passive: true });
+        root.addEventListener('touchstart', (e) => {
+            const at = performance.now();
+            const el = e.touches.length === 1 && at - scrolled > 100 ? pick(e.target) : null;
+            start = el && { el, at, x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+        root.addEventListener('touchend', (e) => {
+            const from = start;
+            start = null;
+            if (!from || !e.cancelable || e.touches.length || scrolled > from.at || performance.now() - from.at > 600) return;
+            const to = e.changedTouches[0];
+            if (Math.hypot(to.clientX - from.x, to.clientY - from.y) > 10) return;
+            e.preventDefault();
+            from.el.click();
+        });
+    },
+
+    // 메뉴가 가리키는 쪽을 미리 받는다. 움직임이 끝난 뒤 하나씩 받아 여닫는 화면을 방해하지 않는다
+    _warmPages(links) {
+        if (navigator.connection?.saveData) return;
+        links.forEach((a, i) => setTimeout(() => {
+            if (this._overlay.classList.contains('is-open')) PageSwitch.preload(a);
+        }, 320 + i * 40));
     },
 
     // 한 번에 한 묶음만 펼친다. null이면 모두 접는다
@@ -5187,19 +5285,21 @@ const MenuOverlay = {
         return !this._samePage(href) && (!a.target || a.target === '_self') && !/^[a-z]+:/i.test(href);
     },
 
-    // 아이폰은 손을 뗀 뒤 click이 늦게 온다. 그 사이 눌린 바탕이 꺼졌다 다시 켜져 깜박였다(2026-12-25).
-    // 손을 떼는 순간 이동 표시를 붙이고, click이 오지 않으면 지운다
-    _holdPress(e) {
-        const a = e.pointerType === 'touch' && e.target.closest('a');
-        if (!a || a.classList.contains('is-going') || !this._leaves(a) || !a.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
-        a.classList.add('is-going');
-        clearTimeout(this._pressTimer);
-        this._pressTimer = setTimeout(() => a.classList.remove('is-going'), 500);
+    // 새로고침 없이 본문만 바꿔 바로 넘어간다. 너무 늦으면 보통 이동으로 돌린다
+    async _switch(target, held) {
+        clearTimeout(this._late);
+        this._late = setTimeout(() => {
+            PageSwitch.cancel();
+            if (held) location.replace(target);
+            else location.assign(target);
+        }, 4000);
+        if (await PageSwitch.go(target, held ? 'replace' : true)) this.close(true);
     },
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
     _handleLinkClick(e, a) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // 새 탭으로 열 때는 메뉴를 그대로 둔다
+        this._afterOpen = null;
         // 새 쪽을 기다리다 한 번 더 눌러도 같은 칸을 바꿔 쓴다. 그냥 두면 뒤로 가기가 한 칸 늘었다
         const held = BackClose.release() || Boolean(history.state?.overlay);
         const href = a.getAttribute('href') || '';
@@ -5207,10 +5307,15 @@ const MenuOverlay = {
         const samePage = this._samePage(href);
         // 다른 쪽으로 갈 때는 메뉴를 닫지 않는다. 먼저 닫으면 지금 쪽이 잠깐 다시 보인 뒤에 새 쪽이 떴다.
         // 메뉴에서 새 쪽으로 바로 넘어가고, 뒤로 돌아왔을 때 열려 있지 않도록 떠난 뒤에 닫는다(pagehide)
-        clearTimeout(this._pressTimer);
         const leaving = this._leaves(a);
         if (leaving) a.classList.add('is-going');
         else this.close();
+        const target = leaving && PageSwitch.canSwitch() && PageSwitch.targetFor(a);
+        if (target) {
+            e.preventDefault();
+            this._switch(target, held);
+            return;
+        }
         // 사파리는 이동을 시작하면 화면을 더 그리지 않는다. 눌린 표시를 그린 다음 떠난다
         const leave = () => {
             if (!held) return;
@@ -5266,6 +5371,7 @@ const MenuOverlay = {
             this._results.innerHTML = '';
             return;
         }
+        if (!this._index) this._buildIndex();   // 쪽을 열 때가 아니라 처음 검색할 때 만든다
         this._loadStaticPages();   // 여는 순간이 아니라 첫 검색 때 받는다. 여는 동작과 겹치면 버벅인다
         this._loadSermonBodies();
         this._overlay?.classList.remove('is-entering');   // 검색어를 지워 목록으로 돌아올 때는 다시 재생하지 않는다
@@ -5315,15 +5421,34 @@ const MenuOverlay = {
         `;
     },
 
-    open() {
+    // 검색어·펼친 묶음·내린 자리를 처음으로 되돌린다. 여는 순간에 하면 화면 배치를 한 번 더 해 늦게 열려서, 닫힌 뒤에 해 둔다(2026-12-26)
+    _reset() {
+        this._used = false;
+        this._input.value = '';
         this._search('');
         this._toggleGroup(null);
-        this._markCurrent();
         this._overlay.querySelectorAll('.is-going').forEach(a => a.classList.remove('is-going'));
-        this._input.value = '';
+    },
+
+    // 손가락이 닿으면 메뉴를 안 보이는 채로 미리 그려 둔다. 처음 그리는 일이 떼는 순간에 몰리면 늦게 열렸다(2026-12-26)
+    _prepare() {
+        if (this._overlay.classList.contains('is-open')) return;
+        if (this._used) this._reset();   // 닫자마자 다시 연 때
+        this._markCurrent();
+        this._overlay.classList.remove('is-gone');
+        this._overlay.classList.add('is-ready');
+        clearTimeout(this._readyTimer);
+        this._readyTimer = setTimeout(() => this._overlay.classList.remove('is-ready'), 1500);   // 누르다 만 때
+    },
+
+    open() {
+        if (this._overlay.classList.contains('is-open')) return;
+        if (!this._overlay.classList.contains('is-ready')) this._prepare();
+        clearTimeout(this._readyTimer);
+        this._used = true;
+        this._overlay.classList.remove('is-ready');
         this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
         this._overlay.setAttribute('aria-hidden', 'false');
-        this._scroller.scrollTop = 0;   // 다시 열면 이전에 내린 자리부터 보였다
         this._trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         // 트랜지션 시작 후 포커스 (모바일 키보드 자동 노출 방지 위해 약간 지연)
@@ -5331,17 +5456,31 @@ const MenuOverlay = {
         if (!matchMedia('(max-width: 768px)').matches) setTimeout(() => this._input.focus(), 60);
         // 열리는 순간에는 메뉴가 아직 visibility:hidden이라 초점을 받지 못한다. 휴대폰에서도 잠깐 뒤에 옮긴다(2026-12-22)
         else setTimeout(() => this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true }), 60);
-        BackClose.opened(() => this.close());
-        HeroPictures.warmAll();
+        // 뒤로 가기 칸과 그림 미리 받기는 메뉴가 한 번 그려진 다음에 한다. 그 전에 닫거나 떠나면 하지 않는다
+        const run = this._afterOpen = () => {
+            if (this._afterOpen !== run) return;
+            this._afterOpen = null;
+            BackClose.opened(() => this.close());
+            HeroPictures.warmAll();
+            if (PageSwitch.canSwitch()) this._warmPages([...this._sitemap.querySelectorAll('.menu-sitemap-title')]);
+        };
+        requestAnimationFrame(() => setTimeout(run));
     },
 
-    close() {
+    // gone: 새 쪽으로 바뀐 뒤라 흐려지는 움직임 없이 바로 사라진다. 초점은 새 쪽 제목에 둔다
+    close(gone = false) {
         if (!this._overlay.classList.contains('is-open')) return;
+        this._afterOpen = null;
+        clearTimeout(this._late);
+        this._overlay.classList.toggle('is-gone', gone);
+        setTimeout(() => { if (this._used && !this._overlay.classList.contains('is-open')) this._reset(); }, 300);   // 사라지는 동안에는 그대로 둔다
         this._overlay.classList.remove('is-open', 'is-entering');
         this._overlay.setAttribute('aria-hidden', 'true');
         this._trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
-        this._trigger.focus();
+        this._input.blur();   // 검색 결과를 눌러 떠날 때 자판을 내린다
+        if (gone) return;
+        this._trigger.focus({ preventScroll: true });
         BackClose.closed();
     }
 };
