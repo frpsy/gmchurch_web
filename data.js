@@ -1607,7 +1607,7 @@ const CHURCH_DATA = {
                 color: "#b8860b",
                 symbol: "star",
                 period: "12월 25일 ~ 주의 세례주일 전날",
-                desc: "말씀이 사람이 되신 기쁨을 기념합니다. 성탄 후 12일간 이어집니다."
+                desc: "말씀이 사람이 되신 기쁨을 기념합니다. 주의 세례주일 전날까지 이어집니다."
             },
             {
                 key: "epiphany",
