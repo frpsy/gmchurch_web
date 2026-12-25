@@ -1208,7 +1208,7 @@ const GivingRenderer = {
 /* ── VisitRenderer ───────────────────────────────────────── */
 const VisitRenderer = {
     // 버스·주차 두 줄. trips가 있으면 출발지별 추천 경로, 없으면 지나는 노선 번호만 보인다
-    _busParking(bus, parking, L) {
+    _busParking({ bus, parking, parkingMap }, L) {
         const chip = r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`;
         return `
                 ${bus ? `<div class="info-row">
@@ -1223,7 +1223,7 @@ const VisitRenderer = {
                 </div>` : ''}
                 <div class="info-row">
                     <strong>${L.parking}</strong>
-                    <span>${parking}</span>
+                    <span>${parking}${parkingMap ? `<a class="visit-parking-link" href="${MapHelper.naverSearch(parkingMap.query)}" target="_blank" rel="noopener noreferrer">${parkingMap.label}</a>` : ''}</span>
                 </div>`;
     },
 
@@ -1267,7 +1267,7 @@ const VisitRenderer = {
                     <strong>${L.car}</strong>
                     <span>${v.car}</span>
                 </div>
-                ${this._busParking(v.bus, v.parking, L)}
+                ${this._busParking(v, L)}
                 ${v.note ? `<p class="visit-note">${v.note}</p>` : ''}
             </div>
             ${move ? `
@@ -1289,7 +1289,7 @@ const VisitRenderer = {
                     <strong>${L.car}</strong>
                     <span>${move.after.car}</span>
                 </div>
-                ${this._busParking(move.after.bus, move.after.parking, L)}
+                ${this._busParking(move.after, L)}
             </div>` : ''}
             ${v.dedication ? `
             <div class="info-card info-card--wide visit-dedication" id="new-church">
