@@ -5884,14 +5884,15 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-fn-ref a::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 24px; block-size: 24px; transform: translate(-50%, -50%); }
 .sermon-fn-ref a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 편집자 주석 목록 */
-.sermon-notes { margin-top: 2.5rem; font-size: var(--fs-label); color: var(--text-muted); line-height: 1.7; }
+.sermon-notes { margin-top: 2.5rem; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.7; }
 .sermon-notes ol { margin: 0; padding-left: 1.25rem; }
 .sermon-notes li + li { margin-top: 0.4rem; }
 .sermon-notes li a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; vertical-align: middle; color: var(--heading); text-decoration: none; }
 .sermon-notes li a.sermon-note-link { display: inline; min-width: 0; min-height: 0; text-decoration: underline; }
 .sermon-figure { margin: 1.5rem auto 2rem; }
 .sermon-figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin: 0 auto; border-radius: 12px; }
-.sermon-figure figcaption { margin-top: 0.5rem; font-size: var(--fs-label); color: var(--text-muted); text-align: center; line-height: 1.6; }
+/* 한 줄이면 가운데, 여러 줄이면 왼쪽으로 읽힌다 */
+.sermon-figure figcaption { width: fit-content; margin: 0.5rem auto 0; font-size: var(--fs-label); color: var(--text-muted); text-align: start; line-height: 1.6; }
 .sermon-notes li a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 본문으로 돌아가기: 주석 글에 섞이는 옅은 화살표(2026-12-12 「본문으로」 글자가 이질적). ↑는 이모지로 바뀌지 않는다. 누름 영역은 위 44px. */
 .sermon-notes li a.sermon-backref { position: relative; display: inline; min-width: 0; min-height: 0; margin-left: 0.15em; color: var(--text-muted); white-space: nowrap; }
@@ -6200,6 +6201,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     overflow-wrap: anywhere;
     text-wrap: balance;
 }
+/* 「제목 - 부제」는 부제를 작은 줄로 내린다. 붙임표는 화면에서만 빼고 글자로는 남겨 공유 제목에 쓴다 */
+.sermon-title-dash { display: none; }
+.sermon-title-sub { display: block; margin-block-start: 0.4em; font-size: 0.65em; font-weight: 650; line-height: 1.35; letter-spacing: -0.02em; }
 .sermon-reading-byline { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: baseline; }
 .sermon-reading-byline span { color: var(--heading); font-weight: 650; }
 .sermon-reading-byline time, .sermon-reading-meta { color: var(--text-muted); font-size: var(--fs-sm); }
@@ -6228,6 +6232,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 .sermon-reading .sermon-body :is(h2, h3) { color: var(--heading); }
 .sermon-reading .sermon-body .sermon-chapter { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+/* 첫 소제목은 바로 위 목차와 간격이 겹치므로 자기 위 여백을 뺀다 */
+.sermon-reading .sermon-body > .sermon-section:first-child { margin-block-start: 0.4rem; }
 .sermon-reading .sermon-body .sermon-subsection { font-size: var(--fs-lead); overflow-wrap: anywhere; }
 .sermon-reading :is(.sermon-body [id], .sermon-notes li[id], .sermon-fn-ref a) {
     scroll-margin-top: calc(var(--nav-h) + 1.25rem);
@@ -6315,13 +6321,14 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn):hover { background: var(--md-fill); }
 .sermon-actions :only-child { grid-column: 1 / -1; }
 .sermon-share-status { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-label); text-align: center; }
-.sermon-share-status:empty { display: none; }
+/* 비었을 때도 접근성 트리에 남겨야 화면 낭독기가 「주소를 복사했습니다」를 읽는다 */
+.sermon-share-status:empty { position: absolute; }
 .sermon-reading :focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
 
 @media (min-width: 70rem) {
-    .sermon-reading article { max-inline-size: 65rem; }
+    .sermon-reading article { max-inline-size: 61rem; }   /* 머리글 로고·메뉴와 같은 좌우 선 */
     .sermon-reading-header { max-inline-size: var(--sermon-measure); margin-inline-start: auto; }
-    .sermon-reading-layout { grid-template-columns: minmax(0, 17rem) minmax(0, var(--sermon-measure)); justify-content: space-between; gap: 3rem; }
+    .sermon-reading-layout { grid-template-columns: minmax(0, 15rem) minmax(0, var(--sermon-measure)); justify-content: space-between; gap: 3rem; }
     /* 60px 제목은 -0.04em이면 글자가 붙어 보인다 */
     .sermon-reading h1 { letter-spacing: -0.03em; }
     .sermon-reading .sermon-toc {
@@ -6373,6 +6380,16 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 @media (min-width: 40rem) {
     .sermon-pager { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sermon-pager-link--next { grid-column: 2; text-align: end; align-items: flex-end; }
+    .sermon-pager-link:only-child { grid-column: 1 / -1; }
+}
+/* 종이에는 글만 남긴다. 접힌 말씀 배경은 app.js가 인쇄 직전에 펼친다 */
+@media print {
+    .sermon-reading :is(.sermon-toc, .sermon-pager, .sermon-actions), .sermon-reading-header .sermon-archive-link, .sermon-notes li a.sermon-backref { display: none; }
+    .sermon-reading { padding: 0; }
+    .sermon-reading-layout { display: block; }
+    .sermon-figure, .sermon-books li { break-inside: avoid; }
+    .sermon-figure img { max-height: 9cm; }
+    .sermon-body :is(h2, h3) { break-after: avoid; }
 }
 
 /* ── 2026-11-27 화면 점검 보완 ─────────────────────────── */
