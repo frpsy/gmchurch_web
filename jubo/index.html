@@ -807,7 +807,10 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 
   const coverH = () => `${Math.round(Math.min(innerHeight * .46, 360))}px`;
   // 높이 한도 안에서 카드 폭을 다 채우지 못하는 그림은 액자처럼 둔다(.tall). 비율 하나로 정하면 작은 화면에서 양옆이 어중간하게 비었다(2026-12-25)
-  const framed = c => (c.width || 616) / (c.height || 410) * parseInt(coverH(), 10) < app.clientWidth - parseFloat(getComputedStyle(app).paddingLeft) * 2;
+  const framed = c => {
+    const main = document.getElementById('app');
+    return (c.width || 616) / (c.height || 410) * parseInt(coverH(), 10) < main.clientWidth - parseFloat(getComputedStyle(main).paddingLeft) * 2;
+  };
 
   function render({ jubo, book, order, news, verse, readings, dates = [], lost = {} }) {
     const lit = season(jubo);
