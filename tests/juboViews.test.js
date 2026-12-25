@@ -63,6 +63,15 @@ describe('순서지 새 디자인', () => {
         expect(css).toContain('html[data-flow] .now-row{display:flex');
     });
 
+    // 2026-12-25 사용자 요청 「화면꺼짐 방지」. 아이폰은 눌렀다 뗀 뒤의 요청만 받아 준다
+    it('화면 켜 두기는 받아 줄 때까지 손을 뗄 때마다 다시 청한다', () => {
+        const fn = /function keepAwake\(\)[\s\S]*?\n  \}/.exec(html)[0];
+        expect(fn).toContain("['touchend', 'click', 'keydown']");
+        expect(fn).not.toContain('once: true');
+        expect(fn).toContain("'visibilitychange', req");
+        expect(html).toContain('id="awake" hidden');
+    });
+
     it('교회소식은 첫 화면과 예배 순서에서 바로 가고, 인쇄에는 한 번만 나온다', () => {
         expect(html).toContain('<a class="tab" href="#news">소식</a>');
         expect(html).toMatch(/class="quick">.*href="#news"/);
