@@ -14,7 +14,7 @@ const loadLogo = calendar => new Function('LiturgicalCalendar',
 const logo = loadLogo(LiturgicalCalendar);
 
 describe('머리글 방패의 절기 색', () => {
-    const DEFAULT = '#F14624', PURPLE = '#532669', GOLD = '#126347', RED = '#AA1630';
+    const DEFAULT = '#F14624', PURPLE = '#92278F', GOLD = '#39B54A', RED = '#AA1630';
     const at = iso => logo.seasonShieldColors(new Date(iso)).red;
 
     // 서울 자정을 앞뒤로 1분씩 본다. 2027년 부활주일은 3월 28일이다

@@ -65,7 +65,7 @@ gmchurch_web/
 
 **교회 로고 단일 소스(2026-12-24, BI 원안)**: `app.js` 상단의 `SHIELD_*`(방패·상징)와 `WORDMARK_*`(글자 도안)를 `shieldSVG()`·`wordmarkSVG()`·`brandLockup()`이 그린다.
 머리글과 교회 소개가 함께 쓴다. 푸터는 이름을 글자로만 적는다. 주홍 `#F14624`는 고정이고, 연두는 `--logo-green`(`#59c134`)이다. 둘 다 BI 원안이고 화면 모드와 관계없이 같다. 글자는 `currentColor`다. 글꼴 파일은 쓰지 않는다.
-머리글(전체 메뉴 창 포함) 방패만 절기에 따라 바뀐다(2026-12-25). `seasonShieldColors()`가 서울 날짜로 `LiturgicalCalendar.compute()`의 절기를 구해 `SEASON_SHIELDS`에서 색을 고른다. 대림·사순은 자색, 성탄·부활은 금색, 성주간·성령강림주일은 홍색이고, 연중 시기와 오류 때는 기본형이다. 교회 소개·favicon·공유 이미지는 늘 기본형이다. 자동 전환을 끄려면 `SEASON_SHIELDS`를 `{}`로 비운다.
+머리글(전체 메뉴 창 포함) 방패만 절기에 따라 바뀐다(2026-12-25). `seasonShieldColors()`가 서울 날짜로 `LiturgicalCalendar.compute()`의 절기를 구해 `SEASON_SHIELDS`에서 색을 고른다. 대림·사순은 자색(원안 05), 성탄·부활은 금색(원안 04), 성주간·성령강림주일은 홍색(새로 만든 red.svg)이고, 연중 시기와 오류 때는 기본형이다. 교회 소개·favicon·공유 이미지는 늘 기본형이다. 자동 전환을 끄려면 `SEASON_SHIELDS`를 `{}`로 비운다.
 favicon.svg는 작은 크기에서 뭉개지지 않게 상징을 빼고 네 칸 색만 남겼다. apple-touch-icon·OG 이미지는 `scripts/brand/`에서 만든다.
 
 ---

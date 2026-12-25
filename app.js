@@ -13,11 +13,12 @@
    주홍(#F14624)과 연두(#59C134, --logo-green) 모두 BI 원안 그대로다. 사이트의 다른 색을 로고에 맞춘다(2026-12-24 사용자 결정).
    글자는 currentColor라 어두운 바탕에서 흰색으로 바뀐다. */
 const SHIELD_COLORS = { red: '#F14624', green: 'var(--logo-green)' };
-/* 머리글 방패만 절기에 따라 색을 바꾼다(2026-12-25 사용자 지시). 색은 BI 절기 방패 3종(purple·gold·red.svg) 그대로다.
-   red 자리(잔·하트)는 흰 문양, green 자리(G·십자가)는 mark 색 문양. 여기 없는 절기(연중)는 원안 기본형이다. */
-const SHIELD_PURPLE = { red: '#532669', green: '#FFA455', mark: '#532669' };
-const SHIELD_GOLD   = { red: '#126347', green: '#FFCC40', mark: '#126347' };
-const SHIELD_RED    = { red: '#AA1630', green: '#FFCC40', mark: '#AA1630' };
+/* 머리글 방패만 절기에 따라 색을 바꾼다(2026-12-25 사용자 지시 「최대한 원안을 쓰고, 안 되면 새 방패」).
+   자색은 제작사 원안 05, 금색은 원안 04다. 원안의 빨강(01·06)은 기본형이나 성탄 색처럼 보여 홍색만 새 방패(red.svg)를 쓴다.
+   red는 잔·하트 칸, green은 G·십자가 칸, onRed·onGreen은 그 위의 문양 색이다. 여기 없는 절기(연중)는 기본형이다. */
+const SHIELD_PURPLE = { red: '#92278F', green: '#F15A29', onRed: '#F15A29', onGreen: '#92278F' };
+const SHIELD_GOLD   = { red: '#39B54A', green: '#FFCC40', onRed: '#FFCC40', onGreen: '#39B54A' };
+const SHIELD_RED    = { red: '#AA1630', green: '#FFCC40', onRed: '#FFFFFF', onGreen: '#AA1630' };
 const SEASON_SHIELDS = {
     advent: SHIELD_PURPLE, lent: SHIELD_PURPLE,
     christmas: SHIELD_GOLD, easter: SHIELD_GOLD,
@@ -40,7 +41,7 @@ function shieldSVG(colors = SHIELD_COLORS) {
     const marks = field => Object.values(SHIELD_SYMBOLS).filter(m => m.color === field).map(m => m.d).join('');
     return `<svg class="brand-shield" viewBox="0 0 100.1 119.8" aria-hidden="true" focusable="false">${
         Object.entries(SHIELD_FIELDS).map(([key, d]) => `<path style="fill:${colors[key]}" d="${d}"/>`).join('')
-    }<path fill="#fff" d="${marks('red')}"/><path fill="${colors.mark || '#fff'}" d="${marks('green')}"/></svg>`;
+    }<path fill="${colors.onRed || '#fff'}" d="${marks('red')}"/><path fill="${colors.onGreen || '#fff'}" d="${marks('green')}"/></svg>`;
 }
 
 // 오늘 절기의 방패 색. 어느 나라에서 열어도 서울 날짜로 고르고, 계산하지 못하면 기본형을 쓴다
