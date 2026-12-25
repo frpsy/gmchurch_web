@@ -37,7 +37,7 @@ describe('푸터 배치', () => {
     });
 
     it('네이버 지도를 여는 주소 줄은 메뉴와 헷갈리지 않게 「주소」라고 부른다', () => {
-        expect(footer).toContain("${icon('map')} 주소</span>");
+        expect(footer).toContain('<span class="footer-info-label">주소</span>');
         expect(footer).not.toContain('오시는 길');
     });
 
