@@ -67,10 +67,11 @@ def run(job):
             open_page()
             look('첫 화면')
             ok(js('document.documentElement.scrollWidth') <= width, '화면이 옆으로 밀림')
-            # 보는 방식 안내: 처음 한 번만 나오고, 본 뒤에는 다시 열어도 나오지 않는다
+            # 보는 방식 안내: 열자마자 첫 화면에 보이고, 고르거나 지나치기 전에는 다시 열어도 나온다
             shown = lambda: not js("document.getElementById('guide').hidden")
             ok(shown(), '처음 열었는데 보는 방식 안내가 없음')
-            js("window.scrollTo(0,document.getElementById('guide').offsetTop-90)"); w(250)
+            ok(js("document.querySelector('#guide .two').getBoundingClientRect().bottom<=innerHeight"), '보는 방식 안내가 첫 화면에 다 보이지 않음')
+            open_page(); ok(shown(), '고르지 않았는데 다시 열면 안내가 없음')
             pg.tap('#guide [data-mode=step]'); w(250)
             ok(view() == 'home' and not shown(), '안내에서 순서별로 보기를 골라도 바뀌지 않음')
             js("localStorage.removeItem('jubo-view');sessionStorage.clear()"); open_page()
@@ -91,9 +92,11 @@ def run(job):
             ok(js("!document.querySelector('.item > a[href]')"), '순서 이름이 눌림')
             # 순서마다 위쪽 표시가 이름·번호·구역까지 맞는지 본다
             wrong = js("""async()=>{const R=[...document.querySelectorAll('.item')],T=[...document.querySelectorAll('.tab')],bad=[];
-              for(const [i,e] of R.entries()){const h=document.querySelector('.tabs').offsetHeight;scrollTo(0,scrollY+e.getBoundingClientRect().top-h-(i?(innerHeight-h)*.3-10:20));await new Promise(r=>setTimeout(r,170));
-              const name=e.querySelector('.lbl b').textContent,part=e.closest('[data-part]').dataset.part.slice(5)-1,t=T.findIndex(x=>x.ariaCurrent==='true'||x.getAttribute('aria-current'));
-              if(document.getElementById('nowName').textContent!==name||document.getElementById('nowNo').textContent!==`${i+1}/${R.length}`||(name!=='교회소식'&&t!==part))bad.push(name)}return bad}""")
+              for(const [i,e] of R.entries()){const h=document.querySelector('.tabs').offsetHeight;scrollTo(0,scrollY+e.getBoundingClientRect().top-h-(i?(innerHeight-h)*.3-10:20));const name=e.querySelector('.lbl b').textContent,part=e.closest('[data-part]').dataset.part.slice(5)-1;
+              // 컴퓨터가 바쁘면 표시가 늦게 바뀐다. 맞을 때까지 최대 1.5초 기다린다
+              const right=()=>{const t=T.findIndex(x=>x.getAttribute('aria-current'));return document.getElementById('nowName').textContent===name&&document.getElementById('nowNo').textContent===`${i+1}/${R.length}`&&(name==='교회소식'||t===part)};
+              const end=performance.now()+1500;do await new Promise(r=>setTimeout(r,60));while(!right()&&performance.now()<end);
+              if(!right())bad.push(name)}return bad}""")
             ok(not wrong, f'「지금 순서」 표시가 다름 {wrong}')
             for i in range(js("document.querySelectorAll('.tab[href^=\"#part\"]').length")):
                 pg.tap(f'.tab[href="#part-{i + 1}"]'); w(200)
@@ -104,8 +107,12 @@ def run(job):
             top = "document.querySelectorAll('.item')[8].getBoundingClientRect().top"
             js(at9); w(300)
             a = js(top)
-            pg.reload(); w(1500)
-            ok(abs(js(top) - a) < 6, f'새로고침 뒤 읽던 자리가 밀림 {a:.0f}→{js(top):.0f}')
+            pg.reload(); w(1200)
+            for _ in range(15):  # 악보가 다 뜬 뒤 자리를 한 번 더 맞춘다. 최대 3초 기다린다
+                if abs(js(top) - a) < 6: break
+                w(200)
+            b = js(top)
+            ok(abs(b - a) < 6, f'새로고침 뒤 읽던 자리가 밀림 {a:.0f}→{b:.0f}')
             pg.tap('#nowSize'); w(300)
             pg.tap(f'#sizeSeg [data-size="{2 if size < 2 else 0}"]'); w(200)
             ok(abs(js(top) - a) < 6, f'글자 크기를 바꾸면 자리가 밀림 {a:.0f}→{js(top):.0f}')

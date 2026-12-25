@@ -61,7 +61,9 @@ describe('순서지 새 디자인', () => {
     // 2026-12-25 사용자 확정: 처음 온 분께 보는 방식을 움직이는 그림으로 알리되 본문은 막지 않는다
     it('보는 방식 안내는 한 번만 나오고, 움직임은 세 번에서 멈춘다', () => {
         expect(html).toContain('id="guide" aria-labelledby="h-guide" hidden');
-        expect(html).toContain("localStorage.getItem(SEEN) || localStorage.getItem('jubo-view')");
+        expect(html).toContain('guide.hidden = !!localStorage.getItem(SEEN)');
+        // 표지보다 앞이라야 아이폰 첫 화면에 보인다
+        expect(html).toMatch(/\$\{GUIDE\}\s*<article class="card cover">/);
         expect(css).toMatch(/\.play \.reel\{animation:reel [^}]* 3\}/);
         // 사파리가 빈 화면으로 그리지 않게 자리 값으로 옮긴다
         expect(/@keyframes reel\{.*\}/.exec(css)[0]).not.toContain('transform');
@@ -109,7 +111,10 @@ describe('순서지 새 디자인', () => {
     it('표지 그림은 스크롤로 주소창이 접혀도 크기가 바뀌지 않는다', () => {
         const rules = [...css.matchAll(/\.cover[^{}]*\{([^}]*)\}/g)].map(m => m[1]).join(';');
         expect(rules).not.toMatch(/\dd?vh/);
-        expect(html).toContain('--h:${Math.round(Math.min(innerHeight * .46, 360))}px');
+        expect(html).toContain('Math.round(Math.min(innerHeight * .46, 360))}px');
+        expect(html).toContain('--h:${coverH()}');
+        // 휴대폰을 돌렸을 때(폭이 바뀔 때)만 다시 정한다
+        expect(html).toContain('if (innerWidth === wide) return;');
     });
 
     it('표지의 집전·설교·예식은 이름표를 붙여 한 줄씩 나눈다', () => {
