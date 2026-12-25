@@ -31,7 +31,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(d.visit.parkingMap.query).toContain('연동로 89');
         expect(d.visit.car).toContain('연동로 89');
         expect(d.visit.floors).toHaveLength(4);
-        expect(d.visit.dedication.lead).toContain('1월 24일');
+        expect(d.visit.dedication.lead.replaceAll('&nbsp;', ' ')).toContain('1월 24일');
         expect(d.childrenWorship.place).toBe('3층 어린이 예배실');
         expect(d.worship.main.find(s => s.id === 'children').place).toBe('3층 어린이 예배실');
         const text = JSON.stringify([d.info, d.visit, d.home.worship, d.childrenWorship, d.worship.main]);

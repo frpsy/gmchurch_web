@@ -27,7 +27,11 @@ it.each([
     ['주차장', 'visit.html#parking'],
     ['영아', 'children.html'],
     ['유튜브', 'videos.html'],
-    ...(CHURCH_DATA.visit.move ? [['새 성당', 'visit.html#new-church'], ['이사', 'visit.html#new-church'], ['부천', 'visit.html#new-church']] : []),
+    ['전례색', 'sundays.html#seasons'],
+    ['사순절', 'sundays.html#seasons'],
+    ['순서지', 'bulletin.html'],
+    ['목사', 'about.html#priest-section'],
+    ...(CHURCH_DATA.visit.move ? [['새 성당', 'visit.html#new-church'], ['이사', 'visit.html#new-church'], ['부천', 'visit.html#new-church'], ['축성식', 'visit.html#new-church']] : []),
 ])('「%s」 검색은 %s를 찾는다', (q, href) => {
     expect(hrefs(q)).toContain(href);
 });
@@ -64,4 +68,30 @@ it.runIf(CHURCH_DATA.visit.move)('첫 화면 한 줄은 성탄 안내가 끝난 
     expect(first('2026-12-25T12:00:00+09:00')).toBeUndefined();
     expect(first('2026-12-26T12:00:00+09:00')).toBe('새 성당으로 옮깁니다');
     expect(home._activeNotices(notices, new Date('2027-01-25T00:01:00+09:00'))).toHaveLength(0);
+});
+
+it('질문을 찾으면 그 질문 자리로 간다. 주소가 faq.html의 항목과 짝이 맞는다(2026-12-25)', () => {
+    const html = readFileSync(join(__dirname, '..', 'faq.html'), 'utf-8');
+    const found = overlay._extractContent().filter(i => i.group === '자주 묻는 질문');
+    expect(found.length).toBeGreaterThan(10);
+    for (const { label, href } of found) {
+        const at = html.indexOf(`id="${href.split('#')[1]}"`);
+        expect(at, href).toBeGreaterThan(0);
+        expect(html.slice(at, html.indexOf('</summary>', at)), href).toContain(label);
+    }
+});
+
+it('전례독서는 오늘이 주일이면 오늘, 아니면 다가오는 주일로 연다', () => {
+    const renderer = runInContext('SundaysRenderer', sandbox);
+    const list = ['2026-12-20', '2026-12-27', '2027-01-03'].map(date => ({ date }));
+    const at = (y, m, d) => {
+        runInContext(`globalThis.RealDate ??= Date; Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [${y}, ${m - 1}, ${d}, 12])); } }`, sandbox);
+        const { date } = list[renderer._lectionaryFindIdx(list)];
+        runInContext('Date = RealDate', sandbox);
+        return date;
+    };
+    expect(at(2026, 12, 20)).toBe('2026-12-20');
+    expect(at(2026, 12, 21)).toBe('2026-12-27');
+    expect(at(2026, 12, 26)).toBe('2026-12-27');
+    expect(at(2026, 12, 28)).toBe('2027-01-03');
 });
