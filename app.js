@@ -2569,6 +2569,63 @@ const ChurchSky = {
     },
 };
 
+/* ── HeroPictures — 갈 쪽의 첫 화면 그림을 미리 받는다(2026-12-26) ─────────
+   새 쪽이 뜬 뒤에 받으면 글이 먼저 나오고 그림 자리가 0.1~0.4초 비었다. 누르는 순간에 받기 시작해도 늦다.
+   그래서 화면에 보이는 링크가 가리키는 쪽의 그림을, 메뉴를 열면 모든 쪽 그림을 받는다.
+   그림을 바꾸면 여기 이름도 바꾼다(tests/heroPictures.test.js가 HTML과 맞춰 본다). */
+const HeroPictures = {
+    NAMES: {
+        'about.html': 'clergy-v8', 'community.html': 'community-v8', 'greenchurch.html': 'greenchurch-v3', 'media.html': 'media-v8',
+        'sundays.html': 'sundays', 'visit.html': 'visit-v4', 'worship.html': 'worship-v8',
+    },
+    _kept: new Map(),   // 받은 그림을 놓지 않아야 새 쪽이 뜰 때까지 버려지지 않는다
+
+    _source(file) {
+        if (file === 'index.html') return {
+            sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px',
+            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.isNight(Date.now()) ? 'night' : 'day'}-${w}.webp ${w}w`).join(', '),
+        };
+        const name = this.NAMES[file];
+        return name && {
+            sizes: '(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px',
+            srcset: `images/hero/wide/${name}-800.webp 800w, images/hero/wide/${name}.webp 1080w`,
+        };
+    },
+
+    warm(file) {
+        if (this._kept.has(file) || file === NavRenderer._currentPage() || navigator.connection?.saveData) return;
+        const source = this._source(file);
+        if (!source) return;
+        const img = new Image();
+        img.fetchPriority = 'low';   // 지금 보는 쪽이 쓰는 파일보다 먼저 받지 않는다
+        img.onerror = () => this._kept.delete(file);   // 못 받았으면 다음에 다시
+        img.sizes = source.sizes;
+        img.srcset = source.srcset;
+        this._kept.set(file, img);
+    },
+
+    warmAll() { ['index.html', ...Object.keys(this.NAMES)].forEach(file => this.warm(file)); },
+
+    // 지금 쪽을 다 받은 뒤에 시작한다
+    watch(signal) {
+        if (typeof IntersectionObserver !== 'function') return;
+        const start = () => {
+            if (signal.aborted) return;
+            const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+                if (!isIntersecting) return;
+                seen.unobserve(target);
+                this.warm(target.pathname.split('/').pop() || 'index.html');
+            }));
+            document.querySelectorAll('#main-nav a[href], main a[href], footer a[href]').forEach(a => {
+                if (a.origin === location.origin && !a.closest('.menu-overlay')) seen.observe(a);
+            });
+            signal.addEventListener('abort', () => seen.disconnect(), { once: true });
+        };
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true, signal });
+    },
+};
+
 /* ── PageSwitch (전체 새로고침 없이 본문만 전환) ─────────────── */
 // 화면을 밀어 메뉴를 오갈 때 쓴다. 링크의 새 페이지를 받아
 // <main>만 바꿔 끼우고, 그 페이지의 렌더러를 다시 돌린다. 주소와 뒤로 가기도 따라간다.
@@ -4394,6 +4451,7 @@ const App = {
         run('SermonReading', () => SermonReading.render(signal));
         run('SermonShare', () => SermonShare.render(signal));
         run('ReadingTools', () => ReadingTools.render(signal));
+        run('HeroPictures', () => HeroPictures.watch(signal));
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
 
@@ -5274,6 +5332,7 @@ const MenuOverlay = {
         // 열리는 순간에는 메뉴가 아직 visibility:hidden이라 초점을 받지 못한다. 휴대폰에서도 잠깐 뒤에 옮긴다(2026-12-22)
         else setTimeout(() => this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true }), 60);
         BackClose.opened(() => this.close());
+        HeroPictures.warmAll();
     },
 
     close() {
