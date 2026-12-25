@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { LiturgicalCalendar } from './helpers/loadData.js';
+import { LiturgicalCalendar, CHURCH_DATA } from './helpers/loadData.js';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
@@ -10,7 +10,7 @@ const css = read('style.css');
 // app.js 앞머리(로고 부분)만 떼어 실제 함수로 돌린다
 const logoCode = app.slice(app.indexOf('const SHIELD_COLORS'), app.indexOf('let iconSprite'));
 const loadLogo = calendar => new Function('LiturgicalCalendar',
-    `${logoCode}; return { shieldSVG, seasonShieldColors, brandLockup, SHIELD_COLORS };`)(calendar);
+    `${logoCode}; return { shieldSVG, seasonShieldColors, brandLockup, SHIELD_COLORS, SEASON_SHIELDS };`)(calendar);
 const logo = loadLogo(LiturgicalCalendar);
 
 describe('머리글 방패의 절기 색', () => {
@@ -42,7 +42,15 @@ describe('머리글 방패의 절기 색', () => {
         expect(at(NaN)).toBe(DEFAULT);
     });
 
-    it('교회 소개는 늘 기본형이고, 머리글만 절기 색을 쓴다', () => {
+    it('교회 소개의 절기별 로고가 실제 배정과 같다', () => {
+        const { seasons } = CHURCH_DATA.logo;
+        const shown = seasons.items.map(i => [i.names.join(), (logo.SEASON_SHIELDS[i.key] || logo.SHIELD_COLORS).red]);
+        expect(shown).toEqual([['성탄절,부활절', GOLD], ['연중 시기', DEFAULT], ['대림절,사순절', PURPLE], ['성주간,성령강림주일', RED]]);
+        const { christmas, easter, advent, lent, holyweek, pentecost } = logo.SEASON_SHIELDS;
+        expect([christmas === easter, advent === lent, holyweek === pentecost]).toEqual([true, true, true]);
+    });
+
+    it('교회 소개의 큰 로고와 조합은 늘 기본형이고, 머리글만 절기 색을 쓴다', () => {
         expect(logo.shieldSVG()).toContain(DEFAULT);
         expect(app.match(/shieldSVG\(seasonShieldColors\(\)\)/g)).toHaveLength(1);
     });

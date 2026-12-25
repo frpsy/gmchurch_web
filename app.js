@@ -1470,7 +1470,7 @@ const ClergyRenderer = {
     _logo() {
         const el = document.getElementById('logo-content');
         if (!el || !CHURCH_DATA.logo) return;
-        const { eyebrow, title, church } = CHURCH_DATA.logo;
+        const { eyebrow, title, church, seasons } = CHURCH_DATA.logo;
         const { info } = CHURCH_DATA;
 
         const variant = v => `
@@ -1503,12 +1503,30 @@ const ClergyRenderer = {
             </div>
             <ul class="logo-variants" aria-label="로고 조합">${church.variants.map(variant).join('')}</ul>` : '';
 
+        const today = seasonShieldColors();
+        const seasonsHtml = seasons ? `
+            <div class="logo-seasons">
+                <h3 class="logo-lead">${seasons.title}</h3>
+                <p>${seasons.desc}</p>
+                <ul class="logo-season-list">
+                    ${seasons.items.map(({ key, names }) => {
+                        const colors = SEASON_SHIELDS[key] || SHIELD_COLORS;
+                        return `
+                    <li>
+                        ${shieldSVG(colors)}
+                        ${names.map(n => `<strong>${n}</strong>`).join('')}
+                        ${colors === today ? '<span class="logo-season-now">지금</span>' : ''}
+                    </li>`;
+                    }).join('')}
+                </ul>
+            </div>` : '';
+
         el.innerHTML = `
             <div class="section-header logo-head">
                 ${eyebrow ? `<p class="section-eyebrow">${eyebrow}</p>` : ''}
                 <h2 class="section-title">${title}</h2>
             </div>
-            ${churchHtml}
+            ${churchHtml}${seasonsHtml}
         `;
     },
 

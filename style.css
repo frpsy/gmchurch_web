@@ -2108,8 +2108,31 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 .logo-lockup--vertical .brand-denomination { width: 58px; }
 .logo-lockup--vertical .brand-name { width: 66px; }
 .nowrap-pair { white-space: nowrap; }
+/* 상단 로고의 절기별 색. BI 조합 아래에 따로 둔다. 상자 없이 방패만 나란히 놓는다 */
+.logo-seasons { max-width: 900px; margin: 4rem auto 0; text-align: center; }
+.logo-season-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    margin-top: 2rem;
+    list-style: none;
+}
+.logo-season-list .brand-shield { width: 72px; margin: 0 auto 0.9rem; }
+.logo-season-list strong { display: block; font-size: var(--fs-md); font-weight: 700; line-height: 1.5; color: var(--heading); }
+.logo-season-now {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    background: var(--green-light);
+    color: var(--heading);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
 @media (max-width: 600px) {
     .logo-variants { grid-template-columns: 1fr; gap: 1.25rem; }
+    .logo-seasons { margin-top: 3rem; }
+    .logo-season-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .logo-swatches {
     list-style: none;

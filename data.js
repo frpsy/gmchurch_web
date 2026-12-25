@@ -367,6 +367,17 @@ const CHURCH_DATA = {
                 { type: "horizontal", label: "가로형" },
                 { type: "vertical", label: "세로형" }
             ]
+        },
+        // 홈페이지 상단 로고의 절기별 색. BI 문서의 내용이 아니라 홈페이지 운영 설명이라 따로 둔다(2026-12-25). key의 색은 app.js SEASON_SHIELDS
+        seasons: {
+            title: "절기마다 달라지는 로고",
+            desc: "홈페이지 맨 위 로고는 교회력에 맞춰 색이 바뀝니다.",
+            items: [
+                { key: "christmas", names: ["성탄절", "부활절"] },
+                { key: "ordinary", names: ["연중 시기"] },
+                { key: "lent", names: ["대림절", "사순절"] },
+                { key: "holyweek", names: ["성주간", "성령강림주일"] }
+            ]
         }
     },
 
