@@ -152,9 +152,9 @@ export function renderSermon(item, { prev, next } = {}) {
     const extras = renderExtras(item.extras, pageId);
     const date = item.date.split('-').map(Number);
     const titleText = escape(title);
-    // 검색 결과와 공유 카드에 뜨는 설명. 핵심 문장이 있으면 앞에 둔다
-    const byline = `${item.preacher}의 ${kind} · ${date[0]}년 ${date[1]}월 ${date[2]}일`;
-    const summary = escape(item.quote ? `“${item.quote}” ${byline}` : byline);
+    // 검색 결과와 공유 카드에 뜨는 설명. 카톡은 두 줄에서 자르므로 누구의 글인지 먼저 쓴다
+    const day = `${date[0]}년 ${date[1]}월 ${date[2]}일`;
+    const summary = escape([`${item.preacher}의 ${kind}`, item.quote && `“${item.quote}”`, day].filter(Boolean).join(' · '));
     // 목록 페이지의 제목·설명 문구가 바뀌어도 치환되도록 템플릿에서 읽는다. 없으면 멈춘다.
     const listTitle = template.match(/<title>([^<]+)<\/title>/)?.[1];
     const listSummary = template.match(/<meta name="description" content="([^"]+)"/)?.[1];
