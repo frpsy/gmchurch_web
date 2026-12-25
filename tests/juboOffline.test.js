@@ -73,6 +73,18 @@ describe('인터넷이 끊긴 곳에서 순서지 열기', () => {
         expect([...store.keys()]).toEqual([SCOPE, 'https://church.test/b.png']);
     });
 
+    it('파일 하나를 잠깐 놓쳐도 다시 받아 저장한다', async () => {
+        const { store, net, save } = boot();
+        let missed = 0;
+        net.reply = async u => {
+            if (u.endsWith('b.png') && missed < 2) { missed++; if (missed === 1) throw new TypeError('끊김'); return new Response('', { status: 503 }); }
+            return new Response('이번 주');
+        };
+        await save([SCOPE, 'https://church.test/b.png']);
+        expect(missed).toBe(2);
+        expect(store.size).toBe(2);
+    });
+
     it('이번 주 순서지만 저장하고, 저장분을 보여 줄 때는 알린다', () => {
         expect(html).toContain('if (key === currentKey(dates)) saveOffline();');
         expect(html).toContain("updateViaCache: 'none'");

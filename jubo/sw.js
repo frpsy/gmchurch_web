@@ -36,9 +36,13 @@ self.addEventListener('message', e => {
   e.waitUntil((async () => {
     // 하나라도 못 받으면 저장해 둔 것을 그대로 둔다. 새것과 옛것이 섞이지 않는다
     const got = await Promise.all(e.data.save.map(async url => {
-      const r = await fetch(url, { cache: /\.json$|\/$/.test(bare(url)) ? 'no-cache' : 'default' });
-      if (!r.ok) throw new Error(url);
-      return [bare(url), r];
+      // 휴대폰 인터넷은 한두 개를 놓치기 쉽다. 놓친 것은 3초 쉬고 두 번 더 받는다
+      for (let left = 2; ; left--) {
+        const r = await fetch(url, { cache: /\.json$|\/$/.test(bare(url)) ? 'no-cache' : 'default' }).catch(() => null);
+        if (r?.ok) return [bare(url), r];
+        if (!left) throw new Error(url);
+        await new Promise(ok => setTimeout(ok, 3000));
+      }
     }));
     const c = await caches.open(CACHE), keep = new Set(got.map(([u]) => u));
     await Promise.all(got.map(([u, r]) => c.put(u, r)));
