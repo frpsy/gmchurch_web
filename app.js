@@ -4492,6 +4492,14 @@ const SermonReading = {
             span.replaceWith(link);
         });
 
+        // 접어 둔 「말씀 배경」도 종이에는 나오게 인쇄하는 동안만 펼친다
+        const context = layout.querySelector('.sermon-context');
+        if (context) {
+            let wasOpen = context.open;
+            window.addEventListener('beforeprint', () => { wasOpen = context.open; context.open = true; }, { signal });
+            window.addEventListener('afterprint', () => { context.open = wasOpen; }, { signal });
+        }
+
         const toc = layout.querySelector('.sermon-toc');
         if (!toc) return;
         const wide = window.matchMedia(this._WIDE);
