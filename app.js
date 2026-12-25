@@ -14,10 +14,10 @@
    글자는 currentColor라 어두운 바탕에서 흰색으로 바뀐다. */
 const SHIELD_COLORS = { red: '#F14624', green: 'var(--logo-green)' };
 /* 머리글 방패만 절기에 따라 색을 바꾼다(2026-12-25 사용자 지시 「최대한 원안을 쓰고, 안 되면 새 방패」).
-   자색은 제작사 원안 05, 금색은 원안 04다. 원안의 빨강(01·06)은 기본형이나 성탄 색처럼 보여 홍색만 새 방패(red.svg)를 쓴다.
+   자색은 제작사 원안 03이고, 금색과 홍색은 새 방패(gold·red.svg)다. 원안 04·05는 문양이 흐려 사용자가 바꿨다(같은 날).
    red는 잔·하트 칸, green은 G·십자가 칸, onRed·onGreen은 그 위의 문양 색이다. 여기 없는 절기(연중)는 기본형이다. */
-const SHIELD_PURPLE = { red: '#92278F', green: '#F15A29', onRed: '#F15A29', onGreen: '#92278F' };
-const SHIELD_GOLD   = { red: '#39B54A', green: '#FFCC40', onRed: '#FFCC40', onGreen: '#39B54A' };
+const SHIELD_PURPLE = { red: '#9E1F63', green: '#F15A29', onRed: '#FFFFFF', onGreen: '#FFFFFF' };
+const SHIELD_GOLD   = { red: '#126347', green: '#FFCC40', onRed: '#FFFFFF', onGreen: '#126347' };
 const SHIELD_RED    = { red: '#AA1630', green: '#FFCC40', onRed: '#FFFFFF', onGreen: '#AA1630' };
 const SEASON_SHIELDS = {
     advent: SHIELD_PURPLE, lent: SHIELD_PURPLE,
