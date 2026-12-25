@@ -815,6 +815,7 @@
         {
           "no": 27,
           "label": "파송",
+          "stand": true,
           "by": "집전자",
           "lines": [
             {

@@ -2,8 +2,9 @@
 
     python ux_check.py <저장소 경로> [YYYYMMDD ...]   # 날짜를 빼면 전부
 
+기본인 「한 번에 보기」와 설정에서 고르는 「순서별로 보기」를 차례로 본다.
 보는 것: 화면 오류·없는 파일·깨진 그림, 가로 넘침, 44px보다 작은 누르는 곳, 「다음」으로 끝까지 가기,
-뒤로 가기, 새로고침 뒤 자리, 펼쳐 읽기, 소식 바로 가기, 글자 크기 창, 악보 창, 마구 누르기.
+뒤로 가기, 새로고침 뒤 자리, 「지금 순서」 표시, 소식 바로 가기, 글자 크기 창, 악보 창, 마구 누르기.
 Playwright(WebKit)가 있는 Python으로 돌린다. 문제가 있으면 종료 코드 1이다.
 """
 import json, mimetypes, os, random, sys
@@ -13,7 +14,7 @@ from pathlib import Path
 U = 'http://t.test/jubo/?date='
 WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!e.closest('.sr,dialog')&&e.getBoundingClientRect().right>b+1).map(e=>e.className||e.tagName).slice(0,3)}"""
 # .cpy·.jmp는 보이는 크기는 작지만 ::after로 위아래 8px씩 더 눌린다. 글 속 링크는 뺀다
-SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.quick a')].filter(e=>e.getClientRects().length&&!e.matches('.cpy')&&(e.offsetHeight<44||e.offsetWidth<44)).map(e=>(e.id||e.className)+e.offsetWidth+'x'+e.offsetHeight).slice(0,3)"""
+SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.quick a,.now-row button')].filter(e=>e.getClientRects().length&&!e.matches('.cpy')&&(e.offsetHeight<44||e.offsetWidth<44)).map(e=>(e.id||e.className)+e.offsetWidth+'x'+e.offsetHeight).slice(0,3)"""
 
 # 「크게」 표지가 악보 그림 위에 얹히면 음표와 가사를 가린다
 COVER = """()=>[...document.querySelectorAll('.score')].filter(s=>s.getClientRects().length&&s.querySelector('.zm').getBoundingClientRect().top<Math.max(...[...s.querySelectorAll('img')].map(i=>i.getBoundingClientRect().bottom))-1).map(s=>s.dataset.title)"""
@@ -74,10 +75,64 @@ def run(job):
             broken = js("[...document.images].filter(i=>i.getAttribute('src')&&!i.naturalWidth).map(i=>i.src)")
             ok(not broken, f'깨진 그림 {broken}')
             ok('준비 중' not in js("document.getElementById('app').textContent"), '「준비 중」 문구')
+            # 한 번에 보기(기본): 열자마자 본문까지 모두 펼쳐져 있다
+            n = js("document.querySelectorAll('.item').length")
+            ok(view() == 'all' and js("document.getElementById('cta').hidden"), '열었을 때 한 번에 보기가 아님')
+            ok(js("[...document.querySelectorAll('.item > .body')].every(b=>b.offsetHeight>10)"), '펼치지 않은 본문이 있음')
+            ok(js("!document.querySelector('.item > a[href]')"), '순서 이름이 눌림')
+            # 순서마다 위쪽 표시가 이름·번호·구역까지 맞는지 본다
+            wrong = js("""async()=>{const R=[...document.querySelectorAll('.item')],T=[...document.querySelectorAll('.tab')],bad=[];
+              for(const [i,e] of R.entries()){const h=document.querySelector('.tabs').offsetHeight;scrollTo(0,scrollY+e.getBoundingClientRect().top-h-(i?(innerHeight-h)*.3-10:20));await new Promise(r=>setTimeout(r,170));
+              const name=e.querySelector('.lbl b').textContent,part=e.closest('[data-part]').dataset.part.slice(5)-1,t=T.findIndex(x=>x.ariaCurrent==='true'||x.getAttribute('aria-current'));
+              if(document.getElementById('nowName').textContent!==name||document.getElementById('nowNo').textContent!==`${i+1}/${R.length}`||(name!=='교회소식'&&t!==part))bad.push(name)}return bad}""")
+            ok(not wrong, f'「지금 순서」 표시가 다름 {wrong}')
+            for i in range(js("document.querySelectorAll('.tab[href^=\"#part\"]').length")):
+                pg.tap(f'.tab[href="#part-{i + 1}"]'); w(200)
+                gap = js(f"document.getElementById('part-{i + 1}').getBoundingClientRect().top-document.querySelector('.tabs').getBoundingClientRect().bottom")
+                ok(0 <= gap < 40 and js("document.querySelector('.tab[aria-current]').getAttribute('href')") == f'#part-{i + 1}', f'{i + 1}번째 구역으로 못 감 {gap}')
+            # 글자 크기를 바꾸거나 새로고침해도 읽던 순서가 그대로다
+            at9 = "()=>{const e=document.querySelectorAll('.item')[8];scrollTo(0,scrollY+e.getBoundingClientRect().top-140)}"
+            top = "document.querySelectorAll('.item')[8].getBoundingClientRect().top"
+            js(at9); w(300)
+            a = js(top)
+            pg.reload(); w(1500)
+            ok(abs(js(top) - a) < 6, f'새로고침 뒤 읽던 자리가 밀림 {a:.0f}→{js(top):.0f}')
+            pg.tap('#nowSize'); w(300)
+            pg.tap(f'#sizeSeg [data-size="{2 if size < 2 else 0}"]'); w(200)
+            ok(abs(js(top) - a) < 6, f'글자 크기를 바꾸면 자리가 밀림 {a:.0f}→{js(top):.0f}')
+            look('글자를 바꾼 한 번에 보기')
+            pg.tap(f'#sizeSeg [data-size="{size}"]'); pg.tap('#sheetClose'); w(200)
+            look('한 번에 보기')
+            if js("!!document.querySelector('#order .score')"):
+                js("document.querySelector('#order .score').click()"); w(300)
+                pg.go_back(); w(400)
+                ok(view() == 'all' and not js("!!document.querySelector('dialog[open]')"), '악보 창에서 뒤로 가기')
+                y = js('scrollY')
+                js("document.querySelector('#order .score').click()"); w(300)
+                pg.tap('#viewerClose'); w(400)
+                ok(js('scrollY') == y and not js('history.state?.dlg'), '악보 창을 닫은 뒤 자리나 기록이 어긋남')
+            if js("!!document.querySelector('.tab[href=\"#news\"]')"):
+                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
+                ok(js("[...document.querySelectorAll('.news')].some(e=>{const t=e.getBoundingClientRect().top;return e.offsetHeight&&t>=0&&t<330})"), '소식 바로 가기')
+                ok(js("[...document.querySelectorAll('.news')].filter(e=>e.offsetHeight).length") == 1, '교회소식이 두 번 나옴')
+            # 링크로 새로 열면 맨 위에서 시작하고, 「이어서」로 읽던 순서에 간다
+            js(at9); w(300)
+            pg.goto('about:blank'); pg2 = cx.new_page(); pg2.route('**/*', serve); pg2.goto(U + date); pg2.wait_for_selector('.item'); pg2.wait_for_timeout(1000)
+            ok(pg2.evaluate('scrollY') == 0 and pg2.is_visible('#ctaMain') and '이어서' in pg2.inner_text('#ctaMain'), '새로 열었을 때 「이어서」 없음')
+            pg2.tap('#ctaMain'); pg2.wait_for_timeout(300)
+            ok(abs(pg2.evaluate(top) - 140) < 6 and not pg2.is_visible('#ctaMain'), f'「이어서」 자리가 다름 {pg2.evaluate(top):.0f}')
+            pg2.close()
+            # 설정에서 순서별로 보기로 바꾸면 보던 순서가 열린다
+            open_page()
+            pg.evaluate(at9); w(300)
+            pg.tap('#nowSize'); w(300); pg.tap('#modeSeg [data-mode="step"]'); w(500)
+            ok(view() == 'item' and f'9/{n}' in pg.inner_text('#navTitle'), '순서별로 보기로 바꿨을 때 다른 순서')
+            js("localStorage.removeItem('jubo-last')"); open_page()
+            js("localStorage.removeItem('jubo-last')"); pg.evaluate("location.hash=''"); w(200)
             # 목록 → 첫 순서 → 「다음」으로 끝까지
+            look('순서별 첫 화면')
             pg.tap('#ctaMain'); w(400)
             look('예배 순서')
-            n = js("document.querySelectorAll('.item').length")
             pg.tap('.item > a'); w(400)
             for i in range(1, n + 1):
                 ok(f'{i}/{n}' in pg.inner_text('#navTitle'), f'{i}번째 순서로 못 감')
@@ -96,33 +151,13 @@ def run(job):
             ok(f'5/{n}' in pg.inner_text('#navTitle'), '새로고침 뒤 다른 순서')
             pg.tap('#navBack'); w(400)
             ok(view() == 'order' and js("document.querySelector('.item.now')?.dataset.n") == '5', '뒤로 갔을 때 읽던 줄 표시 없음')
-            # 펼쳐 읽기: 모두 보이고, 새로고침해도 같은 자리
-            pg.tap('#flowBtn'); w(500)
-            look('펼쳐 읽기')
-            ok(js("[...document.querySelectorAll('#order .item > .body')].every(b=>b.offsetHeight>10)"), '펼치지 않은 본문이 있음')
-            js("()=>{const e=document.querySelectorAll('.item')[8];scrollTo(0,scrollY+e.getBoundingClientRect().top-140)}"); w(300)
-            top = "document.querySelectorAll('.item')[8].getBoundingClientRect().top"
-            a = js(top)
-            pg.reload(); w(1500)
-            ok(abs(js(top) - a) < 6, f'새로고침 뒤 펼쳐 읽던 자리가 밀림 {a:.0f}→{js(top):.0f}')
-            # 악보 창과 글자 크기 창: 뒤로 가면 창만 닫힌다
-            if js("!!document.querySelector('#order .score')"):
-                js("document.querySelector('#order .score').click()"); w(300)
-                pg.go_back(); w(400)
-                ok(view() == 'order' and not js("!!document.querySelector('dialog[open]')"), '악보 창에서 뒤로 가기')
-            pg.tap('#navSize'); w(300)
-            pg.tap('#sizeSeg [data-size="2"]'); w(200)
-            pg.tap('#sheetClose'); w(200)
-            look('아주 크게 펼쳐 읽기')
-            pg.tap('#flowBtn'); w(300)
-            if js("!!document.querySelector('.tab[href=\"#news\"]')"):
-                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
-                t = js("document.getElementById('h-news').getBoundingClientRect().top")
-                ok(view() == 'home' and 0 <= t < 300, f'소식 바로 가기 {t}')
+            # 다시 한 번에 보기로
+            pg.tap('#navSize'); w(300); pg.tap('#modeSeg [data-mode="all"]'); w(500)
+            ok(view() == 'all', '한 번에 보기로 돌아가지 못함')
             # 마구 누르기: 어떤 순서로 눌러도 빈 화면이나 오류가 없어야 한다
             rnd = random.Random(int(date) + width)
             for _ in range(40):
-                els = [e for e in pg.query_selector_all('dialog[open] button, #cta button, #nav button, #home a[href^="#"], .tab, .item > a, .score') if e.is_visible()]
+                els = [e for e in pg.query_selector_all('dialog[open] button, #cta button, #nav button, #home a[href^="#"], .tab, .item > a[href], .score') if e.is_visible()]
                 if js("!!document.querySelector('dialog[open]')"):
                     els = [e for e in pg.query_selector_all('dialog[open] button:not(#shareBtn)') if e.is_visible()]
                 if rnd.random() < .15:
@@ -130,7 +165,7 @@ def run(job):
                 elif els:
                     rnd.choice(els).evaluate('e=>e.click()')
                 w(rnd.choice([20, 60, 150]))
-                ok(js("['home','order','item'].filter(i=>!document.getElementById(i).hidden).length") == 1, '화면이 하나가 아님')
+                ok(js("['home','order','item'].filter(i=>!document.getElementById(i).hidden).length") == (2 if view() == 'all' else 1), '화면이 겹치거나 빔')
                 ok(js("document.getElementById('app').innerText.trim().length") > 2, '빈 화면')
         except Exception as e:
             bad.append(f'{tag}: 멈춤 {str(e)[:200]}')

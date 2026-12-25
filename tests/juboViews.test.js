@@ -30,7 +30,7 @@ describe('순서지 새 디자인', () => {
     it('인쇄하면 순서마다 본문이 함께 나온다', () => {
         const print = css.slice(css.indexOf('@media print'));
         expect(print).toContain('.item > .body{display:block');
-        expect(print).toContain('#home,#order,.appbar{display:block!important}');
+        expect(print).toContain('#home,#order,#tail,.appbar{display:block!important}');
     });
 
     it('링크를 보낼 때는 읽던 순서가 아니라 첫 화면 주소를 보낸다', () => {
@@ -48,13 +48,19 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain('e.detail && e.timeStamp - movedAt < 350');
     });
 
-    // 2026-12-24 사용자 요청 「예전과 새것의 장점만 뽑아서」
-    it('예배 순서를 본문까지 펼쳐 죽 읽을 수 있고, 고른 방식을 기억한다', () => {
-        expect(html).toContain('id="flowBtn"');
+    // 2026-12-25 사용자 요청 「열자마자 전체를 스크롤해서 한 번에」
+    it('열면 바로 한 번에 보기이고, 순서별로 보기는 설정에서 고른 사람에게만 나온다', () => {
+        expect(html).toContain('id="modeSeg"');
+        expect(html).toContain('let flow = true;');
         expect(css).toContain('html[data-flow] .item > .body{display:block');
-        expect(html).toContain("localStorage.getItem('jubo-flow') === '1'");
+        expect(html).toContain("localStorage.getItem('jubo-view') !== 'step'");
         // 악보가 늦게 떠도 같은 자리를 찾도록 순서 번호와 거리로 기억한다
-        expect(html).toContain('rows[l.i].getBoundingClientRect().top - l.d');
+        expect(html).toContain('rows[l.i].getBoundingClientRect().top - (l.f ? l.d');
+    });
+
+    it('미는 동안 지금 순서의 이름·번호·막대가 위에 붙어 따라온다', () => {
+        for (const id of ['nowName', 'nowNo', 'nowBar', 'nowSize']) expect(html).toContain(`id="${id}"`);
+        expect(css).toContain('html[data-flow] .now-row{display:flex');
     });
 
     it('교회소식은 첫 화면과 예배 순서에서 바로 가고, 인쇄에는 한 번만 나온다', () => {
