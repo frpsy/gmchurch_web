@@ -58,6 +58,17 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain('rows[l.i].getBoundingClientRect().top - (l.f ? l.d');
     });
 
+    // 2026-12-25 사용자 확정: 처음 온 분께 보는 방식을 움직이는 그림으로 알리되 본문은 막지 않는다
+    it('보는 방식 안내는 한 번만 나오고, 움직임은 세 번에서 멈춘다', () => {
+        expect(html).toContain('id="guide" aria-labelledby="h-guide" hidden');
+        expect(html).toContain("localStorage.getItem(SEEN) || localStorage.getItem('jubo-view')");
+        expect(css).toMatch(/\.play \.reel\{animation:reel [^}]* 3\}/);
+        // 사파리가 빈 화면으로 그리지 않게 자리 값으로 옮긴다
+        expect(/@keyframes reel\{.*\}/.exec(css)[0]).not.toContain('transform');
+        expect(/@keyframes side\{.*\}/.exec(css)[0]).not.toContain('transform');
+        expect(css.slice(css.indexOf('@media print'))).toContain('.guide');
+    });
+
     it('미는 동안 지금 순서의 이름·번호·막대가 위에 붙어 따라온다', () => {
         for (const id of ['nowName', 'nowNo', 'nowBar', 'nowSize']) expect(html).toContain(`id="${id}"`);
         expect(css).toContain('html[data-flow] .now-row{display:flex');
