@@ -10,6 +10,12 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="대한성공회 광명교회 주일 주보 — 예배 순서, 성경·성가·기도서, 교회소식">
   <title>주보 | 대한성공회 광명교회</title>
+  <script>
+  // 늘 쓰는 자료는 글꼴과 data.js를 기다리지 않고 바로 청한다. 느린 인터넷에서 그만큼 먼저 뜬다
+  const EARLY = {};
+  ['data/jubo/index.json', 'data/worship-order.json', 'data/bulletin-news.json', 'data/worship-texts/readings.json', 'data/worship/score-sizes.json']
+    .forEach(p => { EARLY[p] = fetch('../' + p, { cache: 'no-cache' }); EARLY[p].catch(() => {}); });
+  </script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../fonts/pretendard/pretendardvariable-dynamic-subset.css">
@@ -96,7 +102,8 @@ html[data-view="item"] .nav{background:var(--card)}
 html[data-view="order"] .nav .wrap{text-align:center}
 
 main.wrap{padding-bottom:calc(130px + var(--safe-b))}
-html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(40px + var(--safe-b))}
+/* 「화면 계속 켜 두기」가 떠 있어도 마지막 줄을 가리지 않는 여백 */
+html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(80px + var(--safe-b))}
 .view{animation:in .24s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .card{border-radius:24px;background:var(--card);overflow:hidden}
@@ -498,7 +505,11 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
     }
   }
-  const getJson = async path => { const r = await fetch(ROOT + path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path); return r.json(); };
+  const getJson = async path => {
+    const r = await (EARLY[path] || fetch(ROOT + path, { cache: 'no-cache' }));
+    if (!r.ok) throw new Error(path);
+    return r.json();
+  };
   const tryJson = path => getJson(path).catch(() => null);
 
   // 양식의 주교 빈칸은 섬기는 이들과 같은 원본을 사용한다.
@@ -802,7 +813,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       </div>
 
       <section class="view" id="order" aria-label="예배 순서" hidden>
-        <div class="tabs"><div class="now-row"><b id="nowName">예배 순서</b><span id="nowNo"></span><button type="button" id="foldBtn" aria-pressed="false">다 접기</button><button type="button" id="nowSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정">${GEAR}</button></div><div class="seg4" id="tabs"></div><div class="bar" aria-hidden="true"><i id="nowBar"></i></div></div>
+        <div class="tabs"><div class="now-row"><b id="nowName">예배 순서</b><span id="nowNo"></span><button type="button" id="foldBtn">다 접기</button><button type="button" id="nowSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정">${GEAR}</button></div><div class="seg4" id="tabs"></div><div class="bar" aria-hidden="true"><i id="nowBar"></i></div></div>
         ${sections.map((s, i) => `<h3 class="part" id="part-${i + 1}">${esc(partName(s.title))}</h3><div class="card list items" data-part="part-${i + 1}">${s.items.map(it => itemHtml(it, ++n, ctx)).join('')}</div>`).join('')}
       </section>
 
@@ -1027,7 +1038,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         if (!b) return;
         endGuide();
         setMode(b.dataset.mode === 'all');
-        $('ttl').focus({ preventScroll: true });
+        // 순서별로 보기를 고르면 표지를 다시 거치지 않고 바로 예배 순서로 간다
+        if (b.dataset.mode === 'step') go('#order'); else $('ttl').focus({ preventScroll: true });
         toast(b.dataset.mode === 'all' ? '한 번에 보기로 봅니다' : '순서별로 봅니다');
       });
     }
@@ -1201,6 +1213,9 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const btn = document.getElementById('awake'), IDLE = 3600e3;
     if (!('wakeLock' in navigator)) return;
     let lock = null, busy = null, again = false, idle = 0;
+    // 단추는 화면을 민 뒤에도 켜지지 않았을 때만 나온다. 첫 화면의 표지를 가리지 않는다.
+    // 눌러도 안 되는 휴대폰에서는 한 번 알리고 다시 띄우지 않는다
+    let moved = false, told = false;
     // 청하는 사이에 또 손을 뗐으면 그 누름으로 한 번 더 청한다(앞의 것이 밀기였으면 거절된다)
     const req = () => {
       if (busy) { again = true; return busy; }
@@ -1209,17 +1224,17 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
           again = false;
           if (document.visibilityState !== 'visible' || lock) break;
           try { const l = lock = await navigator.wakeLock.request('screen'); l.addEventListener('release', () => { if (lock === l) lock = null; }); } catch {}
-          btn.hidden = !!lock;
+          btn.hidden = !!lock || !moved || told;
         } while (again && !lock);
         return !!lock;
       };
       busy = run().finally(() => { busy = null; });
       return busy;
     };
-    const touched = () => { clearTimeout(idle); idle = setTimeout(() => lock?.release(), IDLE); req(); };
+    const touched = e => { moved ||= !!e; clearTimeout(idle); idle = setTimeout(() => lock?.release(), IDLE); req(); };
     ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, touched, { capture: true, passive: true }));
     document.addEventListener('visibilitychange', req);
-    btn.addEventListener('click', async () => { const on = await req(); btn.hidden = true; toast(on ? '화면이 꺼지지 않습니다' : '이 휴대폰에서는 켤 수 없습니다'); });
+    btn.addEventListener('click', async () => { const on = await req(); told = !on; btn.hidden = true; toast(on ? '화면이 꺼지지 않습니다' : '이 휴대폰에서는 켤 수 없습니다'); });
     touched();
   }
 
@@ -1258,6 +1273,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 
   (async () => {
     const app = document.getElementById('app');
+    const slow = setTimeout(() => document.getElementById('msg')?.insertAdjacentHTML('beforeend', '<br>인터넷이 느려 시간이 걸리고 있습니다.<button type="button" onclick="location.reload()">다시 불러오기</button>'), 10000);
     try {
       const q = (new URLSearchParams(location.search).get('date') || '').replaceAll('-', '');
       const dates = (await tryJson('data/jubo/index.json'))?.dates || [];
@@ -1289,7 +1305,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       const dated = new URLSearchParams(location.search).has('date');
       app.innerHTML = `<div id="msg" role="status">주보를 불러오지 못했습니다.<br>인터넷 연결을 확인해 주세요.<button type="button" onclick="location.reload()">다시 불러오기</button>${dated ? '<a href="./">최신 주보 보기</a>' : ''}</div>`;
       console.error(err);
-    }
+    } finally { clearTimeout(slow); }
   })();
 })();
   </script>

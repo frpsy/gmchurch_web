@@ -73,7 +73,7 @@ def run(job):
             ok(js("document.querySelector('#guide .two').getBoundingClientRect().bottom<=innerHeight"), '보는 방식 안내가 첫 화면에 다 보이지 않음')
             open_page(); ok(shown(), '고르지 않았는데 다시 열면 안내가 없음')
             pg.tap('#guide [data-mode=step]'); w(250)
-            ok(view() == 'home' and not shown(), '안내에서 순서별로 보기를 골라도 바뀌지 않음')
+            ok(view() == 'order' and not shown(), '안내에서 순서별로 보기를 골라도 예배 순서로 가지 않음')
             js("localStorage.removeItem('jubo-view');sessionStorage.clear()"); open_page()
             ok(view() == 'all' and not shown(), '본 안내가 다시 나옴')
             # 스크롤로 주소창이 접혀 화면이 길어져도 첫 화면의 크기는 그대로여야 한다
@@ -216,7 +216,7 @@ if __name__ == '__main__':
     jobs = [(root, d, 390, 0, i % 2 == 1) for i, d in enumerate(dates)]
     jobs += [(root, d, wd, sz, False) for d in dates[:3] for wd, sz in ((320, 2), (360, 1))]
     failed = 0
-    with ProcessPoolExecutor(min(6, os.cpu_count() or 4)) as ex:
+    with ProcessPoolExecutor(max(2, min(6, (os.cpu_count() or 4) // 2))) as ex:
         for tag, bad in ex.map(run, jobs):
             print('✓' if not bad else '✗', tag, *(['\n   ' + b for b in bad[:8]]))
             failed += bool(bad)
