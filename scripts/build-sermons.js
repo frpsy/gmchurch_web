@@ -81,16 +81,17 @@ function titleHtml(title) {
         : `${escape(title.slice(0, at))}<span class="sermon-title-dash"> - </span><span class="sermon-title-sub">${escape(title.slice(at + 3))}</span>`;
 }
 
-// 검색 엔진이 제목·설교자·날짜를 읽는 정보. 주소는 템플릿에 적힌 것을 쓴다(공식 반영 때 함께 바뀜)
+// 검색 엔진이 제목·설교자·날짜·대표 그림(본문의 첫 그림)을 읽는 정보. 주소는 템플릿에 적힌 것을 쓴다(공식 반영 때 함께 바뀜)
 function articleData(item, head) {
     const url = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     const image = head.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    const figure = item.figures?.[0];
     if (!url || !image) throw new Error('sermons.html의 대표 주소 또는 공유 그림을 찾지 못했습니다.');
     const data = {
         '@context': 'https://schema.org', '@type': 'Article', headline: item.title, datePublished: item.date,
         author: { '@type': 'Person', name: item.preacher },
         publisher: { '@type': 'Organization', name: '대한성공회 광명교회' },
-        inLanguage: 'ko', image, url
+        inLanguage: 'ko', image: figure ? new URL(figure.src, url).href : image, url
     };
     return `    <meta property="article:published_time" content="${item.date}">
     <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>\n`;

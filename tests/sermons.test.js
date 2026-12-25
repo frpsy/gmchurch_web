@@ -26,6 +26,8 @@ describe('설교 말씀 데이터', () => {
       const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
       expect(data).toMatchObject({ '@type': 'Article', headline: item.title, datePublished: item.date });
       expect(data.url).toBe(html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
+      const figure = sermonBodies[item.pageId].figures?.[0];
+      if (figure) expect(data.image).toBe(new URL(figure.src, data.url).href);
       const heading = html.match(/<h1 id="sermon-title">(.+?)<\/h1>/)[1].replace(/<[^>]+>/g, '');
       expect(heading).toBe(item.title.replaceAll("'", '&#39;'));
     }
