@@ -36,7 +36,7 @@ describe('순서지 표지 그림', () => {
     });
     it('그림이 오기 전에 너비를 정해 아래 글이 밀리지 않는다', () => {
         const html = readFileSync(new URL('../jubo/index.html', import.meta.url), 'utf8');
-        expect(html.match(/\.cover img\{[^}]*\}/)[0]).toContain('width:min(100%,var(--w),');
-        expect(html).toContain('style="--w:${jubo.cover.width || 616}px;--r:');
+        expect(html.match(/\.cover img\{[^}]*\}/)[0]).toContain('width:100%');
+        expect(html).toContain('width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--r:');
     });
 });
