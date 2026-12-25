@@ -84,6 +84,11 @@ describe('순서지 새 디자인', () => {
         expect(css.slice(css.indexOf('@media print'))).not.toContain('data-fold');
     });
 
+    it('맨 아래 기도서 출처는 그 주 예식(1형식·2형식)을 따른다', () => {
+        expect(html).toContain("const form = /2형식/.test(book.form || '') ? 2 : 1;");
+        expect(html).toContain('감사성찬례 ${form}형식');
+    });
+
     it('카카오톡 미리보기에 제목·설명·그림이 뜬다', () => {
         for (const p of ['title', 'description', 'image', 'site_name']) expect(html).toMatch(new RegExp(`<meta property="og:${p}" content="[^"]+">`));
         expect(html).toMatch(/og:image" content="https:\/\//);
