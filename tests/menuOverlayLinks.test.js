@@ -64,3 +64,13 @@ describe('전체 메뉴 검색 Enter', () => {
         expect(app).toMatch(/e\.key !== 'Enter' \|\| e\.isComposing/);
     });
 });
+
+describe('전체 메뉴 지금 쪽 표시', () => {
+    // 지금 쪽이 든 묶음을 회색으로 칠했더니 방금 누른 자국이 남은 것처럼 보였다(2026-12-25).
+    it('바탕을 칠하지 않는다', () => {
+        const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+        const rules = css.match(/^.*\.menu-sitemap[^{]*\[aria-current[^{]*\{[^}]*\}/gm);
+        expect(rules.length).toBeGreaterThan(0);
+        rules.filter(rule => !/:hover/.test(rule)).forEach(rule => expect(rule).not.toMatch(/background/));
+    });
+});
