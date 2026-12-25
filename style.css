@@ -5881,7 +5881,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-fn-ref { font-size: 0.75em; line-height: 0; vertical-align: super; }
 .sermon-fn-ref a { position: relative; color: var(--heading); font-weight: 600; text-decoration: none; padding: 0 0.1em; }
 /* 누르는 영역(24px)은 겉에 따로 두고 글자 폭은 번호만큼만 차지한다. 상자를 24px로 잡으면 번호 뒤가 띄어쓰기의 2배 넘게 벌어졌다(2026-12-10) */
-.sermon-fn-ref a::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 24px; block-size: 24px; transform: translate(-50%, -50%); }
+.sermon-fn-ref a::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 40px; block-size: 34px; transform: translate(-50%, -50%); }
 .sermon-fn-ref a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 편집자 주석 목록 */
 .sermon-notes { margin-top: 2.5rem; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.7; }
@@ -5896,7 +5896,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-notes li a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 본문으로 돌아가기: 주석 글에 섞이는 옅은 화살표(2026-12-12 「본문으로」 글자가 이질적). ↑는 이모지로 바뀌지 않는다. 누름 영역은 위 44px. */
 .sermon-notes li a.sermon-backref { position: relative; display: inline; min-width: 0; min-height: 0; margin-left: 0.15em; color: var(--text-muted); white-space: nowrap; }
-.sermon-backref::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 32px; block-size: 28px; transform: translate(-50%, -50%); }
+.sermon-backref::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 44px; block-size: 30px; transform: translate(-50%, -50%); }
 /* 제목 줄 헤딩은 목록 버튼의 모양을 그대로 쓰고, 스크롤 시 고정 머리글에 가리지 않게 여백을 준다 */
 .sermon-heading { margin: 0; font: inherit; font-size: inherit; font-weight: inherit; scroll-margin-top: 5rem; }
 
@@ -6241,6 +6241,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-reading :is(.sermon-body [id], .sermon-notes li[id]):target {
     background: color-mix(in srgb, var(--gold) 17%, transparent);
 }
+/* 목차·주석으로 옮겨 간 자리는 바탕색으로 알린다. 누를 수 없는 글이라 테두리는 겹쳐 두르지 않는다 */
+.sermon-reading :is(.sermon-body, .sermon-notes) [tabindex="-1"]:target:focus-visible { outline: none; }
 .sermon-reading .sermon-notes { margin-block-start: var(--space-7); }
 .sermon-reading .sermon-notes h2 { color: var(--heading); font-size: var(--fs-body); margin: 0 0 var(--space-3); }
 /* 편집자 보충(2026-12-13): 말씀 배경 상자(접힘)와 함께 읽을 책은 글 말미에 둔다.
