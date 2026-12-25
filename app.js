@@ -4085,7 +4085,7 @@ const SundaysRenderer = {
 
         return `
             <div class="lit-cal">
-                <div class="lit-cal-hd">
+                <div class="lit-cal-hd${monthSeason?.colorName === '백색' ? ' is-white' : ''}"${monthSeason?.color ? ` style="--season:${monthSeason.color}"` : ''}>
                     <div class="lit-cal-hd-nav">
                         <button class="lit-cal-nav" data-cal-dir="-1" aria-label="이전 달"></button>
                         <span class="lit-cal-hd-month">${monthLabel}</span>
@@ -4318,9 +4318,8 @@ const App = {
             const r = document.documentElement.style;
             r.setProperty('--season',       cs.color);
             r.setProperty('--season-light', cs.colorLight);
-            // 금색 절기는 밝아서 글자색(ink)·위 글자색(onColor)을 따로 둔다 — WCAG AA
+            // 금색 절기는 밝아서 글자색(ink)을 따로 둔다 — WCAG AA
             r.setProperty('--season-ink',   cs.ink || cs.color);
-            r.setProperty('--season-on',    cs.onColor || '#fff');
         }
 
         // 한 부분이 실패해도 나머지 화면과 기능은 살아 있도록 하나씩 따로 실행한다

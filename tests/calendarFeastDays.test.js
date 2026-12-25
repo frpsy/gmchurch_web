@@ -32,3 +32,10 @@ it('2027년 재의 수요일(2월 10일)과 성금요일(3월 26일)', () => {
     expect(map['2027-02-10']).toBe('재의 수요일');
     expect(map['2027-03-26']).toBe('성금요일');
 });
+
+it('백색 절기 달의 머리띠는 흰 면, 다른 달은 그 달 절기 색이다(금색을 칠하면 갈색으로 보인다)', () => {
+    const head = month => renderer._monthlyGrid(2028, month, {}).match(/<div class="lit-cal-hd[^>]*>/)[0];
+    expect(head(0)).toContain('is-white');            // 1월 1일 성탄절기
+    expect(head(6)).not.toContain('is-white');        // 7월 연중 시기
+    expect(head(6)).toContain('--season:#4a7038');
+});
