@@ -29,6 +29,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(d.visit.bus.trips.map(t => t.no)).toEqual(['56-1', '99', '6614']);
         expect(d.visit.parking).toContain('남부수자원생태공원');
         expect(d.visit.parkingMap.query).toContain('연동로 89');
+        expect(d.visit.car).toContain('연동로 89');
         expect(d.visit.floors).toHaveLength(4);
         expect(d.visit.dedication.lead).toContain('1월 24일');
         expect(d.childrenWorship.place).toBe('3층 어린이 예배실');
