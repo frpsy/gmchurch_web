@@ -36,7 +36,7 @@ def weak(job):
     with sync_playwright() as p:
         br = p.webkit.launch()
 
-        def open_page(lose, w=390, h=660):
+        def open_page(lose, w=390, h=660, old=False):
             seen = {}
 
             def serve(r):
@@ -51,6 +51,9 @@ def weak(job):
                 r.fulfill(path=path, content_type=mimetypes.guess_type(f)[0] or 'text/plain')
             # 저장해 둔 순서지(sw.js)가 끼어들지 않게 한다
             cx = br.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, service_workers='block')
+            if old:
+                cx.add_init_script("""const has=CSS.supports.bind(CSS);CSS.supports=(...a)=>String(a[0]).includes('overflow-anchor')?false:has(...a);
+                  document.addEventListener('DOMContentLoaded',()=>document.head.insertAdjacentHTML('beforeend','<style>*{overflow-anchor:none!important}</style>'))""")
             pg = cx.new_page()
             pg.on('pageerror', lambda e: bad.append(f'{tag}: 오류 {str(e)[:120]}'))
             pg.route('**/*', serve)
@@ -83,6 +86,38 @@ def weak(job):
                 ok(until(pg, "!document.querySelector('.score').matches('.bad')", 4000) and not pg.evaluate("!!document.querySelector('dialog[open]')"), '못 받은 악보를 눌러도 다시 받지 않음')
                 pg.evaluate("dispatchEvent(new Event('online'))")
                 ok(until(pg, drawn, 6000), '인터넷이 돌아와도 악보가 되살아나지 않음')
+            pg.context.close()
+            # 한 번에 보기: 자리를 스스로 지키지 못하는 옛 아이폰에서도, 위쪽 악보를 놓쳤다 다시 받거나 나눠 붙이는 동안 읽던 줄이 그대로다
+            seen_line = []
+            pg = open_page(lambda f, n: n < 3 and (score(f) or '-cover' in f), old=True)
+            pg.evaluate("""()=>{const e=[...document.querySelectorAll('.item')],x=e[Math.floor(e.length*.6)];scrollTo(0,scrollY+x.getBoundingClientRect().top-200);window.__x=x}""")
+            for _ in range(40):
+                pg.wait_for_timeout(250); seen_line.append(round(pg.evaluate('__x.getBoundingClientRect().top')))
+            ok(max(seen_line) - min(seen_line) <= 2, f'악보가 늦게 뜨는 동안 읽던 줄이 {max(seen_line) - min(seen_line)}px 밀림')
+            ok(pg.evaluate(drawn), '두 번 놓친 악보가 되살아나지 않음')
+            # 크게 본 채 휴대폰을 눕혔다 닫아도 그 악보로 돌아온다. 시계를 눌러 맨 위로 가면 「지금 순서」도 처음으로 돌아간다
+            last = "[...document.querySelectorAll('#order .score')].at(-1)"
+            if pg.query_selector('#order .score'):
+                pg.evaluate(f"()=>{{const x={last};scrollTo(0,scrollY+x.getBoundingClientRect().top-200);x.click()}}"); pg.wait_for_timeout(300)
+                pg.set_viewport_size({'width': 844, 'height': 340}); pg.wait_for_timeout(300)
+                pg.tap('#viewerClose'); pg.wait_for_timeout(500)
+                top = pg.evaluate(f"{last}.getBoundingClientRect().top")
+                ok(150 < top < 250, f'악보를 크게 본 채 눕혔다 닫으면 그 악보가 {top:.0f}px로 밀림')
+                pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(300)
+            pg.evaluate("document.querySelector('.tab[href=\"#part-3\"]')?.click()"); pg.wait_for_timeout(500)
+            pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(400)
+            ok(pg.inner_text('#nowName') == '예배 순서', '맨 위로 돌아가도 지금 순서가 그대로 남음')
+            pg.context.close()
+            # 순서별로 보기: 악보를 한 번 놓쳤다가 다시 받은 뒤 인터넷이 끊겨도, 끝까지 넘기는 동안 악보가 다 보인다
+            cut = [False]
+            pg = open_page(lambda f, n: cut[0] or (n == 1 and score(f)))
+            ok(until(pg, drawn), '다시 받은 악보가 다 뜨지 않음')
+            cut[0] = True
+            pg.evaluate("localStorage.setItem('jubo-guide2','1')")
+            pg.tap('#viewBtn'); pg.wait_for_timeout(300); pg.tap('#modeSeg [data-mode="step"]'); pg.wait_for_timeout(500)
+            gone = pg.evaluate("""async()=>{const n=document.querySelectorAll('.item').length,out=[];document.querySelector('.item > a').click();
+              for(let i=1;i<=n;i++){await new Promise(r=>setTimeout(r,250));if([...document.querySelectorAll('#item img')].some(x=>!x.naturalWidth))out.push(i);document.getElementById('ctaMain').click()}return out}""")
+            ok(not gone, f'인터넷이 끊기면 순서별로 보기에서 악보가 안 보임 {gone}')
             pg.context.close()
             pg = open_page(lambda f, n: False, 844, 340)
             high = pg.evaluate("document.querySelector('.tabs').offsetHeight")
@@ -243,9 +278,34 @@ def run(job):
             js("localStorage.removeItem('jubo-last')"); pg.evaluate("location.hash=''"); w(200)
             # 목록 → 첫 순서 → 「다음」으로 끝까지
             look('순서별 첫 화면')
+            # 창을 연 채 뒤로 가면 창만 닫힌다. 주보를 떠나지 않는다
+            pg.tap('#viewBtn'); w(300); pg.go_back(); w(400)
+            ok(js('location.pathname') == '/jubo/' and view() == 'home' and not js("!!document.querySelector('dialog[open]')"), '첫 화면에서 설정을 연 채 뒤로 가면 주보를 떠남')
+            if js("!!document.querySelector('.quick a')"):
+                js("document.querySelector('.quick a').click()"); w(300)
+                at = js("document.getElementById('news').getBoundingClientRect().top")
+                ok(-2 < at < 40, f'첫 화면에서 소식으로 가면 제목이 어긋남 {at:.1f}')
+                pg.go_back(); w(400)  # 화면이 바뀐 직후 350ms 안의 누름은 받지 않는다
+                ok(js('scrollY') == 0, '소식에서 뒤로 가도 그 자리에 멈춤')
             pg.tap('#ctaMain'); w(400)
             look('예배 순서')
             pg.tap('.item > a'); w(400)
+            # 첫 순서에서도 「이전」 자리가 그대로라, 이어 눌러도 「다음」이 눌리지 않는다
+            ok(js("document.getElementById('ctaPrev').disabled&&document.getElementById('ctaPrev').offsetWidth>=44"), '첫 순서에서 「이전」 자리에 「다음」이 옴')
+            # 자리 고정 기능이 없는 옛 사파리에서도 글자를 키운 뒤 읽던 줄이 남는다
+            longest = js("[...document.querySelectorAll('.item')].reduce((m,e,i,a)=>e.textContent.length>a[m].textContent.length?i:m,0)+1")
+            js("document.documentElement.style.overflowAnchor=document.body.style.overflowAnchor='none'")
+            js(f"location.hash='#item-{longest}'"); w(400)
+            js("scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*.5)")
+            # 화면 위 130px에 걸친 문단의 같은 대목이 그대로 있는지 잰다(px)
+            read = "()=>{window.__at??=[...document.querySelectorAll('#item :is(.itop,.tx,.plain,.hint,.prayer,sup,.ln,.score),.news article')].find(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>130);const r=window.__at.getBoundingClientRect();return [r.top,r.height]}"
+            t, h = js(read)
+            js(f"document.querySelector('#sizeSeg [data-size=\"{2 if size < 2 else 0}\"]').click()"); w(100)
+            t2, h2 = js(read)
+            slip = t2 - t if t >= 130 else t2 + (130 - t) / h * h2 - 130
+            ok(abs(slip) < 6, f'순서를 읽다 글자 크기를 바꾸면 자리가 밀림 {slip:.0f}px')
+            js(f"document.querySelector('#sizeSeg [data-size=\"{size}\"]').click()")
+            js("location.hash='#item-1'"); w(400)
             for i in range(1, n + 1):
                 ok(f'{i}/{n}' in pg.inner_text('#navTitle'), f'{i}번째 순서로 못 감')
                 look(f'{i}번째 순서')
@@ -263,6 +323,8 @@ def run(job):
             ok(f'5/{n}' in pg.inner_text('#navTitle'), '새로고침 뒤 다른 순서')
             pg.tap('#navBack'); w(400)
             ok(view() == 'order' and js("document.querySelector('.item.now')?.dataset.n") == '5', '뒤로 갔을 때 읽던 줄 표시 없음')
+            pg.reload(); w(700)
+            ok(view() == 'order' and js("document.querySelector('.item.now')?.dataset.n") == '5', '목록에서 새로고침하면 읽던 줄을 잃음')
             # 다시 한 번에 보기로
             pg.tap('#navSize'); w(300); pg.tap('#modeSeg [data-mode="all"]'); w(500)
             ok(view() == 'all', '한 번에 보기로 돌아가지 못함')

@@ -39,7 +39,7 @@
      화면 셋: 첫 화면(#home) → 예배 순서(#order) → 순서 하나(#item). 주소 뒤 #으로 옮겨 다녀 뒤로 가기가 그대로 된다.
    - 절기색은 할 일과 회중 차례에만 쓴다: 큰 단추(--fill), 회중 응답·이번 주 말씀 면(--tint)과 그 이름표, 지금 순서의 「일어섭니다」, 지금 구역.
      목록의 표시·아이콘·절 번호·응답 글씨는 무채색이다(2026-12-24 사용자 점검 「색상 정신없는 건 아닌지」).
-   - 회백 바탕에 흰 카드, 가로줄 없음, 큰 제목, 반투명 머리. 회중이 말하는 글은 언제나 절기색 면에 둔다.
+   - 회백 바탕에 흰 카드, 가로줄 없음, 큰 제목, 비치지 않는 머리. 회중이 말하는 글은 언제나 절기색 면에 둔다.
    - 누르는 곳은 모두 44px 이상이다. */
 :root{
   --bg:#f2f4f6; --card:#ffffff; --ink:#191f28; --ink-2:#333d4b; --ink-3:#5d6774; --mute:#b0b8c1; --seg:#e5e8eb; --seg-on:#ffffff;
@@ -68,9 +68,7 @@
   html[data-lit="red"]:not([data-theme="light"]){--fill:#cf3029;--tc:#ff9f98;--tint:#42211f}
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:100%;scroll-padding-top:calc(var(--nav) + 74px + var(--safe-t))}
-/* 한 번에 보기에서는 위에 붙은 설정 단추로 초점이 돌아올 때 이 여백만큼 화면이 밀려 0으로 둔다 */
-html[data-flow]{scroll-padding-top:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:100%}
 html[data-size="1"]{font-size:112.5%} html[data-size="2"]{font-size:125%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   font-size:1rem;line-height:1.55;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
@@ -96,15 +94,9 @@ a,button,summary{touch-action:manipulation}
 .viewbtn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:var(--card);color:var(--ink-2)}
 .viewbtn:active,.nav button:active{opacity:.55}
 
-/* 둘째·셋째 화면 머리: 반투명 막대 */
+/* 둘째·셋째 화면 머리. 비치게 두면 밀려 올라간 글자가 제목과 겹쳐 보이고, backdrop-filter는 아이폰에서 화면을 튀게 한다(2026-12-25) */
 .nav{position:sticky;top:0;z-index:20;padding-top:var(--safe-t);background:var(--bg)}
 html[data-view="item"] .nav{background:var(--card)}
-@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-  .nav{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
-  /* 목록 화면은 바로 아래 구역 고르기가 불투명해, 머리도 불투명해야 글자가 비치지 않는다 */
-  html[data-view="order"] .nav{background:var(--bg)}
-  html[data-view="item"] .nav{background:color-mix(in srgb,var(--card) 88%,transparent)}
-}
 .nav .wrap{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:var(--nav);padding:0 8px;text-align:center}
 .nav button{width:48px;height:48px;padding:0;background:none;display:grid;place-items:center;font-size:17px;font-weight:800;color:var(--ink-2)}
 .nav button svg{width:24px;height:24px}
@@ -122,6 +114,8 @@ html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(80p
 /* 표지: 그림은 잘라 내지 않고 원래 비율 그대로 보인다(2026-12-19).
    너비를 원래 크기(--w)와 비율(--r)로 미리 정해, 그림이 늦게 와도 아래 글이 밀리지 않는다(2026-12-22) */
 .cover img{display:block;width:min(100%,var(--w),calc(var(--h,360px) * var(--r)));height:auto;margin:0 auto}
+/* 표지를 놓쳤을 때만 자리를 잡아 둔다. 뜬 표지는 제 비율 그대로다 */
+#app .cover [data-miss]{aspect-ratio:var(--r)}
 /* 표지 글은 주보 표지처럼 가운데에 둔다(2026-12-24 사용자 요청 「예전과 새것의 장점만」) */
 /* 높이 한도(--h)는 열 때 px로 한 번만 정한다. vh로 두면 스크롤로 주소창이 접힐 때 그림이 커지며 버벅거린다(2026-12-24 사용자 지적) */
 /* 정사각형에 가깝거나 세로로 긴 표지는 카드 폭을 다 채우지 못한다. 위를 띄우고 모서리를 둥글려 액자처럼 둔다 */
@@ -257,7 +251,8 @@ html[data-size] .item .go{grid-area:1/3/3/4}
   html[data-flow] .tabs{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:10px}
   html[data-flow] .bar{grid-column:1/-1;margin-top:4px}
 }
-.part{margin:22px 6px 8px;font-size:1.02rem;font-weight:700;color:var(--ink-3)}
+/* 위에 붙은 막대만큼 띄우는 여백은 구역 제목에만 준다. 화면 전체(scroll-padding)에 주면 막대가 없는 첫 화면에서도 교회소식 제목이 130px 처지고, 한 번에 보기에서는 설정 단추로 초점이 돌아올 때 화면이 밀린다(2026-12-25) */
+.part{scroll-margin-top:calc(var(--nav) + 74px + var(--safe-t));margin:22px 6px 8px;font-size:1.02rem;font-weight:700;color:var(--ink-3)}
 .tabs + .part{margin-top:8px}
 
 /* 순서 하나 화면 */
@@ -307,8 +302,10 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .score img+img,#viewerPages img+img{position:relative;mix-blend-mode:darken}
 /* 「크게」는 악보 아래 빈 줄에 둔다. 악보 위에 얹으면 마지막 줄 음표와 가사를 가린다(2026-12-25) */
 .score .zm{display:flex;align-items:center;gap:4px;width:max-content;min-height:32px;margin:6px 10px 10px auto;padding:0 11px 0 9px;border-radius:999px;background:rgba(25,31,40,.08);color:#333d4b;font-size:.8rem;font-weight:700;line-height:1;pointer-events:none}
-.score.bad::before{content:"악보를 불러오지 못했습니다. 누르면 다시 받습니다.";display:block;padding:22px 18px 24px;color:#4e5968;font-size:1rem;font-weight:600;line-height:1.5;text-align:center;text-wrap:balance;word-break:keep-all}
-.score.bad :is(img[data-miss],.zm){display:none}
+/* 못 받은 악보도 제 크기만큼 자리를 비워 둔다. 접었다 펴면 옛 아이폰에서 읽던 줄이 화면 몇 장씩 밀렸다(2026-12-25) */
+.score.bad{position:relative;min-height:96px}
+.score.bad::before{content:"악보를 불러오지 못했습니다. 누르면 다시 받습니다.";position:absolute;inset:var(--miss,0) 0 auto;padding:22px 18px 24px;color:#4e5968;font-size:1rem;font-weight:600;line-height:1.5;text-align:center;text-wrap:balance;word-break:keep-all}
+#app img[data-miss],.score.bad .zm{visibility:hidden}
 .score .zm svg{width:14px;height:14px}
 
 /* 아래 큰 단추: 화면마다 할 일 하나 */
@@ -319,6 +316,15 @@ html[data-view="item"] .cta{background:linear-gradient(transparent,var(--card) 3
 .cta button:active{transform:scale(.975)}
 .cta .main{flex:1;min-width:0;padding:8px 16px;background:var(--fill);color:#fff;line-height:1.3}
 .cta .prev{flex:none;min-width:76px;padding:0 14px;background:var(--seg);color:var(--ink-2)}
+/* 첫 순서에서는 「이전」을 흐리게 두고 자리는 지킨다. 없애면 그 자리에 「다음」이 와서, 이어 누르면 앞으로 되돌아간다(2026-12-25) */
+.cta .prev:disabled{opacity:.4;cursor:default}
+/* 휴대폰을 눕히면 머리와 아래 단추가 화면의 절반을 가린다. 둘 다 낮춘다 */
+@media screen and (orientation:landscape) and (max-height:480px){
+  :root{--nav:48px}
+  .cta{padding:16px 0 calc(8px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 16px)}
+  html[data-view="item"] .cta{background:linear-gradient(transparent,var(--card) 16px)}
+  .cta button{min-height:46px}
+}
 
 /* 교회소식·교회 안내 */
 h2.h{margin:34px 6px 12px;font-size:1.45rem;font-weight:800;letter-spacing:-.04em}
@@ -597,7 +603,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   // 여러 쪽 악보는 늘 카드 하나에 이어 붙인다(2026-12-06 사용자 지시)
   // 악보 크기(scripts/jubo-score-sizes.js). 자리를 미리 잡아 두어, 악보가 늦게 떠도 읽던 줄이 밀리지 않는다
   let SIZES = {};
-  const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}"${SIZES[p] ? ` width="${SIZES[p][0]}" height="${SIZES[p][1]}"` : ''} decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
+  const scoreHtml = (src, alt) => { const pages = [].concat(src); return `<button type="button" class="score" data-title="${esc(alt)}" aria-label="${esc(alt)} 크게 보기">${pages.map((p, i) => `<img src="${ROOT}${esc(p)}" alt="${i ? '' : esc(alt)}"${SIZES[p] ? ` width="${SIZES[p][0]}" height="${SIZES[p][1]}" style="aspect-ratio:${SIZES[p][0]}/${SIZES[p][1]}"` : ''} decoding="async">`).join('')}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></svg>크게</span></button>`; };
 
   // 여러 쪽 악보의 이음매: 오선 간격을 재서 쪽 경계도 본문 줄 간격과 같게 당긴다(2026-12-06). 오선을 못 찾으면 당기지 않는다
   const SEAM_W = 600;
@@ -620,6 +626,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   // 악보 그림을 놓치면 2초, 4초 뒤에 다시 받는다. 그래도 안 되면 빈칸 대신 알리고, 누르거나 인터넷이 돌아오면 또 받는다(2026-12-25)
   // 사파리는 같은 주소면 다시 받지 않아 번호를 붙인다
   let tries = 0;
+  // 끝내 못 받은 쪽이 있으면 그 쪽 자리에 알린다
+  const sign = card => {
+    const m = [...card.querySelectorAll('img')].find(i => i.dataset.miss >= 3);
+    card.classList.toggle('bad', !!m);
+    if (m) card.style.setProperty('--miss', `${card.offsetHeight ? m.offsetTop / card.offsetHeight * 100 : 0}%`);
+  };
   const again = i => { i.src = `${i.getAttribute('src').split('?')[0]}?r=${++tries}`; };
   document.addEventListener('error', e => {
     const i = e.target;
@@ -627,16 +639,33 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const miss = Number(i.dataset.miss || 0) + 1;
     i.dataset.miss = miss;
     if (miss < 3) setTimeout(() => again(i), miss * 2000);
-    else i.closest('.score')?.classList.add('bad');
+    else { const card = i.closest('.score'); if (card) sign(card); }
   }, true);
   document.addEventListener('load', e => {
     const i = e.target;
     if (i.tagName !== 'IMG' || !i.dataset.miss) return;
     delete i.dataset.miss;
     const card = i.closest('.score');
-    if (card && !card.querySelector('img[data-miss]')) card.classList.remove('bad');
+    if (card) sign(card);
   }, true);
-  window.addEventListener('online', () => document.querySelectorAll('.score.bad img[data-miss]').forEach(again));
+  window.addEventListener('online', () => document.querySelectorAll('#app img[data-miss]').forEach(again));
+
+  // 읽는 곳보다 위에서 높이가 바뀌면 그만큼 되돌려 읽던 줄을 지킨다. 요즘 브라우저는 스스로 하고, 옛 아이폰만 이 길로 온다.
+  // 미는 도중에 화면을 옮기면 멈추거나 튀므로 손을 떼고 멈춘 뒤에 한다(2026-12-25)
+  const SELF = !!window.CSS?.supports?.('overflow-anchor', 'auto');
+  let held = false, slid = -1e9;
+  if (!SELF) {
+    ['touchstart', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, e => { held = e.touches.length > 0; }, { capture: true, passive: true }));
+    window.addEventListener('scroll', () => { slid = performance.now(); }, { passive: true });
+  }
+  const steady = async (card, change) => {
+    const above = () => card.getBoundingClientRect().bottom < 130;
+    if (SELF || !above()) return change();
+    while (held || performance.now() - slid < 250) await new Promise(done => setTimeout(done, 120));
+    const was = document.documentElement.scrollHeight, up = above();
+    change();
+    if (up) window.scrollBy(0, document.documentElement.scrollHeight - was);
+  };
 
   async function joinScore(card) {
     const imgs = [...card.querySelectorAll('img')];
@@ -657,7 +686,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const scale = (card.clientWidth || document.documentElement.clientWidth) / SEAM_W;
     const room = window.innerHeight - 150;
     let box = card, used = pages[0].h * scale;
-    imgs.slice(1).forEach((img, k) => {
+    await steady(card, () => imgs.slice(1).forEach((img, k) => {
       const i = k + 1, add = (pages[i].h - cuts[i]) * scale;
       if (used + add <= room) {
         used += add;
@@ -670,7 +699,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       next.append(img, card.querySelector('.zm').cloneNode(true));
       box.after(next);
       box = next; used = pages[i].h * scale;
-    });
+    }));
   }
 
   function itemBody(it, ctx) {
@@ -695,6 +724,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     if (it.after?.length) h += `<div class="after">${linesHtml(it.after)}</div>`;
     // 예배 자료 누락을 외부 화면 이동으로 대체하지 않는다.
     if (it.kind && !passage) h += `<p class="hint">말씀 본문을 ${ctx.lost.readings ? '불러오지 못했습니다' : '준비 중입니다'}.</p>`;
+    if (it.label === '교회소식' && ctx.lost.news) h += '<p class="hint">교회소식을 불러오지 못했습니다.</p>';
     if (isHymn && !scores.length) h += '<p class="hint">악보를 준비 중입니다.</p>';
     return h;
   }
@@ -921,12 +951,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
       } else toast('복사하지 못했습니다. 본문을 길게 눌러 복사해 주세요');
     });
-    let opener = null, savedY = 0, down = null;
+    let opener = null, savedY = 0, savedAt = null, savedW = 0, down = null;
     app.addEventListener('click', e => {
       const b = e.target.closest('.score');
       if (b?.classList.contains('bad')) { toast('악보를 다시 받고 있습니다'); b.querySelectorAll('img[data-miss]').forEach(again); return; }
       if (!b || !viewer.showModal) return;
-      opener = b; savedY = window.scrollY;
+      opener = b; savedY = window.scrollY; savedAt = b.getBoundingClientRect(); savedW = innerWidth;
       vPages.replaceChildren(...[...b.querySelectorAll('img')].map(i => i.cloneNode()));
       document.getElementById('viewerTitle').textContent = b.dataset.title.replace(/ 악보/, '');
       setZoom(false); vBody.scrollTo(0, 0); openDialog(viewer);
@@ -944,7 +974,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       vPages.replaceChildren();
       // 브라우저가 단추로 초점을 돌리며 화면을 옮기지 않게 하고, 기억한 자리로 돌아간다
       if (opener) opener.focus({ preventScroll: true });
-      window.scrollTo(0, savedY);
+      // 악보를 크게 보며 휴대폰을 돌렸으면 글줄이 다시 짜여 있으니 그 악보를 기준으로 찾는다
+      if (opener && innerWidth !== savedW) stay(opener, savedAt); else window.scrollTo(0, savedY);
     });
     keepAwake();
 
@@ -958,6 +989,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const root = document.documentElement;
     const mark = k => tabs.forEach((el, n) => setAttr(el, 'aria-current', n === k ? 'true' : null));
     let picked = -1, timer = 0;
+    // 아이폰 시계를 눌러 처음으로 가면 손으로 민 신호가 오지 않는다. 골라 둔 곳이 화면에서 벗어났으면 놓아준다(2026-12-25)
+    const seen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     // 순서별 보기의 목록: 지금 보이는 구역. k를 주면 그 구역, -1이면 보이는 자리로 다시 고른다
     const lightPart = k => {
       shown = '';
@@ -999,8 +1032,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     let tick = 0;
     window.addEventListener('scroll', () => {
       // 지금 순서는 미는 동안에도 따라온다. 글자만 바꾸고 화면은 옮기지 않는다
-      if (root.dataset.flow) { tick ||= setTimeout(() => { tick = 0; lightRow(); }, 90); return; }
-      clearTimeout(timer); timer = setTimeout(() => { if (root.dataset.view === 'order') lightPart(); }, 140);
+      if (root.dataset.flow) { tick ||= setTimeout(() => { tick = 0; if (pickedRow >= 0 && (head.getBoundingClientRect().top > 1 || !seen(stops[pickedRow]))) pickedRow = -1; lightRow(); }, 90); return; }
+      clearTimeout(timer); timer = setTimeout(() => {
+        if (root.dataset.view !== 'order') return;
+        if (picked >= 0 && (window.scrollY <= 8 || !seen(parts[picked]))) picked = -1;
+        lightPart();
+      }, 140);
     }, { passive: true });
     setupViews(app, flat, i => itemBody(flat[i].it, ctx) || (flat[i].it.label === '교회소식' && ctx.hasNews ? newsHtml(news) : ''), sections.map(s => partName(s.title)), key, { stops, lightRow, lightPart });
   }
@@ -1008,9 +1045,13 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   // 값이 null이면 속성을 지운다
   const setAttr = (el, name, v) => { if (v === null) el.removeAttribute(name); else el.setAttribute(name, v); };
 
-  // 한 번에 보기는 화면이 하나라, 창을 열 때 기록을 하나 쌓아 둔다. 뒤로 가면 주보를 떠나지 않고 창만 닫힌다
+  // el이 커지거나 작아진 뒤에도 읽던 줄(위에서 130px)이 제자리에 남게 옮긴다. was는 바뀌기 전 자리다
+  const stay = (el, was) => { const a = el.getBoundingClientRect(); window.scrollBy(0, was.top < 130 ? a.top - 130 + (130 - was.top) / was.height * a.height : a.top - was.top); };
+
+  // 창을 열 때 기록을 하나 쌓아 둔다. 뒤로 가면 주보를 떠나지 않고 창만 닫힌다.
+  // 순서별로 보기의 첫 화면에서도 같다. 전에는 설정을 연 채 뒤로 가면 주보가 닫혔다(2026-12-25)
   function openDialog(d) {
-    if (document.documentElement.dataset.flow) history.pushState({ dlg: true }, '');
+    history.pushState({ ...history.state, dlg: true }, '');
     d.showModal();
   }
 
@@ -1021,7 +1062,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const $ = id => document.getElementById(id), root = document.documentElement;
     const views = { home: [$('home'), $('tail')], order: [$('order')], item: [$('item')], all: [$('home'), $('order'), $('tail')] };
     const bar = document.querySelector('.appbar'), nav = $('nav'), cta = $('cta'), main = $('ctaMain'), prevBtn = $('ctaPrev');
-    const at = {}, rows = [...app.querySelectorAll('.item')], tabsEl = app.querySelector('.tabs');
+    let at = {}; // 떠난 자리. 같은 첫 화면이라도 #news로 간 것과 맨 처음을 따로 둔다
+    const rows = [...app.querySelectorAll('.item')], tabsEl = app.querySelector('.tabs');
     // 고른 방식은 이 기기에 기억한다. 한 번에 보기에서는 순서 이름이 링크가 아니다(잘못 눌러 다른 화면으로 가지 않게)
     let flow = true, fold = false;
     const foldBtn = $('foldBtn');
@@ -1120,6 +1162,9 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const drawItem = i => {
       const { it } = flat[i], text = dots(it), body = bodyOf(i);
       views.item[0].innerHTML = `<div class="view"><header class="itop${body ? '' : ' solo'}">${it.stand ? STAND : ''}<h2 tabindex="-1">${esc(it.label)}</h2>${text ? `<p>${text}</p>` : ''}</header>${body ? `<div class="body">${body}</div>` : ''}</div>`;
+      // 목록에서 이미 받아 둔 악보를 그대로 쓴다. 다시 받은 악보는 주소에 ?r=이 붙어 있어, 처음 주소로 또 청하면 인터넷이 끊긴 곳에서 빈칸이 된다(2026-12-25)
+      const had = rows[i].querySelectorAll('.score img');
+      views.item[0].querySelectorAll('.score img').forEach((m, k) => { const src = had[k]?.naturalWidth && had[k].getAttribute('src'); if (src && src !== m.getAttribute('src')) m.src = src; });
       views.item[0].querySelectorAll('.score').forEach(c => { if (c.querySelectorAll('img').length > 1) joinScore(c); });
     };
     // 악보가 다 뜬 뒤 한 번 더 자리를 맞춘다. 그사이 손으로 움직였으면 그대로 둔다
@@ -1147,8 +1192,9 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     };
     const showAll = first => {
       const saved = first === true ? last() : null, id = location.hash.slice(1);
-      here = { state: history.state, url: location.href };
+      here = { state: history.state, url: location.href, hash: location.hash };
       setView('all');
+      prevBtn.disabled = false;
       views.item[0].replaceChildren();
       cta.hidden = true;
       // 화면이 꺼졌다 켜지며 같은 창이 다시 열리면 읽던 자리로, 링크로 새로 열면 맨 위에서 시작한다
@@ -1167,11 +1213,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       if (flow) return showAll(first);
       const from = view;
       const r = parse(location.hash), saved = last();
-      here = { state: history.state, url: location.href };
-      if (from) at[from] = window.scrollY;
+      if (from) at[here.hash] = window.scrollY;
+      here = { state: history.state, url: location.href, hash: location.hash };
       if (from === 'item' && saved?.i === cur && !saved.f) remember(); // 순서를 떠날 때 읽던 자리까지 남긴다
       setView(r.view);
-      cta.hidden = view === 'order'; prevBtn.hidden = view !== 'item' || r.i === 0;
+      cta.hidden = view === 'order'; prevBtn.hidden = view !== 'item';
+      prevBtn.disabled = view === 'item' && r.i === 0;
       prevBtn.textContent = '이전';
       let y = 0;
       if (view === 'item') {
@@ -1186,13 +1233,15 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         main.textContent = '예배 순서 보기';
         app.querySelectorAll('.item.now').forEach(x => x.classList.remove('now'));
         if (view === 'home') {
-          y = at.home || 0;
+          y = at[here.hash] || 0;
           // 예배 순서를 읽다 나왔거나 주보를 다시 열었으면 읽던 순서로 바로 간다
           if (saved && saved.i > 0) { main.textContent = `이어서 · ${flat[saved.i].it.label}`; prevBtn.textContent = '전체 순서'; prevBtn.hidden = false; }
         }
         // 순서를 읽다 목록으로 오면 읽던 줄을 가운데에 두고 표시한다
-        const row = view === 'order' && from === 'item' ? app.querySelector(`.item[data-n="${cur + 1}"]`) : null;
-        if (view === 'order' && !row) y = first === true ? 0 : at.order || 0;
+        // 목록을 보다 새로고침되어도 읽던 줄로 돌아온다
+        if (first === true && saved && !saved.f) cur = saved.i;
+        const row = view === 'order' && (from === 'item' || (first === true && cur >= 0)) ? rows[cur] : null;
+        if (view === 'order' && !row) y = at[here.hash] || 0;
         if (view === 'order') lightPart(row ? flat[cur].part : y ? -1 : 0);
         if (row) { row.classList.add('now'); y = window.scrollY + row.getBoundingClientRect().top - innerHeight / 2; }
       }
@@ -1211,20 +1260,26 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     // 악보나 설정 창이 열려 있을 때 뒤로 가면 창만 닫고 읽던 화면에 머문다
     let quiet = false;
-    document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (flow && history.state?.dlg) { quiet = true; history.back(); } }));
+    document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => {
+      if (!history.state?.dlg) return;
+      quiet = true; movedAt = performance.now(); // 쌓아 둔 기록을 걷는 동안의 누름은 받지 않는다
+      history.back();
+    }));
     window.addEventListener('popstate', () => {
       const open = document.querySelector('dialog[open]');
-      if (quiet) { quiet = false; return; }
-      if (flow) { if (open) open.close(); else if (location.href !== here.url) show(); return; }
-      if (!open) return show();
-      history.pushState(here.state, '', here.url);
-      open.close();
+      if (quiet) {
+        quiet = false;
+        // 기록을 걷는 사이에 다른 순서로 넘어갔으면 주소를 지금 보는 화면에 맞춘다
+        if (location.href !== here.url) history.replaceState(here.state, '', here.url);
+        return;
+      }
+      if (open) open.close(); else if (location.href !== here.url) show();
     });
     window.addEventListener('pagehide', remember);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') remember(); });
     // 「다음」을 두 번 톡톡 눌러도 한 순서만 넘어간다. 화면이 바뀐 직후의 누름은 새 화면을 보고 누른 것이 아니다(키보드는 제외)
     document.addEventListener('click', e => {
-      if (e.detail && e.timeStamp - movedAt < 350 && e.target.closest('#cta,#nav,#app a')) { e.preventDefault(); e.stopImmediatePropagation(); }
+      if (e.detail && e.timeStamp - movedAt < 350 && e.target.closest('#cta,#nav,#app a,#viewBtn,#nowSize,.score')) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
     app.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
@@ -1249,10 +1304,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       if (l && l.i > 0) { history.pushState({ inApp: true }, '', '#order'); cur = l.i; go(`#item-${l.i + 1}`); window.scrollTo(0, placeOf(l)); remember(); }
       else if (view === 'home') go('#order');
       else if (flat[cur + 1]) go(`#item-${cur + 2}`, true);
-      else { view = ''; forget(); at.home = 0; at.order = 0; go(''); }
+      else { view = ''; forget(); at = {}; go(''); }
     });
     prevBtn.addEventListener('click', () => { if (view === 'all') { forget(); cta.hidden = true; } else if (view === 'home') go('#order'); else go(`#item-${cur}`, true); });
     show(true);
+    // 창을 연 채 화면이 꺼졌다가 주보가 새로 열리면 창은 닫히고 기록만 남는다. 걷어 내야 「뒤로」가 헛돌지 않는다
+    if (history.state?.dlg) { quiet = true; history.back(); }
   }
 
   // 주보를 보는 동안 화면이 꺼지지 않게 한다(기도·설교 중 잠금 풀기 방지, 2026-12-25 모든 날짜로 넓힘).
@@ -1302,9 +1359,10 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const next = Number(b.dataset.size);
     if (next === size) return;
     // 글자가 커지면 글이 길어진다. 읽던 순서의 같은 대목이 제자리에 남게 한다
-    const at = window.scrollY > 8 && [...document.querySelectorAll('.item')].find(x => x.getClientRects().length && x.getBoundingClientRect().bottom > 130), was = at && at.getBoundingClientRect();
+    // 읽던 문단이나 악보가 기준이다. 첫 화면에서는 읽던 소식을 쓴다
+    const at = window.scrollY > 8 && [...document.querySelectorAll('.item > a,:is(.item,#item) :is(.itop,.tx,.plain,.hint,.prayer,.reading sup,.ln,.score),.news article,.kv')].find(x => x.getClientRects().length && x.getBoundingClientRect().bottom > 130), was = at && at.getBoundingClientRect();
     size = next; applySize();
-    if (at) { const a = at.getBoundingClientRect(); window.scrollBy(0, was.top < 130 ? a.top - 130 + (130 - was.top) / was.height * a.height : a.top - was.top); }
+    if (at) stay(at, was);
     try { localStorage.setItem('jubo-size', String(size)); } catch {}
   }));
   const sheet = document.getElementById('sheet');
