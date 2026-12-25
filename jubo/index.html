@@ -831,55 +831,58 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     // 스크롤이 멈춘 뒤에만 불을 옮긴다. 관성 스크롤 도중 화면을 건드리면 iOS에서 멈추거나 튄다.
     // 구역을 골라 누르면 손으로 다시 밀기 전까지 그 구역에 불을 둔다. 끝 구역은 짧아서 화면 위까지 올라오지 못한다
     const parts = [...app.querySelectorAll('[data-part]')];
+    const root = document.documentElement;
+    const mark = k => tabs.forEach((el, n) => setAttr(el, 'aria-current', n === k ? 'true' : null));
     let picked = -1, timer = 0;
+    // 순서별 보기의 목록: 지금 보이는 구역. k를 주면 그 구역, -1이면 보이는 자리로 다시 고른다
+    const lightPart = k => {
+      shown = '';
+      if (k !== undefined) picked = k;
+      let i = picked;
+      if (i < 0) {
+        const end = window.scrollY > 8 && window.scrollY + innerHeight >= root.scrollHeight - 4;
+        i = window.scrollY <= 8 ? 0 : end ? parts.length - 1 : Math.max(0, parts.filter(s => s.getBoundingClientRect().top <= innerHeight * .4).length - 1);
+      }
+      mark(i);
+    };
     // 한 번에 보기: 화면 위쪽 3분의 1에 걸친 순서를 「지금 순서」로 보고 이름·번호·막대·구역을 함께 바꾼다.
-    // 순서로 바로 옮겨 온 뒤에는 손으로 밀기 전까지 그 순서를 가리킨다
-    const rows = [...app.querySelectorAll('.item')], head = app.querySelector('.tabs');
-    const nowName = document.getElementById('nowName'), nowNo = document.getElementById('nowNo'), nowBar = document.getElementById('nowBar');
-    // 예배 순서 뒤에 따로 나오는 교회소식·교회 안내도 지금 자리로 알려 준다
-    const tail = [...app.querySelectorAll('#news:not(.dup),#info')], stops = [...rows, ...tail];
-    let pickedRow = -1, shown = -2;
-    const lightRow = pick => {
-      if (pick !== undefined) pickedRow = typeof pick === 'number' ? pick : stops.indexOf(pick);
+    // 순서로 바로 옮겨 온 뒤에는 손으로 밀기 전까지 그 순서를 가리킨다.
+    // stops는 예배 순서 전체와, 그 뒤에 따로 나오는 교회소식·교회 안내다
+    const stops = [...app.querySelectorAll('.item'), ...app.querySelectorAll('#news:not(.dup),#info')], head = app.querySelector('.tabs');
+    const nowName = document.getElementById('nowName'), nowNo = document.getElementById('nowNo'), nowBar = document.getElementById('nowBar'), nowSize = document.getElementById('nowSize');
+    let pickedRow = -1, shown = '';
+    const lightRow = k => {
+      if (k !== undefined) pickedRow = k;
       let i = pickedRow;
       if (i < 0) {
         const h = head.getBoundingClientRect(), line = h.bottom + (innerHeight - h.bottom) * .3;
         i = h.top > 1 ? -1 : stops.filter(x => x.getBoundingClientRect().top <= line).length - 1;
       }
-      const at = `${i}${document.documentElement.dataset.fold || ''}`;
+      const at = `${i}/${root.dataset.fold || ''}`;
       if (at === shown) return i;
       shown = at;
-      const x = flat[i], end = tail[i - flat.length];
+      const x = flat[i], end = x ? null : stops[i];
       nowName.textContent = x ? x.it.label : end ? end.querySelector('h2').textContent : '예배 순서';
-      nowNo.textContent = x ? `${i + 1}/${flat.length}` : end ? '' : document.documentElement.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀어 보세요';
+      nowNo.textContent = x ? `${i + 1}/${flat.length}` : end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀어 보세요';
       nowNo.className = x ? '' : 'tip';
-      document.getElementById('nowSize').hidden = i < 0; // 첫 화면에는 맨 위에 같은 단추가 있다
+      nowSize.hidden = i < 0; // 첫 화면에는 맨 위에 같은 단추가 있다
       nowBar.style.transform = `scaleX(${Math.min(1, (i + 1) / flat.length)})`;
-      const t = end ? (end.id === 'news' && ctx.hasNews ? tabs.length - 1 : -1) : !x ? 0 : x.it.label === '교회소식' && ctx.hasNews ? tabs.length - 1 : x.part;
-      tabs.forEach((el, k) => { if (k === t) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+      const news = end ? end.id === 'news' : x?.it.label === '교회소식';
+      mark(news && ctx.hasNews ? tabs.length - 1 : end ? -1 : x ? x.part : 0);
       return i;
     };
-    const lightTab = (pick, row) => {
-      if (document.documentElement.dataset.flow) return lightRow(row);
-      shown = -2;
-      if (pick !== undefined) picked = pick; // -1이면 지금 보이는 자리로 다시 고른다
-      let i = picked;
-      if (i < 0) {
-        const end = window.scrollY > 8 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-        i = window.scrollY <= 8 ? 0 : end ? parts.length - 1 : Math.max(0, parts.filter(s => s.getBoundingClientRect().top <= innerHeight * .4).length - 1);
-      }
-      tabs.forEach((t, k) => { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
-    };
-    lightTab();
     ['touchmove', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { picked = pickedRow = -1; }, { passive: true }));
     let tick = 0;
     window.addEventListener('scroll', () => {
       // 지금 순서는 미는 동안에도 따라온다. 글자만 바꾸고 화면은 옮기지 않는다
-      if (document.documentElement.dataset.flow) { tick ||= setTimeout(() => { tick = 0; lightTab(); }, 90); return; }
-      clearTimeout(timer); timer = setTimeout(() => { if (document.documentElement.dataset.view === 'order') lightTab(); }, 140);
+      if (root.dataset.flow) { tick ||= setTimeout(() => { tick = 0; lightRow(); }, 90); return; }
+      clearTimeout(timer); timer = setTimeout(() => { if (root.dataset.view === 'order') lightPart(); }, 140);
     }, { passive: true });
-    setupViews(app, flat, i => itemBody(flat[i].it, ctx) || (flat[i].it.label === '교회소식' && ctx.hasNews ? newsHtml(news) : ''), sections.map(s => partName(s.title)), key, lightTab);
+    setupViews(app, flat, i => itemBody(flat[i].it, ctx) || (flat[i].it.label === '교회소식' && ctx.hasNews ? newsHtml(news) : ''), sections.map(s => partName(s.title)), key, { stops, lightRow, lightPart });
   }
+
+  // 값이 null이면 속성을 지운다
+  const setAttr = (el, name, v) => { if (v === null) el.removeAttribute(name); else el.setAttribute(name, v); };
 
   // 한 번에 보기는 화면이 하나라, 창을 열 때 기록을 하나 쌓아 둔다. 뒤로 가면 주보를 떠나지 않고 창만 닫힌다
   function openDialog(d) {
@@ -890,8 +893,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   // 기본은 「한 번에 보기」: 표지부터 끝까지 한 장으로 이어 밀기만 하면 된다(2026-12-25 사용자 요청).
   // 「순서별로 보기」를 고르면 화면 셋(첫 화면 → 예배 순서 → 순서 하나)을 주소 뒤 #으로 옮겨 다닌다.
   // 뒤로 가기와 새로고침이 그대로 되고, 순서 사이를 옮길 때는 기록을 쌓지 않아 뒤로 한 번이면 목록이다
-  function setupViews(app, flat, bodyOf, names, key, lightTab) {
-    const $ = id => document.getElementById(id);
+  function setupViews(app, flat, bodyOf, names, key, { stops, lightRow, lightPart }) {
+    const $ = id => document.getElementById(id), root = document.documentElement;
     const views = { home: [$('home'), $('tail')], order: [$('order')], item: [$('item')], all: [$('home'), $('order'), $('tail')] };
     const bar = document.querySelector('.appbar'), nav = $('nav'), cta = $('cta'), main = $('ctaMain'), prevBtn = $('ctaPrev');
     const at = {}, rows = [...app.querySelectorAll('.item')], tabsEl = app.querySelector('.tabs');
@@ -901,39 +904,38 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     try { flow = localStorage.getItem('jubo-view') !== 'step'; } catch {}
     const headH = () => tabsEl.getBoundingClientRect().height;
     const modeBtns = [...document.querySelectorAll('#modeSeg button')];
+    const flag = (name, on) => { if (on) root.dataset[name] = '1'; else delete root.dataset[name]; };
     const applyFlow = () => {
-      const d = document.documentElement;
-      if (flow) d.dataset.flow = '1'; else delete d.dataset.flow;
-      if (flow && fold) d.dataset.fold = '1'; else delete d.dataset.fold;
-      rows.forEach(x => {
+      flag('flow', flow); flag('fold', flow && fold);
+      rows.forEach((x, n) => {
         const l = x.firstElementChild, press = flow && fold && x.childElementCount > 1;
-        if (flow && !press) l.removeAttribute('href'); else l.setAttribute('href', `#item-${x.dataset.n}`);
-        if (press) { l.setAttribute('role', 'button'); l.setAttribute('aria-expanded', String(x.classList.contains('open'))); } else { l.removeAttribute('role'); l.removeAttribute('aria-expanded'); }
+        x.classList.toggle('open', opened.has(n));
+        setAttr(l, 'href', !flow || press ? `#item-${n + 1}` : null);
+        setAttr(l, 'role', press ? 'button' : null);
+        setAttr(l, 'aria-expanded', press ? String(opened.has(n)) : null);
       });
       foldBtn.textContent = fold ? '다 펼치기' : '다 접기';
       modeBtns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mode === 'all') === flow)));
     };
     // 접어 둔 모양은 이 창에서만 기억한다. 링크로 새로 열면 늘 모두 펼쳐져 있다
-    const FOLD = 'jubo-fold';
-    try { const f = JSON.parse(sessionStorage.getItem(FOLD)); if (f?.key === key) { fold = true; f.open.forEach(n => rows[n]?.classList.add('open')); } } catch {}
-    const setFold = (on, open = []) => {
+    const FOLD = 'jubo-fold', opened = new Set();
+    const setFold = on => {
       fold = on;
-      rows.forEach((x, n) => x.classList.toggle('open', open.includes(n)));
-      try { if (on) sessionStorage.setItem(FOLD, JSON.stringify({ key, open })); else sessionStorage.removeItem(FOLD); } catch {}
+      if (!on) opened.clear();
+      try { if (on) sessionStorage.setItem(FOLD, JSON.stringify({ key, open: [...opened] })); else sessionStorage.removeItem(FOLD); } catch {}
       applyFlow();
     };
-    const opened = () => rows.flatMap((x, n) => (x.classList.contains('open') ? [n] : []));
-    const openRow = i => { if (fold && !rows[i].classList.contains('open')) setFold(true, [...opened(), i]); };
+    try { const f = JSON.parse(sessionStorage.getItem(FOLD)); if (f?.key === key) { fold = true; f.open.forEach(n => opened.add(n)); } } catch {}
+    applyFlow();
+    const toEl = el => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - headH() - 12);
+    const toStop = i => { toEl(stops[i]); lightRow(i); };
+    const topRow = () => Math.min(rows.length - 1, Math.max(0, lightRow())); // 위에 적힌 「지금 순서」와 늘 같은 순서를 쓴다
     foldBtn.addEventListener('click', () => {
       // 보던 순서가 접거나 펼친 뒤에도 맨 위에 남는다
-      const i = lightTab(), end = [...app.querySelectorAll('#news:not(.dup),#info')][i - rows.length];
+      const i = lightRow();
       setFold(!fold);
-      if (end) { toEl(end); lightTab(undefined, end); } else if (i >= 0) toRow(i); else lightTab(undefined, -1);
+      if (i >= 0) toStop(i); else lightRow(-1);
     });
-    applyFlow();
-    const topRow = () => Math.min(rows.length - 1, Math.max(0, lightTab())); // 위에 적힌 「지금 순서」와 늘 같은 순서를 쓴다
-    const toRow = i => { window.scrollTo(0, window.scrollY + rows[i].getBoundingClientRect().top - headH() - 12); lightTab(undefined, i); };
-    const toEl = el => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - headH() - 12);
     modeBtns.forEach(b => b.addEventListener('click', () => {
       const next = b.dataset.mode === 'all';
       if (next === flow) return;
@@ -958,11 +960,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     };
     const placeOf = l => (flow ? window.scrollY + rows[l.i].getBoundingClientRect().top - (l.f ? l.d : headH() + 12) : l.f ? 0 : l.y);
     const forget = () => { try { localStorage.removeItem(LAST); } catch {} };
+    const find = label => flat.findIndex(x => x.it.label === label);
     const parse = hash => {
       const id = String(hash || '').slice(1);
       const m = /^item-(\d+)$/.exec(id);
       if (m && flat[m[1] - 1]) return { view: 'item', i: m[1] - 1 };
-      if (id === 'sendoff') { const i = flat.findIndex(x => x.it.label === '파송성가'); if (i >= 0) return { view: 'item', i }; }
+      if (id === 'sendoff' && find('파송성가') >= 0) return { view: 'item', i: find('파송성가') };
       if (id === 'order') return { view: 'order' };
       if (/^part-\d+$/.test(id) && $(id)) return { view: 'order', to: $(id) };
       if (id === 'news' || id === 'info') return { view: 'home', to: $(id) };
@@ -983,18 +986,18 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     };
     const setView = v => {
       view = v;
-      document.documentElement.dataset.view = v;
+      root.dataset.view = v;
       Object.values(views).flat().forEach(el => { el.hidden = !views[v].includes(el); });
       bar.hidden = v !== 'home' && v !== 'all'; nav.hidden = !bar.hidden;
     };
     // 한 번에 보기: 화면은 하나뿐이고 #은 그 안의 자리다
     const jump = id => {
-      const m = /^item-(\d+)$/.exec(id), i = m ? m[1] - 1 : id === 'sendoff' ? flat.findIndex(x => x.it.label === '파송성가') : id === 'news' ? flat.findIndex(x => x.it.label === '교회소식') : -1;
-      if (rows[i]) { openRow(i); return toRow(i); }
-      const p = /^part-(\d+)$/.exec(id);
-      if (p && $(id)) { toEl($(id)); return lightTab(undefined, flat.findIndex(x => x.part === p[1] - 1)); }
-      if (id === 'order') return toEl(tabsEl);
-      if (id === 'news' || id === 'info') { toEl($(id)); return lightTab(undefined, $(id)); }
+      const m = /^item-(\d+)$/.exec(id), i = m ? m[1] - 1 : id === 'sendoff' ? find('파송성가') : id === 'news' ? find('교회소식') : -1;
+      if (rows[i]) { if (fold) { opened.add(i); setFold(true); } return toStop(i); }
+      const p = /^part-(\d+)$/.exec(id), end = stops.indexOf($(id));
+      if (p && $(id)) { toEl($(id)); lightRow(flat.findIndex(x => x.part === p[1] - 1)); }
+      else if (id === 'order') toEl(tabsEl);
+      else if (end >= 0) toStop(end);
     };
     const showAll = first => {
       const saved = first === true ? last() : null, id = location.hash.slice(1);
@@ -1005,10 +1008,10 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       // 화면이 꺼졌다 켜지며 같은 창이 다시 열리면 읽던 자리로, 링크로 새로 열면 맨 위에서 시작한다
       let same = false;
       try { same = sessionStorage.getItem('jubo-on') === key; sessionStorage.setItem('jubo-on', key); } catch {}
-      if (saved && same) { const back = () => { window.scrollTo(0, placeOf(saved)); lightTab(undefined, -1); }; back(); settle('all', back); }
+      if (saved && same) { const back = () => { window.scrollTo(0, placeOf(saved)); lightRow(-1); }; back(); settle('all', back); }
       else if (id) { jump(id); if (first === true) settle('all', () => jump(id)); }
       else {
-        window.scrollTo(0, 0); lightTab(undefined, -1);
+        window.scrollTo(0, 0); lightRow(-1);
         if (saved && saved.i > 0) { main.textContent = `이어서 · ${flat[saved.i].it.label}`; prevBtn.textContent = '처음부터'; prevBtn.hidden = cta.hidden = false; }
       }
       movedAt = performance.now();
@@ -1044,12 +1047,12 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         // 순서를 읽다 목록으로 오면 읽던 줄을 가운데에 두고 표시한다
         const row = view === 'order' && from === 'item' ? app.querySelector(`.item[data-n="${cur + 1}"]`) : null;
         if (view === 'order' && !row) y = first === true ? 0 : at.order || 0;
-        if (view === 'order') lightTab(row ? flat[cur].part : y ? -1 : 0);
+        if (view === 'order') lightPart(row ? flat[cur].part : y ? -1 : 0);
         if (row) { row.classList.add('now'); y = window.scrollY + row.getBoundingClientRect().top - innerHeight / 2; }
       }
       window.scrollTo(0, y);
       if (first === true && y) settle('item', () => window.scrollTo(0, placeOf(saved)));
-      if (r.to) { r.to.scrollIntoView(); if (view === 'order') lightTab(+r.to.id.slice(5) - 1); }
+      if (r.to) { r.to.scrollIntoView(); if (view === 'order') lightPart(+r.to.id.slice(5) - 1); }
       // 다시 연 직후에는 악보가 아직 없어 자리가 어긋나므로 저장하지 않는다
       if (from !== 'home' && !(first === true && saved)) remember();
       movedAt = performance.now();
@@ -1083,18 +1086,19 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       e.preventDefault();
       const hash = a.getAttribute('href');
       if (flow && a.parentElement.matches('.item')) {
-        const i = a.parentElement.dataset.n - 1, open = opened();
-        return setFold(true, open.includes(i) ? open.filter(n => n !== i) : [...open, i]);
+        const i = a.parentElement.dataset.n - 1;
+        if (!opened.delete(i)) opened.add(i);
+        return setFold(true);
       }
       if (flow) return jump(hash.slice(1));
       // 같은 화면 안의 구역 이동은 기록을 남기지 않고 그 자리로 간다
-      if (hash.startsWith('#part-')) { lightTab(+hash.slice(6) - 1); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+      if (hash.startsWith('#part-')) { lightPart(+hash.slice(6) - 1); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
       else go(hash);
     });
     $('navBack').addEventListener('click', () => { if (history.state?.inApp) history.back(); else go(view === 'item' ? '#order' : '', true); });
     main.addEventListener('click', () => {
       const l = (view === 'home' || view === 'all') && last();
-      if (view === 'all') { cta.hidden = true; if (l) { window.scrollTo(0, placeOf(l)); lightTab(undefined, -1); } return; }
+      if (view === 'all') { cta.hidden = true; if (l) { window.scrollTo(0, placeOf(l)); lightRow(-1); } return; }
       // 이어서 볼 때는 목록을 거쳐 온 것으로 두어, 뒤로 가면 예배 순서가 나온다
       if (l && l.i > 0) { history.pushState({ inApp: true }, '', '#order'); cur = l.i; go(`#item-${l.i + 1}`); window.scrollTo(0, placeOf(l)); remember(); }
       else if (view === 'home') go('#order');
