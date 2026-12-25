@@ -60,6 +60,9 @@ function main() {
     .readdirSync(root)
     .filter((name) => /\.(html|xml|txt)$/i.test(name))
     .map((name) => path.join(root, name));
+  // 순서지는 하위 폴더에 있다. 카카오톡 미리보기 그림 주소가 들어 있다
+  const jubo = path.join(root, "jubo", "index.html");
+  if (fs.existsSync(jubo)) targets.push(jubo);
 
   let changedFiles = 0;
   let changedRefs = 0;
@@ -72,7 +75,7 @@ function main() {
     const updated = original.split(from).join(to);
     changedFiles += 1;
     changedRefs += matches;
-    console.log(`  ${path.basename(file)}  (${matches}곳)`);
+    console.log(`  ${path.relative(root, file)}  (${matches}곳)`);
 
     if (!dryRun) {
       fs.writeFileSync(file, updated, "utf8");

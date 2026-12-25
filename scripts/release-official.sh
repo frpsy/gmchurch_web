@@ -138,7 +138,7 @@ if ! grep -q "^Sitemap: $OFFICIAL_SITE/sitemap.xml" robots.txt; then
   echo "공식 robots.txt의 Sitemap 주소가 $OFFICIAL_SITE 가 아닙니다." >&2
   exit 1
 fi
-LEFT="$(grep -l "$DEV_SITE" -- *.html *.xml *.txt 2>/dev/null || true)"
+LEFT="$(grep -l "$DEV_SITE" -- *.html *.xml *.txt jubo/index.html 2>/dev/null || true)"
 if [ -n "$LEFT" ]; then
   echo "개발 주소가 남은 파일이 있습니다: $LEFT" >&2
   exit 1
