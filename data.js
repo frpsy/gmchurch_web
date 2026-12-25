@@ -943,7 +943,7 @@ const CHURCH_DATA = {
                     parking: { a: "부천시 남부수자원생태공원 주차장(연동로 89)에 <strong>무료로 주차하실 수 있습니다.</strong>\n\n버스로 오시는 방법은 <a href='visit.html#parking'>교통·주차 안내</a>에서 확인하실 수 있습니다." },
                     children: { a: "<strong>네, 함께 오세요.</strong> 어린이 예배는 주일 감사성찬례와 같은 시간에 3층 어린이 예배실에서 드립니다.\n\n영성체 시간에는 어린이도 어른들과 함께합니다. 자세한 내용은 <a href='children.html'>어린이 예배</a>를 참고해 주세요." }
                 },
-                car: "내비게이션에서 <em>연동로 109</em>를 검색해 주세요.",
+                car: "내비게이션에서 <em class='nowrap'>연동로 89</em>(남부수자원생태공원 주차장)를 검색해 주세요.",
                 bus: {
                     stopLabel: "내리는 정류장",
                     stop: "부천남부생태공원입구",
