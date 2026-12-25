@@ -40,12 +40,26 @@ describe('순서지 새 디자인', () => {
     it('읽던 순서는 같은 주보에서 세 시간만 이어지고, 끝까지 보면 지운다', () => {
         expect(html).toContain('KEEP = 3 * 3600e3');
         expect(html).toContain('l.key === key && flat[l.i] && Date.now() - l.t < KEEP');
-        expect(html).toMatch(/view = ''; forget\(\); at\.home = 0;/);
+        expect(html).toContain("view = ''; forget(); at = {};");
     });
 
     it('창이 열린 채 뒤로 가면 창만 닫고, 두 번 누름은 한 번으로 받는다', () => {
         expect(html).toContain("document.querySelector('dialog[open]')");
         expect(html).toContain('e.detail && e.timeStamp - movedAt < 350');
+    });
+
+    // 2026-12-25 사용자 요청 「넘겨보는 순서지 오류 찾아서 수정」
+    it('순서별로 보기: 머리는 비치지 않고, 받아 둔 악보를 다시 쓰며, 안내 글이 화면에 맞는다', () => {
+        expect(css).not.toContain('backdrop-filter:');
+        expect(html).toContain("had[k].getAttribute('src')");
+        expect(html).toContain("prevBtn.disabled = view === 'item' && r.i === 0;");
+        expect(html).toContain('history.pushState({ ...history.state, dlg: true }');
+        // 「거룩하시다」는 넘겨 볼 때 아래가 아니라 다음 장에 있다
+        for (const f of ['worship-texts/bcp.json', 'worship/20261225.book.json']) {
+            const text = readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8');
+            expect(text).not.toContain('아래 성가');
+            expect(text).toContain('이어서 「거룩하시다」를 부르고');
+        }
     });
 
     // 2026-12-25 사용자 요청 「열자마자 전체를 스크롤해서 한 번에」
@@ -92,6 +106,15 @@ describe('순서지 새 디자인', () => {
         // 사파리는 같은 주소로는 놓친 그림을 다시 받지 않는다
         expect(html).toContain("split('?')[0]}?r=${++tries}`");
         expect(html).toContain('.score.bad::before');
+    });
+
+    // 예배 중 신호가 약하면 위쪽 악보가 뒤늦게 살아나며 읽던 줄이 화면 몇 장씩 밀렸다(2026-12-25)
+    it('못 받은 악보도 제 크기만큼 자리를 비워 두고, 나눠 붙일 때는 읽던 줄을 지킨다', () => {
+        expect(html).toContain('style="aspect-ratio:${SIZES[p][0]}/${SIZES[p][1]}"');
+        expect(css).toContain('#app img[data-miss],.score.bad .zm{visibility:hidden}');
+        expect(css).not.toMatch(/\.score\.bad[^{]*\{[^}]*display:none/);
+        expect(html).toContain('await steady(card,');
+        expect(html).toContain("'#app img[data-miss]').forEach(again)");
     });
 
     it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
