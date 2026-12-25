@@ -118,8 +118,9 @@
     --md-fill:                   #d9d9d8;  /* 머리글 버튼·선택 표시의 면 */
     --md-on-fill:                #1b1b1a;
     --md-cta:                    #2b2a2a;  /* 한 화면에 하나뿐인 핵심 버튼(.btn-next--primary·.btn-hero-primary). 넓은 면에는 쓰지 않는다 */
-    --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");   /* --md-cta 위 화살표 */
     --md-on-cta:                 #ffffff;
+    --soft:                      var(--cream); /* 흰 카드 안의 옅은 면: 누르는 타일·안내 카드, 누르는 줄의 마우스 오버 */
+    --soft-hover:                #ececec;      /* 옅은 면을 누르거나 마우스를 올렸을 때 한 단계 진하게 */
     --card:                      var(--white); /* 카드 면. 흰 구역(.section--white 등)에서는 회백으로 바뀐다. 카드는 선 없이 면으로만 나눈다 */
     --md-secondary-container:    var(--green-light);
     --md-on-secondary-container: var(--heading);
@@ -1647,7 +1648,8 @@ html[data-theme="dark"] .lit-current-tag {
     margin: 0.75rem auto 0;
     padding: 0.65rem 1rem;
     border-radius: var(--radius-md);
-    background: var(--green-light);
+    background: var(--soft);
+    transition: background-color var(--dur) var(--md-ease-standard);
     color: var(--heading);
     font-size: var(--fs-sm);
     line-height: 1.5;
@@ -1655,7 +1657,8 @@ html[data-theme="dark"] .lit-current-tag {
     text-decoration: none;
 }
 .home-hero-notice strong { color: var(--md-primary); }
-.home-hero-notice:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (hover: hover) { .home-hero-notice:hover { background: var(--soft-hover); } }
+.home-hero-notice:active { background: var(--soft-hover); }
 /* 첫 화면은 등장 효과 없이 바로 보인다. 투명에서 떠오르게 하면 열 때마다 번쩍이고,
    스와이프 전환과 겹쳐 버벅였다(2026-11-29 전면 개편). 움직임은 스크롤 등장(.reveal)만 쓴다. */
 .home-hero-image {
@@ -1733,19 +1736,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--white);   /* 홈은 구역마다 흰 카드 하나. 흰 구역 규칙(--card)을 따르지 않는다 */
     border-radius: 28px;
 }
-/* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드와 맞춘다(2026-11-29) */
 @media (min-width: 960px) {
-    .home main {
-        display: grid;
-        grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 30.5rem) minmax(0, 30.5rem) minmax(2.5rem, 1fr);
-    }
-    .home main > * { grid-column: 1 / -1; }
-    /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다. 예배 안내가 왼쪽, 광명교회가 오른쪽이다(2026-12-10) */
-    .home main > #worship { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
-    .home main > #about-brief { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
-    .home main > :is(#about-brief, #worship) { display: flex; }
-    .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
-    #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
     /* 넓은 화면은 최근 설교 두 편을 나란히, 사이는 세로 줄 하나(2026-12-08 사용자 지시) */
     #recent-sermon .home-sermon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
     #recent-sermon .home-sermon-list li + li {   /* 뒤쪽 좁은 화면 규칙(숨김·윗줄)보다 우선한다 */
@@ -1759,9 +1750,17 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 @media (min-width: 800px) {
     .home main > .section > .container { max-width: min(61rem, calc(100% - 2rem)); }
 }
+/* 홈 카드의 제목 줄: 제목 왼쪽, 자세한 쪽으로 가는 글자 링크 오른쪽(2026-12-25 사용자 선택, 애플 참고).
+   카드 아래 가운데에 있던 검은 동그라미 단추 셋을 대신한다. 검은 면은 첫 화면 「오시는 길」 하나만 남는다 */
 .home main > .section .section-header {
-    margin-bottom: clamp(1.4rem, 2.4vw, 1.75rem);
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    min-height: var(--md-button-height);   /* 링크가 없는 「둘러보기」도 제목 높이가 같다 */
+    margin-bottom: 1rem;
+    text-align: start;
 }
 .home main > .section .section-title {
     margin-bottom: 0;
@@ -1798,48 +1797,45 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     color: var(--md-primary);
     white-space: nowrap;
 }
-/* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
-.home-about-more { margin-top: 1.5rem; text-align: center; }
-/* 「교회 소개 보기」「예배 안내 보기」: 회백 면의 둥근 버튼. 히어로·오시는 길 버튼과 같은 알약 모양으로 맞춘다 */
-.home-detail-link {
+.home-more-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
     min-height: var(--md-button-height);
-    padding: 0;
-    border-radius: var(--radius-pill);
-    background: var(--green-light);
     color: var(--md-primary);
-    font-size: var(--fs-body);
+    font-size: var(--fs-desc);
     font-weight: 600;
+    white-space: nowrap;
     text-decoration: none;
 }
-@media (hover: hover) {
-    .home-detail-link:hover { background: color-mix(in srgb, var(--md-primary) 16%, var(--white)); }
+/* 꺾쇠는 이 글자 링크에만 둔다. 줄·카드·타일마다 달면 한 화면에 열 개가 넘는다(2026-12-25 사용자 지적) */
+.home-more-link::after {
+    content: "";
+    flex: none;
+    width: 0.44rem;
+    height: 0.72rem;
+    background: currentColor;
+    -webkit-mask: var(--chevron-right) center / contain no-repeat;
+    mask: var(--chevron-right) center / contain no-repeat;
+    transition: transform var(--dur) var(--md-ease-standard);
 }
-/* PC에서 나란한 두 카드는 짜임이 같다. 높이가 남으면 내용을 세로 가운데에 둔다 */
-@media (min-width: 960px) {
-    .home main > :is(#about-brief, #worship) > .container { display: flex; flex-direction: column; }
-    .home :is(#about-brief-content, #worship-grid) { display: flex; flex: 1; flex-direction: column; }
-    /* 내용은 위에서부터 놓아 두 카드의 제목·정보 줄 간격을 맞추고, 남는 높이는 항목과 버튼 사이로 보낸다.
-       가운데에 두면 짧은 쪽 카드의 제목과 정보 줄이 벌어졌다(2026-12-09) */
-    .home :is(#about-brief-content, #worship-grid) { justify-content: flex-start; }
-    .home :is(#about-brief-content, #worship-grid) > .home-about-more { margin-top: auto; }   /* 두 카드의 버튼 줄을 맞춘다 */
-}
+@media (hover: hover) { .home-more-link:hover { text-decoration: underline; text-underline-offset: 0.25em; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .home-more-link:hover::after { transform: translateX(3px); } }
 /* 「광명교회」 카드의 연도 세 개: 설립·희망터·녹색교회(2026-12-12) */
 .home-facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
     width: 100%;   /* 세로 flex 안에서 auto 여백이면 내용만큼 줄어 연도 사이가 좁아진다 */
-    max-width: 30rem;
-    margin: 0 auto 0.5rem;
-    text-align: center;
+    margin: 0 0 0.75rem;
+    text-align: start;
 }
+@media (max-width: 599px) { .home-facts { grid-template-columns: repeat(3, auto); justify-content: space-between; } }   /* 좁은 화면은 내용만큼. 설명끼리 붙지 않고 「설립」만 떨어지지 않는다 */
 .home-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }   /* 설명이 두 줄이어도 숫자는 한 줄에 선다 */
 .home-facts dd {
     margin: 0;
-    color: var(--md-primary);
+    color: var(--heading);
+    letter-spacing: -0.02em;
     font-size: clamp(1.75rem, 5vw, 2.125rem);
     font-weight: 700;
     line-height: 1.15;
@@ -1850,99 +1846,78 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .home-worship-time {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 0.4em;
-    margin: calc(-1 * clamp(0.25rem, 0.8vw, 0.5rem)) auto 0.35rem;
+    margin: 0 0 0.25rem;
     color: var(--text);
     font-size: var(--fs-sm);
     font-weight: 600;
 }
 .home-worship-time .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
-/* 「광명교회」와 「예배 안내」 카드는 같은 짜임: 정보 한 줄 · 두 항목 · 줄 · 버튼(2026-12-03) */
-.home-worship-list + .home-about-more {
-    width: 100%;
-    max-width: 34rem;
-    margin-inline: auto;
-    margin-top: 0;
-    padding-top: 1.1rem;   /* 마지막 줄의 안쪽 여백 0.9rem에 더해 2rem */
-}
-/* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
+/* 섹션 카드 안에 다시 상자를 두지 않고 여백으로만 나눈다 */
 .home-worship-list {
-    width: 100%;
     padding: 0;
-    margin: 0 auto;
-    max-width: 34rem;
+    margin: 0;
     list-style: none;
     border: 0;
 }
 .home-sermon-list li + li { display: none; }   /* 좁은 화면은 가장 최근 한 편만(넓은 화면은 위 960px 블록) */
 .home-worship-list a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 0.75rem;
-    row-gap: 0.25rem;
+    align-content: start;   /* 나란한 칸에서 옆 설명이 두 줄이어도 제목은 같은 높이에 선다 */
+    gap: 0.25rem;
     min-height: 3.25rem;
-    padding-block: 0.9rem;
+    padding-block: 0.8rem;
     color: var(--heading);
     line-height: 1.6;
     word-break: keep-all;
     overflow-wrap: anywhere;
 }
-/* 터치 화면에는 hover가 없어, 누르면 넘어가는 줄이라는 표시를 늘 둔다(2026-12-05) */
-.home-worship-list a > * { grid-column: 1; }
-.home-worship-list a::after {
-    content: "";
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    color: var(--md-primary);
-    width: 0.5rem;
-    height: 0.8rem;
-    background: currentColor;
-    -webkit-mask: var(--chevron-right) center / contain no-repeat;
-    mask: var(--chevron-right) center / contain no-repeat;
+/* 줄 전체가 버튼이다. 면은 글 바깥으로 0.875rem 넓혀 글의 왼쪽 선은 제목과 맞춘다. 누르거나 마우스를 올리면 면이 깔린다 */
+.home .home-worship-list a {
+    margin-inline: -0.875rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-md);
+    transition: background-color var(--dur) var(--md-ease-standard);
 }
-/* 특별한 날의 예배(성탄 등)는 주일 시각보다 위에 두고, 밝은 회백 면으로 묶어 주일 시각과 섞이지 않게 한다 */
-.home-worship-notices { margin-bottom: 1.25rem; padding-inline: 1rem; border-radius: var(--radius-md); background: var(--md-primary-container, var(--green-light)); }
-/* 특별한 날의 안내가 있는 동안 PC에서는 두 카드를 위아래로 두고 안쪽을 두 칸으로 나눈다.
-   나란히 두면 예배 안내만 길어져 「광명교회」 카드 가운데가 300px쯤 비었다(2026-12-22).
-   「광명교회」에 사진이 들어간 뒤로는 반대쪽이 비므로 안내가 없을 때도 위아래로 둔다(2026-12-25) */
-@media (min-width: 960px) {
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) > :is(#worship, #about-brief) { grid-column: 2 / 4; padding-inline: 0; }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) > #about-brief { grid-row: 4; }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) :is(#worship-grid, #about-brief-content) {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2rem;
-        align-items: center;
-    }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) #worship-grid { grid-template-rows: auto 1fr; }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) .home-worship-notices { grid-row: 1 / 3; align-self: start; margin: 0; }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) :is(#worship-grid, #about-brief-content) > .home-worship-list { max-width: none; }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) :is(#worship-grid, #about-brief-content) > .home-about-more { grid-column: 1 / -1; width: 100%; max-width: none; margin-top: 1.25rem; }
-    .home main:is(:has(.home-worship-notices), :has(.home-about-photo)) #worship-grid > .home-worship-time { justify-content: flex-start; margin: 0; padding-top: 0.9rem; }
+/* 마지막 줄의 안쪽 여백만큼 당겨 카드 위아래 여백을 맞춘다 */
+.home main > .section > .container .home-worship-list:last-child { margin-bottom: -0.8rem; }
+@media (hover: hover) { .home .home-worship-list a:hover { background: var(--soft); } }
+.home .home-worship-list a:active { background: var(--soft-hover); }
+/* 특별한 날의 예배(성탄 등)는 주일 시각보다 위에 두고, 한 건을 옅은 면 카드 한 장으로 세워 주일 시각과 섞이지 않게 한다 */
+.home-worship-notices { display: grid; gap: 0.625rem; }
+:is(.home, .worship-notices) .home-worship-notices a {
+    margin: 0;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius-lg);
+    background: var(--soft);
+    transition: background-color var(--dur) var(--md-ease-standard);
 }
-/* 「광명교회」 카드의 사진: 휴대폰은 제목 아래 폭 가득, PC는 왼쪽 칸(2026-12-25) */
-.home-about-photo { display: block; width: 100%; max-width: 34rem; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0 auto 1.5rem; border-radius: var(--radius-md); }
-html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
-@media (min-width: 960px) {
-    .home main #about-brief-content > .home-about-photo { grid-column: 1; grid-row: 1 / 3; margin: 0; }
-    .home main #about-brief-content > .home-about-photo ~ :is(.home-facts, .home-worship-list) { grid-column: 2; }
-    .home main #about-brief-content > .home-about-photo ~ .home-facts { align-self: end; }
-    .home main #about-brief-content > .home-about-photo ~ .home-worship-list { align-self: start; }
+.worship-notices .home-worship-notices a { padding-inline: 2.25rem; border-radius: var(--radius-card); background: var(--card); }   /* 위 예배 카드와 같은 흰 면, 같은 왼쪽 선 */
+@media (max-width: 768px) { .worship-notices .home-worship-notices a { padding-inline: 1.25rem; } }
+@media (hover: hover) { :is(.home, .worship-notices) .home-worship-notices a:hover { background: var(--soft-hover); } }
+:is(.home, .worship-notices) .home-worship-notices a:active { background: var(--soft-hover); }
+.home-worship-notices + * { margin-top: 1.25rem; }   /* 다음은 공통 시각 줄이거나, 시각이 서로 다르면 예배 목록이다 */
+/* 넓은 화면은 카드 안쪽을 칸으로 나눈다(2026-12-25). 안내가 둘 이상이면 두 칸, 예배 세 줄은 세 칸, 사진 옆에 연도와 항목을 둔다 */
+@media (min-width: 800px) {
+    .home .home-worship-notices:has(> li + li) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home .home-worship-notices > li:nth-child(odd):last-child { grid-column: 1 / -1; }   /* 셋이면 마지막은 가로로 편다 */
+    .home #about-brief-content:has(.home-about-photo) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.75rem, 3.2vw, 2.5rem); }
 }
-/* 안내가 하나뿐이면 왼쪽 칸이 비므로 안내를 가로로 펴고 예배 세 줄은 세 칸으로 나눈다 */
 @media (min-width: 960px) {
-    .home #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > * { grid-column: 1 / -1; }
-    .home main #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-notices { grid-row: 1; }
-    .home main #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-time { justify-content: center; }
-    .home #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-list:not(.home-worship-notices) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
-    .home #worship-grid:is(:has(.home-worship-notices li:only-child), :not(:has(.home-worship-notices))) > .home-worship-list:not(.home-worship-notices) li + li { padding-left: 1.5rem; border-top: 0; border-left: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
+    .home #worship-grid > .home-worship-list:not(.home-worship-notices) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; }
 }
 /* 예배와 기도: 주일 예배 카드 바로 아래에 특별한 날의 예배를 둔다. 없으면 자리를 차지하지 않는다 */
 .worship-notices { margin-top: 1rem; }
 .worship-notices:empty { display: none; }
-.worship-notices .home-worship-notices { max-width: none; margin: 0; padding-inline: 1.25rem; border-radius: var(--radius-card); }
+/* 「광명교회」 카드의 사진: 휴대폰은 제목 아래 폭 가득, PC는 왼쪽 칸(2026-12-25) */
+.home-about-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0 0 1.25rem; border-radius: var(--radius-lg); }
+html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
+@media (min-width: 800px) {
+    .home main #about-brief-content > .home-about-photo { grid-column: 1; grid-row: 1 / 3; align-self: start; margin: 0; }
+    .home main #about-brief-content > .home-about-photo ~ :is(.home-facts, .home-worship-list) { grid-column: 2; }
+    .home main #about-brief-content > .home-about-photo ~ .home-facts { align-self: end; }
+    .home main #about-brief-content > .home-about-photo ~ .home-worship-list { align-self: start; }
+}
 .home-worship-row {
     display: flex;
     flex-wrap: wrap;
@@ -1951,18 +1926,14 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     gap: 0 0.75rem;
 }
 .home-worship-row strong {
-    font-size: var(--fs-body);
+    font-size: 1.0625rem;
     font-weight: 700;
     text-wrap: balance;
 }
-.home-worship-meta,
-.home-worship-summary {
-    color: var(--text);
-    font-size: var(--fs-sm);
-}
-.home-worship-summary { text-wrap: pretty; }
+/* 설명은 제목보다 한 톤 옅게, 크기는 15px(2026-12-25) */
+.home-worship-summary { color: var(--text-muted); font-size: var(--fs-desc); line-height: 1.5; text-wrap: pretty; }
 /* 최근 설교의 봉독 구절: 설교 목록 카드와 같은 작은 회색 글씨, 구절마다 묶어 가운데서 끊기지 않게(2026-12-08, 대형교회 조사·Codex 선정) */
-.home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
+.home-worship-meta { color: var(--md-primary); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
 .home-end-links ul {
     display: grid;
@@ -1982,9 +1953,10 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     gap: 0.65em;
     min-height: 3.75rem;
     padding: 0.55rem clamp(0.55rem, 3.6vw, 0.95rem);
-    background: var(--green-light);   /* 회백 타일, 테두리 없음 */
+    background: var(--soft);   /* 옅은 회백 타일, 테두리 없음 */
     border: 1px solid transparent;
     border-radius: var(--radius-lg);
+    transition: background-color var(--dur) var(--md-ease-standard);
     color: var(--heading);
     font-size: var(--fs-body);
     font-weight: 600;
@@ -1997,14 +1969,12 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 .home-end-label { word-break: keep-all; overflow-wrap: anywhere; }
 .home-end-icon { display: flex; color: var(--md-primary); }
 .home-end-icon .ico { width: 1.15em; height: 1.15em; }
-.home :is(.home-actions, .home-about-more, .home-worship-list, .home-end-links) a:focus-visible {
+.home-end-links a:active { background: var(--soft-hover); }
+.home main a:focus-visible {
     outline: 2px solid var(--md-primary);
     outline-offset: 2px;
 }
-@media (hover: hover) {
-    .home-worship-list a:hover strong { color: var(--md-primary); }
-    .home-end-links a:hover { background: color-mix(in srgb, var(--md-primary) 12%, var(--white)); }
-}
+@media (hover: hover) { .home-end-links a:hover { background: var(--soft-hover); } }
 @media (max-width: 359px) {
     .home-end-links ul { gap: 0.5rem; }
     .home-end-links a { gap: 0.4em; padding-inline: 0.5rem; font-size: var(--fs-sm); }
@@ -2013,11 +1983,6 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     .home-end-links ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .home-end-links ul:has(> li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-/* 태블릿 세로(720~959px)는 카드가 위아래로 쌓인다. 항목 줄도 아래 타일과 같은 왼쪽 선에 세운다(2026-12-05) */
-@media (min-width: 720px) and (max-width: 959px) {
-    .home-worship-list, .home-worship-list + .home-about-more { max-width: none; }
-}
-
 @media (max-width: 768px) {
     :root { --nav-h: 60px; }   /* 휴대폰은 로고(40px) 위아래 여백만 10px로 줄여 본문을 넓힌다. PC는 68px(2026-12-24) */
     .nav-inner { gap: 0.55rem; }
@@ -2457,7 +2422,11 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     border-radius: var(--radius-sm);
     transition: background var(--dur);
 }
-.press-item:hover { background: var(--green-light); }
+@media (hover: hover) {
+    .press-item:hover { background: var(--green-light); }
+    .press-item:hover :is(.press-category, .share-btn:hover) { background: var(--white); }   /* 진해진 카드 면에 묻히지 않게 뒤집는다 */
+}
+.press-item:active { background: var(--green-light); }
 .press-meta {
     grid-column: 1;
     display: flex;
@@ -2509,9 +2478,9 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     padding: var(--space-5);
     background: var(--card);
     border-radius: var(--radius-card);
-    transition: background var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
-#press-table .press-item:hover { background: var(--white); box-shadow: var(--shadow-md); }
+@media (hover: hover) { #press-table .press-item:hover { background: var(--green-light); } }
+#press-table .press-item:active { background: var(--green-light); }
 #press-table .press-link::after { border-radius: var(--radius-md); }
 #press-table .press-mark { grid-row: 1; }
 /* 매체와 달은 한 덩어리로 줄을 바꾼다(320px에서 「12월」만 다음 줄로 떨어지던 것) */
@@ -2837,15 +2806,13 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     background: var(--green-light);
     border: 1px solid transparent;
     color: var(--heading);
-    transition: box-shadow var(--dur) var(--md-ease-standard);
 }
-/* M3 filled 버튼 — primary 면. hover 때 높이 1단계 */
+/* M3 filled 버튼 — primary 면. hover는 상태 레이어만, 그림자는 쓰지 않는다 */
 .btn-next--primary {
     background: var(--md-cta);
     border-color: transparent;
     color: var(--md-on-cta);
 }
-.btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
 
 /* 마무리 버튼(「다음 걸음」·「참여 안내」·「함께하기」)은 두 개가 칸을 나눠 넓게 채운다. */
@@ -2864,23 +2831,24 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 @media (max-width: 560px) {
     .btn-next { width: 100%; max-width: 320px; justify-content: center; }
 }
-/* 다른 쪽으로 넘어가는 단추: 회백 알약 끝에 검은 동그라미 화살표(2026-12-24 사용자 선택, 토스 참고).
+/* 다른 쪽으로 넘어가는 단추: 회백 알약 끝에 꺾쇠. 새 창이면 오른쪽 위 화살표(2026-12-25, 전에는 검은 동그라미 화살표).
    앞에 아이콘이 있는 단추와 둘씩 짝지은 「다음 걸음」에는 쓰지 않는다. 폭은 글자만큼만 */
-:is(.home-detail-link, .btn-next.btn-next--go) { gap: 0.7rem; min-height: var(--md-button-height); padding: 0 0.55rem 0 1.25rem; border: 0; color: var(--heading); font-size: var(--fs-body); }
-.btn-next.btn-next--go { flex: none; width: auto; justify-self: center; align-self: center; }
+.btn-next.btn-next--go { flex: none; width: auto; justify-self: center; align-self: center; gap: 0.5rem; min-height: var(--md-button-height); padding: 0 1.125rem 0 1.25rem; border: 0; font-size: var(--fs-body); }
 /* 왼쪽 정렬 카드 안에서는 글과 같은 선에 선다 */
 .info-card .btn-next--go { align-self: flex-start; }
 .info-card .newcomer-actions:has(.btn-next--go) { justify-content: flex-start; }
-:is(.home-detail-link, .btn-next--go)::after {
+.btn-next--go::after {
     content: "";
     flex: none;
-    width: 1.625rem;
-    height: 1.625rem;
-    border-radius: 50%;
-    background: var(--go-arrow) center / 1rem no-repeat var(--md-cta);
+    width: 0.44rem;
+    height: 0.72rem;
+    background: currentColor;
+    -webkit-mask: var(--chevron-right) center / contain no-repeat;
+    mask: var(--chevron-right) center / contain no-repeat;
     transition: transform var(--dur) var(--md-ease-standard);
 }
-.btn-next--go[target="_blank"]::after { transform: rotate(-45deg); }   /* 새 창은 오른쪽 위 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .btn-next--go:not([target="_blank"]):hover::after { transform: translateX(3px); } }
+.btn-next--go[target="_blank"]::after { width: 1.05rem; height: 1.05rem; -webkit-mask-image: var(--external-mark); mask-image: var(--external-mark); }
 
 .liturgy-section { margin-bottom: 3.5rem; }
 .liturgy-body {
@@ -4034,7 +4002,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .visit-contact { margin-top: 1.5rem; }
 
 /* 새 성당 이전 안내(2026-12-22): 맨 위 한 줄과 자세한 안내는 PC 두 칸 배치에서도 가로를 다 쓴다 */
-#visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; }
+#visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; background: var(--card); }   /* 회백 바탕 위라 흰 면 */
+@media (hover: hover) { #visit-full > .visit-move-link:hover { background: var(--soft-hover); } }
+#visit-full > .visit-move-link:active { background: var(--soft-hover); }
 /* 새 성당 카드 둘(이전 안내, 교통·주차)은 지금 성당 카드 둘과 같은 두 칸에 높이를 맞춰 둔다(2026-12-24) */
 @media (min-width: 900px) { #visit-full > #new-church:not(.visit-dedication), #visit-full > #new-church-transport { align-self: stretch; } }
 #new-church > p + p { margin-top: 0.5rem; }
@@ -4541,8 +4511,9 @@ html[data-theme="dark"] {
     --md-primary:                #dbdad9;  /* 밝은 회색 */
     --md-fill:                   #4b4b4a;
     --md-on-fill:                #f4f4f3;
+    --soft:                      #292828;
+    --soft-hover:                #353434;
     --md-cta:                    #eceaea;
-    --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6' fill='none' stroke='%231e1e1e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");   /* --md-cta 위 화살표 */
     --md-on-cta:                 #1b1b1a;
     --md-outline:                #8e8d8c;  /* 카드 면 5.1:1 */
 }
@@ -5618,7 +5589,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
         --shadow-lg: none;
     }
     /* 종이에서는 면 색이 모두 희므로 카드 경계를 선으로 되살린다 */
-    :is(.card, .info-card, .resource-card, .story-value, .space-item, .liturgy-step, .anglican-pillar, .clergy-card, .bishop-card, .officer-card, .faq-item, .press-item, .emmaus-stage, .hope-step, .lectionary-card, .bulletin-list, .sermon-card-link),
+    :is(.card, .info-card, .resource-card, .story-value, .space-item, .liturgy-step, .anglican-pillar, .clergy-card, .bishop-card, .officer-card, .faq-item, .press-item, .emmaus-stage, .hope-step, .lectionary-card, .bulletin-list, .sermon-card-link, .home-worship-notices a),
     .home main > .section > .container { border: 1px solid var(--border); }
     .skip-link,
     #main-nav,
@@ -6583,9 +6554,8 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-overlay-foot .nav-theme-toggle { background: color-mix(in srgb, var(--heading) 7%, transparent); }
 }
 
-/* 휴대폰 보조 글: 작고 흐려 보인다는 의견(2026-12-24). 홈 날짜·설명은 15px, 바닥글은 14px 아래로 내리지 않는다 */
+/* 휴대폰 보조 글: 작고 흐려 보인다는 의견(2026-12-24). 바닥글은 14px 아래로 내리지 않는다 */
 @media (max-width: 768px) {
-    .home .home-worship-summary { font-size: var(--fs-desc); }
     #main-footer :is(.footer-info-label, .footer-visitors, .footer-bottom span) { font-size: var(--fs-md); }
 }
 
