@@ -1262,7 +1262,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${L.phone}</strong><span>${tel}</span></div>
                     <div class="info-row"><strong>${L.fax}</strong><span>${fax}</span></div>
                 </div>
-                ${v.floors ? `<div class="info-row visit-floors"><strong>${L.floors}</strong><span>${v.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>` : ''}
+                ${v.floors ? `<div class="info-row visit-floors"><strong>${L.floors}</strong><span>${v.floors.join('<br>')}</span></div>` : ''}
             </div>
             <div class="info-card info-card--wide" id="parking">
                 <h3>${move ? move.transportTitle : v.transportTitle}</h3>
@@ -1282,7 +1282,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${move.addressLabel}</strong><span>${move.info.address}</span></div>
                     <div class="info-row"><strong>${move.jibunLabel}</strong><span>${move.info.addressJibun}</span></div>
                     <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
-                    <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
+                    <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.join('<br>')}</span></div>
                 </div>
                 <div class="newcomer-actions"><a class="btn-next btn-next--go" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
             </div>
@@ -2126,8 +2126,8 @@ const FaqRenderer = {
                     <span class="faq-cat-icon" aria-hidden="true">${icon(cat.icon)}</span>${cat.title}
                 </h2>
                 <div class="faq-list">
-                    ${cat.items.map(item => `
-                        <details class="faq-item">
+                    ${cat.items.map((item, i) => `
+                        <details class="faq-item" id="faq-${cat.id}-${i + 1}">
                             <summary class="faq-q">
                                 <span class="faq-q-text">${item.q}</span>
                                 <span class="faq-q-mark" aria-hidden="true"></span>
@@ -3724,11 +3724,10 @@ const SundaysRenderer = {
     _lectionaryFindIdx(sundays) {
         const today = new Date();
         const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        // 오늘이 일요일이면 오늘, 아니면 이번 주 지난 일요일
-        const thisSunday = new Date(todayDate);
-        const dow = todayDate.getDay();
-        if (dow !== 0) thisSunday.setDate(thisSunday.getDate() - dow);
-        const ms = thisSunday.getTime();
+        // 오늘이 주일이면 오늘, 아니면 다가오는 주일. 미리 읽고 오는 분에게 맞춘다(2026-12-25)
+        const sunday = new Date(todayDate);
+        sunday.setDate(sunday.getDate() + (7 - todayDate.getDay()) % 7);
+        const ms = sunday.getTime();
 
         let best = 0, bestDiff = Infinity;
         sundays.forEach((s, i) => {
@@ -3974,7 +3973,7 @@ const SundaysRenderer = {
                     <p class="section-eyebrow" style="margin-bottom:0.4rem;">현재 절기 — ${cs.dateLabel}</p>
                     <p style="font-size:1.45rem; font-weight:700; color:var(--heading); margin:0 0 0.3rem;">${icon(cs.symbol)} ${cs.name}</p>
                     <p style="font-size:var(--fs-desc); color:var(--text-muted);">${cs.note}</p>
-                    ${range ? `<p style="font-size:var(--fs-md); color:var(--text-muted); margin-top:0.75rem;">${advYear}-${advYear + 1} 교회력 · <span style="display:inline-block;">${range}</span></p>` : ''}
+                    ${range ? `<p style="font-size:var(--fs-md); color:var(--text-muted); margin-top:0.75rem;">${advYear}-${advYear + 1} 교회력<br>${range}</p>` : ''}
                 </div>
             </div>`;
     },
@@ -4413,6 +4412,7 @@ const App = {
         try { el = hash && hash.length > 1 ? document.querySelector(hash) : null; } catch (e) { return; }
         if (!el) return;
         MoreToggle.reveal(el);
+        if (el.matches('details.faq-item')) el.open = true;   // 검색에서 고른 질문은 답까지 펼친다
         if (focus) {
             if (!el.hasAttribute('tabindex') && el.tabIndex < 0) {
                 el.setAttribute('tabindex', '-1');
@@ -4828,8 +4828,8 @@ const MenuOverlay = {
             add(it.name, 'links.html', '관련 기관', join(gr.title, it.desc))));
 
         // 자주 묻는 질문 (faq.html) — 답변 본문에서 태그 제거 후 색인
-        if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach(it =>
-            add(it.q, 'faq.html#faq', '자주 묻는 질문',
+        if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach((it, i) =>
+            add(it.q, `faq.html#faq-${cat.id}-${i + 1}`, '자주 묻는 질문',
                 join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')))));
 
         this._visitorItems(d, join).forEach(item => out.push(item));
@@ -4881,12 +4881,17 @@ const MenuOverlay = {
         const busText = b => b ? [b.stopLabel, b.stop, ...(b.trips ? b.trips.map(t => `${t.from} ${t.no}번 ${t.time}`) : b.routes.map(r => r.no)), b.note] : [];
         out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '위치 지도 길찾기 전화번호 팩스 이메일',
             info.address, info.addressJibun, '전화', info.phone, info.email));
-        if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 식당 본당',
+        if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 식당 본당 축성식',
             v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors, v.move.after.car, busText(v.move.after.bus), v.move.after.parking));
         if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
             v.dedication.now, v.dedication.lead));
         if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
             v.car, busText(v.bus), v.parking));
+        const seasons = d.sundays?.seasons || [];
+        if (seasons.length) out.push(item('절기 안내', 'sundays.html#seasons', '교회력', '전례색 예전색 절기 색',
+            seasons.map(s => join(s.name, s.colorName, s.desc))));
+        out.push(item('주보·소식', 'bulletin.html', '예배와 기도', '순서지 예배 순서 광고'));
+        out.push(item('섬기는 이들', 'about.html#priest-section', '교회 소개', '신부님 목사님 성직자 담임 관할사제'));
         const kids = (wor.main || []).find(m => m.id === 'children');
         if (kids) out.push(item(kids.title, kids.href, '예배와 기도', '영아 유아 아기 아이 자녀 주일학교', kids.time, kids.place));
         const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
@@ -5185,7 +5190,8 @@ const MenuOverlay = {
         this._index.forEach(item => {
             const inLabel = squash(item.label).includes(qs);
             const inGroup = item.group.toLowerCase().includes(ql);
-            const inText  = !!item.text && item.text.toLowerCase().includes(ql);
+            // 짧은 말은 띄어쓰기를 무시하면 엉뚱한 곳(「이 사람」의 「이사」)이 걸려 세 글자부터 붙여서도 찾는다
+            const inText  = !!item.text && (item.text.toLowerCase().includes(ql) || qs.length > 2 && squash(item.text).includes(qs));
             const inKeys  = !!item.keys && squash(item.keys).includes(qs);
             const passage = item.passages?.find(entry => entry.text.toLowerCase().includes(ql));
             if (inLabel || inGroup || inKeys || inText || passage) hits.push({ item, inLabel, inGroup, inKeys, passage });
