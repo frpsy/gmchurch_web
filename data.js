@@ -244,12 +244,14 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            { label: "공동체", href: "community.html", icon: "people" },
-            { label: "영상 갤러리", href: "videos.html", icon: "film" },
-            { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
-            { label: "교회력", href: "sundays.html", icon: "calendar" },
+            // 홈 위쪽에 없는 쪽만 고른다(2026-12-25 사용자 선택): 알아보기, 함께하기, 교회의 일상 순서.
+            // 공동체는 희망터·엠마우스를 다시 보여 주는 쪽이라 뺐다. 영상은 전체 메뉴와 푸터 유튜브로 간다
+            { label: "성공회란?", href: "about.html#what-is-anglican", icon: "church" },
+            { label: "자주 묻는 질문", href: "faq.html", icon: "question" },
+            { label: "엠마우스 코스", href: "emmaus.html", icon: "footsteps" },
             { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
-            { label: "자주 묻는 질문", href: "faq.html", icon: "question" }
+            { label: "교회력", href: "sundays.html", icon: "calendar" },
+            { label: "사진 갤러리", href: "gallery.html", icon: "camera" }
         ],
         bulletinLabel: "주보 보기",
         heroWhen: "주일 예배",

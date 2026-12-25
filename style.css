@@ -1999,6 +1999,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     outline-offset: 2px;
 }
 @media (hover: hover) { .home-end-links a:hover { background: var(--soft-hover); } }
+@media (max-width: 389px) { .home-end-links a { gap: 0.5em; padding-inline: 0.55rem; } }   /* 360px에서 「엠마우스 코스」가 두 줄로 꺾이지 않게 */
 @media (max-width: 359px) {
     .home-end-links ul { gap: 0.5rem; }
     .home-end-links a { gap: 0.4em; padding-inline: 0.5rem; font-size: var(--fs-sm); }
