@@ -38,8 +38,11 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('preventScroll: true');
     });
 
-    it('화면 켜짐은 예배 당일에만 건다', () => {
-        expect(html).toMatch(/if \(today !== iso\) return;/);
+    // 2026-12-25 사용자 요청 「화면꺼짐 방지」로 당일 제한을 없애고, 한 시간 동안 만지지 않으면 푸는 것으로 배터리를 지킨다
+    it('화면 켜 두기는 날짜를 가리지 않고, 한 시간 동안 만지지 않으면 푼다', () => {
+        expect(html).not.toContain('today !== iso');
+        expect(html).toContain('IDLE = 3600e3');
+        expect(html).toContain('setTimeout(() => lock?.release(), IDLE)');
     });
 
     it('상단에는 글자 크기 단추 하나만 둔다', () => {
