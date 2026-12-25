@@ -4,11 +4,13 @@
 
 기본인 「한 번에 보기」와 설정에서 고르는 「순서별로 보기」를 차례로 본다.
 보는 것: 화면 오류·없는 파일·깨진 그림, 가로 넘침, 44px보다 작은 누르는 곳, 「다음」으로 끝까지 가기,
-뒤로 가기, 새로고침 뒤 자리, 「지금 순서」 표시, 소식 바로 가기, 글자 크기 창, 악보 창, 마구 누르기.
+뒤로 가기, 새로고침 뒤 자리, 「지금 순서」 표시, 소식 바로 가기, 글자 크기 창, 악보 창, 마구 누르기, 표지 양옆 빈칸.
+가장 앞 날짜 하나로는 신호가 약할 때(글 자료·악보를 놓침)와 휴대폰을 눕혔을 때도 본다(weak).
 Playwright(WebKit)가 있는 Python으로 돌린다. 문제가 있으면 종료 코드 1이다.
 """
 import json, mimetypes, os, random, sys
 from concurrent.futures import ProcessPoolExecutor
+from itertools import chain
 from pathlib import Path
 
 U = 'http://t.test/jubo/?date='
@@ -18,6 +20,78 @@ SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.
 
 # 「크게」 표지가 악보 그림 위에 얹히면 음표와 가사를 가린다
 COVER = """()=>[...document.querySelectorAll('.score')].filter(s=>s.getClientRects().length&&s.querySelector('.zm').getBoundingClientRect().top<Math.max(...[...s.querySelectorAll('img')].map(i=>i.getBoundingClientRect().bottom))-1).map(s=>s.dataset.title)"""
+
+
+# 표지는 카드 폭을 채우거나 20px 이상 여백을 둔 액자다. 그 사이는 어중간하게 비어 보인다
+GAP = """()=>{const i=document.querySelector('.cover img');return i?Math.round(i.getBoundingClientRect().left-i.closest('.cover').getBoundingClientRect().left):0}"""
+
+
+def weak(job):
+    """신호가 약할 때: 한 번 놓친 것은 저절로 다시 받고, 끝내 못 받은 것은 사실대로 알리고, 연결되면 되살아난다."""
+    from playwright.sync_api import sync_playwright
+    root, date = job
+    bad, tag = [], f'{date} 약한 신호·가로 화면'
+    ok = lambda c, m: None if c else bad.append(f'{tag}: {m}')
+    score = lambda f: f.startswith('data/') and f.endswith(('.png', '.jpg', '.webp')) and '-cover' not in f
+    with sync_playwright() as p:
+        br = p.webkit.launch()
+
+        def open_page(lose, w=390, h=660):
+            seen = {}
+
+            def serve(r):
+                u = r.request.url.split('?')[0].split('#')[0]
+                if not u.startswith('http://t.test/'):
+                    return r.abort()
+                f = u[14:] + ('index.html' if u.endswith('/') else '')
+                seen[f] = seen.get(f, 0) + 1
+                path = os.path.join(root, f)
+                if lose(f, seen[f]) or not os.path.isfile(path):
+                    return r.abort()
+                r.fulfill(path=path, content_type=mimetypes.guess_type(f)[0] or 'text/plain')
+            # 저장해 둔 순서지(sw.js)가 끼어들지 않게 한다
+            cx = br.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, service_workers='block')
+            pg = cx.new_page()
+            pg.on('pageerror', lambda e: bad.append(f'{tag}: 오류 {str(e)[:120]}'))
+            pg.route('**/*', serve)
+            pg.goto(U + date)
+            pg.wait_for_selector('.item, #msg button', state='attached')
+            return pg
+
+        def until(pg, cond, ms=12000):
+            try:
+                pg.wait_for_function(cond, timeout=ms)
+                return True
+            except Exception:
+                return False
+        drawn = "[...document.querySelectorAll('.score img')].every(i=>i.complete&&i.naturalWidth)&&!document.querySelector('.score.bad')"
+        try:
+            pg = open_page(lambda f, n: n == 1 and (f.endswith('.json') or score(f)))
+            ok(until(pg, "document.querySelector('.item')&&" + drawn), '한 번 놓친 악보를 다시 받지 않음')
+            ok('못했습니다' not in pg.inner_text('#app'), '한 번 놓친 글 자료를 다시 받지 않음')
+            pg.context.close()
+            pg = open_page(lambda f, n: f in ('data/worship-order.json', 'data/bulletin-news.json', 'data/worship-texts/readings.json'))
+            text = pg.inner_text('#app')
+            ok('일부 내용을 불러오지 못했습니다' in text and '준비 중' not in text and '교회소식이 없습니다' not in text, '못 받은 글 자료를 사실대로 알리지 않음')
+            pg.context.close()
+            dead = [True]
+            pg = open_page(lambda f, n: dead[0] and score(f))
+            if pg.query_selector('.score'):
+                ok(until(pg, "[...document.querySelectorAll('.score')].every(s=>s.matches('.bad'))"), '끝내 못 받은 악보를 알리지 않음')
+                dead[0] = False
+                pg.evaluate("document.querySelector('.score.bad')?.click()")
+                ok(until(pg, "!document.querySelector('.score').matches('.bad')", 4000) and not pg.evaluate("!!document.querySelector('dialog[open]')"), '못 받은 악보를 눌러도 다시 받지 않음')
+                pg.evaluate("dispatchEvent(new Event('online'))")
+                ok(until(pg, drawn, 6000), '인터넷이 돌아와도 악보가 되살아나지 않음')
+            pg.context.close()
+            pg = open_page(lambda f, n: False, 844, 340)
+            high = pg.evaluate("document.querySelector('.tabs').offsetHeight")
+            ok(high <= 80, f'눕혔을 때 위에 붙는 막대가 {high}px')
+            ok(pg.evaluate('document.documentElement.scrollWidth') <= 844, '눕혔을 때 옆으로 밀림')
+        except Exception as e:
+            bad.append(f'{tag}: 멈춤 {str(e)[:200]}')
+        br.close()
+    return tag, sorted(set(bad))
 
 
 def run(job):
@@ -67,6 +141,7 @@ def run(job):
             open_page()
             look('첫 화면')
             ok(js('document.documentElement.scrollWidth') <= width, '화면이 옆으로 밀림')
+            ok((g := js(GAP)) == 0 or g >= 20, f'표지 양옆이 {g}px씩 빔')
             # 보는 방식 안내: 열자마자 첫 화면에 보이고, 고르거나 지나치기 전에는 다시 열어도 나온다
             shown = lambda: not js("document.getElementById('guide').hidden")
             ok(shown(), '처음 열었는데 보는 방식 안내가 없음')
@@ -217,7 +292,8 @@ if __name__ == '__main__':
     jobs += [(root, d, wd, sz, False) for d in dates[:3] for wd, sz in ((320, 2), (360, 1))]
     failed = 0
     with ProcessPoolExecutor(max(2, min(6, (os.cpu_count() or 4) // 2))) as ex:
-        for tag, bad in ex.map(run, jobs):
+        more = ex.submit(weak, (root, dates[0]))
+        for tag, bad in chain(ex.map(run, jobs), (f.result() for f in [more])):
             print('✓' if not bad else '✗', tag, *(['\n   ' + b for b in bad[:8]]))
             failed += bool(bad)
     print('문제 없음' if not failed else f'{failed}개에서 문제')
