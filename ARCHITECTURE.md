@@ -710,6 +710,7 @@ window DOMContentLoaded
 | `.anglican-korea-inner` | 대한성공회 2단 레이아웃 |
 | `.logo-intro-grid` | 로고 소개 그리드 (마크 + 설명) |
 | `.logo-stage` / `.logo-swatches` | 큰 방패 로고 칸 / 로고 색 칩 |
+| `.logo-seasons` / `.logo-season-list` / `.logo-season-now` | 절기별 상단 로고 묶음 / 방패 네 개 / 「지금」 표시 |
 | `.logo-symbol` / `.logo-variants` / `.logo-lockup` | 상징 하나 / 조합 세 칸 / 로고 조합(`--horizontal`·`--vertical`) |
 | `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄. press.html에서는 `.press-summary`를 담은 카드, 매체·달은 `.press-source`로 묶음. `id`가 있으면 `press.html#id` 앵커와 오른쪽 위 `.share-btn`(아이콘만) |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
