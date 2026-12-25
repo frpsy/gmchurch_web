@@ -19,6 +19,18 @@ const sermonBodies = JSON.parse(read('data/sermon-bodies.json'));
 for (const s of sermons.items) Object.assign(s, sermonBodies[s.pageId]);
 
 describe('설교 말씀 데이터', () => {
+  it('읽기 페이지마다 검색용 글 정보가 있고, 부제를 나눈 제목도 글자는 그대로다', () => {
+    const pages = sermonPages();
+    for (const item of sermonsWithoutBodies) {
+      const html = pages.get(`sermon-${item.pageId}.html`);
+      const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+      expect(data).toMatchObject({ '@type': 'Article', headline: item.title, datePublished: item.date });
+      expect(data.url).toBe(html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
+      const heading = html.match(/<h1 id="sermon-title">(.+?)<\/h1>/)[1].replace(/<[^>]+>/g, '');
+      expect(heading).toBe(item.title.replaceAll("'", '&#39;'));
+    }
+  });
+
   it('data.js에는 본문이 없고 본문 파일과 설교 항목이 한 쌍이다', () => {
     for (const s of sermonsWithoutBodies) {
       expect(s, s.date).not.toHaveProperty('paragraphs');
@@ -165,7 +177,7 @@ describe('사이트 검색에서 설교와 강연 찾기', () => {
 describe('설교 페이지 제목과 공유 정보', () => {
   it('페이지마다 설교 제목과 설교자 설명을 쓴다', () => {
     for (const [file, html] of sermonPages()) {
-      const heading = html.match(/<h1 id="sermon-title">([^<]+)<\/h1>/)[1];
+      const heading = html.match(/<h1 id="sermon-title">(.+?)<\/h1>/)[1].replace(/<[^>]+>/g, '');
       expect(html, file).toContain(`<title>${heading} — 대한성공회 광명교회</title>`);
       expect(html, file).toContain(`property="og:title" content="${heading} — 대한성공회 광명교회"`);
       expect(html, file).not.toContain('content="광명교회 주일 설교와 강연을');

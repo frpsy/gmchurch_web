@@ -74,6 +74,28 @@ function noteHtml(note) {
         '<a class="sermon-note-link" href="$2" target="_blank" rel="noopener">$1</a>');
 }
 
+// 「제목 - 부제」는 부제를 따로 감싼다(글자는 그대로라 공유 제목·목차 창 제목은 바뀌지 않는다)
+function titleHtml(title) {
+    const at = title.indexOf(' - ');
+    return at < 0 ? escape(title)
+        : `${escape(title.slice(0, at))}<span class="sermon-title-dash"> - </span><span class="sermon-title-sub">${escape(title.slice(at + 3))}</span>`;
+}
+
+// 검색 엔진이 제목·설교자·날짜를 읽는 정보. 주소는 템플릿에 적힌 것을 쓴다(공식 반영 때 함께 바뀜)
+function articleData(item, head) {
+    const url = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const image = head.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    if (!url || !image) throw new Error('sermons.html의 대표 주소 또는 공유 그림을 찾지 못했습니다.');
+    const data = {
+        '@context': 'https://schema.org', '@type': 'Article', headline: item.title, datePublished: item.date,
+        author: { '@type': 'Person', name: item.preacher },
+        publisher: { '@type': 'Organization', name: '대한성공회 광명교회' },
+        inLanguage: 'ko', image, url
+    };
+    return `    <meta property="article:published_time" content="${item.date}">
+    <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>\n`;
+}
+
 export function renderSermon(item, { prev, next } = {}) {
     const { pageId, paragraphs, title, kind = '설교' } = item;
     const sections = paragraphs.map(section);
@@ -129,11 +151,12 @@ export function renderSermon(item, { prev, next } = {}) {
     const listTitle = template.match(/<title>([^<]+)<\/title>/)?.[1];
     const listSummary = template.match(/<meta name="description" content="([^"]+)"/)?.[1];
     if (!listTitle || !listSummary) throw new Error('sermons.html의 제목 또는 설명을 찾지 못했습니다.');
-    const head = template.slice(0, template.indexOf('<body'))
+    const pageHead = template.slice(0, template.indexOf('<body'))
         .replaceAll(listTitle, () => `${titleText} — 대한성공회 광명교회`)
         .replaceAll(listSummary, () => summary)
         .replaceAll('/sermons.html', `/sermon-${pageId}.html`)
         .replace('og:type" content="website"', 'og:type" content="article"');
+    const head = pageHead.replace('</head>', () => `${articleData(item, pageHead)}</head>`);
     const scripts = template.slice(template.indexOf('    <footer id="main-footer">'));
     return `${head}<body>
     <!-- node scripts/build-sermons.js 로 생성한 페이지 -->
@@ -143,7 +166,7 @@ export function renderSermon(item, { prev, next } = {}) {
         <article aria-labelledby="sermon-title">
             <header class="sermon-reading-header">
                 <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
-                <h1 id="sermon-title">${titleText}</h1>
+                <h1 id="sermon-title">${titleHtml(title)}</h1>
                 <div class="sermon-reading-byline">
                     <span>${escape(item.preacher)}</span>
                     <time datetime="${item.date}">${date[0]}년 ${date[1]}월 ${date[2]}일</time>
