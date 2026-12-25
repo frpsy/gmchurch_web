@@ -308,6 +308,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송",
@@ -620,6 +621,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송",
@@ -931,6 +933,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송",
@@ -1733,6 +1736,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송",
@@ -2047,6 +2051,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송",
@@ -2390,6 +2395,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송"
@@ -2732,6 +2738,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송"
@@ -3237,6 +3244,7 @@
         {
           "type": "text",
           "label": "파송",
+          "stand": true,
           "by": "집전자",
           "stage": "파송",
           "lines": [
@@ -3661,6 +3669,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송"
@@ -4001,6 +4010,7 @@
         {
           "type": "dialog",
           "label": "파송",
+          "stand": true,
           "dialog": "dismissal",
           "by": "집전자",
           "stage": "파송"

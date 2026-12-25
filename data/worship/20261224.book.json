@@ -720,6 +720,7 @@
         {
           "no": 25,
           "label": "파송",
+          "stand": true,
           "by": "집전자",
           "lines": [
             {
