@@ -1246,7 +1246,7 @@ const VisitRenderer = {
         const move = v.move;
         el.innerHTML = `
             <h2 class="sr-only">주소와 교통</h2>
-            ${move ? `<a class="home-hero-notice visit-move-link" href="#new-church"><strong>${move.linkTitle}</strong><span>${move.linkWhen}</span></a>` : ''}
+            ${move ? `<a class="home-hero-notice visit-move-link" href="#new-church"><strong>${move.linkTitle}</strong><span>${move.linkWhen}</span><span class="visit-move-more">${move.linkMore}</span></a>` : ''}
             <div class="info-card info-card--wide" id="location">
                 <h3>${move ? move.locationTitle : v.locationTitle}</h3>
                 ${MapHelper.html()}

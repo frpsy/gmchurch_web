@@ -4021,6 +4021,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 #visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; background: var(--card); }   /* 회백 바탕 위라 흰 면 */
 @media (hover: hover) { #visit-full > .visit-move-link:hover { background: var(--soft-hover); } }
 #visit-full > .visit-move-link:active { background: var(--soft-hover); }
+.visit-move-link > .visit-move-more { color: var(--point); font-weight: 600; white-space: nowrap; }
 /* 새 성당 카드 둘(이전 안내, 교통·주차)은 지금 성당 카드 둘과 같은 두 칸에 높이를 맞춰 둔다(2026-12-24) */
 @media (min-width: 900px) { #visit-full > #new-church:not(.visit-dedication), #visit-full > #new-church-transport { align-self: stretch; } }
 #new-church > p + p { margin-top: 0.5rem; }
