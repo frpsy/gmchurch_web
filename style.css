@@ -3956,6 +3956,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     letter-spacing: -0.04em;
     flex-shrink: 0;
 }
+/* 지도 표시는 서비스 고유 색이라 무채색으로 바꾸지 않는다. 네이버는 흰 글자가 읽히게 짙은 초록(4.8:1) */
+.map-btn-mark--naver  { background: #00843a; color: #fff; }
 .map-btn-mark--kakao  { background: #fee500; color: #3c1e1e; }
 .map-btn-label { white-space: nowrap; }
 
