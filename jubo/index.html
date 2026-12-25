@@ -124,7 +124,7 @@ html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(80p
 .cover img{display:block;width:min(100%,var(--w),calc(var(--h,360px) * var(--r)));height:auto;margin:0 auto}
 /* 표지 글은 주보 표지처럼 가운데에 둔다(2026-12-24 사용자 요청 「예전과 새것의 장점만」) */
 /* 높이 한도(--h)는 열 때 px로 한 번만 정한다. vh로 두면 스크롤로 주소창이 접힐 때 그림이 커지며 버벅거린다(2026-12-24 사용자 지적) */
-/* 세로로 긴 표지는 카드 폭을 다 채우지 못한다. 위를 띄우고 모서리를 둥글려 액자처럼 둔다 */
+/* 정사각형에 가깝거나 세로로 긴 표지는 카드 폭을 다 채우지 못한다. 위를 띄우고 모서리를 둥글려 액자처럼 둔다 */
 .cover img.tall{width:min(100% - 40px,var(--w),calc(var(--h,360px) * var(--r)));margin-top:20px;border-radius:16px}
 .cover .in{padding:18px 22px 22px;text-align:center}
 .cover h1{font-size:2rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
@@ -336,6 +336,7 @@ h2.h{margin:34px 6px 12px;font-size:1.45rem;font-weight:800;letter-spacing:-.04e
 .kv dt,.kv dd{padding:8px 0}
 .kv dt{color:var(--ink-3);font-weight:600}
 .kv dd a{font-weight:700;text-decoration:none}
+.kv dd a{display:inline-block;margin:-12px 0;padding:12px 0}
 .kv .by{color:var(--ink-3);font-size:.9rem}
 .links{padding:8px 0}
 .btn{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 20px;color:var(--ink);font-size:1.05rem;font-weight:650;text-decoration:none}
@@ -354,7 +355,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 .pastnote{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 20px;border-radius:18px;background:var(--tint);color:var(--ink-2);font-size:.96rem}
 .pastnote a{flex:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
 .foot{margin:24px 6px 0;color:var(--ink-3);font-size:.86rem}
-.foot a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink-2);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--mute)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--mute)}
 
 /* 화면 계속 켜 두기: 휴대폰이 아직 허락하지 않았을 때만 나온다. 아래에 큰 단추가 있으면 그것을 눌러도 켜지므로 숨긴다 */
 #awake{position:fixed;left:50%;bottom:calc(16px + var(--safe-b));z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;background:var(--card);color:var(--tc);font-size:1rem;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px var(--seg),0 8px 24px rgba(0,0,0,.14)}
@@ -680,7 +681,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   const dotted = t => (t ? `<span class="dots"><span>${t.split(' · ').map(x => `<i>${esc(x)}</i>`).join(' ')}</span></span>` : '');
   const dots = it => dotted(itemText(it));
   const STAND = '<span class="chip">일어섭니다</span>';
-  const rowHtml = it => `<span class="lbl"><b>${esc(it.label)}</b>${itemText(it) ? `<small>${dots(it)}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
+  const rowHtml = it => `<span class="lbl"><b role="heading" aria-level="4">${esc(it.label)}</b>${itemText(it) ? `<small>${dots(it)}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
   // 목록 한 줄. 누르면 그 순서 화면으로 간다. 본문(.body)은 인쇄용이며 악보도 여기서 미리 받는다
   function itemHtml(it, n, ctx) {
     // 교회소식은 첫 화면에도 있어 인쇄에서는 뺀다(.news-in)
@@ -775,6 +776,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       </section>`;
 
   const coverH = () => `${Math.round(Math.min(innerHeight * .46, 360))}px`;
+  // 높이 한도 안에서 카드 폭을 다 채우지 못하는 그림은 액자처럼 둔다(.tall). 비율 하나로 정하면 작은 화면에서 양옆이 어중간하게 비었다(2026-12-25)
+  const framed = c => (c.width || 616) / (c.height || 410) * parseInt(coverH(), 10) < app.clientWidth - parseFloat(getComputedStyle(app).paddingLeft) * 2;
 
   function render({ jubo, book, order, news, verse, readings, dates = [] }) {
     const lit = season(jubo);
@@ -811,7 +814,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       ${latest && key < latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       ${GUIDE}
       <article class="card cover">
-        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${(jubo.cover.width || 616) / (jubo.cover.height || 410) < 1.05 ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)};--h:${coverH()}" fetchpriority="high">` : ''}
+        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${framed(jubo.cover) ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)};--h:${coverH()}" fetchpriority="high">` : ''}
         <div class="in">
           <h1 id="ttl" tabindex="-1">${esc(name)}</h1>
           ${timesHtml((jubo.services || []).map(x => ({ ...x, name: x.name.replace(`${name} `, '') })))}
@@ -864,7 +867,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 
     // 휴대폰을 돌리면(폭이 바뀌면) 표지 높이 한도를 다시 정한다. 주소창이 접히는 것은 폭이 그대로라 건드리지 않는다
     let wide = innerWidth;
-    window.addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; app.querySelector('.cover img')?.style.setProperty('--h', coverH()); });
+    window.addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; const img = app.querySelector('.cover img'); if (!img) return; img.style.setProperty('--h', coverH()); img.classList.toggle('tall', framed(jubo.cover)); });
 
     app.querySelectorAll('.score').forEach(c => { if (c.querySelectorAll('img').length > 1) joinScore(c); });
 

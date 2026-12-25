@@ -84,6 +84,16 @@ describe('순서지 새 디자인', () => {
         expect(css.slice(css.indexOf('@media print'))).not.toContain('data-fold');
     });
 
+    it('표지는 카드 폭을 채우거나 액자로 둔다(양옆이 어중간하게 비지 않는다)', () => {
+        expect(html).toContain("${framed(jubo.cover) ? ' class=\"tall\"' : ''}");
+        expect(html).toContain("img.classList.toggle('tall', framed(jubo.cover))");
+        expect(html).not.toContain('< 1.05');
+    });
+
+    it('순서 이름은 화면 읽어 주기에서 제목으로 찾아갈 수 있다', () => {
+        expect(html).toContain('<b role="heading" aria-level="4">${esc(it.label)}</b>');
+    });
+
     it('맨 아래 기도서 출처는 그 주 예식(1형식·2형식)을 따른다', () => {
         expect(html).toContain("const form = /2형식/.test(book.form || '') ? 2 : 1;");
         expect(html).toContain('감사성찬례 ${form}형식');
