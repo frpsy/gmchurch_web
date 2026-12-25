@@ -78,7 +78,8 @@ describe('순서지 새 디자인', () => {
 
     // 2026-12-25 사용자 요청 「다 접기 버튼도」. 기본은 늘 펼침이다
     it('다 접기는 이 창에서만 기억하고 인쇄에는 영향을 주지 않는다', () => {
-        expect(html).toContain('id="foldBtn"');
+        // 글자가 「다 접기/다 펼치기」로 바뀌므로 눌림 상태(aria-pressed)는 두지 않는다
+        expect(html).toContain('id="foldBtn">');
         expect(html).toContain('sessionStorage.setItem(FOLD');
         expect(css.slice(css.indexOf('@media print'))).not.toContain('data-fold');
     });
@@ -90,6 +91,8 @@ describe('순서지 새 디자인', () => {
         expect(fn).not.toContain('once: true');
         expect(fn).toContain("'visibilitychange', req");
         expect(html).toContain('id="awake" hidden');
+        // 첫 화면을 가리지 않고, 안 되는 휴대폰에서 되풀이해 뜨지 않는다
+        expect(fn).toContain('btn.hidden = !!lock || !moved || told;');
     });
 
     it('교회소식은 첫 화면과 예배 순서에서 바로 가고, 인쇄에는 한 번만 나온다', () => {

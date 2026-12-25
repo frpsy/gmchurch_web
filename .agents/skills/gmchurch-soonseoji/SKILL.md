@@ -30,7 +30,7 @@ description: 광명교회 순서지(모바일 주보 jubo/)를 만들거나 고�
    - 장을 넘는 구절(`이사 63:19하-64:8`)은 자동으로 뽑히지 않는다. 장별로 온라인 공동번역을 받아 PDF 글자와 대조한 뒤 `readings.json`에 직접 넣는다. 첫 절은 하반절만 넣는다.
    - 책 이름은 `jubo/index.html`의 `BIBLE`과 `scripts/lib/bible.js`의 `BOOKS`에 모두 있어야 한다(2026-11-29 「마르코」 누락).
 5. **성시**: 비우지 않는다. `node scripts/extract-psalm.js <편> --write`로 뽑는다(관례는 1~6절 + 영광송). 주보가 일부 절만 실으면 인쇄된 절과 번호를 따르고 `psalms.json` 그 편에 `selection`으로 적는다. PDF 절 번호가 빠져도 인쇄된 번호를 따른다. 악보는 주보 3면에서 잘라 `data/worship/scores/YYYYMMDD-psalm.png`로 둔다.
-6. **성가 악보**: 그 주 성가는 한 곡도 빠짐없이 단성판으로 싣는다. [references/scores.md](references/scores.md)를 따른다. 악보를 다 다듬은 뒤 `node scripts/jubo-score-sizes.js`로 크기 목록을 갱신한다(`juboScoreSizes`).
+6. **성가 악보**: 그 주 성가는 한 곡도 빠짐없이 단성판으로 싣는다. [references/scores.md](references/scores.md)를 따른다. 악보를 다 다듬은 뒤 `python3 scripts/slim-scores.py`로 가볍게 하고(크기·선명함은 그대로), `node scripts/jubo-score-sizes.js`로 크기 목록을 갱신한다(`juboScoreSizes`가 둘 다 검사한다).
 7. **교회소식**: `data/bulletin-news.json`에 인쇄된 글을 줄 단위로 옮기고 빠진 줄이 없는지 대조한다. 아래 「교회소식」을 따른다.
 8. **주보 게시판**: 이미지를 `bulletins/YYYYMMDD_N.jpg`(표지부터)로 두고 `node scripts/sync-bulletins.js`를 돌린다(PDF 생성·`data.js` 갱신, 최근 5개만 유지). 이미지를 고쳤으면 `bulletins/YYYYMMDD.pdf`를 지우고 다시 돌린다.
    - **헌금 금액만 지우고 올린다(2026-12-06 사용자 확정)**: 모든 면에서 금액 칸(합계 포함)의 숫자만 지운다. 항목 이름·헌금자 명단·참석 인원·표 선은 둔다. 금액이 든 원본은 커밋하지 않는다.
@@ -79,7 +79,7 @@ description: 광명교회 순서지(모바일 주보 jubo/)를 만들거나 고�
 
 ## 끝내기 전 점검 (매번)
 1. `npm test`. 본문 누락은 `worshipCompleteness`·`psalms`·`juboLinks`·`readingsResolve`·`hymnalImages`가 본다.
-2. **사용성 점검**: 화면을 고쳤거나 새 주보를 만들었으면 돌린다. 아이폰 화면(WebKit)에서 모든 순서를 끝까지 눌러 본다. 날짜를 둘로 나눠 동시에 돌리면 약 1분이다. 다른 무거운 작업과 겹치면 거짓 실패가 난다.
+2. **사용성 점검**: 화면을 고쳤거나 새 주보를 만들었으면 돌린다. 아이폰 화면(WebKit)에서 모든 순서를 끝까지 눌러 본다. 스스로 나눠 돌리니 한 번에 하나만 실행한다(전체 3분 안팎). 다른 무거운 작업과 겹치면 「Timeout」으로 거짓 실패가 난다. 그때는 `uptime`으로 부하를 보고 다시 돌린다.
    ```bash
    ~/.claude/tools/pw/venv/bin/python .agents/skills/gmchurch-soonseoji/scripts/ux_check.py . [YYYYMMDD …]
    ```
