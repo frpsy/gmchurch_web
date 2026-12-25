@@ -974,9 +974,9 @@ const WorshipRenderer = {
                     <div class="worship-notices">${this._notices()}</div>
                     ${guide ? `<div class="guide-banner"><p>${guide}</p></div>` : ''}
                     <div class="worship-season">
-                        <div class="liturgy-season-badge">
+                        <div class="liturgy-season-badge${s.dayColorName === '백색' ? ' is-white' : ''}">
                             <span class="season-dot"></span>
-                            ${icon(s.symbol)}&nbsp;${s.name}&nbsp;·<span class="season-name">전례색 ${s.colorName}</span>
+                            ${icon(s.symbol)}&nbsp;${s.name}&nbsp;·<span class="season-name">전례색 ${s.dayColorName === '백색' ? '백색(황금색)' : s.dayColorName}</span>
                             <span class="season-note">${s.note}</span>
                         </div>
                     </div>

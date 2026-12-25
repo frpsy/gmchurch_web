@@ -1141,7 +1141,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border-radius: 50%;
     flex-shrink: 0;
 }
-.lit-cal-legend-dot--today { box-shadow: inset 0 0 0 2px var(--season); }
+.lit-cal-legend-dot--today { box-shadow: inset 0 0 0 2px #b8860b; }
 .lit-cal-legend-dot--sun   { background: color-mix(in srgb, var(--season) 28%, transparent); }
 .lit-cal-legend-tag {
     font-size: 0.75rem;
@@ -2660,6 +2660,10 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 
 .liturgy-season-badge .season-dot      { background: var(--season); }
 .liturgy-season-badge .season-name     { color: var(--season-ink, var(--season)); font-weight: 700; }
+/* 백색 절기: 기도서 예전색은 「백색 혹은 황금색」이라 흰 점에 금색 테두리를 두르고, 글자는 먹색으로 둔다(2026-12-25 사용자 지적) */
+.liturgy-season-badge.is-white .season-dot  { background: #fff; box-shadow: 0 0 0 2px #b8860b; }
+.liturgy-season-badge.is-white .season-name,
+html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var(--heading); }
 .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { color: var(--season-ink, var(--season)); }
 .liturgy-guide .liturgy-inner-quote    { border-left-color: var(--season); }
 /* 예배 페이지: 구조 요소는 먹색, 전례색은 절기 표시와 순서 번호에만 */
