@@ -5,8 +5,8 @@
 
 /* ── Variables ───────────────────────────────────────────── */
 :root {
-    /* 색 — 화이트·회색·검정만 쓴다(2026-12-24). 로고와 그림만 색을 갖는다. 갈색·푸른 기 없는 회색이라 어떤 로고와도 부딪히지 않는다.
-       강조는 색이 아니라 명도와 굵기로 한다: 글자는 --md-primary, 선택·보조 버튼 면은 밝은 회색 --md-fill, 핵심 버튼 하나만 검정 --md-cta.
+    /* 색 — 바탕은 화이트·회색·검정이고 포인트 색은 저녁 하늘 파랑 하나다(2026-12-25). 파랑은 「누르면 이동하는 곳」에만 쓴다:
+       핵심 버튼 --md-cta, 글자 링크와 초점 테두리 --point. 제목·아이콘·카드 면·선택 표시는 무채색이다(글자 --md-primary, 면 --md-fill).
        화이트를 겹쳐 쓴다: 첫 화면은 흰 바탕, 본문 구역은 옅은 회백, 그 위 카드는 선 없는 흰 면. 변수 이름 --green-*는 옛 이름 그대로다. */
     --green-deep:   #494848;  /* 사진 없는 자리 등 짙은 회색 면 */
     --green-mid:    #383737;
@@ -117,7 +117,10 @@
     --md-primary:                #383737;  /* 강조 글자·아이콘·화살표의 짙은 회색 */
     --md-fill:                   #d9d9d8;  /* 머리글 버튼·선택 표시의 면 */
     --md-on-fill:                #1b1b1a;
-    --md-cta:                    #2b2a2a;  /* 한 화면에 하나뿐인 핵심 버튼(.btn-next--primary·.btn-hero-primary). 넓은 면에는 쓰지 않는다 */
+    --point:                     #2b57c4;  /* 글자 링크·초점 테두리. 첫 화면 그림의 저녁 하늘에서 골랐다. 흰 면 6.4:1 */
+    --md-cta:                    #2b57c4;  /* 한 화면에 하나뿐인 핵심 버튼(.btn-next--primary·.btn-hero-primary). 넓은 면에는 쓰지 않는다 */
+    --md-cta-hover:              #3965d6;
+    --md-cta-pressed:            #2348a6;
     --md-on-cta:                 #ffffff;
     --soft:                      var(--cream); /* 흰 카드 안의 옅은 면: 누르는 타일·안내 카드, 누르는 줄의 마우스 오버 */
     --soft-hover:                #ececec;      /* 옅은 면을 누르거나 마우스를 올렸을 때 한 단계 진하게 */
@@ -235,12 +238,12 @@ html.render-pending #main-footer { visibility: hidden; }
 }
 
 :focus-visible {
-    outline: 3px solid var(--theme);
+    outline: 3px solid var(--point);
     outline-offset: 3px;
 }
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid var(--theme);
+    outline: 2px solid var(--point);
     outline-offset: 4px;
 }
 /* 어두운 먹색 영역에서는 회백 포커스 링 (밝은 배경에선 회백이 3:1 미달) */
@@ -383,7 +386,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 .dropdown li a:hover { background-color: color-mix(in srgb, var(--md-primary) 8%, transparent); }
 .dropdown li a:active { background-color: color-mix(in srgb, var(--md-primary) 10%, transparent); }
-.dropdown li a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
+.dropdown li a:focus-visible { outline-color: var(--point); outline-offset: -3px; }
 
 /* PC 전체 메뉴(2026-12-12): 상위 메뉴에 머물면 여섯 묶음이 한 판에 펼쳐진다. 휴대폰은 .dropdown 펼침 목록 */
 .nav-mega { display: none; }
@@ -417,7 +420,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     }
     #main-nav .nav-mega a.nav-mega-head { color: var(--md-primary); font-weight: 700; }
     #main-nav .nav-mega a:hover { color: var(--text); background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
-    .nav-mega a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
+    .nav-mega a:focus-visible { outline-color: var(--point); outline-offset: -3px; }
 }
 
 /* 메뉴 배지 (임시/준비중 등 상태 표시) */
@@ -517,7 +520,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     justify-content: center;
     gap: 0.75rem;
 }
-.hero a:focus-visible { outline-color: var(--md-primary); }
+.hero a:focus-visible { outline-color: var(--point); }
 
 @media (prefers-reduced-motion: reduce) {
     .reveal, .reveal.visible {
@@ -555,6 +558,10 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .btn-hero-primary:focus-visible::before, .btn-next:focus-visible::before { opacity: var(--md-state-focus); }
 .btn-outline:active::before, .btn-live:active::before,
 .btn-hero-primary:active::before, .btn-next:active::before { opacity: var(--md-state-pressed); transition: none; }
+/* 핵심 버튼은 흰 막을 덮지 않고 파랑 자체를 한 단계 바꾼다. 막을 덮으면 색이 뿌옇게 뜬다(2026-12-25) */
+:is(.btn-hero-primary, .btn-next--primary)::before { content: none; }
+@media (hover: hover) { :is(.btn-hero-primary, .btn-next--primary):hover { background: var(--md-cta-hover); } }
+:is(.btn-hero-primary, .btn-next--primary):active { background: var(--md-cta-pressed); }
 
 /* 첫 화면 보조 버튼 */
 .btn-outline {
@@ -861,7 +868,7 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
     width: fit-content;
     min-height: 44px;
     font-weight: 600;
-    color: var(--heading);
+    color: var(--point);
     text-decoration: underline;
     text-underline-offset: 0.25em;
 }
@@ -1364,7 +1371,7 @@ html[data-theme="dark"] .lit-current-tag {
 .clergy-title { font-size: var(--fs-md); color: var(--theme); font-weight: 600; margin-top: 0.25rem; letter-spacing: 0.02em; word-break: keep-all; overflow-wrap: break-word; }
 .clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: var(--lh-body); margin-top: 1rem; opacity: 0.85; }
 /* 사제 카드의 연락처·저서·블로그 링크: 레이아웃은 그대로, 누름 영역만 24px 이상으로 */
-.clergy-link { display: inline-block; padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
+.clergy-link { display: inline-block; color: var(--point); padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
 
 /* ── Clergy Bio Section ──────────────────────────────────── */
 .bio-section { margin-top: 1.75rem; text-align: left; }
@@ -1576,7 +1583,7 @@ html[data-theme="dark"] .lit-current-tag {
     background: var(--cream);
 }
 #main-nav :is(a, button):focus-visible,
-#main-footer a:focus-visible { outline-color: var(--md-primary); }
+#main-footer a:focus-visible { outline-color: var(--point); }
 
 
 @media (max-width: 768px) {
@@ -1802,7 +1809,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: center;
     gap: 0.4em;
     min-height: var(--md-button-height);
-    color: var(--md-primary);
+    color: var(--point);
     font-size: var(--fs-desc);
     font-weight: 600;
     white-space: nowrap;
@@ -1971,7 +1978,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 .home-end-icon .ico { width: 1.15em; height: 1.15em; }
 .home-end-links a:active { background: var(--soft-hover); }
 .home main a:focus-visible {
-    outline: 2px solid var(--md-primary);
+    outline: 2px solid var(--point);
     outline-offset: 2px;
 }
 @media (hover: hover) { .home-end-links a:hover { background: var(--soft-hover); } }
@@ -2456,7 +2463,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 }
 .press-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-sm); }
 .press-link:focus-visible { outline: none; }
-.press-link:focus-visible::after { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+.press-link:focus-visible::after { outline: 2px solid var(--point); outline-offset: -2px; }
 .press-item:hover .press-link { text-decoration: underline; text-underline-offset: 0.2em; }
 .press-mark { grid-column: 2; grid-row: 1 / span 2; color: var(--text-muted); }
 .press-item:hover .press-mark { color: var(--md-primary); }
@@ -2556,7 +2563,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 }
 .faq-q::-webkit-details-marker { display: none; }
 .faq-q:focus-visible {
-    outline: 2px solid var(--theme);
+    outline: 2px solid var(--point);
     outline-offset: -2px;
     border-radius: var(--radius-md);
 }
@@ -2603,7 +2610,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 }
 .faq-a-lead { margin-top: 1rem; }
 .faq-a :is(.faq-a-lead, .faq-a-text) a {
-    color: var(--theme);
+    color: var(--point);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -2812,8 +2819,9 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     background: var(--md-cta);
     border-color: transparent;
     color: var(--md-on-cta);
+    transition: background-color var(--dur) var(--md-ease-standard);
 }
-.next-step-cta a:focus-visible { outline-color: var(--md-primary); }
+.next-step-cta a:focus-visible { outline-color: var(--point); }
 
 /* 마무리 버튼(「다음 걸음」·「참여 안내」·「함께하기」)은 두 개가 칸을 나눠 넓게 채운다. */
 .next-step-cta .next-step-cta-actions,
@@ -3732,7 +3740,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 .emmaus-contact-link {
     display: block;
-    color: var(--theme);
+    color: var(--point);
     font-size: var(--fs-sm);
     font-weight: 600;
     padding-block: 0.4rem;
@@ -3849,7 +3857,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .story-value-text + .story-value-text { margin-top: 0.65rem; }
 .story-value-text a,
-.logo-ref-text a { color: var(--theme); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.logo-ref-text a { color: var(--point); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
 @media (max-width: 768px) {
     .story-value { flex-direction: column; gap: 0.85rem; padding: 1.5rem 1.4rem; }
@@ -3876,7 +3884,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     border: 0;
     display: block;
 }
-.map-embed:focus-visible { outline: 2px solid var(--theme); outline-offset: -2px; }
+.map-embed:focus-visible { outline: 2px solid var(--point); outline-offset: -2px; }
 
 .map-card-addr {
     display: flex;
@@ -4029,7 +4037,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 .link-plain {
-    color: inherit;
+    color: var(--point);
     display: inline-block;
     padding-block: 4px;
     margin-block: -4px;
@@ -4513,8 +4521,11 @@ html[data-theme="dark"] {
     --md-on-fill:                #f4f4f3;
     --soft:                      #292828;
     --soft-hover:                #353434;
-    --md-cta:                    #eceaea;
-    --md-on-cta:                 #1b1b1a;
+    --point:                     #96b4ff;  /* 카드 면 8.2:1 */
+    --md-cta:                    #3d64cb;
+    --md-cta-hover:              #486fd7;
+    --md-cta-pressed:            #365aba;
+    --md-on-cta:                 #ffffff;
     --md-outline:                #8e8d8c;  /* 카드 면 5.1:1 */
 }
 /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
@@ -4747,7 +4758,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     font-size: var(--fs-label);
     color: var(--text-muted);
 }
-.bishop-sources a { display: inline-block; padding-block: 0.3rem; color: var(--theme); text-decoration: underline; text-underline-offset: 2px; }
+.bishop-sources a { display: inline-block; padding-block: 0.3rem; color: var(--point); text-decoration: underline; text-underline-offset: 2px; }
 .bishop-note {
     font-size: var(--fs-label);
     color: var(--text-muted);
@@ -5461,7 +5472,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 /* 블록 맨 앞에 오는 버튼(사제 이력)은 블록 자체 여백이 있으므로 위 간격을 더하지 않음 */
 .more-toggle:first-child { margin-top: 0; }
 .more-toggle:hover { background: var(--md-fill); }
-.more-toggle:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
+.more-toggle:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
 .more-toggle-icon { transition: transform var(--dur) ease; flex-shrink: 0; }
 .more-toggle[aria-expanded="true"] .more-toggle-icon { transform: rotate(180deg); }
 .more-body { margin-top: 1.25rem; }
@@ -5554,7 +5565,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 
 }
 #main-footer a:focus-visible {
-    outline: 2px solid var(--md-primary);
+    outline: 2px solid var(--point);
     outline-offset: 2px;
 }
 
@@ -5801,7 +5812,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     text-decoration: none;
     transition: border-color var(--dur), box-shadow var(--dur);
 }
-.sermon-card-link:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+.sermon-card-link:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
 @media (hover: hover) {
     .sermon-card-link:hover { box-shadow: var(--shadow-md); }
     .sermon-card-link:hover .sermon-card-title { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -5904,7 +5915,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-notes ol { margin: 0; padding-left: 1.25rem; }
 .sermon-notes li + li { margin-top: 0.4rem; }
 .sermon-notes li a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; vertical-align: middle; color: var(--heading); text-decoration: none; }
-.sermon-notes li a.sermon-note-link { display: inline; min-width: 0; min-height: 0; text-decoration: underline; }
+.sermon-notes li a.sermon-note-link { display: inline; min-width: 0; min-height: 0; color: var(--point); text-decoration: underline; }
 .sermon-figure { margin: 1.5rem auto 2rem; }
 .sermon-figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin: 0 auto; border-radius: 12px; }
 /* 한 줄이면 가운데, 여러 줄이면 왼쪽으로 읽힌다 */
@@ -5949,7 +5960,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .news-post-list { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .news-post-list li { line-height: 1.8; color: var(--text); }
 .news-post-list li::marker { color: var(--text-muted); }
-.news-post a { color: var(--theme); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+.news-post a { color: var(--point); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
 .news-post-meta { margin: 0.5rem 0 0; display: grid; gap: 0.3rem; }
 .news-post-meta div { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; line-height: 1.7; }
 .news-post-meta dt { font-weight: 600; color: var(--text-muted); }
@@ -5967,7 +5978,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .privacy-list { margin: 0.75rem 0 1rem 1.25rem; color: var(--text-muted); }
 .privacy-list li { margin-bottom: 0.5rem; }
 .privacy-foot { margin-top: 2.5rem; font-size: var(--fs-md); color: var(--text-muted); }
-.privacy-doc a { color: var(--theme); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.privacy-doc a { color: var(--point); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
 /* 최종 검수 보정 — 두 단계 안쪽 전례 안내의 가장자리 margin, 소제목 */
 .section .container > :first-child > .liturgy-guide:first-child { margin-top: 0; }
@@ -6207,6 +6218,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     text-decoration: underline;
     text-underline-offset: 0.24em;
 }
+.sermon-reading-header .sermon-archive-link { color: var(--point); }
 .sermon-reading h1 {
     color: var(--heading);
     margin: 0.45em 0 0.4em;
@@ -6316,7 +6328,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-book-original { color: var(--text-muted); font-size: var(--fs-label); }
 .sermon-reading .sermon-reading-footer { margin-block-start: var(--space-6); padding-block-start: var(--space-4); }
 .sermon-source { margin: 0 0 var(--space-4); font-size: var(--fs-label); }
-.sermon-source a { display: inline-block; padding-block: 0.5rem; color: var(--text-muted); text-underline-offset: 0.2em; }
+.sermon-source a { display: inline-block; padding-block: 0.5rem; color: var(--point); text-underline-offset: 0.2em; }
 /* 2026-12-13: 공유와 목록은 같은 크기의 두 버튼으로 한 줄에 둔다 */
 .sermon-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn) {
@@ -6342,7 +6354,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-share-status { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-label); text-align: center; }
 /* 비었을 때도 접근성 트리에 남겨야 화면 낭독기가 「주소를 복사했습니다」를 읽는다 */
 .sermon-share-status:empty { position: absolute; }
-.sermon-reading :focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+.sermon-reading :focus-visible { outline: 2px solid var(--point); outline-offset: 3px; }
 
 @media (min-width: 70rem) {
     .sermon-reading article { max-inline-size: 61rem; }   /* 머리글 로고·메뉴와 같은 좌우 선 */
