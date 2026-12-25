@@ -122,10 +122,9 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain('width:max(100%,min(200%,1100px))');
     });
 
-    it('표지는 카드 폭을 채우거나 액자로 둔다(양옆이 어중간하게 비지 않는다)', () => {
-        expect(html).toContain("${framed(jubo.cover) ? ' class=\"tall\"' : ''}");
-        expect(html).toContain("img.classList.toggle('tall', framed(jubo.cover))");
-        expect(html).not.toContain('< 1.05');
+    it('표지는 어떤 비율이든 카드 폭을 꽉 채운다(2026-12-25 사용자 확정)', () => {
+        expect(css).toContain('.cover img{display:block;width:100%;height:auto}');
+        expect(css).not.toContain('.cover img.tall');
     });
 
     it('순서 이름은 화면 읽어 주기에서 제목으로 찾아갈 수 있다', () => {
@@ -179,10 +178,7 @@ describe('순서지 새 디자인', () => {
     it('표지 그림은 스크롤로 주소창이 접혀도 크기가 바뀌지 않는다', () => {
         const rules = [...css.matchAll(/\.cover[^{}]*\{([^}]*)\}/g)].map(m => m[1]).join(';');
         expect(rules).not.toMatch(/\dd?vh/);
-        expect(html).toContain('Math.round(Math.min(innerHeight * .46, 360))}px');
-        expect(html).toContain('--h:${coverH()}');
-        // 휴대폰을 돌렸을 때(폭이 바뀔 때)만 다시 정한다
-        expect(html).toContain('if (innerWidth === wide) return;');
+        expect(html).not.toMatch(/cover[^\n]*innerHeight/);
     });
 
     it('표지의 집전·설교·예식은 이름표를 붙여 한 줄씩 나눈다', () => {

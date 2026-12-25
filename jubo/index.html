@@ -111,17 +111,14 @@ html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(80p
 .card{border-radius:24px;background:var(--card);overflow:hidden}
 .card + .card,.card + figure,figure + .card{margin-top:12px}
 
-/* 표지: 그림은 잘라 내지 않고 원래 비율 그대로 보인다(2026-12-19).
-   너비를 원래 크기(--w)와 비율(--r)로 미리 정해, 그림이 늦게 와도 아래 글이 밀리지 않는다(2026-12-22) */
-.cover img{display:block;width:min(100%,var(--w),calc(var(--h,360px) * var(--r)));height:auto;margin:0 auto}
+/* 표지: 어떤 그림이든 카드 폭을 꽉 채우고, 잘라 내지 않고 원래 비율 그대로 보인다(2026-12-25 사용자 확정).
+   높이를 묶어 두면 세로로 긴 그림만 작아져 양옆이 어중간하게 빈다. 화면 높이와 무관해 주소창이 접혀도 그대로다 */
+.cover img{display:block;width:100%;height:auto}
 /* 표지를 놓쳤을 때만 자리를 잡아 둔다. 뜬 표지는 제 비율 그대로다 */
 #app .cover [data-miss]{aspect-ratio:var(--r)}
 /* 표지 글은 주보 표지처럼 가운데에 둔다(2026-12-24 사용자 요청 「예전과 새것의 장점만」) */
-/* 높이 한도(--h)는 열 때 px로 한 번만 정한다. vh로 두면 스크롤로 주소창이 접힐 때 그림이 커지며 버벅거린다(2026-12-24 사용자 지적) */
-/* 정사각형에 가깝거나 세로로 긴 표지는 카드 폭을 다 채우지 못한다. 위를 띄우고 모서리를 둥글려 액자처럼 둔다 */
-.cover img.tall{width:min(100% - 40px,var(--w),calc(var(--h,360px) * var(--r)));margin-top:20px;border-radius:16px}
 .cover .in{padding:18px 22px 22px;text-align:center}
-.cover h1{font-size:2rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
+.cover h1{font-size:1.7rem;font-weight:800;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
 .time{margin-top:6px}
 .time b{font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
 .time span{display:inline-block;margin:0 4px;color:var(--ink-3);font-size:.94rem}
@@ -835,13 +832,6 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         <p>보는 방식과 글자 크기는 위쪽 <span class="nw">${GEAR} 설정에서</span> 언제든 바꿀 수 있습니다</p>
       </section>`;
 
-  const coverH = () => `${Math.round(Math.min(innerHeight * .46, 360))}px`;
-  // 높이 한도 안에서 카드 폭을 다 채우지 못하는 그림은 액자처럼 둔다(.tall). 비율 하나로 정하면 작은 화면에서 양옆이 어중간하게 비었다(2026-12-25)
-  const framed = c => {
-    const main = document.getElementById('app');
-    return (c.width || 616) / (c.height || 410) * parseInt(coverH(), 10) < main.clientWidth - parseFloat(getComputedStyle(main).paddingLeft) * 2;
-  };
-
   function render({ jubo, book, order, news, verse, readings, dates = [], lost = {} }) {
     const lit = season(jubo);
     document.documentElement.dataset.lit = lit.lit;
@@ -878,7 +868,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       ${latest && key < latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
       ${GUIDE}
       <article class="card cover">
-        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}"${framed(jubo.cover) ? ' class="tall"' : ''} width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--w:${jubo.cover.width || 616}px;--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)};--h:${coverH()}" fetchpriority="high">` : ''}
+        ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
         <div class="in">
           <h1 id="ttl" tabindex="-1">${esc(name)}</h1>
           ${timesHtml((jubo.services || []).map(x => ({ ...x, name: x.name.replace(`${name} `, '') })))}
@@ -928,10 +918,6 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       </div>
 
       <section id="item" aria-live="off" hidden></section>`;
-
-    // 휴대폰을 돌리면(폭이 바뀌면) 표지 높이 한도를 다시 정한다. 주소창이 접히는 것은 폭이 그대로라 건드리지 않는다
-    let wide = innerWidth;
-    window.addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; const img = app.querySelector('.cover img'); if (!img) return; img.style.setProperty('--h', coverH()); img.classList.toggle('tall', framed(jubo.cover)); });
 
     app.querySelectorAll('.score').forEach(c => { if (c.querySelectorAll('img').length > 1) joinScore(c); });
 

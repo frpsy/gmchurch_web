@@ -22,7 +22,7 @@ SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.
 COVER = """()=>[...document.querySelectorAll('.score')].filter(s=>s.getClientRects().length&&s.querySelector('.zm').getBoundingClientRect().top<Math.max(...[...s.querySelectorAll('img')].map(i=>i.getBoundingClientRect().bottom))-1).map(s=>s.dataset.title)"""
 
 
-# 표지는 카드 폭을 채우거나 20px 이상 여백을 둔 액자다. 그 사이는 어중간하게 비어 보인다
+# 표지는 어떤 비율이든 카드 폭을 꽉 채운다
 GAP = """()=>{const i=document.querySelector('.cover img');return i?Math.round(i.getBoundingClientRect().left-i.closest('.cover').getBoundingClientRect().left):0}"""
 
 
@@ -176,7 +176,7 @@ def run(job):
             open_page()
             look('첫 화면')
             ok(js('document.documentElement.scrollWidth') <= width, '화면이 옆으로 밀림')
-            ok((g := js(GAP)) == 0 or g >= 20, f'표지 양옆이 {g}px씩 빔')
+            ok((g := js(GAP)) == 0, f'표지 양옆이 {g}px씩 빔')
             # 보는 방식 안내: 열자마자 첫 화면에 보이고, 고르거나 지나치기 전에는 다시 열어도 나온다
             shown = lambda: not js("document.getElementById('guide').hidden")
             ok(shown(), '처음 열었는데 보는 방식 안내가 없음')
