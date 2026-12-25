@@ -3457,7 +3457,7 @@ const NextStepRenderer = {
         document.querySelectorAll('[data-next-step]').forEach(el => {
             const p = d.pages[el.dataset.nextStep];
             if (!p) return;
-            // data.js의 첫 버튼이 주된 행동이다. 녹색으로 만들고 오른쪽에 놓는다. quiet 페이지는 녹색 없이 보조 버튼만 둔다.
+            // data.js의 첫 버튼이 주된 행동이다. 핵심 버튼(파랑)으로 만들고 오른쪽에 놓는다. quiet 페이지는 핵심 버튼 없이 보조 버튼만 둔다.
             const actions = p.actions.map((key, i) => {
                 const l = d.links[key];
                 return `<a href="${l.href}" class="btn-next${i === 0 && !p.quiet ? ' btn-next--primary' : ''}">${icon(l.icon)} ${l.label}</a>`;

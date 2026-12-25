@@ -1052,13 +1052,13 @@ const CHURCH_DATA = {
             press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
         // 첫 버튼은 자주 묻는 질문 → … → 교회력 → 자주 묻는 질문으로 한 바퀴 돈다(2026-12-08, 참여 안내를 예배 안내로 합친 뒤 시작점은 자주 묻는 질문). 새 페이지는 이 줄에 끼워 넣는다
-        // quiet: true는 바로 위 본문에 이미 녹색 주 버튼이 있는 페이지다. 진한 버튼이 연달아 둘 보이지 않게 두 버튼 모두 보조 모양으로 둔다(2026-12-09)
+        // quiet: true는 바로 위 본문에 이미 핵심 버튼(파랑)이 있는 페이지다. 진한 버튼이 연달아 둘 보이지 않게 두 버튼 모두 보조 모양으로 둔다(2026-12-09)
         // 공동체 쪽은 본문 카드가 희망터·소그룹·엠마우스를 이미 보여 주므로 버튼은 다른 쪽으로 보낸다(2026-12-22)
         pages: {
             faq:         { actions: ["visit", "contact"] },
             visit:       { actions: ["worship", "faq"] },
             worship:     { actions: ["children", "visit"] },
-            children:    { actions: ["community", "worship"] },
+            children:    { actions: ["community", "worship"], quiet: true },
             about:       { actions: ["greenchurch", "worship"] },
             greenchurch: { actions: ["links", "worship"] },
             links:       { actions: ["hopecenter", "about"] },
