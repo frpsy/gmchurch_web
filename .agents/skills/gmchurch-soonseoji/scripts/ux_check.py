@@ -12,7 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 U = 'http://t.test/jubo/?date='
-WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!e.closest('.sr,dialog')&&e.getBoundingClientRect().right>b+1).map(e=>e.className||e.tagName).slice(0,3)}"""
+WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!e.closest('.sr,dialog,.reel')&&e.getBoundingClientRect().right>b+1).map(e=>e.className||e.tagName).slice(0,3)}"""
 # .cpy·.jmp는 보이는 크기는 작지만 ::after로 위아래 8px씩 더 눌린다. 글 속 링크는 뺀다
 SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.quick a,.now-row button')].filter(e=>e.getClientRects().length&&!e.matches('.cpy')&&(e.offsetHeight<44||e.offsetWidth<44)).map(e=>(e.id||e.className)+e.offsetWidth+'x'+e.offsetHeight).slice(0,3)"""
 
@@ -66,6 +66,15 @@ def run(job):
         try:
             open_page()
             look('첫 화면')
+            ok(js('document.documentElement.scrollWidth') <= width, '화면이 옆으로 밀림')
+            # 보는 방식 안내: 처음 한 번만 나오고, 본 뒤에는 다시 열어도 나오지 않는다
+            shown = lambda: not js("document.getElementById('guide').hidden")
+            ok(shown(), '처음 열었는데 보는 방식 안내가 없음')
+            js("window.scrollTo(0,document.getElementById('guide').offsetTop-90)"); w(250)
+            pg.tap('#guide [data-mode=step]'); w(250)
+            ok(view() == 'home' and not shown(), '안내에서 순서별로 보기를 골라도 바뀌지 않음')
+            js("localStorage.removeItem('jubo-view');sessionStorage.clear()"); open_page()
+            ok(view() == 'all' and not shown(), '본 안내가 다시 나옴')
             # 스크롤로 주소창이 접혀 화면이 길어져도 첫 화면의 크기는 그대로여야 한다
             size_of = "(()=>{const h=document.getElementById('home'),i=h.querySelector('.cover img');return [i?i.offsetHeight:0,h.offsetHeight]})()"
             before = js(size_of)
