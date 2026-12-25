@@ -9,6 +9,7 @@ function tap(href, target = '') {
     const calls = [];
     const menu = vm.runInNewContext(app.slice(app.indexOf('const MenuOverlay = {')) + '\nMenuOverlay;', {
         BackClose: { release: () => false },
+        PageSwitch: { canSwitch: () => false },
         NavRenderer: { _updateActive() {} },
         App: { _scrollToHash() {} },
         history: { pushState() {}, replaceState() {} },
@@ -36,53 +37,83 @@ describe('전체 메뉴 링크', () => {
     });
 });
 
-describe('전체 메뉴에서 손을 뗀 뒤', () => {
-    // click을 기다리는 동안 눌린 바탕이 꺼졌다 켜지고, 이동을 바로 시작하면 표시가 그려지지 않았다(2026-12-25).
-    function setup(held = true) {
+describe('전체 메뉴에서 쪽을 고를 때', () => {
+    function setup({ held = true, target = 'worship.html', switched = true } = {}) {
         const log = [], frames = [], timers = [];
         const menu = vm.runInNewContext(app.slice(app.indexOf('const MenuOverlay = {')) + '\nMenuOverlay;', {
             BackClose: { release: () => held },
-            history: { state: { overlay: true } },
+            PageSwitch: { canSwitch: () => Boolean(target), targetFor: () => target, cancel: () => log.push('취소'),
+                go: async (to, push) => { log.push(`본문 ${to} ${push}`); return switched; } },
+            history: { state: held ? { overlay: true } : null },
             window: { location: { pathname: '/about.html', hash: '' } },
-            document: { elementFromPoint: x => x },
-            location: { replace: href => log.push(href) },
+            location: { replace: href => log.push('replace ' + href), assign: href => log.push('assign ' + href) },
             requestAnimationFrame: f => frames.push(f),
             setTimeout: f => timers.push(f), clearTimeout() {},
         });
-        const link = href => {
-            const a = { target: '', getAttribute: () => href, contains: x => x === 'in', closest: () => a,
-                classList: { contains: () => false, add: c => log.push('+' + c), remove: c => log.push('-' + c) } };
-            return a;
-        };
-        return { menu, log, frames, timers, link };
+        menu.close = gone => log.push('닫기 ' + gone);
+        const link = { target: '', getAttribute: () => 'worship.html', classList: { add: c => log.push('+' + c) } };
+        const press = () => menu._handleLinkClick({ preventDefault: () => log.push('막음') }, link);
+        return { log, frames, timers, press };
     }
-    const up = (a, over = 'in', pointerType = 'touch') => ({ pointerType, target: a, clientX: over, clientY: 0 });
 
-    it('떼는 순간 이동 표시를 붙이고 click이 오지 않으면 지운다', () => {
-        const { menu, log, timers, link } = setup();
-        menu._holdPress(up(link('worship.html')));
-        expect(log).toEqual(['+is-going']);
+    // 새로고침을 기다리지 않고 바로 넘어간다(2026-12-26 사용자 지시 「각 메뉴를 누르면 즉시 이동」)
+    it('본문만 바꾸고 메뉴를 바로 걷는다', async () => {
+        const { log, press } = setup();
+        press();
+        await new Promise(setImmediate);
+        expect(log).toEqual(['+is-going', '막음', '본문 worship.html replace', '닫기 true']);
+    });
+    it('메뉴가 뒤로 가기 칸을 쌓기 전이면 새 칸을 더한다', () => {
+        const { log, press } = setup({ held: false });
+        press();
+        expect(log).toContain('본문 worship.html true');
+    });
+    it('본문을 바꾸지 못했으면 메뉴를 걷지 않고, 너무 늦으면 보통 이동으로 돌린다', async () => {
+        const { log, timers, press } = setup({ switched: false });
+        press();
+        await new Promise(setImmediate);
+        expect(log).not.toContain('닫기 true');
         timers[0]();
-        expect(log).toEqual(['+is-going', '-is-going']);
+        expect(log.slice(-2)).toEqual(['취소', 'replace worship.html']);
     });
-    it('밖에서 뗐거나 같은 쪽 구역이거나 마우스면 붙이지 않는다', () => {
-        const { menu, log, link } = setup();
-        menu._holdPress(up(link('worship.html'), 'out'));
-        menu._holdPress(up(link('about.html#history')));
-        menu._holdPress(up(link('worship.html'), 'in', 'mouse'));
-        expect(log).toEqual([]);
-    });
-    it('눌린 표시를 그린 다음 이동한다', () => {
-        const { menu, log, frames, link } = setup();
-        menu._handleLinkClick({ preventDefault: () => log.push('막음') }, link('worship.html'));
+    it('본문만 바꿀 수 없는 쪽이면 눌린 표시를 그린 다음 이동한다', () => {
+        const { log, frames, press } = setup({ target: null });
+        press();
         expect(log).toEqual(['+is-going', '막음']);
         frames.shift()(); frames.shift()();
-        expect(log).toEqual(['+is-going', '막음', 'worship.html']);
+        expect(log.at(-1)).toBe('replace worship.html');
     });
-    it('기다리다 다시 눌러도 뒤로 가기 칸을 늘리지 않는다', () => {
-        const { menu, log, link } = setup(false);
-        menu._handleLinkClick({ preventDefault: () => log.push('막음') }, link('worship.html'));
-        expect(log).toContain('막음');
+});
+
+describe('손을 떼는 순간 누르기', () => {
+    // 아이폰은 손을 뗀 뒤 click을 늦게 보낸다. 밀기와 길게 누르기는 누른 것으로 치지 않는다.
+    function setup() {
+        let now = 1000;
+        const on = {}, el = { click: () => { el.clicks += 1; }, clicks: 0 };
+        const menu = vm.runInNewContext(app.slice(app.indexOf('const MenuOverlay = {')) + '\nMenuOverlay;', { performance: { now: () => now }, Math });
+        menu._fastTap({ addEventListener: (type, f) => { on[type] = f; } }, () => el);
+        const tap = ({ hold = 80, dx = 0, scroll = false, fingers = 1 } = {}) => {
+            let stopped = false;
+            on.touchstart({ target: el, touches: Array.from({ length: fingers }, () => ({ clientX: 10, clientY: 10 })) });
+            now += hold;
+            if (scroll) on.scroll();
+            on.touchend({ cancelable: true, touches: [], changedTouches: [{ clientX: 10 + dx, clientY: 10 }], preventDefault: () => { stopped = true; } });
+            return [el.clicks, stopped];
+        };
+        return { tap, on, wait: ms => { now += ms; } };
+    }
+    it('제자리에서 떼면 바로 누르고, 뒤따르는 click은 막는다', () => {
+        expect(setup().tap()).toEqual([1, true]);
+    });
+    it('밀었거나 오래 눌렀거나 두 손가락이면 두고 본다', () => {
+        for (const how of [{ dx: 30 }, { hold: 900 }, { scroll: true }, { fingers: 2 }]) expect(setup().tap(how)).toEqual([0, false]);
+    });
+    it('미끄러지는 목록을 멈추려고 댄 손가락은 누름이 아니다', () => {
+        const { tap, on, wait } = setup();
+        on.scroll(); wait(20);
+        expect(tap()).toEqual([0, false]);
+        wait(200);
+        expect(tap()).toEqual([1, true]);
     });
 });
 
@@ -135,11 +166,25 @@ describe('전체 메뉴 누름 표시', () => {
     // 사파리의 진한 회색 누름 표시가 겹치고, 손을 뗀 뒤 바탕이 비었다가 다시 칠해져 번쩍이고 깜박였다(2026-12-25).
     const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
     it('사파리 기본 누름 표시를 끈다', () => {
-        expect(css).toMatch(/\.menu-overlay, #nav-menu-trigger \{ -webkit-tap-highlight-color: transparent; \}/);
+        expect(css).toMatch(/^html \{[^}]*-webkit-tap-highlight-color: transparent;/m);
     });
     it('누르는 동안과 이동을 기다리는 동안 같은 바탕을 쓰고, 그 사이를 비우지 않는다', () => {
         expect(css).toMatch(/:is\(:active, \.is-going\),\s*#main-nav #nav-menu-trigger:active \{ background-color: var\(--cream\); transition: none; \}/);
         expect(css).toMatch(/#main-nav #nav-menu-trigger \{ transition: background-color 0\.12s linear 0\.12s; \}/);
         expect(css.match(/\.menu-overlay a\.is-going \{([^}]*)\}/)[1].trim()).toBe('background-color: var(--cream);');
+    });
+});
+
+describe('메뉴에 있는 쪽', () => {
+    // 목록에 빠지면 그 쪽만 새로고침되어 느리게 넘어간다
+    it('모두 본문만 바꿔 넘어갈 수 있다', () => {
+        const { CHURCH_DATA } = vm.runInNewContext(readFileSync(new URL('../data.js', import.meta.url), 'utf8') + '\n({ CHURCH_DATA });');
+        const routes = new Set(app.match(/_routes: new Set\(\[([\s\S]*?)\]\)/)[1].match(/[\w-]+\.html/g));
+        const files = CHURCH_DATA.navigation.flatMap(top => [top, ...top.items]).map(item => item.href.split('#')[0]);
+        expect(files.filter(file => !routes.has(file))).toEqual([]);
+        routes.forEach(file => {
+            const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+            expect(html.slice(html.indexOf('</main>')), file).not.toMatch(/<script(?![^>]*\bsrc=)/);
+        });
     });
 });
