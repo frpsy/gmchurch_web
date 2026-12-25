@@ -50,7 +50,9 @@ function seasonShieldColors(now = new Date()) {
         const t = new Date(now.getTime() + 9 * 3600000);   // 한국 시간은 늘 UTC+9
         if (Number.isNaN(t.getTime())) return SHIELD_COLORS;
         const seoul = new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
-        return SEASON_SHIELDS[LiturgicalCalendar.compute(seoul).key] || SHIELD_COLORS;
+        const { key, dayColorName } = LiturgicalCalendar.compute(seoul);
+        // 연중 시기라도 전례색이 백색인 주일(주의 세례·삼위일체·왕이신 그리스도)은 금색이다
+        return dayColorName === '백색' ? SHIELD_GOLD : SEASON_SHIELDS[key] || SHIELD_COLORS;
     } catch {
         return SHIELD_COLORS;
     }

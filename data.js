@@ -371,7 +371,7 @@ const CHURCH_DATA = {
         // 홈페이지 상단 로고의 절기별 색. BI 문서의 내용이 아니라 홈페이지 운영 설명이라 따로 둔다(2026-12-25). key의 색은 app.js SEASON_SHIELDS
         seasons: {
             title: "절기마다 달라지는 로고",
-            desc: "홈페이지 맨 위 로고는 교회력에 맞춰 색이 바뀝니다.",
+            desc: "홈페이지 맨 위 로고는 교회력에 맞춰 색이 바뀝니다. 주의 세례주일·삼위일체 주일·왕이신 그리스도 주일에는 성탄절과 같은 색을 씁니다.",
             items: [
                 { key: "christmas", names: ["성탄절", "부활절"] },
                 { key: "ordinary", names: ["연중 시기"] },
