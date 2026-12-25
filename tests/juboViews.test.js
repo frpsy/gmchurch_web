@@ -51,7 +51,7 @@ describe('순서지 새 디자인', () => {
     // 2026-12-25 사용자 요청 「열자마자 전체를 스크롤해서 한 번에」
     it('열면 바로 한 번에 보기이고, 순서별로 보기는 설정에서 고른 사람에게만 나온다', () => {
         expect(html).toContain('id="modeSeg"');
-        expect(html).toContain('let flow = true;');
+        expect(html).toContain('let flow = true, fold = false;');
         expect(css).toContain('html[data-flow] .item > .body{display:block');
         expect(html).toContain("localStorage.getItem('jubo-view') !== 'step'");
         // 악보가 늦게 떠도 같은 자리를 찾도록 순서 번호와 거리로 기억한다
@@ -61,6 +61,13 @@ describe('순서지 새 디자인', () => {
     it('미는 동안 지금 순서의 이름·번호·막대가 위에 붙어 따라온다', () => {
         for (const id of ['nowName', 'nowNo', 'nowBar', 'nowSize']) expect(html).toContain(`id="${id}"`);
         expect(css).toContain('html[data-flow] .now-row{display:flex');
+    });
+
+    // 2026-12-25 사용자 요청 「다 접기 버튼도」. 기본은 늘 펼침이다
+    it('다 접기는 이 창에서만 기억하고 인쇄에는 영향을 주지 않는다', () => {
+        expect(html).toContain('id="foldBtn"');
+        expect(html).toContain('sessionStorage.setItem(FOLD');
+        expect(css.slice(css.indexOf('@media print'))).not.toContain('data-fold');
     });
 
     // 2026-12-25 사용자 요청 「화면꺼짐 방지」. 아이폰은 눌렀다 뗀 뒤의 요청만 받아 준다
