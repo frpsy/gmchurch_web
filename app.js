@@ -822,6 +822,7 @@ const ChildrenRenderer = {
                         <div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div>
                         <div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div>
                     </dl>
+                    <p class="children-family-note">${d.familyNote}</p>
                 </div>
             </section>
             <section class="section children-rhythm"><div class="container">
