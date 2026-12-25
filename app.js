@@ -165,7 +165,7 @@ const MapHelper = {
                 </div>
                 <div class="map-actions">
                     <a href="${this.naverUrl}" target="_blank" rel="noopener" class="map-btn map-btn--naver">
-                        <span class="map-btn-mark">N</span>
+                        <span class="map-btn-mark map-btn-mark--naver">N</span>
                         <span class="map-btn-label">네이버 길찾기</span>
                     </a>
                     <a href="${this.kakaoUrl}" target="_blank" rel="noopener" class="map-btn map-btn--kakao">
