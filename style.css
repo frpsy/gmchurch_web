@@ -1057,6 +1057,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .lit-cal-nav:hover,
 .lit-cal-nav:focus-visible { opacity: 1; background: rgba(255,255,255,0.18); }
 .lit-cal-nav:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* 백색 절기는 배지처럼 흰 면에 먹색 글자. 금색을 어둡게 섞으면 갈색이 된다(2026-12-25 사용자 지적) */
+.lit-cal-hd.is-white { background: var(--white); }
+.lit-cal-hd.is-white :is(.lit-cal-hd-month, .lit-cal-nav) { color: var(--heading); }
+.lit-cal-hd.is-white .lit-cal-hd-season { color: var(--text-muted); }
+.lit-cal-hd.is-white .lit-cal-nav:is(:hover, :focus-visible) { background: var(--md-secondary-container); }
+.lit-cal-hd.is-white .lit-cal-nav:focus-visible { outline-color: var(--point); }
 .lit-cal-wds {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -2665,10 +2671,9 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var(--heading); }
 .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { color: var(--season-ink, var(--season)); }
 .liturgy-guide .liturgy-inner-quote    { border-left-color: var(--season); }
-/* 예배 페이지: 구조 요소는 먹색, 전례색은 절기 표시와 순서 번호에만 */
+/* 예배 페이지: 구조 요소와 순서 번호는 무채색, 전례색은 절기 표시에만. 번호 면에 금색을 칠하면 갈색으로 보인다(2026-12-25 사용자 지적) */
 .liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
-.liturgy-guide .step-num               { background: var(--season); color: var(--season-on, #fff); }
 .liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
 
@@ -2923,6 +2928,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     display: flex; align-items: center; justify-content: center;
     font-size: var(--fs-md);
     font-weight: 700;
+    background: var(--md-fill);
     color: var(--md-on-fill);
 }
 .step-body { flex: 1; min-width: 0; }
