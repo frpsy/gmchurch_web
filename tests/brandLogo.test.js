@@ -1,10 +1,52 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { LiturgicalCalendar } from './helpers/loadData.js';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const app = read('app.js');
 const css = read('style.css');
+
+// app.js 앞머리(로고 부분)만 떼어 실제 함수로 돌린다
+const logoCode = app.slice(app.indexOf('const SHIELD_COLORS'), app.indexOf('let iconSprite'));
+const loadLogo = calendar => new Function('LiturgicalCalendar',
+    `${logoCode}; return { shieldSVG, seasonShieldColors, brandLockup, SHIELD_COLORS };`)(calendar);
+const logo = loadLogo(LiturgicalCalendar);
+
+describe('머리글 방패의 절기 색', () => {
+    const DEFAULT = '#F14624', PURPLE = '#92278F', GOLD = '#39B54A', RED = '#AA1630';
+    const at = iso => logo.seasonShieldColors(new Date(iso)).red;
+
+    // 서울 자정을 앞뒤로 1분씩 본다. 2027년 부활주일은 3월 28일이다
+    it.each([
+        ['대림 1주일', '2026-11-29', DEFAULT, PURPLE],
+        ['성탄절', '2026-12-25', PURPLE, GOLD],
+        ['새해 첫날', '2027-01-01', GOLD, GOLD],
+        ['공현일', '2027-01-06', GOLD, GOLD],
+        ['주의 세례주일', '2027-01-10', GOLD, DEFAULT],
+        ['재의 수요일', '2027-02-10', DEFAULT, PURPLE],
+        ['고난주일', '2027-03-21', PURPLE, RED],
+        ['부활주일', '2027-03-28', RED, GOLD],
+        ['성령강림주일', '2027-05-16', GOLD, RED],
+        ['성령강림주일 다음 날', '2027-05-17', RED, DEFAULT]
+    ])('%s(%s)에 바뀐다', (_, day, before, after) => {
+        const midnight = Date.parse(`${day}T00:00:00+09:00`);
+        expect(at(midnight - 60000)).toBe(before);
+        expect(at(midnight + 60000)).toBe(after);
+    });
+
+    it('절기를 계산하지 못하면 기본형을 쓴다', () => {
+        const broken = loadLogo({ compute() { throw new Error('x'); } });
+        expect(broken.seasonShieldColors()).toBe(broken.SHIELD_COLORS);
+        expect(loadLogo({ compute: () => ({ key: '모름' }) }).seasonShieldColors().red).toBe(DEFAULT);
+        expect(at(NaN)).toBe(DEFAULT);
+    });
+
+    it('교회 소개는 늘 기본형이고, 머리글만 절기 색을 쓴다', () => {
+        expect(logo.shieldSVG()).toContain(DEFAULT);
+        expect(app.match(/shieldSVG\(seasonShieldColors\(\)\)/g)).toHaveLength(1);
+    });
+});
 
 describe('교회 로고(BI 방패)', () => {
     it('주홍과 연두 모두 BI 원안이고, 핵심 버튼만 검정이다', () => {
