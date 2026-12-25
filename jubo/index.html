@@ -263,7 +263,7 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 /* 설교처럼 읽을 본문이 없는 순서는 제목을 크게 둔다 */
 .itop.solo p{margin-top:10px;color:var(--ink-2);font-size:1.3rem;font-weight:600;line-height:1.5}
 .body{font-size:1.08rem;color:var(--ink-2)}
-:is(#item,#order) .body > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
+:is(#item,#order) .body > :not(.row.a):not(.score):not(.after){margin-left:8px;margin-right:8px}
 .row{margin-top:14px}
 .row .who{display:block;font-size:.92rem;font-weight:600;color:var(--ink-3)}
 .row .tx{display:block;line-height:1.62}
@@ -278,7 +278,6 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .hint{margin-top:14px;color:var(--ink-3);font-size:.94rem}
 .gap{height:10px}
 .after{margin-top:16px}
-:is(#item,#order) .body > .after{margin-left:0;margin-right:0}
 :is(#item,#order) .after > :not(.row.a):not(.score){margin-left:8px;margin-right:8px}
 .prayer{margin-top:18px;font-size:1.18rem;font-weight:500;line-height:1.75;color:var(--ink)}
 .prayer small{display:block;margin-bottom:4px;color:var(--ink-3);font-size:.92rem;font-weight:700}
@@ -487,7 +486,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   const BIBLE = {"창세기":"gen","창세":"gen","출애굽기":"exod","출애":"exod","레위기":"lev","레위":"lev","민수기":"num","민수":"num","신명기":"deut","신명":"deut","여호수아":"josh","여호":"josh","판관기":"judg","판관":"judg","룻기":"ruth","사무엘상":"1sam","1사무":"1sam","사무엘하":"2sam","사무엘(상)":"1sam","사무엘(하)":"2sam","열왕기(상)":"1kgs","열왕기(하)":"2kgs","2사무":"2sam","열왕기상":"1kgs","1열왕":"1kgs","열왕기하":"2kgs","2열왕":"2kgs","역대기상":"1chr","1역대":"1chr","역대기하":"2chr","2역대":"2chr","에즈라":"ezra","에즈":"ezra","느헤미야":"neh","느헤":"neh","토비트":"tob","토비":"tob","유딧":"jdt","에스델":"esth","에스":"esth","마카베오상":"1macc","1마카":"1macc","마카베오하":"2macc","2마카":"2macc","욥기":"job","시편":"ps","잠언":"prov","전도서":"eccl","전도":"eccl","아가":"song","지혜서":"wis","지혜":"wis","집회서":"sir","집회":"sir","이사야":"isa","이사":"isa","예레미야":"jer","예레":"jer","애가":"lam","바룩":"bar","에제키엘":"ezek","에제":"ezek","다니엘":"dan","다니":"dan","호세아":"hos","호세":"hos","요엘":"joel","아모스":"amos","아모":"amos","오바디야":"obad","오바":"obad","요나":"jonah","미가":"mic","나훔":"nah","하바꾹":"hab","하바":"hab","스바니야":"zeph","스바":"zeph","하깨":"hag","즈가리야":"zech","즈가":"zech","말라기":"mal","말라":"mal","마태오의 복음서":"matt","마태":"matt","마르코의 복음서":"mark","마르":"mark","루가의 복음서":"luke","루가":"luke","요한의 복음서":"john","요한":"john","사도행전":"acts","사도":"acts","로마인들에게 보낸 편지":"rom","로마":"rom","고린토인들에게 보낸 첫째 편지":"1cor","1고린":"1cor","고린토인들에게 보낸 둘째 편지":"2cor","2고린":"2cor","갈라디아인들에게 보낸 편지":"gal","갈라":"gal","에페소인들에게 보낸 편지":"eph","에페":"eph","에페소":"eph","필립비인들에게 보낸 편지":"phil","필립":"phil","골로사이인들에게 보낸 편지":"col","골로":"col","데살로니카인들에게 보낸 첫째 편지":"1thess","1데살":"1thess","데살로니카인들에게 보낸 둘째 편지":"2thess","2데살":"2thess","디모테오에게 보낸 첫째 편지":"1tim","1디모":"1tim","디모테오에게 보낸 둘째 편지":"2tim","2디모":"2tim","디도에게 보낸 편지":"titus","디도":"titus","필레몬에게 보낸 편지":"phlm","필레":"phlm","히브리인들에게 보낸 편지":"heb","히브":"heb","야고보의 편지":"jas","야고":"jas","야고보":"jas","베드로의 첫째 편지":"1pet","1베드":"1pet","베드로의 둘째 편지":"2pet","2베드":"2pet","요한의 첫째 편지":"1john","1요한":"1john","요한의 둘째 편지":"2john","2요한":"2john","요한의 셋째 편지":"3john","3요한":"3john","유다의 편지":"jude","유다":"jude","요한의 묵시록":"rev","묵시":"rev","마태오":"matt","마르코":"mark","출애굽":"exod","데살로니카전서":"1thess","데살로니카후서":"2thess","히브리":"heb","필립비":"phil","갈라디아":"gal","골로사이":"col","묵시록":"rev","고린토전서":"1cor","고린토후서":"2cor","베드로전서":"1pet","베드로후서":"2pet","요한1서":"1john"};
   const BIBLE_URL = 'https://bible.anglican.kr';
   const HYMN_URL = 'https://dulkuka12.github.io/khymn/';
-  const BCP_URL = 'https://dulkuka12.github.io/kbcp/ucharist-form1.html';
+  const BCP_URL = 'https://dulkuka12.github.io/kbcp/ucharist-form';
   const ROOT = '../';
   const WHO = { p: '사제', g: '인도자', k: '기도자', l: '독서자', a: '회중' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -781,6 +780,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const lit = season(jubo);
     document.documentElement.dataset.lit = lit.lit;
     const info = (typeof CHURCH_DATA !== 'undefined' && CHURCH_DATA.info) || {};
+    const form = /2형식/.test(book.form || '') ? 2 : 1; // 맨 아래 기도서 출처를 그 주 예식에 맞춘다
     const giving = (typeof CHURCH_DATA !== 'undefined' && CHURCH_DATA.giving) || {};
     const vision = info.vision || '';
     const motto = info.motto || '';
@@ -856,7 +856,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
         </div>
         <div class="foot"><p>성경: 공동번역성서(개정판) <a href="${BIBLE_URL}/" target="_blank" rel="noopener">bible.anglican.kr</a></p>
           <p>성가: 대한성공회 성가집(2015) <a href="${HYMN_URL}" target="_blank" rel="noopener">성가 2015 모바일 성가집</a></p>
-          <p>기도서: 대한성공회 기도서 <a href="${BCP_URL}" target="_blank" rel="noopener">감사성찬례 1형식</a></p></div>
+          <p>기도서: 대한성공회 기도서 <a href="${BCP_URL}${form}.html" target="_blank" rel="noopener">감사성찬례 ${form}형식</a></p></div>
       </section>
       </div>
 
