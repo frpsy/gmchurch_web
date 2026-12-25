@@ -5034,6 +5034,7 @@ const MenuOverlay = {
     _bindEvents() {
         this._trigger.addEventListener('click', () => this.open());
 
+        this._overlay.addEventListener('pointerup', (e) => this._holdPress(e));
         this._overlay.addEventListener('click', (e) => {
             if (e.target.closest('[data-close]')) { this.close(); return; }
             const toggle = e.target.closest('.menu-sitemap-toggle');
@@ -5086,9 +5087,12 @@ const MenuOverlay = {
         flip();
         this._revealGroup(toggle);
         const moved = rows.map((row, i) => before[i] - row.getBoundingClientRect().top);
+        const pace = { duration: 240, easing: 'cubic-bezier(0.2, 0, 0, 1)' };   // 첫 장면에 절반을 건너뛰는 곡선은 버벅여 보였다
         this._slides = rows.flatMap((row, i) => Math.abs(moved[i]) < 1 ? [] : [row.animate(
-            [{ transform: `translateY(${moved[i]}px)` }, { transform: 'none' }],
-            { duration: 300, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' })]);
+            [{ transform: `translateY(${moved[i]}px)` }, { transform: 'none' }], pace)]);
+        // 펼친 목록은 아래 줄이 비켜난 만큼만 드러낸다. 자르지 않으면 긴 목록의 끝이 맨 아래에 먼저 비친다
+        if (toggle.getAttribute('aria-expanded') === 'true') this._slides.push(toggle.nextElementSibling.animate(
+            [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], pace));
     },
 
     // 위 묶음이 접히면 누른 줄이 화면 위로 사라지고, 아래쪽 묶음은 펼친 목록이 화면 밖에 남았다. 누른 묶음이 보이게 맞춘다
@@ -5114,26 +5118,58 @@ const MenuOverlay = {
         });
     },
 
+    _samePage(href) {
+        const page = href.split('#')[0];
+        return page === '' || page === (window.location.pathname.split('/').pop() || 'index.html');
+    },
+
+    // 다른 쪽으로 떠나는 링크인지. 지금 쪽·새 창·바깥 주소는 아니다
+    _leaves(a) {
+        const href = a.getAttribute('href') || '';
+        return !this._samePage(href) && (!a.target || a.target === '_self') && !/^[a-z]+:/i.test(href);
+    },
+
+    // 아이폰은 손을 뗀 뒤 click이 늦게 온다. 그 사이 눌린 바탕이 꺼졌다 다시 켜져 깜박였다(2026-12-25).
+    // 손을 떼는 순간 이동 표시를 붙이고, click이 오지 않으면 지운다
+    _holdPress(e) {
+        const a = e.pointerType === 'touch' && e.target.closest('a');
+        if (!a || a.classList.contains('is-going') || !this._leaves(a) || !a.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
+        a.classList.add('is-going');
+        clearTimeout(this._pressTimer);
+        this._pressTimer = setTimeout(() => a.classList.remove('is-going'), 500);
+    },
+
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
     _handleLinkClick(e, a) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // 새 탭으로 열 때는 메뉴를 그대로 둔다
-        const held = BackClose.release();
+        // 새 쪽을 기다리다 한 번 더 눌러도 같은 칸을 바꿔 쓴다. 그냥 두면 뒤로 가기가 한 칸 늘었다
+        const held = BackClose.release() || Boolean(history.state?.overlay);
         const href = a.getAttribute('href') || '';
-        const [page, hash] = href.split('#');
-        const current = window.location.pathname.split('/').pop() || 'index.html';
-        const samePage = Boolean(hash) && (page === '' || page === current);
+        const hash = href.split('#')[1];
+        const samePage = this._samePage(href);
         // 다른 쪽으로 갈 때는 메뉴를 닫지 않는다. 먼저 닫으면 지금 쪽이 잠깐 다시 보인 뒤에 새 쪽이 떴다.
         // 메뉴에서 새 쪽으로 바로 넘어가고, 뒤로 돌아왔을 때 열려 있지 않도록 떠난 뒤에 닫는다(pagehide)
-        const leaving = !samePage && (!a.target || a.target === '_self') && !/^[a-z]+:/i.test(href);
+        clearTimeout(this._pressTimer);
+        const leaving = this._leaves(a);
         if (leaving) a.classList.add('is-going');
         else this.close();
-        const leave = () => { if (held) { e.preventDefault(); location.replace(href); } };
-        if (samePage) {
+        // 사파리는 이동을 시작하면 화면을 더 그리지 않는다. 눌린 표시를 그린 다음 떠난다
+        const leave = () => {
+            if (!held) return;
             e.preventDefault();
-            if (held) history.replaceState(null, '', '#' + hash);
-            else if (window.location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
+            const go = () => location.replace(href);
+            if (leaving) requestAnimationFrame(() => requestAnimationFrame(go));
+            else go();
+        };
+        if (samePage) {
+            // 지금 보는 쪽을 누르면 새로 받지 않고 맨 위로 간다. 새로 받으면 같은 화면이 번쩍였다
+            e.preventDefault();
+            const now = window.location.hash;
+            const url = hash ? '#' + hash : window.location.pathname + window.location.search;
+            if (held) history.replaceState(null, '', url);
+            else if (now !== (hash ? '#' + hash : '')) history.pushState(null, '', url);
             NavRenderer._updateActive();
-            requestAnimationFrame(() => App._scrollToHash('#' + hash));
+            requestAnimationFrame(() => hash ? App._scrollToHash('#' + hash) : window.scrollTo({ top: 0, behavior: scrollBehavior() }));
         } else leave();
     },
 
@@ -5225,7 +5261,7 @@ const MenuOverlay = {
         this._search('');
         this._toggleGroup(null);
         this._markCurrent();
-        this._overlay.querySelector('.is-going')?.classList.remove('is-going');
+        this._overlay.querySelectorAll('.is-going').forEach(a => a.classList.remove('is-going'));
         this._input.value = '';
         this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
         this._overlay.setAttribute('aria-hidden', 'false');
