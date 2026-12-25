@@ -3365,13 +3365,11 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     margin: 0 0 0.4rem;
 }
 
-/* Brand */
-#main-footer .footer-brand-slogan { font-size: var(--fs-sm); color: var(--text); line-height: 1.55; margin: 0 0 0.4rem; }
+/* 소개 문장도 링크와 같은 높이의 줄이다. 칸마다 제목 아래 간격이 같고, 넓은 화면에서 옆 칸과 줄이 맞는다(2026-12-25) */
+#main-footer .footer-brand-slogan { display: flex; align-items: center; min-height: 40px; margin: 0; padding-block: 0.25rem; font-size: var(--fs-sm); color: var(--text); line-height: 1.5; }
 
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
-#main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto;
-    display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
-#main-footer .footer-info-label .ico { color: var(--md-primary); width: 1.25rem; height: 1.25rem; }
+#main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto; white-space: nowrap; }
 /* 푸터 링크는 모두 같은 모양이다. 밑줄·강조색·↗ 없이 두고, 올려놓을 때만 표시한다 */
 #main-footer :is(.footer-info-link, .footer-ext-link, .footer-privacy-link) {
     color: var(--text);
@@ -3394,27 +3392,27 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     padding-top: 1.25rem;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
     font-size: var(--fs-label);
 }
-#main-footer .footer-visitors { display: block; margin-top: 0.25rem; color: var(--text-muted); }
+#main-footer .footer-visitors { display: block; color: var(--text-muted); }
 #main-footer .footer-visitors[hidden] { display: none; }
 /* 옆 여백이 좁은 PC 폭에서 「맨 위로」 단추가 아래 줄 링크를 가리지 않게 자리를 비운다 */
 @media (min-width: 769px) and (max-width: 1159px) {
     #main-footer .footer-bottom { padding-inline-end: 3rem; }
 }
-#main-footer .footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+#main-footer .footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.125rem; }
 #main-footer .footer-privacy-link { white-space: nowrap; }
 
 @media (max-width: 900px) {
-    #main-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
-    #main-footer .footer-bottom { flex-direction: column; align-items: flex-start; }
-    #main-footer .footer-bottom-links { order: -1; }
+    #main-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 0; }
+    #main-footer .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    #main-footer .footer-bottom-links { order: -1; column-gap: 1.25rem; }
 }
 @media (max-width: 600px) {
-    #main-footer .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; margin-bottom: 0.75rem; }
+    #main-footer .footer-inner { grid-template-columns: minmax(0, 1fr); }
     #main-footer .footer-col h2 { margin-bottom: 0; }
     #main-footer .footer-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
 }
