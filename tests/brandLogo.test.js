@@ -79,7 +79,7 @@ describe('교회 로고(BI 방패)', () => {
     });
 
     it('모든 쪽의 공유 이미지 파일이 있다', () => {
-        for (const page of readdirSync(root).filter(f => f.endsWith('.html'))) {
+        for (const page of [...readdirSync(root).filter(f => f.endsWith('.html')), 'jubo/index.html']) {
             const m = read(page).match(/og:image" content="https:\/\/[^/]+\/gmchurch_web\/(images\/brand\/[^"]+)"/);
             if (m) expect(existsSync(new URL(m[1], root)), `${page} ${m[1]}`).toBe(true);
         }

@@ -9,6 +9,16 @@
   <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="대한성공회 광명교회 주일 주보 — 예배 순서, 성경·성가·기도서, 교회소식">
+  <!-- 카카오톡으로 링크를 보냈을 때 뜨는 미리보기. 날짜가 붙은 링크도 있으니 og:url은 두지 않는다 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="대한성공회 광명교회">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="주보 — 대한성공회 광명교회">
+  <meta property="og:description" content="예배 순서와 성가 악보, 성경 말씀, 교회소식을 휴대폰에서 바로 보실 수 있습니다.">
+  <meta property="og:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v8.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>주보 | 대한성공회 광명교회</title>
   <script>
   // 늘 쓰는 자료는 글꼴과 data.js를 기다리지 않고 바로 청한다. 느린 인터넷에서 그만큼 먼저 뜬다
@@ -1273,6 +1283,26 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     toast(await copy(pageUrl) ? '링크를 복사했습니다' : '링크를 복사하지 못했습니다');
   });
 
+  // 지난 주일에 열어 둔 창을 다시 보면 지난주 주보가 그대로 남아 있었다(2026-12-25).
+  // 3시간 넘게 떠나 있다 돌아오면 새로 연다. 예배 중에 잠깐 다른 앱에 다녀온 것은 건드리지 않는다
+  function keepFresh(key, dated) {
+    const LONG = 3 * 3600e3;
+    let left = 0;
+    const back = async () => {
+      const long = left && Date.now() - left > LONG;
+      left = 0;
+      if (!long) return;
+      try {
+        // 인터넷이 없으면 보던 화면을 그대로 둔다
+        const r = await fetch(ROOT + 'data/jubo/index.json', { cache: 'no-cache' });
+        if (!r.ok || r.headers.get('x-saved')) return;
+        if (!dated && currentKey((await r.json()).dates) !== key) location.replace('./'); else location.reload();
+      } catch {}
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') left = Date.now(); else back(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) back(); });
+  }
+
   // 이번 주 순서지를 다 연 뒤 휴대폰에 저장한다. 성당에서 인터넷이 끊겨도 다시 열 수 있다(jubo/sw.js)
   function saveOffline() {
     if (!('serviceWorker' in navigator) || SAVED) return;
@@ -1310,6 +1340,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       render({ jubo, book, order: orderAll?.weeks?.[iso], news: newsAll?.weeks?.[iso], verse: versesAll?.weeks?.[iso], readings, dates });
       if (SAVED) toast('인터넷 연결이 약해 저장해 둔 순서지를 보여 드립니다', 5000);
       if (key === currentKey(dates)) saveOffline();
+      keepFresh(key, !!q);
       // 지난 주보 목록은 펼칠 때 주일 이름을 채운다(주보마다 1KB 안팎)
       const past = document.getElementById('past');
       past?.addEventListener('toggle', () => {

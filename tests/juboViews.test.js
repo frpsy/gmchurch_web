@@ -84,6 +84,18 @@ describe('순서지 새 디자인', () => {
         expect(css.slice(css.indexOf('@media print'))).not.toContain('data-fold');
     });
 
+    it('카카오톡 미리보기에 제목·설명·그림이 뜬다', () => {
+        for (const p of ['title', 'description', 'image', 'site_name']) expect(html).toMatch(new RegExp(`<meta property="og:${p}" content="[^"]+">`));
+        expect(html).toMatch(/og:image" content="https:\/\//);
+    });
+
+    it('오래 떠나 있다 돌아오면 이번 주 주보를 새로 연다', () => {
+        const fn = /function keepFresh\(key, dated\)[\s\S]*?\n  \}/.exec(html)[0];
+        expect(fn).toContain('3 * 3600e3');
+        expect(fn).toContain("r.headers.get('x-saved')"); // 끊긴 곳에서는 보던 화면을 지키려고 다시 열지 않는다
+        expect(html).toContain('keepFresh(key, !!q);');
+    });
+
     // 2026-12-25 사용자 요청 「화면꺼짐 방지」. 아이폰은 눌렀다 뗀 뒤의 요청만 받아 준다
     it('화면 켜 두기는 받아 줄 때까지 손을 뗄 때마다 다시 청한다', () => {
         const fn = /function keepAwake\(\)[\s\S]*?\n  \}/.exec(html)[0];
