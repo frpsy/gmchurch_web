@@ -129,6 +129,41 @@ html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(40p
 .verse blockquote{margin:6px 0;font-size:1.15rem;line-height:1.65;font-weight:600}
 .verse figcaption{font-size:.88rem;color:var(--ink-3)}
 
+/* 처음 온 분께 보는 방식 두 가지를 움직이는 그림으로 알린다(2026-12-25 사용자 요청). 본문은 막지 않는다.
+   그림은 카드가 보일 때(.play) 세 번만 움직이고 멈춘다. 움직이지 않을 때의 모습이 그대로 멈춘 그림이다 */
+.guide{margin-top:12px;padding:20px 16px 16px;text-align:center}
+.guide h2{font-size:1.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.guide > p{margin-top:2px;color:var(--ink-3);font-size:.92rem}
+.guide .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}
+.guide button{display:flex;flex-direction:column;align-items:center;padding:16px 6px 14px;border-radius:18px;background:var(--bg);color:var(--ink)}
+.guide button:active{transform:scale(.97)}
+.guide button b{margin-top:12px;font-size:1.04rem;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.guide button small{color:var(--ink-3);font-size:.88rem;line-height:1.4}
+.ph{position:relative;display:block;width:74px;height:116px;border:3px solid var(--mute);border-radius:15px;background:var(--seg);overflow:hidden}
+.ph .reel{position:absolute;inset:6px 6px auto;display:grid;gap:5px}
+.ph .pg{display:grid;align-content:start;gap:5px;height:46px;padding:8px 7px;border-radius:7px;background:var(--card)}
+.ph .pg i{height:4px;border-radius:2px;background:var(--seg)}
+.ph .pg i:first-child{width:60%;height:5px;background:var(--mute)}
+.ph .pg i:last-child{width:80%}
+/* 쪽마다 모양을 달리해 넘어가는 것이 눈에 띄게 한다 */
+.ph .pg:nth-child(2) i:last-child{width:100%;height:12px;border-radius:4px;background:var(--tint)}
+.ph .pg:nth-child(3) i:first-child{width:85%}
+.ph .pg:nth-child(3) i:last-child{width:45%}
+.ph .side{inset:6px 0 auto 6px;grid-template-columns:repeat(3,56px);gap:12px}
+.ph .side .pg{height:74px}
+.ph .next{position:absolute;inset:auto 6px 6px;height:17px;border-radius:6px;background:var(--fill)}
+.ph .tap{position:absolute;left:50%;top:70px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);opacity:0}
+.ph .next + .tap{top:88px}
+.play .reel{animation:reel 3.4s cubic-bezier(.4,0,.2,1) 3}
+.play .side{animation-name:side}
+.play .tap{animation:swipe 3.4s cubic-bezier(.4,0,.2,1) 3}
+.play .next + .tap{animation-name:press}
+/* transform으로 옮기면 사파리가 상자 밖에 있던 쪽을 그리지 않아 휴대폰이 비어 보인다. 자리 값으로 옮긴다 */
+@keyframes reel{0%,10%,100%{top:6px}34%,48%{top:-45px}72%,90%{top:-96px}}
+@keyframes swipe{0%,4%{opacity:0;transform:none}10%{opacity:.4;transform:none}32%{opacity:.4;transform:translateY(-46px)}37%{opacity:0;transform:translateY(-46px)}38%,42%{opacity:0;transform:none}48%{opacity:.4;transform:none}70%{opacity:.4;transform:translateY(-46px)}75%,100%{opacity:0;transform:translateY(-46px)}}
+@keyframes side{0%,18%,100%{left:6px}32%,52%{left:-62px}66%,90%{left:-130px}}
+@keyframes press{0%,6%{opacity:0;transform:scale(1.5)}13%{opacity:.4;transform:none}20%{opacity:0;transform:scale(1.5)}40%{opacity:0;transform:scale(1.5)}47%{opacity:.4;transform:none}54%,100%{opacity:0;transform:scale(1.5)}}
+
 /* 목록 줄: 이름, 아래 설명, 오른쪽 「일어섭니다」와 화살표 */
 .list{padding:8px 0}
 .item > a,.go-row{display:flex;align-items:center;gap:14px;min-height:64px;padding:9px 20px;color:inherit;text-decoration:none}
@@ -358,7 +393,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 @media print{
   /* 인쇄는 다크모드 기기에서도 밝은 종이 색으로, 어느 화면에서 눌러도 주보 전체가 본문까지 나온다 */
   :root:root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--mute:#999;--seg:#ccc;--fill:#173a2e;--tc:#173a2e;--tint:#f2f2f2;color-scheme:light}
-  .nav,.tabs,.links,.quick,.news-in,.cta,#awake,.viewbtn,.go,.jmp,.cpy,.zm,#readings,#item{display:none!important}
+  .nav,.tabs,.links,.quick,.guide,.news-in,.cta,#awake,.viewbtn,.go,.jmp,.cpy,.zm,#readings,#item{display:none!important}
   #home,#order,#tail,.appbar{display:block!important}
   .item > .body{display:block;padding:0 20px 14px}
   .item > .news-in{display:none}
@@ -696,6 +731,18 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
   // 「Ⅰ 개회예식」 → 「개회예식」
   const partName = t => String(t || '').replace(/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\s*/, '');
 
+  // 처음 온 분께 보여 주는 「보는 방식」 안내. 고르지 않고 밀어 내려도 그대로 한 번에 보기다
+  const PG = '<span class="pg"><i></i><i></i><i></i></span>';
+  const GUIDE = `<section class="card guide" id="guide" aria-labelledby="h-guide" hidden>
+        <h2 id="h-guide">편한 방식으로 보세요</h2>
+        <p>고르지 않고 그냥 내려도 됩니다</p>
+        <div class="two">
+          <button type="button" data-mode="all"><span class="ph" aria-hidden="true"><span class="reel">${PG.repeat(4)}</span><span class="tap"></span></span><b>한 번에 보기</b><small>위로 밀며 쭉</small></button>
+          <button type="button" data-mode="step"><span class="ph" aria-hidden="true"><span class="reel side">${PG.repeat(3)}</span><span class="next"></span><span class="tap"></span></span><b>순서별로 보기</b><small>눌러서 한 장씩</small></button>
+        </div>
+        <p>위쪽 「가」에서 언제든 바꿀 수 있습니다</p>
+      </section>`;
+
   function render({ jubo, book, order, news, verse, readings, dates = [] }) {
     const lit = season(jubo);
     document.documentElement.dataset.lit = lit.lit;
@@ -737,6 +784,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
           <p class="meta">${esc([`전례색 ${LIT_NAME[lit.lit]}`, year, `제${jubo.issue}호`].filter(Boolean).map(keep).join(' · '))}</p>
         </div>
       </article>
+      ${GUIDE}
       ${verse ? `<figure class="verse card"><p>이번 주 말씀</p><blockquote>${esc(verse.text)}</blockquote><figcaption>${esc(verse.ref)} · 공동번역</figcaption></figure>` : ''}
       ${ctx.hasNews ? `<div class="quick"><a href="#news">${use('mail')}교회소식</a><a href="#info">${use('church')}교회 안내</a></div>` : ''}
       ${flat.some(x => x.it.kind) ? `<section class="card list" id="readings" aria-label="오늘의 말씀">${flat.map((x, i) => x.it.kind ? `<a class="go-row" href="#item-${i + 1}"><span class="tile">${use('book')}</span><span class="lbl"><b>${esc(x.it.label)}</b><small>${esc(shortRef(x.it.ref))}</small></span>${GO}</a>` : '').join('')}</section>` : ''}
@@ -936,8 +984,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       setFold(!fold);
       if (i >= 0) toStop(i); else lightRow(-1);
     });
-    modeBtns.forEach(b => b.addEventListener('click', () => {
-      const next = b.dataset.mode === 'all';
+    const setMode = next => {
       if (next === flow) return;
       // 보던 순서를 바뀐 화면에서도 이어서 본다
       const i = view === 'item' ? cur : view === 'all' && tabsEl.getBoundingClientRect().top <= 1 ? topRow() : -1;
@@ -946,7 +993,28 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       history.replaceState(null, '', i >= 0 ? `#item-${i + 1}` : location.pathname + location.search);
       document.getElementById('sheet').close();
       view = ''; show();
-    }));
+    };
+    modeBtns.forEach(b => b.addEventListener('click', () => { endGuide(); setMode(b.dataset.mode === 'all'); }));
+    // 보는 방식 안내는 이 기기에서 한 번만 보인다. 화면에 들어온 적이 있으면 다음부터는 나오지 않는다
+    const guide = $('guide'), SEEN = 'jubo-guide';
+    const endGuide = () => { guide.hidden = true; };
+    try { guide.hidden = !!(localStorage.getItem(SEEN) || localStorage.getItem('jubo-view')); } catch {}
+    if (!guide.hidden) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        guide.classList.add('play');
+        try { localStorage.setItem(SEEN, '1'); } catch {}
+      }, { threshold: .6 });
+      io.observe(guide);
+      guide.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        endGuide();
+        setMode(b.dataset.mode === 'all');
+        toast(b.dataset.mode === 'all' ? '한 번에 보기로 봅니다' : '순서별로 봅니다');
+      });
+    }
     let view = '', cur = -1, here = null, movedAt = -1e9;
     // 읽던 순서와 자리를 이 기기에 세 시간만 기억한다. 화면이 꺼졌다 켜지며 주보가 다시 열려도 이어서 읽는다
     const LAST = 'jubo-last', KEEP = 3 * 3600e3;
