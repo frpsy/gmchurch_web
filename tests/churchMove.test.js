@@ -44,6 +44,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         const before = '2027-01-09T23:59:00+09:00', after = '2027-01-10T00:00:00+09:00';
         expect(answer(before, 'children')).toContain('교육관');
         expect(answer(after, 'children')).toContain('3층 어린이 예배실');
+        for (const day of [before, after]) expect(answer(day, 'children')).toContain('셋째 주일에는 어린이 예배 없이');
         expect(answer(after, 'parking')).toContain('남부수자원생태공원');
         expect(JSON.stringify(join(after))).not.toMatch(/아방리|교육관|지금 성당/);
         expect(join(after).every(i => i.q && i.a)).toBe(true);
