@@ -759,13 +759,13 @@ html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-re
     overflow-wrap: break-word;
 }
 .section-header { margin-bottom: clamp(1.75rem, 3.4vw, 2.75rem); text-align: center; }
-.section-header .section-sub { margin-inline: auto; }
+.section-header .section-sub { margin-inline: auto; text-wrap: balance; }   /* 가운데 두 줄에서 낱말 하나만 떨어지지 않게(2026-12-25) */
 /* 세 문장 이상 설명을 담은 구역 소개: 한 줄이면 가운데, 여러 줄이면 왼쪽(docs/dev-guide.md 정렬 규칙 3) */
-.section-header .section-sub--read { width: fit-content; max-width: var(--content-read); text-align: start; }
+.section-header .section-sub--read { width: fit-content; max-width: var(--content-read); text-align: start; text-wrap: wrap; }
 /* 아주 좁은 폰(320~359px)에서는 두 줄짜리 구역 소개도 세 줄로 늘어난다. 가운데 세 줄은 읽기 어려우므로
    이 폭에서만 모든 구역 소개를 「한 줄이면 가운데, 여러 줄이면 왼쪽」으로 둔다. 360px 이상은 그대로(2026-12-12). */
 @media (max-width: 359px) {
-    .section-header .section-sub { width: fit-content; text-align: start; }
+    .section-header .section-sub { width: fit-content; text-align: start; text-wrap: wrap; }
 }
 .liturgy-section > :is(.section-eyebrow, .section-title) { text-align: center; }
 .liturgy-section > .section-eyebrow { display: table; margin-inline: auto; }
@@ -5469,6 +5469,8 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 .more-body { margin-top: 1.25rem; }
 /* until-found는 display 대신 content-visibility로 숨겨 여백이 남으므로 접힌 동안 0으로 */
 .more-body[hidden] { margin: 0; padding: 0; border: 0; }
+/* 접힌 그리드는 줄 간격만 남아 버튼 아래가 비어 보인다(교회력 72px). 인쇄는 펼쳐지므로 화면에서만 없앤다 */
+@media screen { .more-body[hidden] { gap: 0; } }
 .more-body[hidden]:not([hidden="until-found"]) { display: none; }
 .more-body > :first-child { margin-top: 0; }
 /* 특별 주일은 모두 10개라 3열에서 마지막 줄에 한 장만 남는다. 가운데에 둔다(2026-12-09) */
