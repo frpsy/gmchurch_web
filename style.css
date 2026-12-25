@@ -1141,7 +1141,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border-radius: 50%;
     flex-shrink: 0;
 }
-.lit-cal-legend-dot--today { box-shadow: inset 0 0 0 2px #b8860b; }
+.lit-cal-legend-dot--today { box-shadow: inset 0 0 0 2px var(--season); }
 .lit-cal-legend-dot--sun   { background: color-mix(in srgb, var(--season) 28%, transparent); }
 .lit-cal-legend-tag {
     font-size: 0.75rem;
