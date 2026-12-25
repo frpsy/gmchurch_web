@@ -23,12 +23,17 @@ describe('머리글 방패의 절기 색', () => {
         ['성탄절', '2026-12-25', PURPLE, GOLD],
         ['새해 첫날', '2027-01-01', GOLD, GOLD],
         ['공현일', '2027-01-06', GOLD, GOLD],
-        ['주의 세례주일', '2027-01-10', GOLD, DEFAULT],
+        ['주의 세례주일', '2027-01-10', GOLD, GOLD],
+        ['주의 세례주일 다음 날', '2027-01-11', GOLD, DEFAULT],
         ['재의 수요일', '2027-02-10', DEFAULT, PURPLE],
         ['고난주일', '2027-03-21', PURPLE, RED],
         ['부활주일', '2027-03-28', RED, GOLD],
         ['성령강림주일', '2027-05-16', GOLD, RED],
-        ['성령강림주일 다음 날', '2027-05-17', RED, DEFAULT]
+        ['성령강림주일 다음 날', '2027-05-17', RED, DEFAULT],
+        ['삼위일체 주일', '2027-05-23', DEFAULT, GOLD],
+        ['삼위일체 주일 다음 날', '2027-05-24', GOLD, DEFAULT],
+        ['왕이신 그리스도 주일', '2027-11-21', DEFAULT, GOLD],
+        ['왕이신 그리스도 주일 다음 날', '2027-11-22', GOLD, DEFAULT]
     ])('%s(%s)에 바뀐다', (_, day, before, after) => {
         const midnight = Date.parse(`${day}T00:00:00+09:00`);
         expect(at(midnight - 60000)).toBe(before);
