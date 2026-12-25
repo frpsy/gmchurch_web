@@ -5868,7 +5868,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     overflow-wrap: anywhere;
 }
 /* 편집자 강조: 글자색은 제목 색 그대로, 아래쪽에 옅은 색 띠를 깐다(글자 대비 유지) */
-.sermon-em { font-weight: 600; color: var(--heading); background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 55%, transparent) 58%); padding: 0 0.1em; }
+.sermon-em { font-weight: 600; color: var(--heading); background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 32%, transparent) 58%); padding: 0 0.1em; }
 /* 강연 표시: 목록 줄의 날짜 앞에 둔다 */
 .sermon-kind { font-weight: 700; color: var(--md-primary); }
 /* 강연의 장 제목(Ⅰ. Ⅱ. …): 소제목보다 크게, 절 제목처럼 오른쪽에 가는 선을 둔다 */
