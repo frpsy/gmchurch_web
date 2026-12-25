@@ -955,6 +955,8 @@ const CHURCH_DATA = {
                     note: "걷는 시간을 포함했습니다. 99번은 일요일 배차 간격이 기니 도착 시각을 미리 확인해 주세요."
                 },
                 parking: "부천시 남부수자원생태공원 주차장(연동로 89, 무료)을 이용해 주세요.",
+                // 주차장은 성당과 주소가 달라 길찾기를 따로 둔다(2026-12-25)
+                parkingMap: { label: "주차장 길찾기", query: "경기도 부천시 소사구 연동로 89" },
                 dedication: {
                     title: "1월 24일, 새 성당 축성식",
                     now: "1월 10일(주일)부터 새 성당에서 예배드립니다.",
@@ -2233,7 +2235,7 @@ function applyChurchMove(data, now = new Date()) {
     const { after } = move;
     Object.assign(data.info, move.info);
     const { visit } = data;
-    data.visit = { ...visit, car: after.car, bus: after.bus, parking: after.parking, note: '',
+    data.visit = { ...visit, car: after.car, bus: after.bus, parking: after.parking, parkingMap: after.parkingMap, note: '',
         labels: { ...visit.labels, floors: move.floorsLabel }, floors: move.floors,
         move: null, dedication: today <= after.notice.until ? after.dedication
             : today <= after.movedNotice.until ? after.moved : null };

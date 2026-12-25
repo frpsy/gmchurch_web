@@ -853,6 +853,18 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
     padding-top: 0.1rem;
 }
 
+/* 주차 안내 아래 길찾기. 글자는 작아도 누름 높이는 44px */
+.visit-parking-link {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
 /* Guide Banner */
 .guide-banner {
     border-left: var(--accent-line) solid var(--gold);
@@ -3539,6 +3551,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     /* Info row */
     .info-row { gap: 0.6rem; }
     .info-row strong { min-width: 44px; }
+    /* 「우편번호」가 44px보다 넓어 그 줄만 밀리지 않게 */
+    #visit-full .info-row > strong { min-width: 50px; }
 
 }
 
