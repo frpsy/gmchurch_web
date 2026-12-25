@@ -5064,6 +5064,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     font-weight: 700;
     color: var(--heading);
     margin-bottom: 0.5rem;
+    border-radius: var(--radius-sm);
     transition: color var(--dur-fast);
 }
 @media (hover: hover) { .menu-sitemap-title:hover { color: var(--theme); } }
@@ -5103,7 +5104,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 
 /* 검색 결과 */
 /* 누른 항목: 새 쪽이 뜰 때까지 눌린 표시를 남긴다 */
-.menu-overlay a.is-going { color: var(--md-primary); background: var(--cream); border-radius: var(--radius-sm); }
+.menu-overlay a.is-going { background-color: var(--cream); }
 /* 휴대폰에서 메뉴를 열면 토스 모바일처럼 한 줄씩 착착 올라온다(2026-12-24 사용자 지시).
    줄마다 0.2초, 0.02초 간격으로 겹쳐 이어 모두 0.3초에 끝난다(사용자 지정). 처음에 빠르고 끝에서 부드럽게 멎는 곡선을 쓴다.
    창 자체는 움직이지 않는다. 창은 내려오고 줄은 올라와 두 움직임이 어긋났다.
@@ -5122,12 +5123,6 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     .menu-overlay.is-entering .menu-sitemap-group:nth-child(5) { animation-delay: 0.08s; }
     .menu-overlay.is-entering .menu-sitemap-group:nth-child(6) { animation-delay: 0.1s; }
     .menu-overlay.is-entering .menu-overlay-foot { animation-delay: 0.1s; }
-    /* 꺾쇠로 펼친 하위 메뉴도 같은 움직임으로 이어 나타난다 */
-    .menu-sitemap-list li { animation: menu-row-in 0.2s var(--ease-out) backwards; }
-    .menu-sitemap-list li:nth-child(2) { animation-delay: 0.025s; }
-    .menu-sitemap-list li:nth-child(3) { animation-delay: 0.05s; }
-    .menu-sitemap-list li:nth-child(4) { animation-delay: 0.075s; }
-    .menu-sitemap-list li:nth-child(n+5) { animation-delay: 0.1s; }
 }
 .menu-results-list { list-style: none; }
 .menu-results-list li a {
@@ -6603,7 +6598,8 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
     .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
     .menu-sitemap { display: block; }
-    .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; }
+    /* 꺾쇠로 펼치면 아래 줄이 비켜나며 목록이 드러난다. 항목을 투명에서 하나씩 띄우면 누른 순간 자리가 하얗게 비어 깜박였다(2026-12-25) */
+    .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; background: var(--white); }
     .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0 0 0 -0.5rem; padding: 0 0.75rem; border: 0; font-size: var(--fs-sub); font-weight: 700; letter-spacing: -0.02em; }
     .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
     .menu-sitemap-toggle::before { content: ""; width: 10px; height: 16px; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--dur) var(--ease-out); }
@@ -6617,9 +6613,15 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     @media (hover: hover) { .menu-overlay .menu-sitemap-list li a:hover { padding-left: 0.75rem; } }
     @media (hover: hover) { .menu-overlay .menu-sitemap-list li a:not(.is-going, :active):hover { background: none; } }
     .menu-sitemap-list a[aria-current] { font-weight: 700; }
-    /* 손가락이 닿는 순간 눌린 표시 */
-    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list a, .menu-sitemap-toggle):active { background: var(--cream); }
-    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list a) { border-radius: var(--radius-sm); }
+    /* 누름 표시는 옅은 회색 하나만 쓴다(2026-12-25 사용자 지적 「번쩍 깜박거리면서 눌려」).
+       사파리의 진한 회색 누름 표시가 겹치면 번쩍이므로 끈다. 손을 뗀 뒤 is-going이 붙기까지 바탕이 비면 깜박이므로 잠깐 늦게 지운다(app.js _holdPress) */
+    .menu-overlay, #nav-menu-trigger { -webkit-tap-highlight-color: transparent; }
+    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close),
+    #main-nav #nav-menu-trigger { transition: background-color 0.12s linear 0.12s; }
+    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close):is(:active, .is-going),
+    #main-nav #nav-menu-trigger:active { background-color: var(--cream); transition: none; }
+    .menu-overlay-foot .nav-theme-toggle:active { background: color-mix(in srgb, var(--heading) 14%, transparent); }
+    .menu-overlay-logo { border-radius: var(--radius-sm); }
     .menu-overlay-foot { padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-top: 0; }
     .menu-overlay-foot .nav-theme-toggle { background: color-mix(in srgb, var(--heading) 7%, transparent); }
 }
