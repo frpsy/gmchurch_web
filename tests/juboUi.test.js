@@ -45,10 +45,13 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('setTimeout(() => lock?.release(), IDLE)');
     });
 
-    it('상단에는 글자 크기 단추 하나만 둔다', () => {
+    it('상단에는 설정 단추 하나만 둔다', () => {
         const header = /<header class="appbar">[\s\S]*?<\/header>/.exec(html)[0];
         expect(header.match(/<button/g)).toHaveLength(1);
         expect(header).toContain('id="viewBtn"');
+        // 2026-12-25 사용자 요청: 「가」 대신 톱니바퀴. 세 곳이 같은 그림과 이름을 쓴다
+        expect(html.match(/aria-controls="sheet" aria-label="보기 설정"/g)).toHaveLength(3);
+        expect(html).toContain('<symbol id="gear"');
         expect(html).toContain('<dialog id="sheet"');
     });
 
