@@ -5288,12 +5288,18 @@ const MenuOverlay = {
     // 새로고침 없이 본문만 바꿔 바로 넘어간다. 너무 늦으면 보통 이동으로 돌린다
     async _switch(target, held) {
         clearTimeout(this._late);
+        const going = this._going = {};
         this._late = setTimeout(() => {
+            this._going = null;
             PageSwitch.cancel();
             if (held) location.replace(target);
             else location.assign(target);
         }, 4000);
-        if (await PageSwitch.go(target, held ? 'replace' : true)) this.close(true);
+        const done = await PageSwitch.go(target, held ? 'replace' : true);
+        if (this._going !== going) return;   // 기다리는 사이 다른 쪽을 골랐거나 메뉴를 닫았다
+        this._going = null;
+        clearTimeout(this._late);
+        if (done) this.close(true);
     },
 
     // 오버레이 안에서 같은 페이지 앵커 클릭 시 스크롤 처리 (cross-page는 기본 이동)
@@ -5472,6 +5478,11 @@ const MenuOverlay = {
         if (!this._overlay.classList.contains('is-open')) return;
         this._afterOpen = null;
         clearTimeout(this._late);
+        if (this._going) {   // 새 쪽을 기다리다 닫으면 그만둔다. 두면 나중에 갑자기 넘어간다
+            this._going = null;
+            PageSwitch.cancel();
+            if (history.state?.overlay) history.back();
+        }
         this._overlay.classList.toggle('is-gone', gone);
         setTimeout(() => { if (this._used && !this._overlay.classList.contains('is-open')) this._reset(); }, 300);   // 사라지는 동안에는 그대로 둔다
         this._overlay.classList.remove('is-open', 'is-entering');
