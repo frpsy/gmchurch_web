@@ -2824,7 +2824,9 @@ const PageSwitch = {
     // 구역(#)이나 읽던 자리로 갈 때는 위치를 재야 하므로 나누지 않는다. 넓은 화면은 덩어리가 나란히 놓여 옆 단이
     // 늦게 뜰 수 있어 휴대폰 폭에서만 한다
     _showFirst(main) {
-        const later = Array.from(main.querySelectorAll('.section > :not(.container), .section > .container > *'));
+        // id가 -full로 끝나는 상자는 쪽 본문을 통째로 담으므로(오시는 길·섬기는 이들) 그 안의 카드로 나눈다
+        const later = Array.from(main.querySelectorAll('.section > :not(.container), .section > .container > *'))
+            .flatMap(el => el.matches('[id$="-full"]') ? Array.from(el.children) : el);
         while (later.length) {
             const el = later.shift();
             el.classList.add('is-ready');

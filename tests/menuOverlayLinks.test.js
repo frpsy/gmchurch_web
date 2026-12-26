@@ -195,7 +195,7 @@ describe('긴 쪽을 나눠서 꺼내기', () => {
         const log = [];
         const frames = [];
         const cls = name => { const set = new Set([name]); return { add: c => set.add(c), remove: c => set.delete(c), has: c => set.has(c) }; };
-        const blocks = heights.map((bottom, i) => ({ i, classList: cls(''), getBoundingClientRect: () => ({ bottom }) }));
+        const blocks = heights.map((bottom, i) => ({ i, classList: cls(''), getBoundingClientRect: () => ({ bottom }), matches: () => false }));
         const main = {
             isConnected: true, classList: cls('is-building'),
             querySelectorAll: sel => sel === '.is-ready' ? blocks.filter(b => b.classList.has('is-ready')) : blocks,
@@ -221,6 +221,14 @@ describe('긴 쪽을 나눠서 꺼내기', () => {
         expect(main.classList.has('is-building')).toBe(false);
         expect(ready(blocks)).toEqual([]);
         expect(log.at(-1)).toBe('끝');
+    });
+
+    it('본문을 통째로 담은 상자(-full)는 안쪽 카드로 나눈다', () => {
+        const { page, main, blocks } = setup([300, 900, 1500]);
+        const box = { matches: sel => sel === '[id$="-full"]', children: blocks };
+        main.querySelectorAll = () => [box];
+        expect(page._showFirst(main).map(b => b.i)).toEqual([2]);
+        expect(ready(blocks)).toEqual([0, 1]);
     });
 
     it('그사이 다른 쪽으로 넘어가면 그만둔다', () => {

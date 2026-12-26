@@ -735,7 +735,8 @@ main:has(.page-hero) {
    content-visibility: hidden은 사파리에서 빨라지지 않았다 */
 main.is-building { min-height: 200vh; }
 main.is-building .section > :not(.container, .is-ready),
-main.is-building .section > .container > :not(.is-ready) { display: none !important; }
+main.is-building .section > .container > :not(.is-ready, [id$="-full"]),
+main.is-building .section > .container > [id$="-full"] > :not(.is-ready) { display: none !important; }
 .section.gc-section-alt { background: var(--white); }
 .section.gc-section-alt, .section--white, .sermon-reading { --card: var(--cream); }
 html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-reading) { --card: var(--green-light); }
