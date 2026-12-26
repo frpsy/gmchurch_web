@@ -2667,7 +2667,7 @@ const HeroArrows = {
         this._wake = () => {
             clearTimeout(timer);
             hero.classList.remove('is-quiet');
-            timer = setTimeout(() => hero.classList.add('is-quiet'), 2000);
+            timer = setTimeout(() => hero.classList.add('is-quiet'), 1000);
         };
         this._wake();
         // touchstart에서 보이게 하면 그 손가락이 막 나타난 화살표를 눌러 버리므로 click에서 한다

@@ -730,7 +730,7 @@ html.render-pending [data-hero-line] { visibility: hidden; }
         text-decoration: none;
     }
     .hero-arrow { transition: opacity 0.2s ease; }
-    /* 쪽이 열리고 2초 뒤 사라진다. 안 보일 때는 눌리지 않는다(2026-12-26 사용자 지시 「깔끔한 게 좋아서」) */
+    /* 쪽이 열리고 1초 뒤 사라진다. 안 보일 때는 눌리지 않는다(2026-12-26 사용자 지시 「깔끔한 게 좋아서」) */
     .page-hero.is-quiet:not(.is-pulling) .hero-arrow:not(:focus-visible) { opacity: 0; pointer-events: none; transition-duration: 0.8s; }
     .hero-arrow--prev { left: 8px; }
     .hero-arrow--next { right: 8px; justify-content: flex-end; }
