@@ -97,6 +97,24 @@ describe('제목 옆 화살표', () => {
         expect([h1.style.opacity, prev.span.style.opacity, prev.classes.size, hero.classes.size]).toEqual(['', '', 0, 0]);
     });
 
+    it('열리고 2초 뒤 사라지고, 제목을 누르거나 밀었다 놓으면 다시 보인다', () => {
+        vi.useFakeTimers();
+        try {
+            const { hero, run } = setup('worship.html');
+            const quiet = () => hero.classes.has('is-quiet');
+            expect(quiet()).toBe(false);
+            vi.advanceTimersByTime(2000);
+            expect(quiet()).toBe(true);
+            hero.on.click();
+            expect(quiet()).toBe(false);
+            vi.advanceTimersByTime(2000);
+            run('HeroArrows.pull(main, -42, 42); HeroArrows.release(main)');
+            expect(quiet()).toBe(false);
+            vi.advanceTimersByTime(2000);
+            expect(quiet()).toBe(true);
+        } finally { vi.useRealTimers(); }
+    });
+
     it('넓은 화면에서는 감춘다', () => {
         expect(css).toContain('\n.hero-arrow { display: none; }');
     });

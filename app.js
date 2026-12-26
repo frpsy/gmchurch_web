@@ -2642,7 +2642,7 @@ const PageTitle = {
 /* ── HeroArrows — 제목 양옆의 옅은 화살표(2026-12-26 사용자 확정) ─────────
    상위 메뉴 여섯 쪽에서 옆 메뉴로 간다. 순서는 밀기와 같다(SwipeNavigation._destination). 모양은 style.css .hero-arrow(휴대폰 폭만). */
 const HeroArrows = {
-    render() {
+    render(signal) {
         const hero = document.querySelector('main > .page-hero');
         const nav = document.getElementById('nav-menu');
         if (!hero || !nav || hero.querySelector('.hero-arrow') || !SwipeNavigation._onMenuPage(nav)) return;
@@ -2658,6 +2658,24 @@ const HeroArrows = {
             a.addEventListener('click', event => this._go(event, a, dx));
             hero.append(a);
         }
+        this._rest(hero, signal);
+    },
+
+    // 쪽이 열릴 때 잠깐 보이고 사라진다. 제목을 누르거나, 밀거나, 맨 위로 돌아오면 다시 보인다
+    _rest(hero, signal) {
+        let timer;
+        this._wake = () => {
+            clearTimeout(timer);
+            hero.classList.remove('is-quiet');
+            timer = setTimeout(() => hero.classList.add('is-quiet'), 2000);
+        };
+        this._wake();
+        // touchstart에서 보이게 하면 그 손가락이 막 나타난 화살표를 눌러 버리므로 click에서 한다
+        hero.addEventListener('click', this._wake, { signal });
+        window.addEventListener('pageshow', event => { if (event.persisted) this._wake(); }, { signal });
+        const seen = window.IntersectionObserver && new IntersectionObserver(([entry]) => { if (entry.isIntersecting) this._wake(); }, { rootMargin: '-60px 0px 0px' });
+        seen?.observe(hero.querySelector('h1'));
+        signal?.addEventListener('abort', () => { clearTimeout(timer); seen?.disconnect(); }, { once: true });
     },
 
     // 밀었을 때와 같은 움직임으로 넘어간다
@@ -2685,6 +2703,7 @@ const HeroArrows = {
     },
 
     release(main) {
+        this._wake?.();   // 아주 빨리 밀어 이름이 뜨기 전에 손을 뗐을 때도 화살표는 다시 보인다
         const hero = main.querySelector?.('.page-hero.is-pulling');
         if (!hero) return;
         hero.classList.remove('is-pulling');
@@ -4569,6 +4588,17 @@ const Middot = {
     }
 };
 
+/* ── FocusRing — 손으로 누른 뒤에는 초점 테두리를 그리지 않는다(2026-12-26) ─────────
+   메뉴나 확대창을 닫으면 초점을 연 단추로 돌려준다. 아이폰은 이때 자판으로 옮긴 것처럼 파란 테두리를 그렸다.
+   초점은 그대로 옮기고, 자판을 누르면 테두리가 다시 보인다. */
+const FocusRing = {
+    init() {
+        const root = document.documentElement;
+        window.addEventListener('pointerdown', () => root.classList.add('is-pointing'), { capture: true, passive: true });
+        window.addEventListener('keydown', () => root.classList.remove('is-pointing'), true);
+    },
+};
+
 const App = {
     _page: null,
 
@@ -4595,6 +4625,7 @@ const App = {
 
         // 한 부분이 실패해도 나머지 화면과 기능은 살아 있도록 하나씩 따로 실행한다
         const run = this._run;
+        run('FocusRing', () => FocusRing.init());
         run('Analytics', () => Analytics.init());
         run('NavRenderer', () => NavRenderer.render());
         run('FooterRenderer', () => FooterRenderer.render());
@@ -4668,7 +4699,7 @@ const App = {
         run('ReadingTools', () => ReadingTools.render(signal));
         run('HeroLine', () => HeroLine.render());
         run('PageTitle', () => PageTitle.watch(signal));
-        run('HeroArrows', () => HeroArrows.render());
+        run('HeroArrows', () => HeroArrows.render(signal));
         run('HeroPictures', () => HeroPictures.watch(signal));
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
@@ -5340,7 +5371,12 @@ const MenuOverlay = {
         });
 
         this._input.addEventListener('input', () => this._search(this._input.value));
-        window.addEventListener('pagehide', () => this.close());
+        // 뒤로 돌아왔을 때 닫혀 있게 한다. 초점은 옮기지 않고, 메뉴가 쌓은 뒤로 가기 칸은 돌아온 뒤에 치운다
+        window.addEventListener('pagehide', () => {
+            if (!this._overlay.classList.contains('is-open')) return;
+            this.close(true);
+            window.addEventListener('pageshow', e => { if (e.persisted) BackClose.closed(); }, { once: true });
+        });
 
         // Enter → 첫 결과로 이동
         this._input.addEventListener('keydown', (e) => {

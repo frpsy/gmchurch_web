@@ -239,3 +239,28 @@ describe('긴 쪽을 나눠서 꺼내기', () => {
         expect(log).not.toContain('끝');
     });
 });
+
+describe('휴대폰 전체 메뉴는 비치지 않는다', () => {
+    // 투명에서 띄우는 0.1초 동안 이전 쪽 글자가 메뉴 뒤에 겹쳐 보였다(2026-12-26).
+    it('뜰 때도 걷힐 때도 흐려지는 움직임이 없다', () => {
+        const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+        expect(css).toMatch(/@media \(max-width: 768px\) \{\s*\.menu-overlay, \.menu-overlay\.is-gone \{ transition: none; \}/);
+        expect(css).not.toMatch(/\.menu-overlay\.is-entering \{[^}]*transition/);
+    });
+});
+
+describe('초점 테두리', () => {
+    // 메뉴를 손으로 닫으면 ☰에 파란 테두리와 회색 바탕이 남았다(2026-12-26).
+    it('손으로 누르면 숨기고, 자판을 누르면 다시 보인다', () => {
+        const on = {}, classes = new Set();
+        const ring = vm.runInNewContext(app.slice(app.indexOf('const FocusRing = {'), app.indexOf('const App = {')) + '\nFocusRing;', {
+            window: { addEventListener: (type, f) => { on[type] = f; } },
+            document: { documentElement: { classList: { add: c => classes.add(c), remove: c => classes.delete(c) } } },
+        });
+        ring.init();
+        on.pointerdown();
+        expect([...classes]).toEqual(['is-pointing']);
+        on.keydown();
+        expect([...classes]).toEqual([]);
+    });
+});
