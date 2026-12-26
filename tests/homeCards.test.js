@@ -36,13 +36,16 @@ describe('홈 카드', () => {
         expect(link).not.toMatch(/order:/);
     });
 
-    it('예배 시간·설교·둘러보기와 제목 옆 링크에 같은 꺾쇠를 쓴다', () => {
+    it('예배 시간·홈 목록·둘러보기와 제목 옆 링크에 같은 꺾쇠를 쓴다', () => {
         const arrows = css.match(/\.home-hero-when-link::before,[^{]+\{[^}]+\}/)?.[0];
-        for (const selector of ['.home-sermon-list a::after', '.home-end-links a::after', '.home-more-link::after', '--chevron-right']) {
+        for (const selector of ['.home .home-worship-list a[href]::after', '.home-end-links a::after', '.home-more-link::after', '--chevron-right']) {
             expect(arrows).toContain(selector);
         }
         expect(rule('.home-end-links a::before')).toContain('border-radius: 50%');
-        expect(css).not.toMatch(/\.home-(?:worship-list|worship-notices)[^{},]*::after/);
+        const row = rule('.home .home-worship-list a[href]::after');
+        expect(row).toContain('place-self: center end');
+        expect(row).toContain('--text-muted');
+        expect(row).not.toMatch(/border-radius|background/);
     });
 
     it('넘어가는 단추는 검은 동그라미가 아니라 꺾쇠이고 높이가 같다', () => {
@@ -67,6 +70,6 @@ describe('홈 카드', () => {
 
     it('꺾쇠는 「동작 줄이기」에서 움직이지 않는다', () => {
         const still = css.replace(/@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{(?:[^{}]|\{[^{}]*\})*\}/g, '');
-        expect(still).not.toMatch(/(?:home-more-link|home-hero-when-link|home-sermon-list|home-end-links|btn-next--go)[^{}]*\{[^}]*translateX/);
+        expect(still).not.toMatch(/(?:home-more-link|home-hero-when-link|home-worship-list|home-end-links|btn-next--go)[^{}]*\{[^}]*translateX/);
     });
 });
