@@ -117,10 +117,13 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain("'#app img[data-miss]').forEach(again)");
     });
 
-    it('첫 화면 단추는 테두리로 눈에 띄게 하고, 물결은 다섯 번만 번진다', () => {
-        expect(css).toMatch(/\.cta \.main::after\{box-shadow:0 0 0 3px var\(--bg\),0 0 0 6px var\(--[\w-]+\)\}/);
-        expect(css).toMatch(/prefers-reduced-motion:no-preference\)\{\s*html\[data-view="home"\] \.cta \.main:not\(:active\)::before\{[^}]*animation:ring [^}]* 5\}/);
-        expect(css).not.toContain('@keyframes nudge');
+    it('첫 화면 단추의 테두리 빛은 자리만 옮겨 버벅이지 않는다', () => {
+        expect(css).toMatch(/prefers-reduced-motion:no-preference\)\{html\[data-view="home"\] \.cta \.main::before\{[^}]*animation:around [^}]* 10\}/);
+        const frames = /@keyframes around\{.*\}/.exec(css)[0];
+        expect(frames).toContain('transform:translate');
+        // 그림자·크기를 움직이면 화면을 매번 다시 칠한다
+        expect(frames).not.toMatch(/box-shadow|width|height|background|inset/);
+        expect(css).not.toContain('@keyframes ring');
     });
 
     it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
