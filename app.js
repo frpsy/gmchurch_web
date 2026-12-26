@@ -2639,6 +2639,63 @@ const PageTitle = {
     },
 };
 
+/* ── HeroArrows — 제목 양옆의 옅은 화살표(2026-12-26 사용자 확정) ─────────
+   상위 메뉴 여섯 쪽에서 옆 메뉴로 간다. 순서는 밀기와 같다(SwipeNavigation._destination). 모양은 style.css .hero-arrow(휴대폰 폭만). */
+const HeroArrows = {
+    render() {
+        const hero = document.querySelector('main > .page-hero');
+        const nav = document.getElementById('nav-menu');
+        if (!hero || !nav || hero.querySelector('.hero-arrow') || !SwipeNavigation._onMenuPage(nav)) return;
+        for (const [side, dx, word, path] of [['prev', 1, '이전', 'm15 5-7 7 7 7'], ['next', -1, '다음', 'm9 5 7 7-7 7']]) {
+            const link = SwipeNavigation._destination({ nav }, dx);
+            if (!link) continue;
+            const name = link.matches('.nav-logo') ? '홈' : link.textContent.trim();
+            const a = document.createElement('a');
+            a.className = `hero-arrow hero-arrow--${side}`;
+            a.href = link.getAttribute('href');
+            a.setAttribute('aria-label', `${word} 메뉴, ${name}`);
+            a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg><span aria-hidden="true">${name}</span>`;
+            a.addEventListener('click', event => this._go(event, a, dx));
+            hero.append(a);
+        }
+    },
+
+    // 밀었을 때와 같은 움직임으로 넘어간다
+    _go(event, a, dx) {
+        const target = PageSwitch.targetFor(a);
+        if (!target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const slides = window.PageRevealEvent && document.startViewTransition && !prefersReducedMotion();
+        PageSwitch.go(target, true, slides ? -dx * window.innerWidth : 0);
+    },
+
+    // 손가락이 dx만큼 움직였을 때의 모습. 넘어가는 거리(limit)에 닿으면 이름이 다 진해진다
+    pull(main, dx, limit) {
+        const hero = main.querySelector?.('.page-hero');
+        const arrows = hero?.querySelectorAll('.hero-arrow');
+        if (!arrows?.length) return;
+        const shown = Math.min(1, Math.max(0, (Math.abs(dx) - 8) / (limit - 8)));
+        hero.classList.add('is-pulling');
+        hero.querySelector('h1').style.opacity = 1 - shown;
+        arrows.forEach(a => {
+            const ahead = a.matches(dx < 0 ? '.hero-arrow--next' : '.hero-arrow--prev');
+            a.classList.toggle('is-ready', ahead && shown === 1);
+            a.querySelector('span').style.opacity = ahead ? shown : 0;
+        });
+    },
+
+    release(main) {
+        const hero = main.querySelector?.('.page-hero.is-pulling');
+        if (!hero) return;
+        hero.classList.remove('is-pulling');
+        hero.querySelector('h1').style.opacity = '';
+        hero.querySelectorAll('.hero-arrow').forEach(a => {
+            a.classList.remove('is-ready');
+            a.querySelector('span').style.opacity = '';
+        });
+    },
+};
+
 /* ── HeroPictures — 갈 쪽의 첫 화면 그림을 미리 받는다(2026-12-26) ─────────
    새 쪽이 뜬 뒤에 받으면 글이 먼저 나오고 그림 자리가 0.1~0.4초 비었다. 누르는 순간에 받기 시작해도 늦다.
    그래서 홈으로 가는 링크가 화면에 보이거나 메뉴를 열면 홈 그림을 받는다. 하위 쪽은 그림이 없다(2026-12-26).
@@ -3004,14 +3061,19 @@ const SwipeNavigation = {
             cancelAnimationFrame(frame);
             frame = null;
         };
+        // 민 화면과 제목 옆 이름을 함께 제자리로 돌린다
+        const restore = main => {
+            main.style.translate = '';
+            HeroArrows.release(main);
+        };
         const reset = () => {
             cancelFrame();
-            if (start?.paintedOffset) start.main.style.translate = '';
+            if (start?.horizontal) restore(start.main);
             start = null;
             if (!settling) return;
             clearTimeout(settling.timer);
             settling.animation?.cancel();
-            if (settling.main) settling.main.style.translate = '';
+            if (settling.main) restore(settling.main);
             settling = null;
         };
         const syncZoom = () => {
@@ -3030,14 +3092,14 @@ const SwipeNavigation = {
 
         const returnToStart = (main, offset) => {
             if (!offset || !main.animate || reducedMotion.matches) {
-                if (offset) main.style.translate = '';
+                restore(main);
                 return;
             }
             const animation = main.animate(
                 [{ translate: offset + 'px' }, { translate: '0px' }],
                 { duration: 180, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)', fill: 'forwards' }
             );
-            main.style.translate = '';
+            restore(main);
             settling = { animation };
             animation.onfinish = () => { if (settling?.animation === animation) reset(); };
         };
@@ -3079,7 +3141,7 @@ const SwipeNavigation = {
                 next.click();
             };
             if (!offset || reducedMotion.matches || !main.animate || (next && Math.sign(offset) !== direction)) {
-                if (offset) main.style.translate = '';
+                restore(main);
                 navigate();
                 return;
             }
@@ -3090,7 +3152,7 @@ const SwipeNavigation = {
                 return;
             }
             if (next) {
-                main.style.translate = '';
+                restore(main);
                 navigate();
                 return;
             }
@@ -3156,6 +3218,7 @@ const SwipeNavigation = {
                 if (link) PageSwitch.preload(link);
             }
             const limit = start.width * (start.hasDestination ? 0.9 : 0.06);
+            start.dx = dx;
             start.offset = direction * Math.min(Math.abs(dx) * (start.hasDestination ? 0.95 : 0.2), limit);
             if (frame !== null) return;
             frame = requestAnimationFrame(() => {
@@ -3163,6 +3226,7 @@ const SwipeNavigation = {
                 const { main, offset } = start;
                 main.style.translate = offset ? offset + 'px' : '';
                 start.paintedOffset = offset;
+                HeroArrows.pull(main, start.dx, navigationThreshold);
             });
         }, { passive: false });
         document.addEventListener('touchcancel', () => {
@@ -4604,6 +4668,7 @@ const App = {
         run('ReadingTools', () => ReadingTools.render(signal));
         run('HeroLine', () => HeroLine.render());
         run('PageTitle', () => PageTitle.watch(signal));
+        run('HeroArrows', () => HeroArrows.render());
         run('HeroPictures', () => HeroPictures.watch(signal));
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
