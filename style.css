@@ -3448,6 +3448,12 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     #main-footer .footer-inner { grid-template-columns: minmax(0, 1fr); }
     #main-footer .footer-col h2 { margin-bottom: 0; }
     #main-footer .footer-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+    /* 주소와 전화는 한 묶음이다. 두 줄 사이를 제목과 주소 사이(약 30px)에 맞춘다. 누르는 자리는 바깥쪽으로 넓혀 겹치지 않게 40px을 지킨다(2026-12-26) */
+    #main-footer .footer-info-row { align-items: baseline; }
+    #main-footer .footer-info-row:not(:last-child) { margin-top: -5px; }
+    #main-footer .footer-info-row:not(:last-child) .footer-info-link { padding-top: calc(0.25rem + 10px); }
+    #main-footer .footer-info-row:last-child { margin-bottom: -5px; }
+    #main-footer .footer-info-row:last-child .footer-info-link { padding-bottom: calc(0.25rem + 10px); }
 }
 
 /* ── Utilities ───────────────────────────────────────────── */
