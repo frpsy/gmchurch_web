@@ -1778,6 +1778,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     .home-hero-image { margin-top: 1rem; max-width: 25rem; align-self: center; }
     .home-hero-visit { order: 1; margin-top: 1.1rem; text-align: center; }
     #hero-notice { order: 2; }
+    .home-hero-visit .home-actions, .home-hero-notice { max-width: 25rem; }   /* 그림과 같은 폭 */
 }
 
 
@@ -1788,7 +1789,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--cream);   /* 하위 쪽과 같은 연회색(2026-12-12) */
 }
 .home main > .section {
-    padding: clamp(0.5rem, 1.4vw, 0.875rem) clamp(0.75rem, 3vw, 1.5rem);
+    padding: clamp(0.5rem, 1.4vw, 0.875rem) clamp(1rem, 3vw, 1.5rem);   /* 휴대폰에서 카드 끝을 첫 그림·머리글과 같은 16px 선에 둔다(2026-12-26) */
     background: transparent;
     scroll-margin-top: var(--nav-h);
 }
@@ -1801,6 +1802,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--white);   /* 홈은 구역마다 흰 카드 하나. 흰 구역 규칙(--card)을 따르지 않는다 */
     border-radius: 28px;
 }
+@media (max-width: 480px) { .home main > .section > .container { padding-inline: 1rem; } }   /* 카드를 16px 선에 맞추며 줄어든 글 폭을 되돌린다 */
 @media (min-width: 960px) {
     /* 넓은 화면은 최근 설교 두 편을 나란히, 사이는 세로 줄 하나(2026-12-08 사용자 지시) */
     #recent-sermon .home-sermon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
