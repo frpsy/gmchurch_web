@@ -30,7 +30,7 @@ describe('갈 쪽의 첫 화면 그림 미리 받기', () => {
             const tag = read(file).match(/<img class="hero-illustration[^>]*>/)?.[0];
             if (tag) inHtml[file] = [tag.match(/\ssrcset="([^"]+)"/)[1], tag.match(/\ssizes="([^"]+)"/)[1]];
         }
-        expect(['index.html', ...Object.keys(pictures.NAMES)].sort()).toEqual(Object.keys(inHtml).sort());
+        expect(Object.keys(inHtml)).toEqual(['index.html']);   // 하위 쪽은 그림이 없다(2026-12-26)
         for (const [file, [srcset, sizes]] of Object.entries(inHtml)) {
             pictures.warm(file);
             expect([made.at(-1).srcset.replaceAll('church-night', 'church-day'), made.at(-1).sizes], file).toEqual([srcset, sizes]);
@@ -38,9 +38,7 @@ describe('갈 쪽의 첫 화면 그림 미리 받기', () => {
     });
 
     it('받아 둔 그림은 글과 같은 장면에 그린다(없으면 사파리가 한두 장면 늦게 그려 깜박인다)', () => {
-        for (const file of ['index.html', ...Object.keys(setup().pictures.NAMES)]) {
-            expect(read(file).match(/<img class="hero-illustration[^>]*>/)[0], file).toContain('decoding="sync"');
-        }
+        expect(read('index.html').match(/<img class="hero-illustration[^>]*>/)[0]).toContain('decoding="sync"');
     });
 
     it('메뉴를 열면 받고, 같은 그림은 한 번만, 지금 쪽 그림은 받지 않는다', () => {
@@ -48,8 +46,10 @@ describe('갈 쪽의 첫 화면 그림 미리 받기', () => {
         const { pictures, made } = setup({ page: 'visit.html' });
         pictures.warmAll();
         pictures.warmAll();
-        expect(made).toHaveLength(7);
-        expect(made.some(i => i.srcset.includes('visit'))).toBe(false);
+        expect(made).toHaveLength(1);
+        const home = setup({ page: 'index.html' });
+        home.pictures.warmAll();
+        expect(home.made).toHaveLength(0);
         expect(made.every(i => i.fetchPriority === 'low')).toBe(true);
     });
 
@@ -70,7 +70,7 @@ describe('갈 쪽의 첫 화면 그림 미리 받기', () => {
         pictures.watch(page.signal);
         expect(watched.map(a => a.pathname)).toEqual(['/gmchurch_web/visit.html', '/gmchurch_web/', '/links.html', '/media.html']);
         notify(watched.map(target => ({ target, isIntersecting: target.pathname !== '/media.html' })));
-        expect(made.map(i => i.srcset.match(/hero\/(?:wide\/)?([a-z]+)/)[1])).toEqual(['visit', 'church']);
+        expect(made.map(i => i.srcset.match(/hero\/([a-z]+)/)[1])).toEqual(['church']);
         page.abort();
         expect(closed).toBe(true);
     });
@@ -80,9 +80,9 @@ describe('갈 쪽의 첫 화면 그림 미리 받기', () => {
         saving.pictures.warmAll();
         expect(saving.made).toHaveLength(0);
         const { pictures, made } = setup();
-        pictures.warm('about.html');
+        pictures.warm('index.html');
         made[0].onerror();
-        pictures.warm('about.html');
+        pictures.warm('index.html');
         expect(made).toHaveLength(2);
     });
 });

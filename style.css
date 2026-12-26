@@ -313,6 +313,28 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .nav-logo-mark { width: 34px; flex-shrink: 0; }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
 .nav-logo-text { display: flex; flex-direction: column; gap: 4px; }
+/* 휴대폰에서 제목이 머리글 뒤로 올라가면 교회 이름 자리에 그 쪽 제목을 보인다(app.js PageTitle, 2026-12-26 사용자 확정). 방패는 그대로 둔다 */
+.nav-page-title { display: none; }
+@media (max-width: 768px) {
+    #main-nav .nav-logo { position: relative; }
+    #main-nav .nav-page-title {
+        display: block;
+        position: absolute;
+        left: calc(34px + 0.7rem);   /* 방패 폭 + 사이 */
+        top: 50%;
+        font-size: 1.1875rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translate3d(0, calc(-50% + 8px), 0);
+    }
+    #main-nav :is(.nav-logo-text, .nav-page-title) { transition: opacity 0.2s ease, transform 0.2s ease; }
+    #main-nav.has-page-title .nav-logo-text { opacity: 0; transform: translate3d(0, -6px, 0); }
+    #main-nav.has-page-title .nav-page-title { opacity: 1; transform: translate3d(0, -50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { #main-nav :is(.nav-logo-text, .nav-page-title) { transition: none; } }
 :is(.nav-logo, .menu-overlay-logo) .brand-denomination { width: 45px; }
 :is(.nav-logo, .menu-overlay-logo) .brand-name { width: 74px; }
 
@@ -651,22 +673,29 @@ main:has(.page-hero) {
     --content-max: 66rem;
     --section-pad: clamp(3rem, 7vw, 5.5rem);
 }
+/* 하위 쪽 첫 화면은 그림도 색도 없이 흰 바탕에 큰 제목 하나와 한 줄만 둔다(2026-12-26 사용자 확정, docs/dev-guide.md 「하위 쪽 첫 화면」).
+   스크롤하지 않아도 본문이 보이게 여백을 줄였다. 바로 아래에 쪽 안 목차가 오면 목차의 안쪽 여백이 있으므로 더 붙인다. */
 .page-hero {
-    padding: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) 1rem clamp(1.5rem, 4vw, 3rem);
+    padding: calc(var(--nav-h) + 1.25rem) 1rem 1.375rem;
     text-align: center;
     background: var(--white);
 }
+.page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) { padding-bottom: 0.375rem; box-shadow: 0 3rem 0 var(--white); }   /* 그림자는 반투명한 목차 뒤까지 흰 바탕을 이어 띠가 비치지 않게 한다 */
+@media (min-width: 769px) {
+    .page-hero { padding-block: calc(var(--nav-h) + 2rem) 2rem; }
+    .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) { padding-bottom: 0.75rem; }
+}
 .page-hero h1 {
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
     font-weight: 760;
     color: var(--heading);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     line-height: var(--lh-tight);
     text-wrap: balance;
     overflow-wrap: break-word;
 }
 .page-hero p {
-    margin: 0.65rem auto 0;
+    margin: 0.3rem auto 0;
     font-size: clamp(1rem, 2vw, var(--fs-lead));
     color: var(--text-muted);
     max-width: 36rem;
@@ -680,40 +709,9 @@ main:has(.page-hero) {
     font-size: var(--fs-label);
 }
 
-/* 히어로 높이는 페이지마다 소개 문구의 줄 수에 맞춘다(빈 줄을 미리 잡지 않는다). */
-
-/* ── Page Hero — 이미지와 제목 분리 ──────────────────────── */
-.page-hero--illustrated { padding-inline: 0; }
-.page-hero-layout {
-    display: grid;
-    align-items: center;
-    gap: clamp(1.25rem, 4vw, 3.5rem);
-}
-/* 히어로 그림은 홈을 포함해 모두 3:2 원본이다(images/hero/wide). 자르지 않고 줄인다.
-   좁은 화면은 글 아래 최대 400px, 두 칸 화면은 최대 384×256px로 어느 페이지나 높이가 같다.
-   2026-12-10~11 줄였다 키운 뒤 사용자 지시 「원복」으로 이 크기로 되돌렸다(docs/dev-guide.md 「첫 화면 그림」). */
-.page-hero-layout .hero-illustration {
-    display: block;
-    width: 100%;
-    max-width: 25rem;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: contain;
-    margin-inline: auto;
-}
-@media (min-width: 800px) {
-    .page-hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    /* 두 칸에서는 오른쪽 본문 선에 붙이고 폭·높이 상한 안에서 줄인다. PC의 글 칸은 왼쪽 정렬(docs/dev-guide.md 정렬 규칙 5). */
-    .page-hero-layout > div { text-align: start; }
-    .page-hero-layout > div :is(p, .section-eyebrow) { margin-inline: 0; }
-    .page-hero-layout > picture { justify-self: end; }
-    .page-hero-layout .hero-illustration { justify-self: end; max-width: 24rem; margin: 0 0 0 auto; }
-}
-@media (max-width: 799px) {
-    .page-hero-layout { gap: 1rem; }
-}
-/* 어린이 예배만 2:1. 전신을 빼고 허벅지 위로 잘라 인물을 크게 보인다(2026-12-11 사용자 지시, docs/dev-guide.md 「첫 화면 그림」). */
-#children-full .page-hero-layout .hero-illustration { aspect-ratio: 2 / 1; }
+/* 설명 자리의 이번 주 소식(app.js HeroLine). 그리기 전에는 숨겨 설명이 소식으로 바뀌는 순간이 보이지 않게 한다 */
+html.render-pending [data-hero-line] { visibility: hidden; }
+.page-hero p a { display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem; font-weight: 600; color: var(--point); }
 
 /* ── Scroll Reveal ───────────────────────────────────────── */
 /* 스크롤 등장: 첫 화면 아래 블록이 화면에 들어올 때 스르륵 떠오른다(app.js ScrollReveal).
@@ -5611,8 +5609,8 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
    모바일은 아래 '모바일 세로 리듬'에서 따로 다루므로 769px 이상에만 적용 */
 @media (min-width: 769px) {
     .page-hero + .section,
-    .gc-page-nav + .section,
-    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 3.5rem; }
+    :is(.gc-page-nav, .side-nav-host) + .section,
+    .gc-page-nav + #worship-services > .section:first-child { padding-top: 1.5rem; }
     .page-hero + .section > .container > :first-child,
     .page-hero + .section > .container > [id$="-full"] > :first-child,
     .gc-page-nav + .section > .container > :first-child { margin-top: 0; }
@@ -5645,8 +5643,8 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 
     /* 페이지 첫 화면과 바로 다음 섹션 — 하단·상단 여백이 겹치지 않게 */
     .page-hero + .section,
-    .gc-page-nav + .section,
-    .gc-page-nav + #newcomer-full > .section:first-child { padding-top: 2.25rem; }
+    :is(.gc-page-nav, .side-nav-host) + .section,
+    .gc-page-nav + #worship-services > .section:first-child { padding-top: 1.25rem; }
     /* 섹션 맨 앞 블록의 위쪽 margin이 섹션 여백에 한 번 더 더해지지 않게 */
     .section > .container > :first-child,
     .section > .container > [id$="-full"] > :first-child { margin-top: 0; }
