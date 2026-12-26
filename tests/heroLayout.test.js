@@ -1,28 +1,32 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
-import { withoutStatic } from '../scripts/build-page-static.js';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const data = vm.runInNewContext(`${read('data.js')}\n;CHURCH_DATA`, {});
-// 첫 화면 그림은 대표 일곱 쪽에만 둔다(2026-12-24 사용자 확정). 나머지는 제목과 설명만 두고 본문을 바로 보인다.
-const withPicture = ['about.html', 'community.html', 'greenchurch.html', 'media.html', 'sundays.html', 'visit.html', 'worship.html'];
 const heroPages = readdirSync(root).filter(f => f.endsWith('.html') && /class="page-hero[ "]/.test(read(f)));
 const heroOf = html => html.slice(html.indexOf('class="page-hero'), html.search(/<(nav|section)\b[^>]*class="(gc-page-nav|section)/));
 
 describe('페이지 히어로', () => {
-    it.each(withPicture)('%s: 그림과 한 줄 설명이 있다', file => {
+    // 하위 쪽 첫 화면은 흰 바탕에 제목과 한 줄만 둔다(2026-12-26 사용자 확정). 그림은 홈에만 있다.
+    it.each(heroPages)('%s: 그림 없이 제목 하나와 설명 한 줄만 있다', file => {
         const hero = heroOf(read(file));
-        expect(hero).toContain('page-hero--illustrated');
-        expect(hero).toContain('hero-illustration');
+        expect(hero).not.toMatch(/<img|<picture|page-hero--/);
+        expect(hero.match(/<h1[\s>]/g)).toHaveLength(1);
         expect(hero.match(/<p(?=[\s>])(?![^>]*section-eyebrow)[^>]*>/g)).toHaveLength(1);
-        for (const [, src] of hero.matchAll(/(?:src|srcset)="(images\/[^" ]+)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
 
-    it('그림은 대표 일곱 쪽에만 있다', () => {
-        expect(heroPages.filter(f => heroOf(read(f)).includes('hero-illustration')).sort()).toEqual(withPicture);
+    it('홈은 새 성당 그림을 그대로 쓴다', () => {
+        expect(read('index.html')).toContain('images/hero/church-day-720.webp');
         expect(read('app.js')).not.toContain('<img class="hero-illustration"');
+    });
+
+    it('첫 화면에 색을 칠하지 않는다', () => {
+        const rules = read('style.css').match(/^\.page-hero(?:--[\w-]+)? \{[^}]*\}/gm);
+        expect(rules.length).toBeGreaterThan(0);
+        for (const rule of rules) expect(rule).not.toMatch(/gradient|#[0-9a-f]{3,8}\b|url\(/i);
+        expect(rules.join('')).toContain('background: var(--white)');
     });
 
     it.each(heroPages)('%s: 페이지 안 탭은 히어로 바로 아래에 있다', file => {
@@ -62,35 +66,6 @@ describe('페이지 히어로', () => {
         expect(community.items.map(i => i.href)).not.toContain('community.html#agape');
         expect(read('greenchurch.html')).not.toContain('언론 보도\n                </a>');
         expect(read('greenchurch.html')).not.toMatch(/data-gc-section="press">언론 보도</);
-    });
-});
-
-describe('히어로 그림은 자르지 않는다', () => {
-    const rules = read('style.css').match(/\.page-hero-layout \.hero-illustration[^{}]*\{[^}]*\}/g);
-    it('어느 폭에서도 object-fit: cover나 고정 높이를 쓰지 않는다', () => {
-        expect(rules.length).toBeGreaterThan(0);
-        for (const rule of rules) {
-            expect(rule).not.toContain('cover');
-            expect(rule).not.toMatch(/(?<![-\w])height:\s*\d/);
-        }
-    });
-});
-
-describe('히어로 그림은 모두 3:2라 페이지마다 높이가 같다', () => {
-    // 홈은 낮·밤으로 바뀌는 새 성당 그림(church-day·night)이라 3:2 검사에서 뺀다.
-    const tags = withPicture.flatMap(f => (withoutStatic(read(f)).match(/<img[^>]*class="hero-illustration[^>]*>/g) || []).map(tag => [f, tag]));
-    it.each(tags)('%s: 3:2 원본과 800px 후보를 쓴다', (file, tag) => {
-        const w = Number(tag.match(/ width="(\d+)"/)[1]);
-        const h = Number(tag.match(/ height="(\d+)"/)[1]);
-        expect(w * 2).toBe(h * 3);
-        const set = tag.match(/ srcset="([^"]+)"/)[1];
-        expect(set).toContain('-800.webp 800w');
-        expect(set).toContain(`.webp ${w}w`);
-        for (const [, src] of set.matchAll(/(images\/\S+\.webp)/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
-    });
-    it('하위 쪽은 일곱 장이고 홈은 새 성당 건물 그림이다', () => {
-        expect(tags).toHaveLength(7);
-        expect(read('index.html')).toContain('images/hero/church-day-720.webp');
     });
 });
 

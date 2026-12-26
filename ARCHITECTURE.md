@@ -725,7 +725,7 @@ window DOMContentLoaded
 | `.nav-logo` | 상단과 푸터가 공유하는 아치창 마크와 교회 이름 |
 | `.ico` | 아이콘 팩 SVG (`images/icons.svg` 심볼, 1em 크기·가는 단색 선) |
 | `.reveal` | ScrollReveal 애니메이션 대상 (fade-in on scroll) |
-| `.page-hero--illustrated` | `privacy.html`과 설교 읽기 화면을 뺀 모든 서브 페이지. 홈은 `images/hero/church-{day,night}-{672,960,1120,1344}.webp`(3:2, 해가 지면 밤 그림, `ChurchSky`)를 쓴다. 나머지 히어로 그림도 모두 3:2 원본(`images/hero/wide/<쪽>.webp`와 `-800.webp`)이라 같은 화면에서 높이가 같다. 799px 이하는 폭 전체(최대 400px, 가운데), 800px부터는 최대 384×256px로 본문 오른쪽 선에 붙인다. 그림은 자르지 않고 줄인다. 새 그림은 밝은 중성 아이보리 바탕의 종이 공예 화풍을 따른다. PC의 글 칸은 왼쪽 정렬 |
+| `.page-hero` | 하위 쪽 첫 화면. 흰 바탕에 제목과 한 줄만 둔다(그림 없음, 2026-12-26). 한 줄에 `data-hero-line="worship\|sundays\|media"`를 달면 `HeroLine`이 이번 주 소식으로 바꾼다. 휴대폰에서 제목이 머리글 뒤로 가면 `PageTitle`이 머리글에 제목(`.nav-page-title`)을 보인다. 홈만 `images/hero/church-{day,night}-{720,960,1120,1344}.webp`(3:2, 해가 지면 밤 그림, `ChurchSky`)를 쓴다 |
 
 ### 반응형 브레이크포인트
 
@@ -778,7 +778,7 @@ window DOMContentLoaded
 3. `App.init()` 메서드에서 조건부로 렌더러 호출
    - 페이지별 렌더러는 해당 HTML 페이지에서만 실행 (예: `if (document.getElementById('media-full'))`)
 4. `data.js`의 `navigation` 배열에 새 메뉴 항목 추가
-5. 첫 화면 규칙(`tests/heroLayout.test.js`): `page-hero--illustrated` + 눈썹글·제목·한 줄 소개 + 그림(모바일용 파일 포함). 형제 페이지 탭은 첫 화면 바로 아래에 두고, 탭 이름과 순서는 상단 메뉴와 맞춘다
+5. 첫 화면 규칙(`tests/heroLayout.test.js`): `page-hero` 안에 제목과 한 줄 소개만 둔다(그림 없음). 형제 페이지 탭은 첫 화면 바로 아래에 두고, 탭 이름과 순서는 상단 메뉴와 맞춘다
 6. ARCHITECTURE.md와 docs/ 작업 지시서 동기화
 
 ### Git 워크플로

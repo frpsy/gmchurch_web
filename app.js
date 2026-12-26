@@ -232,6 +232,7 @@ const NavRenderer = {
             <div class="container nav-inner">
                 <a href="index.html" class="nav-logo" aria-label="${CHURCH_DATA.info.name}">
                     ${brandLockup()}
+                    <span class="nav-page-title" aria-hidden="true"></span>
                 </a>
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
@@ -2569,15 +2570,80 @@ const ChurchSky = {
     },
 };
 
+/* ── HeroLine — 하위 쪽 제목 아래 한 줄(2026-12-26 사용자 확정) ─────────
+   이번 주 소식이 있는 쪽만 설명 대신 소식을 보인다. 자료에 없으면 HTML에 적힌 설명이 그대로 남는다.
+   화면이 뜬 뒤 글이 바뀌지 않도록 data.js만 쓴다(전례독서 JSON을 받지 않는다). */
+const HeroLine = {
+    render(now = new Date()) {
+        const el = document.querySelector('[data-hero-line]');
+        if (!el) return;
+        const line = this[`_${el.dataset.heroLine}`]?.(now);
+        if (!line) return;
+        el.textContent = line.text;
+        if (!line.link) return;
+        const a = document.createElement('a');
+        a.href = line.link.href;
+        a.textContent = line.link.label;
+        el.append(' ', a);
+    },
+
+    // 다가오는 주일(오늘이 주일이면 오늘). 해외에서 열어도 한국 날짜로 본다. 주보를 올릴 때 이번 주와 다음 주가 data.js에 함께 들어온다
+    _sunday(now) {
+        const seoul = new Date(now.getTime() + 9 * 36e5);
+        const wait = (7 - seoul.getUTCDay()) % 7;
+        seoul.setUTCDate(seoul.getUTCDate() + wait);
+        const month = seoul.getUTCMonth() + 1, day = seoul.getUTCDate();
+        const { currentReadings, nextReadings } = CHURCH_DATA.worship;
+        const found = [currentReadings, nextReadings].find(r => r?.date === `${seoul.getUTCFullYear()}년 ${month}월 ${day}일`);
+        return found?.week ? { month, day, week: found.week, today: !wait } : null;
+    },
+
+    // 주일 낮 12시, 예배가 끝날 때부터는 다음 주일을 안내한다
+    _worship(now) {
+        const sunday = this._sunday(new Date(now.getTime() + 12 * 36e5));
+        const time = CHURCH_DATA.worship.main.find(w => w.id === 'main')?.time?.replace(/^일요일\s*/, '').replace(/ /g, '\u00A0');   // 좁은 화면에서 「오전 / 11:00」으로 갈라지지 않게
+        return sunday && time ? { text: `${sunday.month}월 ${sunday.day}일(주일) ${time} · ${sunday.week}` } : null;
+    },
+
+    _sundays(now) {
+        const sunday = this._sunday(now);
+        return sunday && { text: `${sunday.today ? '오늘은' : '이번 주일은'} ${sunday.week}입니다.` };
+    },
+
+    // 두 주가 지난 원고는 「새」라고 하지 않고 설명을 그대로 둔다
+    _media(now) {
+        const item = CHURCH_DATA.sermons.items[0];
+        if (!item || now - new Date(`${item.date}T00:00:00+09:00`) > 14 * 864e5) return null;
+        return { text: `새 ${item.kind || '설교'}`, link: { href: `sermon-${item.pageId}.html`, label: item.title } };
+    },
+};
+
+/* ── PageTitle — 제목이 머리글 뒤로 올라가면 머리글에 그 쪽 제목을 보인다 ─────────
+   모양은 style.css .nav-page-title(휴대폰 폭만). 넓은 화면은 메뉴에 지금 쪽이 표시된다. */
+const PageTitle = {
+    watch(signal) {
+        const nav = document.getElementById('main-nav');
+        const slot = nav?.querySelector('.nav-page-title');
+        if (!slot) return;
+        nav.classList.remove('has-page-title');
+        const heading = document.querySelector('.page-hero h1');
+        if (!heading || typeof IntersectionObserver !== 'function') return;
+        const seen = new IntersectionObserver(entries => {
+            const { isIntersecting, boundingClientRect, rootBounds } = entries.at(-1);
+            const hidden = !isIntersecting && boundingClientRect.top < (rootBounds?.top ?? nav.offsetHeight);
+            if (hidden) slot.textContent = heading.textContent.trim();
+            nav.classList.toggle('has-page-title', hidden);
+        }, { rootMargin: `-${nav.offsetHeight}px 0px 0px 0px` });
+        seen.observe(heading);
+        signal.addEventListener('abort', () => seen.disconnect(), { once: true });
+    },
+};
+
 /* ── HeroPictures — 갈 쪽의 첫 화면 그림을 미리 받는다(2026-12-26) ─────────
    새 쪽이 뜬 뒤에 받으면 글이 먼저 나오고 그림 자리가 0.1~0.4초 비었다. 누르는 순간에 받기 시작해도 늦다.
-   그래서 화면에 보이는 링크가 가리키는 쪽의 그림을, 메뉴를 열면 모든 쪽 그림을 받는다.
-   그림을 바꾸면 여기 이름도 바꾼다(tests/heroPictures.test.js가 HTML과 맞춰 본다). */
+   그래서 홈으로 가는 링크가 화면에 보이거나 메뉴를 열면 홈 그림을 받는다. 하위 쪽은 그림이 없다(2026-12-26).
+   그림을 바꾸면 여기도 바꾼다(tests/heroPictures.test.js가 HTML과 맞춰 본다). */
 const HeroPictures = {
-    NAMES: {
-        'about.html': 'clergy-v8', 'community.html': 'community-v8', 'greenchurch.html': 'greenchurch-v3', 'media.html': 'media-v8',
-        'sundays.html': 'sundays', 'visit.html': 'visit-v4', 'worship.html': 'worship-v8',
-    },
     _kept: new Map(),   // 받은 그림을 놓지 않아야 새 쪽이 뜰 때까지 버려지지 않는다
 
     _source(file) {
@@ -2585,11 +2651,7 @@ const HeroPictures = {
             sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px',
             srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.isNight(Date.now()) ? 'night' : 'day'}-${w}.webp ${w}w`).join(', '),
         };
-        const name = this.NAMES[file];
-        return name && {
-            sizes: '(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px',
-            srcset: `images/hero/wide/${name}-800.webp 800w, images/hero/wide/${name}.webp 1080w`,
-        };
+        return null;
     },
 
     warm(file) {
@@ -2604,7 +2666,7 @@ const HeroPictures = {
         this._kept.set(file, img);
     },
 
-    warmAll() { ['index.html', ...Object.keys(this.NAMES)].forEach(file => this.warm(file)); },
+    warmAll() { this.warm('index.html'); },
 
     // 지금 쪽을 다 받은 뒤에 시작한다
     watch(signal) {
@@ -4540,6 +4602,8 @@ const App = {
         run('SermonReading', () => SermonReading.render(signal));
         run('SermonShare', () => SermonShare.render(signal));
         run('ReadingTools', () => ReadingTools.render(signal));
+        run('HeroLine', () => HeroLine.render());
+        run('PageTitle', () => PageTitle.watch(signal));
         run('HeroPictures', () => HeroPictures.watch(signal));
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
