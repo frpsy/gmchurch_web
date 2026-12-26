@@ -2087,10 +2087,11 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     :root { --nav-h: 60px; }   /* 휴대폰은 로고(40px) 위아래 여백만 10px로 줄여 본문을 넓힌다. PC는 68px(2026-12-24) */
     .nav-inner { gap: 0.55rem; }
     .nav-logo { flex-shrink: 1; min-width: 0; }
+    #nav-menu-trigger { margin-right: -0.9rem; }   /* ☰ 그림의 오른쪽 끝을 본문·제목 화살표와 같은 선에 둔다. 누르는 자리 44px는 그대로(2026-12-26) */
 }
-/* 아주 좁은 폰(320~359px): 교회 이름이 두 줄로 깨지지 않게 머리글의 여백과 이름만 조금 줄인다(누르는 영역 44px 유지) */
+/* 아주 좁은 폰(320~359px): 교회 이름이 두 줄로 깨지지 않게 머리글의 간격만 조금 줄인다(누르는 영역 44px 유지) */
 @media (max-width: 359px) {
-    #main-nav .nav-inner { gap: 0.25rem; padding-inline: 0.75rem; }
+    #main-nav .nav-inner { gap: 0.25rem; padding-inline: 1rem; }
     #main-nav .nav-actions { gap: 0; }
     #main-nav .nav-logo { gap: 0.5rem; }
 }
@@ -5015,8 +5016,8 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     .gc-page-nav .container { padding-inline: 0; }
     /* 좁은 화면에서는 네 칸이 한 줄에 들어갈 만큼만 줄인다. 넘치면 겹치지 않고 가로로 스크롤된다 */
     .gc-nav-link { --tab-pad: clamp(0.6875rem, calc((100vw - 14.25rem) / 8), 1rem); padding-block: 0.75rem; font-size: var(--fs-label); }
-    /* 교회 소개는 여섯 칸 */
-    .gc-nav-link[data-about-section] { --tab-pad: clamp(0.25rem, calc((100vw - 16.5rem) / 12), 1rem); }
+    /* 교회 소개는 여섯 칸. 첫 칸의 알약이 카드 왼쪽 선(16px)에서 시작하게 양옆을 남긴다(2026-12-26) */
+    .gc-nav-link[data-about-section] { --tab-pad: clamp(0.29rem, calc((100vw - 17.9rem) / 12), 1rem); }
 }
 
 /* 주소의 #구역으로 바로 열면 브라우저의 기본 이동과 App._scrollToHash가 겹친다. 어느 쪽이 나중이어도 같은 자리에
@@ -5701,6 +5702,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     .liturgy-guide { margin-top: 1.5rem; }
     .liturgy-section { margin-bottom: 3rem; }
     .anglican-body, .minister-category, .philosophy-intro { margin-bottom: 1.75rem; }
+    .church-mottoes { margin-bottom: 1.75rem; }
     .philosophy-closing, .logo-refs, .emmaus-stages { margin-top: 1.75rem; }
     .logo-anglican { margin-top: 2.25rem; padding-top: 1.75rem; }
     .faq-cat, .links-group { margin-bottom: 2rem; }
@@ -5854,7 +5856,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     vertical-align: 0;
 }
 /* 흰 구역의 회백 카드 안에서는 버튼과 아이콘 원이 묻히지 않게 흰 면으로 뒤집는다 */
-:is(.gc-section-alt, .section--white) :is(.story-value, .info-card, .resource-card, .space-item, .anglican-pillar, .emmaus-stage)
+:is(.gc-section-alt, .section--white) :is(.story-value, .info-card, .resource-card, .space-item, .anglican-pillar, .emmaus-stage, .bishop-card, .clergy-card)
     :is(.more-toggle, .btn-next:not(.btn-next--primary), .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .space-icon, .emmaus-join-icon) { background: var(--white); }
 
 /* ── M3 카드 상호작용 (docs/design-material-plan.md 2단계) ──────
@@ -6688,14 +6690,14 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-overlay-panel { width: 100%; height: 100vh; height: 100svh; max-height: none; margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
     .menu-overlay-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0 1rem; border-bottom: 0; }
     .menu-overlay-logo { display: flex; align-items: center; gap: 0.7rem; height: var(--nav-h); color: var(--heading); }
-    .menu-overlay-close { margin-right: -0.25rem; color: var(--heading); }
+    .menu-overlay-close { margin-right: -1rem; color: var(--heading); }
     .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
     .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
     .menu-sitemap { display: block; }
     /* 꺾쇠로 펼치면 아래 줄이 비켜나며 목록이 드러난다. 항목을 투명에서 하나씩 띄우면 누른 순간 자리가 하얗게 비어 깜박였다(2026-12-25) */
     .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; background: var(--white); }
     .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0 0 0 -0.5rem; padding: 0 0.75rem; border: 0; font-size: var(--fs-sub); font-weight: 700; letter-spacing: -0.02em; }
-    .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
+    .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 -1rem 0 1rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
     .menu-sitemap-toggle::before { content: ""; width: 10px; height: 16px; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--dur) var(--ease-out); }
     .menu-sitemap-toggle[aria-expanded="true"]::before { transform: rotate(-90deg); }
     .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
