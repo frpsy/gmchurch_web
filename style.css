@@ -1832,9 +1832,9 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     white-space: nowrap;
     text-decoration: none;
 }
-/* 꺾쇠는 이 글자 링크에만 둔다. 줄·카드·타일마다 달면 한 화면에 열 개가 넘는다(2026-12-25 사용자 지적) */
+/* 홈 링크는 같은 꺾쇠를 쓰고, 목록에서는 원 없이 차분한 회색으로 표시한다. */
 .home-hero-when-link::before,
-.home-sermon-list a::after,
+.home .home-worship-list a[href]::after,
 .home-end-links a::after,
 .home-more-link::after {
     content: "";
@@ -1848,10 +1848,14 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 /* 예배 시간의 ::after는 터치 영역 확장용으로 남긴다. */
 .home-hero-when-link::before { order: 1; }
-.home-sermon-list a { grid-template-columns: minmax(0, 1fr) 1.5rem; }
-.home-sermon-list a::after { grid-area: 1 / 2 / 3 / 3; place-self: center end; }
+.home .home-worship-list a[href] { grid-template-columns: minmax(0, 1fr) 1rem; }
+.home .home-worship-list a[href]::after {
+    grid-area: 1 / 2 / 3 / 3;
+    place-self: center end;
+    color: color-mix(in srgb, var(--text-muted) 80%, transparent);
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .home-hero-when-link:hover::before, .home-sermon-list a:hover::after, .home-end-links a:hover::after { transform: translateX(2px); }
+    .home-hero-when-link:hover::before, .home-end-links a:hover::after { transform: translateX(2px); }
 }
 @media (hover: hover) { .home-more-link:hover { text-decoration: underline; text-underline-offset: 0.25em; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .home-more-link:hover::after { transform: translateX(3px); } }
@@ -1966,6 +1970,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 }
 /* 설명은 제목보다 한 톤 옅게, 크기는 15px(2026-12-25) */
 .home-worship-summary { color: var(--text-muted); font-size: var(--fs-desc); line-height: 1.5; text-wrap: pretty; }
+.home .home-worship-summary { text-wrap: balance; }
 /* 최근 설교의 봉독 구절: 설교 목록 카드와 같은 작은 회색 글씨, 구절마다 묶어 가운데서 끊기지 않게(2026-12-08, 대형교회 조사·Codex 선정) */
 .home-worship-meta { color: var(--md-primary); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
