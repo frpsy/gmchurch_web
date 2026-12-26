@@ -14,7 +14,8 @@ from itertools import chain
 from pathlib import Path
 
 U = 'http://t.test/jubo/?date='
-WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!e.closest('.sr,dialog,.reel')&&e.getBoundingClientRect().right>b+1).map(e=>e.className||e.tagName).slice(0,3)}"""
+# #ctaMain i는 단추 테두리를 도는 빛이다. 단추가 잘라 내므로(overflow:hidden) 넘쳐 보이지 않는다
+WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!e.closest('.sr,dialog,.reel,#ctaMain i')&&e.getBoundingClientRect().right>b+1).map(e=>e.className||e.tagName).slice(0,3)}"""
 # .cpy·.jmp는 보이는 크기는 작지만 ::after로 위아래 8px씩 더 눌린다. 글 속 링크는 뺀다
 SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.quick a,.now-row button')].filter(e=>e.getClientRects().length&&!e.matches('.cpy')&&(e.offsetHeight<44||e.offsetWidth<44)).map(e=>(e.id||e.className)+e.offsetWidth+'x'+e.offsetHeight).slice(0,3)"""
 
