@@ -237,8 +237,14 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .now-row .tip{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .now-row button{flex:none;width:44px;height:44px;margin-right:-4px;padding:0;background:none;color:var(--ink-2)}
 #nowSize:not([hidden]){display:grid;place-items:center}
-.now-row #foldBtn{position:relative;z-index:0;width:auto;margin:0;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap}
-.now-row #foldBtn::before{content:"";position:absolute;inset:6px 0;z-index:-1;border-radius:10px;background:var(--card)}
+/* 두 단추는 같은 흰 바탕으로 짝을 맞춘다. 보이는 높이는 32px, 누르는 곳은 44px다(2026-12-26) */
+.now-row button{position:relative;z-index:0}
+.now-row button::before{content:"";position:absolute;inset:6px 0;z-index:-1;border-radius:10px;background:var(--card)}
+.now-row button:active{opacity:.55}
+.now-row #foldBtn{width:auto;margin:0;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.now-row #nowSize{margin-left:-4px}
+.now-row #nowSize::before{inset:6px 4px}
+.now-row .ic{width:20px;height:20px}
 .bar{display:none;height:3px;margin-top:8px;border-radius:3px;background:var(--seg);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--fill);transform:scaleX(0);transform-origin:0 0;transition:transform .2s}
 @media screen{html[data-flow] .bar{display:block}}
@@ -451,7 +457,7 @@ html:has(dialog[open]){overflow:hidden}
 </head>
 <body>
   <!-- 톱니바퀴는 이 화면에만 쓴다. 공용 icons.svg는 공식 서버가 7일 캐시해, 거기에 더하면 옛 파일에서 빈칸이 된다 -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M10.3 5.1L10.6 2.5L13.4 2.5L13.7 5.1L15.7 5.9L17.7 4.3L19.7 6.3L18.1 8.3L18.9 10.3L21.5 10.6L21.5 13.4L18.9 13.7L18.1 15.7L19.7 17.7L17.7 19.7L15.7 18.1L13.7 18.9L13.4 21.5L10.6 21.5L10.3 18.9L8.3 18.1L6.3 19.7L4.3 17.7L5.9 15.7L5.1 13.7L2.5 13.4L2.5 10.6L5.1 10.3L5.9 8.3L4.3 6.3L6.3 4.3L8.3 5.9Z"/><circle cx="12" cy="12" r="3.1"/></symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10.03 3.87Q10.5 2.52 12 2.52Q13.5 2.52 13.97 3.87Q14.44 5.23 15.54 5.86Q16.65 6.5 18.05 6.23Q19.46 5.96 20.21 7.26Q20.96 8.56 20.02 9.64Q19.09 10.72 19.09 12Q19.09 13.28 20.02 14.36Q20.96 15.44 20.21 16.74Q19.46 18.04 18.05 17.77Q16.65 17.5 15.54 18.14Q14.44 18.77 13.97 20.13Q13.5 21.48 12 21.48Q10.5 21.48 10.03 20.13Q9.56 18.77 8.46 18.14Q7.35 17.5 5.95 17.77Q4.54 18.04 3.79 16.74Q3.04 15.44 3.98 14.36Q4.91 13.28 4.91 12Q4.91 10.72 3.98 9.64Q3.04 8.56 3.79 7.26Q4.54 5.96 5.95 6.23Q7.35 6.5 8.46 5.86Q9.56 5.23 10.03 3.87Z"/><circle cx="12" cy="12" r="3"/></symbol></svg>
   <header class="appbar">
     <div class="wrap">
       <div class="brand"><p id="sub">대한성공회 광명교회</p><h1 id="ttl" tabindex="-1">주보</h1></div>
@@ -1052,6 +1058,25 @@ html:has(dialog[open]){overflow:hidden}
   // el이 커지거나 작아진 뒤에도 읽던 줄(위에서 130px)이 제자리에 남게 옮긴다. was는 바뀌기 전 자리다
   const stay = (el, was) => { const a = el.getBoundingClientRect(); window.scrollBy(0, was.top < 130 ? a.top - 130 + (130 - was.top) / was.height * a.height : a.top - was.top); };
 
+  // 읽던 문단이나 악보와 그 자리. 글자 크기를 바꾸거나, 휴대폰을 돌리거나, 다른 구역에 다녀올 때 기준으로 쓴다
+  const reading = () => {
+    const el = window.scrollY > 8 && [...document.querySelectorAll('.item > a,:is(.item,#item) :is(.itop,.tx,.plain,.hint,.prayer,.reading sup,.ln,.score),.news article,.kv')].find(x => x.getClientRects().length && x.getBoundingClientRect().bottom > 130);
+    return el ? { el, was: el.getBoundingClientRect() } : null;
+  };
+  // 휴대폰을 돌리면 글줄이 다시 짜여 읽던 대목이 밀린다. 돌리기 전에 읽던 곳을 찾아간다(2026-12-26).
+  // 돌린 뒤 움직이지 않았으면 처음 자리를 그대로 기억해, 다시 세웠을 때 제자리로 온다
+  (() => {
+    let spot = null, turned = false, put = 0, timer = 0, width = innerWidth;
+    ['touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { turned = false; }, { passive: true }));
+    window.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(() => { if (turned && Math.abs(window.scrollY - put) < 9) return; turned = false; spot = reading(); }, 200); }, { passive: true });
+    const back = () => { if (turned && spot?.el.isConnected && spot.el.getClientRects().length) stay(spot.el, spot.was); put = window.scrollY; };
+    window.addEventListener('resize', () => {
+      if (innerWidth === width) return; // 주소창이 접히는 것은 돌린 것이 아니다
+      width = innerWidth; turned = true; clearTimeout(timer);
+      back(); setTimeout(back, 300);
+    });
+  })();
+
   // 창을 열 때 기록을 하나 쌓아 둔다. 뒤로 가면 주보를 떠나지 않고 창만 닫힌다.
   // 순서별로 보기의 첫 화면에서도 같다. 전에는 설정을 연 채 뒤로 가면 주보가 닫혔다(2026-12-25)
   function openDialog(d) {
@@ -1110,7 +1135,7 @@ html:has(dialog[open]){overflow:hidden}
       if (next === flow) return;
       // 보던 순서를 바뀐 화면에서도 이어서 본다
       const i = view === 'item' ? cur : view === 'all' && tabsEl.getBoundingClientRect().top <= 1 ? topRow() : -1;
-      flow = next; setFold(false); forget();
+      flow = next; origin = null; setFold(false); forget();
       try { localStorage.setItem('jubo-view', flow ? 'all' : 'step'); } catch {}
       history.replaceState(null, '', i >= 0 ? `#item-${i + 1}` : location.pathname + location.search);
       document.getElementById('sheet').close();
@@ -1262,6 +1287,22 @@ html:has(dialog[open]){overflow:hidden}
       history[replace ? 'replaceState' : 'pushState']({ inApp: replace ? !!history.state?.inApp : true }, '', hash || location.pathname + location.search);
       show();
     };
+    // 한 번에 보기에서 구역을 누른 뒤 뒤로 가면 읽던 자리로 돌아온다. 전에는 순서지가 닫혔다(2026-12-26).
+    // 옮겨 간 곳에서 화면 두 장 넘게 읽어 나갔으면 평소처럼 나간다
+    let origin = null, landed = 0;
+    const visit = id => {
+      if (!origin || Math.abs(window.scrollY - landed) > 8) origin = reading() || { top: true };
+      jump(id);
+      landed = window.scrollY;
+      if (!history.state?.jump) history.pushState({ ...history.state, jump: true }, '');
+    };
+    const comeBack = () => {
+      const o = origin;
+      origin = null;
+      if (Math.abs(window.scrollY - landed) > innerHeight * 2) return history.back();
+      if (o.top) window.scrollTo(0, 0); else stay(o.el, o.was);
+      lightRow(-1);
+    };
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     // 악보나 설정 창이 열려 있을 때 뒤로 가면 창만 닫고 읽던 화면에 머문다
     let quiet = false;
@@ -1278,7 +1319,7 @@ html:has(dialog[open]){overflow:hidden}
         if (location.href !== here.url) history.replaceState(here.state, '', here.url);
         return;
       }
-      if (open) open.close(); else if (location.href !== here.url) show();
+      if (open) open.close(); else if (location.href !== here.url) show(); else if (flow && origin && !history.state?.jump) comeBack();
     });
     window.addEventListener('pagehide', remember);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') remember(); });
@@ -1296,7 +1337,7 @@ html:has(dialog[open]){overflow:hidden}
         if (!opened.delete(i)) opened.add(i);
         return setFold(true);
       }
-      if (flow) return jump(hash.slice(1));
+      if (flow) return visit(hash.slice(1));
       // 같은 화면 안의 구역 이동은 기록을 남기지 않고 그 자리로 간다
       if (hash.startsWith('#part-')) { lightPart(+hash.slice(6) - 1); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
       else go(hash);
@@ -1313,8 +1354,9 @@ html:has(dialog[open]){overflow:hidden}
     });
     prevBtn.addEventListener('click', () => { if (view === 'all') { forget(); cta.hidden = true; } else if (view === 'home') go('#order'); else go(`#item-${cur}`, true); });
     show(true);
-    // 창을 연 채 화면이 꺼졌다가 주보가 새로 열리면 창은 닫히고 기록만 남는다. 걷어 내야 「뒤로」가 헛돌지 않는다
-    if (history.state?.dlg) { quiet = true; history.back(); }
+    // 창을 연 채(또는 구역을 옮긴 채) 화면이 꺼졌다가 주보가 새로 열리면 기록만 남는다. 걷어 내야 「뒤로」가 헛돌지 않는다
+    const stale = !!history.state?.dlg + !!history.state?.jump;
+    if (stale) { quiet = true; history.go(-stale); }
   }
 
   // 주보를 보는 동안 화면이 꺼지지 않게 한다(기도·설교 중 잠금 풀기 방지, 2026-12-25 모든 날짜로 넓힘).
@@ -1365,9 +1407,9 @@ html:has(dialog[open]){overflow:hidden}
     if (next === size) return;
     // 글자가 커지면 글이 길어진다. 읽던 순서의 같은 대목이 제자리에 남게 한다
     // 읽던 문단이나 악보가 기준이다. 첫 화면에서는 읽던 소식을 쓴다
-    const at = window.scrollY > 8 && [...document.querySelectorAll('.item > a,:is(.item,#item) :is(.itop,.tx,.plain,.hint,.prayer,.reading sup,.ln,.score),.news article,.kv')].find(x => x.getClientRects().length && x.getBoundingClientRect().bottom > 130), was = at && at.getBoundingClientRect();
+    const at = reading();
     size = next; applySize();
-    if (at) stay(at, was);
+    if (at) stay(at.el, at.was);
     try { localStorage.setItem('jubo-size', String(size)); } catch {}
   }));
   const sheet = document.getElementById('sheet');
