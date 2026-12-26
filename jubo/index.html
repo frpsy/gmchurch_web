@@ -453,7 +453,8 @@ html:has(dialog[open]){overflow:hidden}
 .vbtn:active{background:rgba(255,255,255,.28)}
 .vbtn.primary{background:#fff;color:#111}
 .vbtn[aria-pressed="true"]{background:rgba(255,255,255,.3)}
-.vbody{flex:1;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + var(--safe-b));background:#111;cursor:zoom-out}
+/* 눕히면 악보를 카메라 구멍 안쪽으로 들인다(2026-12-27) */
+.vbody{flex:1;display:flex;margin:0 var(--safe-r) 0 var(--safe-l);overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + var(--safe-b));background:#111;cursor:zoom-out}
 #viewerPages{flex:none;width:100%;margin:auto 0}
 #viewerPages div{background:#fff}
 #viewerPages div+div{margin-top:12px}
@@ -998,7 +999,7 @@ html:has(dialog[open]){overflow:hidden}
       const b = e.target.closest('.score');
       if (b?.classList.contains('bad')) { toast('악보를 다시 받고 있습니다'); b.querySelectorAll('img[data-miss]').forEach(again); return; }
       if (!b || !viewer.showModal) return;
-      opener = b; savedY = window.scrollY; savedAt = b.getBoundingClientRect(); savedW = innerWidth;
+      opener = b; savedY = window.scrollY; savedAt = place(b); savedW = innerWidth;
       // 바로 이어지는 악보(다음 쪽, 다음 곡)는 함께 열어, 노래하는 동안 닫지 않고 아래로 밀어 본다(2026-12-26).
       // 사이에 기도문이 있으면 잇지 않는다. 누른 악보가 맨 위에 오게 연다
       const run = [b];
@@ -1104,13 +1105,17 @@ html:has(dialog[open]){overflow:hidden}
   // 값이 null이면 속성을 지운다
   const setAttr = (el, name, v) => { if (v === null) el.removeAttribute(name); else el.setAttribute(name, v); };
 
-  // el이 커지거나 작아진 뒤에도 읽던 줄(위에서 130px)이 제자리에 남게 옮긴다. was는 바뀌기 전 자리다
-  const stay = (el, was) => { const a = el.getBoundingClientRect(); window.scrollBy(0, was.top < 130 ? a.top - 130 + (130 - was.top) / was.height * a.height : a.top - was.top); };
+  // 읽는 줄은 머리줄 바로 아래다. 눕히면 머리줄이 한 줄로 줄어 더 위에서 읽는다(2026-12-27)
+  const line = () => matchMedia('(orientation:landscape) and (max-height:480px)').matches ? 82 : 130;
+  const place = el => { const { top, height } = el.getBoundingClientRect(); return { top, height, line: line() }; };
+  // el이 커지거나 작아지거나 휴대폰을 돌린 뒤에도 읽던 줄이 머리줄 아래 제자리에 남게 옮긴다. was는 바뀌기 전 자리(place)다
+  const stay = (el, was) => { const a = el.getBoundingClientRect(), d = was.line - was.top; window.scrollBy(0, a.top - line() + (d > 0 ? d / was.height * a.height : d)); };
 
   // 읽던 문단이나 악보와 그 자리. 글자 크기를 바꾸거나, 휴대폰을 돌리거나, 다른 구역에 다녀올 때 기준으로 쓴다
   const reading = () => {
-    const el = window.scrollY > 8 && [...document.querySelectorAll('.item > a,:is(.item,#item) :is(.itop,.tx,.plain,.hint,.prayer,.reading sup,.ln,.score),.news article,.kv')].find(x => x.getClientRects().length && x.getBoundingClientRect().bottom > 130);
-    return el ? { el, was: el.getBoundingClientRect() } : null;
+    const y = line();
+    const el = window.scrollY > 8 && [...document.querySelectorAll('.item > a,:is(.item,#item) :is(.itop,.tx,.plain,.hint,.prayer,.reading sup,.ln,.score),.news article,.kv')].find(x => x.getClientRects().length && x.getBoundingClientRect().bottom > y);
+    return el ? { el, was: place(el) } : null;
   };
   // 휴대폰을 돌리면 글줄이 다시 짜여 읽던 대목이 밀린다. 돌리기 전에 읽던 곳을 찾아간다(2026-12-26).
   // 돌린 뒤 움직이지 않았으면 처음 자리를 그대로 기억해, 다시 세웠을 때 제자리로 온다
