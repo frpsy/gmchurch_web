@@ -436,7 +436,9 @@ html:has(dialog[open]){overflow:hidden}
 .vbtn.primary{background:#fff;color:#111}
 .vbtn[aria-pressed="true"]{background:rgba(255,255,255,.3)}
 .vbody{flex:1;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + var(--safe-b));background:#111;cursor:zoom-out}
-#viewerPages{flex:none;width:100%;margin:auto 0;background:#fff}
+#viewerPages{flex:none;width:100%;margin:auto 0}
+#viewerPages div{background:#fff}
+#viewerPages div+div{margin-top:12px}
 #viewerPages img{display:block;width:100%;height:auto}
 /* 가로 화면은 맞춤 크기가 이미 두 배 넘게 크다. 1100px에서 멈춰 한 줄이 화면을 크게 벗어나지 않게 한다 */
 .vbody.z #viewerPages{width:max(100%,min(200%,1100px))}
@@ -947,7 +949,13 @@ html:has(dialog[open]){overflow:hidden}
 
     // 악보 크게 보기
     const viewer = document.getElementById('viewer'), vPages = document.getElementById('viewerPages'), vBody = document.getElementById('viewerBody'), vZoom = document.getElementById('viewerZoom');
-    const setZoom = on => { const at = vBody.scrollTop / vBody.scrollHeight; vBody.classList.toggle('z', on); vBody.scrollTop = at * vBody.scrollHeight; /* 보던 줄을 지킨다 */ vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
+    // 보던 악보와 그 안의 자리(0~1). 크기를 바꾸거나 휴대폰을 돌려도 보던 줄을 지킨다
+    const vSpot = () => {
+      const y = vBody.getBoundingClientRect().top, el = [...vPages.children].find(x => x.getBoundingClientRect().bottom > y + 1), box = el?.getBoundingClientRect();
+      return el ? { el, at: (y - box.top) / box.height } : null;
+    };
+    const vGo = o => { if (!o) return; const box = o.el.getBoundingClientRect(); vBody.scrollTop += box.top + o.at * box.height - vBody.getBoundingClientRect().top; };
+    const setZoom = on => { const o = vSpot(); vBody.classList.toggle('z', on); vGo(o); vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
     // 열 때 읽던 자리를 기억하고, 닫을 때 그 자리로 돌아간다(2026-11-29 사용자 요청).
     // 악보나 빈 곳을 한 번 누르면 닫힌다. 확대한 악보를 끌어 옮길 때는 닫지 않는다(10px 넘게 움직이면 누름이 아니다)
     // 말씀 복사: 누르면 본문(출처 포함)을 복사하고 단추 글자가 잠깐 「복사됨」으로 바뀐다
@@ -961,15 +969,33 @@ html:has(dialog[open]){overflow:hidden}
         clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
       } else toast('복사하지 못했습니다. 본문을 길게 눌러 복사해 주세요');
     });
+    let vAt = null, vW = innerWidth;
     let opener = null, savedY = 0, savedAt = null, savedW = 0, down = null;
     app.addEventListener('click', e => {
       const b = e.target.closest('.score');
       if (b?.classList.contains('bad')) { toast('악보를 다시 받고 있습니다'); b.querySelectorAll('img[data-miss]').forEach(again); return; }
       if (!b || !viewer.showModal) return;
       opener = b; savedY = window.scrollY; savedAt = b.getBoundingClientRect(); savedW = innerWidth;
-      vPages.replaceChildren(...[...b.querySelectorAll('img')].map(i => i.cloneNode()));
+      // 바로 이어지는 악보(다음 쪽, 다음 곡)는 함께 열어, 노래하는 동안 닫지 않고 아래로 밀어 본다(2026-12-26).
+      // 사이에 기도문이 있으면 잇지 않는다. 누른 악보가 맨 위에 오게 연다
+      const run = [b];
+      for (let x = b; (x = x.previousElementSibling)?.matches('.score:not(.bad)');) run.unshift(x);
+      for (let x = b; (x = x.nextElementSibling)?.matches('.score:not(.bad)');) run.push(x);
+      vPages.replaceChildren(...run.map(c => { const d = document.createElement('div'); d.append(...[...c.querySelectorAll('img')].map(i => i.cloneNode())); return d; }));
       document.getElementById('viewerTitle').textContent = b.dataset.title.replace(/ 악보/, '');
-      setZoom(false); vBody.scrollTo(0, 0); openDialog(viewer);
+      setZoom(false); openDialog(viewer);
+      vBody.scrollTo(0, 0);
+      const k = run.indexOf(b), el = vPages.children[k];
+      // 짧은 끝 악보를 눌러도 맨 위까지 올라오게 아래를 비워 둔다
+      vPages.style.paddingBottom = k ? `${Math.max(0, vBody.clientHeight - (vPages.lastChild.getBoundingClientRect().bottom - el.getBoundingClientRect().top))}px` : '';
+      if (k) vGo({ el, at: 0 });
+      vAt = vSpot();
+    });
+    vBody.addEventListener('scroll', () => { if (innerWidth === vW) vAt = vSpot(); }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (innerWidth === vW) return;
+      vW = innerWidth;
+      if (viewer.open) vGo(vAt);
     });
     vBody.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, sx: vBody.scrollLeft, sy: vBody.scrollTop }; });
     vBody.addEventListener('click', e => {

@@ -118,7 +118,8 @@ describe('순서지 새 디자인', () => {
     });
 
     it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
-        expect(html).toContain('vBody.scrollTop = at * vBody.scrollHeight');
+        expect(html).toContain("const o = vSpot(); vBody.classList.toggle('z', on); vGo(o);");
+        expect(html).toContain('if (viewer.open) vGo(vAt);');
         expect(html).toContain('width:max(100%,min(200%,1100px))');
     });
 

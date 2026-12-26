@@ -104,6 +104,17 @@ def weak(job):
                 top = pg.evaluate(f"{last}.getBoundingClientRect().top")
                 ok(150 < top < 250, f'악보를 크게 본 채 눕혔다 닫으면 그 악보가 {top:.0f}px로 밀림')
                 pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(300)
+            # 붙어 있는 악보는 이어서 열리고, 누른 악보가 맨 위에 온다. 크게 본 채 돌려도 보던 줄이 남는다(2026-12-26)
+            if pg.evaluate("(()=>{const x=document.querySelector('#order .score + .score');x?.click();return !!x})()"):
+                pg.wait_for_timeout(400)
+                spot = "(()=>{const y=viewerBody.getBoundingClientRect().top,b=viewerPages.children[1]?.getBoundingClientRect();return b?(y-b.top)/b.height:9})()"
+                ok(abs(pg.evaluate(spot)) < .02, '이어진 악보에서 누른 악보가 맨 위에 오지 않음')
+                pg.tap('#viewerZoom'); pg.evaluate("viewerBody.scrollTop+=viewerPages.children[1].offsetHeight*.3"); pg.wait_for_timeout(300)
+                was = pg.evaluate(spot)
+                pg.set_viewport_size({'width': 844, 'height': 340}); pg.wait_for_timeout(400)
+                ok(abs(pg.evaluate(spot) - was) < .03, f'크게 본 채 눕히면 보던 줄이 {was:.2f}에서 {pg.evaluate(spot):.2f}로 밀림')
+                pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(300)
+                pg.tap('#viewerClose'); pg.wait_for_timeout(400)
             pg.evaluate("document.querySelector('.tab[href=\"#part-3\"]')?.click()"); pg.wait_for_timeout(500)
             pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(400)
             ok(pg.inner_text('#nowName') == '예배 순서', '맨 위로 돌아가도 지금 순서가 그대로 남음')
