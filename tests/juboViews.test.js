@@ -212,4 +212,11 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain("t.focus({ preventScroll: true, focusVisible: false });");
         expect(html).not.toContain("$('navBack')).focus(");
     });
+
+    it('설정 창의 보는 방식도 그림으로 알린다', () => {
+        const seg = html.slice(html.indexOf('id="modeSeg"'), html.indexOf('id="shareBtn"'));
+        expect(seg.match(/class="ph" aria-hidden="true"/g)).toHaveLength(2);
+        expect(seg).toContain('<b>한 번에 보기</b>');
+        expect(seg).toContain('<b>순서별로 보기</b>');
+    });
 });
