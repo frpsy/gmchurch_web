@@ -1659,8 +1659,7 @@ html[data-theme="dark"] .lit-current-tag {
     font-size: var(--fs-body);
     font-weight: 600;
 }
-.home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--md-primary) 40%, transparent); text-underline-offset: 0.3em; }
-@media (hover: hover) { .home-hero-when-link:hover { text-decoration-color: var(--md-primary); } }
+.home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; white-space: nowrap; text-decoration: none; }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--heading); }
 .home-hero-visit .home-actions { max-width: 22rem; }
 .home-hero-notice {
