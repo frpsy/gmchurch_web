@@ -206,4 +206,10 @@ describe('순서지 새 디자인', () => {
         expect(html).toMatch(/html\[data-flow\] :is\([^)]*#newsRow/);
         expect(html).toContain('${cur + 1}/${rows.length}` : \'소식\'');
     });
+
+    it('화면 읽어주기는 옮겨 간 곳부터 읽는다', () => {
+        expect(html).toContain('<b id="navTitle" tabindex="-1">');
+        expect(html).toContain("t.focus({ preventScroll: true, focusVisible: false });");
+        expect(html).not.toContain("$('navBack')).focus(");
+    });
 });
