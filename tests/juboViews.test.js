@@ -117,9 +117,10 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain("'#app img[data-miss]').forEach(again)");
     });
 
-    it('첫 화면 단추는 세 번만 움직이고, 누르는 동안과 움직임 줄이기에서는 멈춘다', () => {
-        expect(css).toMatch(/prefers-reduced-motion:no-preference\)\{\s*html\[data-view="home"\] \.cta \.main:not\(:active\)\{[^}]*animation:nudge [^}]* 3\}/);
-        expect(css).toMatch(/\.main:not\(:active\)::after\{[^}]*animation:ripple [^}]* 3\}/);
+    it('첫 화면 단추는 테두리로 눈에 띄게 하고, 물결은 다섯 번만 번진다', () => {
+        expect(css).toMatch(/\.cta \.main::after\{box-shadow:0 0 0 3px var\(--bg\),0 0 0 6px var\(--[\w-]+\)\}/);
+        expect(css).toMatch(/prefers-reduced-motion:no-preference\)\{\s*html\[data-view="home"\] \.cta \.main:not\(:active\)::before\{[^}]*animation:ring [^}]* 5\}/);
+        expect(css).not.toContain('@keyframes nudge');
     });
 
     it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
