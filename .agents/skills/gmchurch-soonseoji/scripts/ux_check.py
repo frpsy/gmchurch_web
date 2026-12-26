@@ -351,7 +351,32 @@ def run(job):
                     w(360); pg.tap('#ctaMain'); w(370)
                 else:
                     js("document.getElementById('ctaMain').click()"); w(40)
+            # 예배 순서에 교회소식이 없는 주보는 마지막 순서 다음에 소식이 이어진다(2026-12-26)
+            lone = js("!!document.getElementById('newsRow')")
+            has = js("!!document.querySelector('.tab[href=\"#news\"]')")
+            ok(lone == (has and not js("[...document.querySelectorAll('.item .lbl b')].some(e=>e.textContent==='교회소식')")), '순서 뒤에 이은 소식이 빠지거나 두 번 나옴')
+            if lone:
+                ok(view() == 'item' and pg.inner_text('#navTitle') == '소식' and js("document.querySelectorAll('#item .news article').length") > 0, '마지막 순서 다음에 소식이 안 나옴')
+                look('순서 뒤의 소식')
+                pg.reload(); w(700)
+                ok(view() == 'item' and pg.inner_text('#navTitle') == '소식', '소식에서 새로고침하면 다른 화면')
+                pg.tap('#ctaPrev'); w(400)
+                ok(f'{n}/{n}' in pg.inner_text('#navTitle'), '소식에서 「이전」을 눌러도 마지막 순서가 아님')
+                pg.tap('#ctaMain'); w(400); pg.tap('#ctaMain'); w(400)
             ok(view() == 'home' and '예배 순서' in pg.inner_text('#ctaMain'), '끝까지 본 뒤 첫 화면이 아님')
+            if has:
+                # 목록의 「소식」은 소식 화면을 열고, 뒤로 가면 보던 자리로 돌아온다
+                pg.tap('#ctaMain'); w(400); js("scrollTo(0,300)"); w(100); was = js('scrollY')
+                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
+                ok(view() == 'item' and js("document.querySelectorAll('#item .news article').length") > 0, '목록의 「소식」이 소식 화면을 열지 않음')
+                pg.tap('#navBack'); w(400)
+                ok(view() == 'order' and abs(js('scrollY') - was) < 2, '소식에서 뒤로 가면 목록의 보던 자리가 아님')
+                # 소식을 보다 한 번에 보기로 바꾸면 소식 자리에서 이어 본다
+                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
+                pg.tap('#navSize'); w(300); pg.tap('#modeSeg [data-mode="all"]'); w(600)
+                ok(pg.inner_text('#nowName') == '교회소식', '소식을 보다 한 번에 보기로 바꾸면 다른 자리')
+                pg.tap('#nowSize'); w(300); pg.tap('#modeSeg [data-mode="step"]'); w(500)
+                js("localStorage.removeItem('jubo-last')"); pg.evaluate("location.hash=''"); w(400)
             # 하나 보고 뒤로 가면 목록의 그 줄, 새로고침해도 그 순서
             pg.tap('#ctaMain'); w(400)
             js("document.querySelectorAll('.item > a')[4].click()"); w(400)

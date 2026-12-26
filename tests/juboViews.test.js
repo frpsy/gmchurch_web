@@ -69,7 +69,7 @@ describe('순서지 새 디자인', () => {
         expect(css).toContain('html[data-flow] .item > .body{display:block');
         expect(html).toContain("localStorage.getItem('jubo-view') !== 'step'");
         // 악보가 늦게 떠도 같은 자리를 찾도록 순서 번호와 거리로 기억한다
-        expect(html).toContain('rows[l.i].getBoundingClientRect().top - (l.f ? l.d');
+        expect(html).toContain("(rows[l.i] || $('news')).getBoundingClientRect().top - (l.f ? l.d");
     });
 
     // 2026-12-25 사용자 확정: 처음 온 분께 보는 방식을 움직이는 그림으로 알리되 본문은 막지 않는다
@@ -196,5 +196,14 @@ describe('순서지 새 디자인', () => {
     it('표지의 집전·설교·예식은 이름표를 붙여 한 줄씩 나눈다', () => {
         expect(html).toContain('<dl class="facts">');
         for (const k of ['집전·설교', '설교', '예식']) expect(html).toContain(`'${k}'`);
+    });
+
+    it('순서별로 보기에서도 소식까지 넘겨 본다', () => {
+        // 예배 순서에 교회소식이 없는 주보만 마지막 순서 다음에 잇고, 번호에는 넣지 않는다
+        expect(html).toContain("const lone = ctx.hasNews && !flat.some(x => x.it.label === '교회소식');");
+        expect(html).toContain('setupViews(app, steps,');
+        expect(html).toContain('id="newsRow"');
+        expect(html).toMatch(/html\[data-flow\] :is\([^)]*#newsRow/);
+        expect(html).toContain('${cur + 1}/${rows.length}` : \'소식\'');
     });
 });
