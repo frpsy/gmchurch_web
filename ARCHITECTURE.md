@@ -726,6 +726,7 @@ window DOMContentLoaded
 | `.ico` | 아이콘 팩 SVG (`images/icons.svg` 심볼, 1em 크기·가는 단색 선) |
 | `.reveal` | ScrollReveal 애니메이션 대상 (fade-in on scroll) |
 | `.page-hero` | 하위 쪽 첫 화면. 흰 바탕에 제목과 한 줄만 둔다(그림 없음, 2026-12-26). 한 줄에 `data-hero-line="worship\|sundays\|media"`를 달면 `HeroLine`이 이번 주 소식으로 바꾼다. 휴대폰에서 제목이 머리글 뒤로 가면 `PageTitle`이 머리글에 제목(`.nav-page-title`)을 보인다. 홈만 `images/hero/church-{day,night}-{720,960,1120,1344}.webp`(3:2, 해가 지면 밤 그림, `ChurchSky`)를 쓴다 |
+| `.hero-arrow` | 상위 메뉴 여섯 쪽의 제목 양옆 화살표(휴대폰 폭만). `HeroArrows`가 만들고, 미는 동안 `.page-hero.is-pulling`과 `.hero-arrow.is-ready`가 붙는다 |
 
 ### 반응형 브레이크포인트
 
