@@ -957,7 +957,7 @@ html:has(dialog[open]){overflow:hidden}
               const label = `${Number(d.slice(4, 6))}월 ${Number(d.slice(6))}일`;
               return d === key ? `<li><span class="now" aria-current="page"><b>${label}</b><i data-d="${d}">지금 보는 주보</i></span></li>` : `<li><a href="./?date=${d}"><b>${label}</b><i data-d="${d}"></i></a></li>`;
             }).join('')}</ol></details>` : ''}
-            <a class="btn" href="${ROOT}bulletin.html">${use('book')}주보 원본·PDF${GO}</a>
+            <a class="btn" href="${ROOT}bulletin.html">${use('book')}종이 주보·PDF${GO}</a>
             <a class="btn" href="${ROOT}index.html">${use('church')}홈페이지${GO}</a>
         </div>
         <div class="foot"><p>성경: 공동번역성서(개정판) <a href="${BIBLE_URL}/" target="_blank" rel="noopener">bible.anglican.kr</a></p>
