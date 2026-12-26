@@ -731,6 +731,11 @@ main:has(.page-hero) {
 
 /* ── Sections ────────────────────────────────────────────── */
 .section { padding: var(--section-pad) 0; }
+/* 본문을 바꿔 끼운 직후 아직 꺼내지 않은 덩어리(app.js PageSwitch._showRest). 그동안 바닥글이 올라와 보이지 않게 본문을 길게 둔다.
+   content-visibility: hidden은 사파리에서 빨라지지 않았다 */
+main.is-building { min-height: 200vh; }
+main.is-building .section > :not(.container, .is-ready),
+main.is-building .section > .container > :not(.is-ready) { display: none !important; }
 .section.gc-section-alt { background: var(--white); }
 .section.gc-section-alt, .section--white, .sermon-reading { --card: var(--cream); }
 html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-reading) { --card: var(--green-light); }
