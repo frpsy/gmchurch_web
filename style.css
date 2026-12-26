@@ -248,6 +248,8 @@ button:focus-visible {
     outline: 2px solid var(--point);
     outline-offset: 4px;
 }
+/* 손으로 누른 뒤에는 테두리를 남기지 않는다(app.js FocusRing). 글을 넣는 칸은 어디에 쓰는지 보여야 해서 둔다 */
+html.is-pointing :focus-visible:not(input, textarea, select) { outline: none; }
 /* 어두운 먹색 영역에서는 회백 포커스 링 (밝은 배경에선 회백이 3:1 미달) */
 .nav-header a:focus-visible, .nav-header button:focus-visible,
 footer a:focus-visible, footer button:focus-visible {
@@ -351,7 +353,7 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     border-radius: 50%;
     transition: color var(--dur), background var(--dur);
 }
-.nav-menu-trigger:focus-visible { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; }
+html:not(.is-pointing) .nav-menu-trigger:focus-visible { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; }
 @media (hover: hover) { .nav-menu-trigger:hover { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; } }
 .nav-menu-trigger svg { display: block; }
 /* 화면 모드 단추: 밝은 화면에서는 달, 어두운 화면에서는 해를 보인다 */
@@ -713,7 +715,7 @@ main:has(.page-hero) {
 /* 설명 자리의 이번 주 소식(app.js HeroLine). 그리기 전에는 숨겨 설명이 소식으로 바뀌는 순간이 보이지 않게 한다 */
 html.render-pending [data-hero-line] { visibility: hidden; }
 /* 휴대폰에서 상위 메뉴 여섯 쪽의 제목 양옆에 두는 옅은 화살표(app.js HeroArrows, 2026-12-26 사용자 확정). 옆 메뉴로 간다.
-   평소에는 화살표만 보이고, 제목을 밀면 제목이 물러나며 갈 메뉴 이름이 나타난다. 이름이 다 진해졌을 때 손을 떼면 넘어간다. */
+   쪽이 열릴 때 잠깐 보였다 사라지고, 제목을 밀면 제목이 물러나며 갈 메뉴 이름이 나타난다. 이름이 다 진해졌을 때 손을 떼면 넘어간다. */
 .hero-arrow { display: none; }
 @media (max-width: 768px) {
     .page-hero:has(> .hero-arrow) { position: relative; }
@@ -727,6 +729,9 @@ html.render-pending [data-hero-line] { visibility: hidden; }
         color: var(--hero-arrow);
         text-decoration: none;
     }
+    .hero-arrow { transition: opacity 0.2s ease; }
+    /* 쪽이 열리고 2초 뒤 사라진다. 안 보일 때는 눌리지 않는다(2026-12-26 사용자 지시 「깔끔한 게 좋아서」) */
+    .page-hero.is-quiet:not(.is-pulling) .hero-arrow:not(:focus-visible) { opacity: 0; pointer-events: none; transition-duration: 0.8s; }
     .hero-arrow--prev { left: 8px; }
     .hero-arrow--next { right: 8px; justify-content: flex-end; }
     .hero-arrow svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -1631,7 +1636,7 @@ html[data-theme="dark"] .lit-current-tag {
 @media (min-width: 769px) {
     #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--cream); }
 }
-#main-nav .nav-menu-trigger:focus-visible {
+html:not(.is-pointing) #main-nav .nav-menu-trigger:focus-visible {
     color: var(--heading);
     background: var(--cream);
 }
@@ -2089,6 +2094,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     :root { --nav-h: 60px; }   /* 휴대폰은 로고(40px) 위아래 여백만 10px로 줄여 본문을 넓힌다. PC는 68px(2026-12-24) */
     .nav-inner { gap: 0.55rem; }
     .nav-logo { flex-shrink: 1; min-width: 0; }
+    #main-nav .nav-menu-trigger:focus-visible { outline-offset: -3px; }   /* 화면 끝에 붙은 단추라 밖으로 그리면 오른쪽이 잘린다 */
     #nav-menu-trigger { margin-right: -0.9rem; }   /* ☰ 그림의 오른쪽 끝을 본문·제목 화살표와 같은 선에 둔다. 누르는 자리 44px는 그대로(2026-12-26) */
 }
 /* 아주 좁은 폰(320~359px): 교회 이름이 두 줄로 깨지지 않게 머리글의 간격만 조금 줄인다(누르는 영역 44px 유지) */
@@ -5049,7 +5055,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 .menu-overlay.is-open { opacity: 1; visibility: visible; }
 /* 단추에 손가락이 닿아 있는 동안: 보이지 않게 미리 그려 둔다(app.js _prepare) */
 .menu-overlay.is-ready { visibility: visible; pointer-events: none; will-change: opacity; transition: none; }
-/* 메뉴에서 다른 쪽으로 갈 때: 이미 바뀐 새 쪽 위에서 짧게 걷힌다. 뚝 끊기지도, 기다리게 하지도 않는 길이다 */
+/* 메뉴에서 다른 쪽으로 갈 때: 이미 바뀐 새 쪽 위에서 짧게 걷힌다. 휴대폰은 한 번에 걷힌다(아래) */
 .menu-overlay.is-gone { pointer-events: none; transition-duration: 0.12s; }
 
 .menu-overlay-backdrop {
@@ -5202,8 +5208,11 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: none; }
 }
+/* 휴대폰 메뉴는 화면을 다 덮으므로 비치지 않게 한 번에 뜨고 한 번에 걷힌다. 투명에서 띄우면 이전 쪽 글자가 메뉴 뒤에 겹쳐 보였다(2026-12-26) */
+@media (max-width: 768px) {
+    .menu-overlay, .menu-overlay.is-gone { transition: none; }
+}
 @media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .menu-overlay.is-entering { transition-duration: 0.1s; }
     .menu-overlay .menu-overlay-panel { transform: none; transition: none; }
     .menu-overlay.is-entering :is(.menu-sitemap-group, .menu-overlay-foot) { animation: menu-row-in 0.2s var(--ease-out) backwards; }
     .menu-overlay.is-entering .menu-sitemap-group:nth-child(2) { animation-delay: 0.02s; }
