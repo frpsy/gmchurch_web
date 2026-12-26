@@ -117,6 +117,11 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain("'#app img[data-miss]').forEach(again)");
     });
 
+    it('첫 화면 단추는 세 번만 움직이고, 누르는 동안과 움직임 줄이기에서는 멈춘다', () => {
+        expect(css).toMatch(/prefers-reduced-motion:no-preference\)\{\s*html\[data-view="home"\] \.cta \.main:not\(:active\)\{[^}]*animation:nudge [^}]* 3\}/);
+        expect(css).toMatch(/\.main:not\(:active\)::after\{[^}]*animation:ripple [^}]* 3\}/);
+    });
+
     it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
         expect(html).toContain("const o = vSpot(); vBody.classList.toggle('z', on); vGo(o);");
         expect(html).toContain('if (viewer.open) vGo(vAt);');
