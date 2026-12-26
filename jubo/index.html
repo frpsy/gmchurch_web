@@ -320,6 +320,14 @@ html[data-view="item"] .cta{background:linear-gradient(transparent,var(--card) 3
 .cta button{pointer-events:auto;min-height:58px;border-radius:18px;font-size:1.1rem;font-weight:700;transition:transform .12s}
 .cta button:active{transform:scale(.975)}
 .cta .main{flex:1;min-width:0;padding:8px 16px;background:var(--fill);color:#fff;line-height:1.3}
+/* 순서별 보기의 첫 화면: 단추가 살짝 떠올랐다 내려앉고 단추 색이 둘레로 번진다. 세 번 하고 멈춘다(2026-12-26 사용자 요청).
+   누르는 동안에는 멈춰 움직임이 겹치거나 번쩍이지 않게 한다 */
+@media (prefers-reduced-motion:no-preference){
+  html[data-view="home"] .cta .main:not(:active){position:relative;z-index:0;animation:nudge 2.2s ease-in-out 1s 3}
+  html[data-view="home"] .cta .main:not(:active)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fill);opacity:0;animation:ripple 2.2s ease-out 1s 3}
+}
+@keyframes nudge{0%,46%,100%{transform:none}14%{transform:translateY(-7px)}28%{transform:none}36%{transform:translateY(-2px)}}
+@keyframes ripple{0%,24%{opacity:0;transform:none}28%{opacity:.32;transform:none}78%,100%{opacity:0;transform:scale(1.05,1.34)}}
 .cta .prev{flex:none;min-width:76px;padding:0 14px;background:var(--seg);color:var(--ink-2)}
 /* 첫 순서에서는 「이전」을 흐리게 두고 자리는 지킨다. 없애면 그 자리에 「다음」이 와서, 이어 누르면 앞으로 되돌아간다(2026-12-25) */
 .cta .prev:disabled{opacity:.4;cursor:default}
