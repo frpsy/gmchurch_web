@@ -2767,9 +2767,6 @@ const PageSwitch = {
             };
             if (travel) await SwipePageTransition.update(travel, update, controller.signal, velocity);
             else update();
-            if (!controller.signal.aborted) setTimeout(() => {
-                if (this._currentFile === file) TextFit.run();
-            }, 250);   // 메뉴가 걷히는 동안은 쉬었다가 화면 밖 문단까지 맞춘다
             return !controller.signal.aborted;
         } catch {
             if (!controller.signal.aborted) {
@@ -2801,6 +2798,8 @@ const PageSwitch = {
         const newDescription = doc.querySelector('meta[name="description"]');
         if (description && newDescription) description.content = newDescription.content;
         NavRenderer._updateActive();
+        const fromTop = !hash && !(scrollTop > 0) && window.matchMedia('(max-width: 599px)').matches;
+        newMain.classList.toggle('is-building', fromTop);
         App.renderMain();
         if (tabWasFocused) document.querySelector('.page-switch [aria-current="page"]')?.focus({ preventScroll: true });
         else if (!hash) this._focusHeading();
@@ -2810,9 +2809,49 @@ const PageSwitch = {
             App._keepAtHash(hash);   // 그림이 늦게 떠 밀려도 제자리로 돌아온다
         }
         else window.scrollTo({ top: 0, behavior: 'instant' });
+        const later = fromTop ? this._showFirst(newMain) : [];
         TextFit.runVisible();
-        ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
+        this._showRest(later, newMain, () => {
+            ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
+            // 메뉴가 걷히는 동안은 쉬었다가 화면 밖 문단까지 맞춘다
+            setTimeout(() => { if (this._currentFile === file) TextFit.run(); }, 250);
+        });
         setTimeout(() => SwipeNavigation.warm(), 400);   // 이웃 쪽 미리 받기는 화면이 다 바뀐 뒤에
+    },
+
+    // 긴 쪽 전체의 배치를 한꺼번에 계산하면 넘어가는 순간 멈춘다(2026-12-26). 맨 위에서 시작할 때는 구역 속 덩어리를
+    // 감춰 두고(style.css main.is-building) 화면을 채울 만큼만 먼저, 나머지는 장면마다 조금씩 꺼낸다.
+    // 구역(#)이나 읽던 자리로 갈 때는 위치를 재야 하므로 나누지 않는다. 넓은 화면은 덩어리가 나란히 놓여 옆 단이
+    // 늦게 뜰 수 있어 휴대폰 폭에서만 한다
+    _showFirst(main) {
+        const later = Array.from(main.querySelectorAll('.section > :not(.container), .section > .container > *'));
+        while (later.length) {
+            const el = later.shift();
+            el.classList.add('is-ready');
+            if (el.getBoundingClientRect().bottom >= window.innerHeight) break;
+        }
+        MoreToggle.render();
+        return later;
+    },
+
+    _showRest(later, main, done) {
+        if (!main.isConnected) return;   // 그사이 다른 쪽으로 넘어갔다
+        if (!later.length) {
+            main.classList.remove('is-building');
+            main.querySelectorAll('.is-ready').forEach(el => el.classList.remove('is-ready'));
+            done();
+            return;
+        }
+        requestAnimationFrame(() => {
+            const start = performance.now();
+            do {
+                const el = later.shift();
+                el.classList.add('is-ready');
+                el.getBoundingClientRect();   // 여기서 배치를 계산시켜야 쓴 시간을 알 수 있다
+            } while (later.length && performance.now() - start < 6);
+            MoreToggle.render();
+            this._showRest(later, main, done);
+        });
     },
 
     // 본문만 바뀌면 화면 낭독기가 새 페이지를 알 수 없으므로 새 제목으로 포커스를 옮긴다.
@@ -4336,15 +4375,15 @@ const TextFit = {
         });
     },
 
-    _targets(scope) {
-        return Array.from(scope.querySelectorAll(this.SELECTOR))
+    _targets(scope, only = '*') {
+        return Array.from(scope.querySelectorAll(this.SELECTOR)).filter(el => el.matches(only))
             .filter(el => el.offsetParent !== null && el.textContent.trim().length >= 30);
     },
 
     // 지금 보이는 문단만 맞춘다. 본문을 바꿔 끼운 직후, 그리기 전에 불러 글자가 나중에 움직이지 않게 한다
     runVisible() {
         if (!this._isMobile()) return;
-        this.fit(this._targets(document).filter(el => {
+        this.fit(this._targets(document, ':not(.is-later *)').filter(el => {
             const box = el.getBoundingClientRect();
             return box.bottom > 0 && box.top < window.innerHeight;
         }));

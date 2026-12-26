@@ -188,3 +188,46 @@ describe('메뉴에 있는 쪽', () => {
         });
     });
 });
+
+describe('긴 쪽을 나눠서 꺼내기', () => {
+    // 한 덩어리라도 감춘 채 남으면 그 부분이 빈 화면이 된다
+    const setup = heights => {
+        const log = [];
+        const frames = [];
+        const cls = name => { const set = new Set([name]); return { add: c => set.add(c), remove: c => set.delete(c), has: c => set.has(c) }; };
+        const blocks = heights.map((bottom, i) => ({ i, classList: cls(''), getBoundingClientRect: () => ({ bottom }) }));
+        const main = {
+            isConnected: true, classList: cls('is-building'),
+            querySelectorAll: sel => sel === '.is-ready' ? blocks.filter(b => b.classList.has('is-ready')) : blocks,
+        };
+        const src = app.slice(app.indexOf('    _showFirst(main) {'), app.indexOf('    // 본문만 바뀌면 화면 낭독기가 새 페이지를'));
+        let now = 0;
+        const page = vm.runInNewContext(`({${src}})`, {
+            Array, window: { innerHeight: 800 }, MoreToggle: { render: () => log.push('접기') },
+            performance: { now: () => (now += 4) }, requestAnimationFrame: fn => frames.push(fn),
+        });
+        return { page, main, blocks, frames, log };
+    };
+    const ready = blocks => blocks.filter(b => b.classList.has('is-ready')).map(b => b.i);
+
+    it('화면을 채울 만큼 먼저 꺼내고, 나머지를 모두 꺼낸 뒤 표시를 지운다', () => {
+        const { page, main, blocks, frames, log } = setup([300, 900, 1500, 2100, 2700, 3300]);
+        const later = page._showFirst(main);
+        expect(ready(blocks)).toEqual([0, 1]);
+        page._showRest(later, main, () => log.push('끝'));
+        let count = 0;
+        while (frames.length) { frames.shift()(); count++; }
+        expect(count).toBeGreaterThan(1);
+        expect(main.classList.has('is-building')).toBe(false);
+        expect(ready(blocks)).toEqual([]);
+        expect(log.at(-1)).toBe('끝');
+    });
+
+    it('그사이 다른 쪽으로 넘어가면 그만둔다', () => {
+        const { page, main, frames, log } = setup([900, 1500, 2100]);
+        page._showRest(page._showFirst(main), main, () => log.push('끝'));
+        main.isConnected = false;
+        while (frames.length) frames.shift()();
+        expect(log).not.toContain('끝');
+    });
+});
