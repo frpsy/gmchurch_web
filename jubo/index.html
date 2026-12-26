@@ -1273,7 +1273,7 @@ html:has(dialog[open]){overflow:hidden}
       }
       movedAt = performance.now();
     };
-    // 첫 화면 단추의 테두리를 도는 빛. 단추 크기를 재서 둥근 모서리까지 실제 길을 따라, 어느 폭에서나 초당 110px로 다섯 바퀴 돈다.
+    // 첫 화면 단추의 테두리를 도는 빛. 단추 크기를 재서 둥근 모서리까지 실제 길을 따라, 어느 폭에서나 초당 140px로 다섯 바퀴 돈다.
     // 뒤따르는 빛 셋이 꼬리가 된다. 단추 글을 새로 쓰면 빛도 함께 사라진다
     let lit = '';
     const runLight = () => {
@@ -1288,7 +1288,7 @@ html:has(dialog[open]){overflow:hidden}
       pts.push(pts[0]);
       let len = 0;
       const at = pts.map((p, k) => (len += k ? Math.hypot(p[0] - pts[k - 1][0], p[1] - pts[k - 1][1]) : 0));
-      const SPEED = 110;
+      const SPEED = 140;
       [1, .7, .45, .22].forEach((o, k) => {
         const dot = main.appendChild(document.createElement('i'));
         dot.animate(pts.map((p, n) => ({ offset: Math.min(1, at[n] / len), opacity: o, transform: `translate(${p[0].toFixed(2)}px,${p[1].toFixed(2)}px)` })),

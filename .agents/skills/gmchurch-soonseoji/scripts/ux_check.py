@@ -136,6 +136,7 @@ def weak(job):
             ok(high <= 80, f'눕혔을 때 위에 붙는 막대가 {high}px')
             ok(pg.evaluate('document.documentElement.scrollWidth') <= 844, '눕혔을 때 옆으로 밀림')
             # 설정 창: 눕혀도 위가 잘리지 않고, 열린 동안 뒤의 순서지가 밀리지 않는다(2026-12-26)
+            pg.wait_for_timeout(400)  # 화면이 막 뜬 순간(0.35초)의 누름은 두 번 누름 방지로 받지 않는다
             pg.tap('#viewBtn'); pg.wait_for_timeout(500)
             top = pg.evaluate("Math.min(...[...document.querySelectorAll('#sheet h2,#sheet button')].map(e=>e.getBoundingClientRect().top))")
             ok(top >= 0, f'눕혔을 때 설정 창 위쪽이 {-top:.0f}px 잘림')
