@@ -216,6 +216,9 @@ describe('순서지 새 디자인', () => {
     it('설정 창의 보는 방식도 그림으로 알린다', () => {
         const seg = html.slice(html.indexOf('id="modeSeg"'), html.indexOf('id="shareBtn"'));
         expect(seg.match(/class="ph" aria-hidden="true"/g)).toHaveLength(2);
+        // zoom으로 줄이면 아이폰에서 창이 열린 직후 그림 칸이 툭 커진다(2026-12-26)
+        expect(css).not.toMatch(/[;{]zoom:/);
+        expect(css).toContain('.seg.mode .ph{--u:.62px');
         expect(seg).toContain('<b>한 번에 보기</b>');
         expect(seg).toContain('<b>순서별로 보기</b>');
     });
