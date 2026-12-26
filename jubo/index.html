@@ -479,7 +479,7 @@ html:has(dialog[open]){overflow:hidden}
   <nav class="nav" id="nav" aria-label="주보 이동" hidden>
     <div class="wrap">
       <button type="button" id="navBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
-      <b id="navTitle"></b>
+      <b id="navTitle" tabindex="-1"></b>
       <button type="button" id="navSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정"><svg class="ic" aria-hidden="true"><use href="#gear"/></svg></button>
     </div>
   </nav>
@@ -1304,6 +1304,12 @@ html:has(dialog[open]){overflow:hidden}
     if (window.ResizeObserver) new ResizeObserver(() => { if (view === 'home' && lit !== `${main.offsetWidth}x${main.offsetHeight}`) runLight(); }).observe(main);
     window.addEventListener('scroll', () => { if (view === 'all' && !cta.hidden && window.scrollY > 40) cta.hidden = true; }, { passive: true });
     let viaTab = false; // 「소식」을 눌러 소식으로 갔으면, 뒤로 갈 때 목록의 보던 자리로 돌아온다
+    // 화면 읽어주기(VoiceOver)가 옮겨 간 곳부터 읽게 한다. 전에는 목록이 「뒤로」부터 읽혔다(2026-12-26). 눈에 보이는 테두리는 없다
+    const say = el => {
+      const t = el.matches('section') ? el.querySelector('h2') || el : el;
+      if (!t.matches('a')) t.tabIndex = -1;
+      t.focus({ preventScroll: true, focusVisible: false });
+    };
     const show = first => {
       if (flow) return showAll(first);
       const from = view;
@@ -1315,7 +1321,7 @@ html:has(dialog[open]){overflow:hidden}
       cta.hidden = view === 'order'; prevBtn.hidden = view !== 'item';
       prevBtn.disabled = view === 'item' && r.i === 0;
       prevBtn.textContent = '이전';
-      let y = 0;
+      let y = 0, spot = r.to;
       if (view === 'item') {
         cur = r.i; drawItem(cur);
         const next = flat[cur + 1];
@@ -1339,7 +1345,7 @@ html:has(dialog[open]){overflow:hidden}
         const row = view === 'order' && !viaTab && (from === 'item' || (first === true && cur >= 0)) ? rows[cur] || $('newsRow') : null;
         if (view === 'order' && !row) y = at[here.hash] || 0;
         if (view === 'order') lightPart(row ? flat[cur].part : y ? -1 : 0);
-        if (row) { row.classList.toggle('now', row === rows[cur]); y = window.scrollY + row.getBoundingClientRect().top - innerHeight / 2; }
+        if (row) { spot = row.querySelector('a'); row.classList.toggle('now', row === rows[cur]); y = window.scrollY + row.getBoundingClientRect().top - innerHeight / 2; }
       }
       if (view !== 'item' || from === 'item') viaTab = false; // 소식에서 다른 순서로 넘어갔으면 읽던 줄로 돌아온다
       window.scrollTo(0, y);
@@ -1348,7 +1354,7 @@ html:has(dialog[open]){overflow:hidden}
       // 다시 연 직후에는 악보가 아직 없어 자리가 어긋나므로 저장하지 않는다
       if (from !== 'home' && !(first === true && saved)) remember();
       movedAt = performance.now();
-      if (first !== true) (view === 'item' ? views.item[0].querySelector('h2') : view === 'home' ? $('ttl') : $('navBack')).focus({ preventScroll: true });
+      if (first !== true) say(spot || (view === 'item' ? views.item[0].querySelector('h2') : view === 'home' ? $('ttl') : $('navTitle')));
     };
     const go = (hash, replace) => {
       history[replace ? 'replaceState' : 'pushState']({ inApp: replace ? !!history.state?.inApp : true }, '', hash || location.pathname + location.search);
@@ -1360,6 +1366,8 @@ html:has(dialog[open]){overflow:hidden}
     const visit = id => {
       if (!origin || Math.abs(window.scrollY - landed) > 8) origin = reading() || { top: true };
       jump(id);
+      const to = (id === 'news' && rows[find('교회소식')]) || $(id);
+      if (to) say(to);
       landed = window.scrollY;
       if (!history.state?.jump) history.pushState({ ...history.state, jump: true }, '');
     };
@@ -1406,7 +1414,7 @@ html:has(dialog[open]){overflow:hidden}
       }
       if (flow) return visit(hash.slice(1));
       // 같은 화면 안의 구역 이동은 기록을 남기지 않고 그 자리로 간다
-      if (hash.startsWith('#part-')) { lightPart(+hash.slice(6) - 1); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+      if (hash.startsWith('#part-')) { lightPart(+hash.slice(6) - 1); say($(hash.slice(1))); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
       else if (hash === '#news' && view === 'order' && find('교회소식') >= 0) { viaTab = true; go(`#item-${find('교회소식') + 1}`); }
       else go(hash);
     });
