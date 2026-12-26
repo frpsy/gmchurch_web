@@ -230,7 +230,9 @@ html[data-size] .item .go{grid-area:1/3/3/4}
   html[data-flow] .tabs{top:0;margin-top:12px;padding-top:calc(4px + var(--safe-t));padding-bottom:0}
   html[data-flow] .now-row{display:flex;align-items:center;gap:8px;height:44px;padding-left:6px}
 }
-.now-row b{min-width:0;font-size:1.16rem;font-weight:800;letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 이름이 길거나 글자를 키워 번호까지 들어갈 자리가 없으면, 번호를 다음 줄로 밀어 가리고 이름을 끝까지 보인다(2026-12-26). 몇 번째인지는 막대가 알려 준다 */
+.now-row .nm{flex:1;min-width:0;display:flex;flex-wrap:wrap;column-gap:8px;height:44px;line-height:44px;overflow:hidden}
+.now-row b{min-width:0;max-width:100%;font-size:1.16rem;font-weight:800;letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .now-row span{flex:1;color:var(--ink-3);font-size:.92rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .now-row .tip{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .now-row button{flex:none;width:44px;height:44px;margin-right:-4px;padding:0;background:none;color:var(--ink-2)}
@@ -378,8 +380,10 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 #msg a{display:inline-flex;align-items:center;min-height:44px}
 
 /* 설정 창(아래에서 올라온다): 글자 크기 세 칸과 링크 보내기 */
-#sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:560px;max-height:none;margin:0 auto;padding:10px 20px calc(18px + var(--safe-b));border:0;border-radius:28px 28px 0 0;background:var(--card);color:var(--ink)}
+#sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:560px;max-height:100%;overflow:auto;margin:0 auto;padding:10px 20px calc(18px + var(--safe-b));border:0;border-radius:28px 28px 0 0;background:var(--card);color:var(--ink)}
 #sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+/* 창을 연 채 밀면 뒤의 순서지가 밀려 읽던 자리를 잃는다(2026-12-26) */
+html:has(dialog[open]){overflow:hidden}
 #sheet::backdrop{background:rgba(0,0,0,.42)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .grab{width:38px;height:5px;margin:0 auto 18px;border-radius:9px;background:var(--seg)}
@@ -400,6 +404,18 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 .sheetrow .ic{color:var(--tc)}
 .sheetrow:active{opacity:.6}
 .sheetclose{display:block;width:100%;min-height:56px;margin-top:8px;border-radius:18px;background:var(--fill);color:#fff;font-size:1.08rem;font-weight:700}
+/* 휴대폰을 눕히면 창이 화면보다 길어 글자 크기 단추가 위로 잘렸다. 두 칸으로 나눠 한 화면에 다 넣는다(2026-12-26) */
+@media screen and (orientation:landscape) and (max-height:480px){
+  #sheet{max-width:720px;padding-bottom:calc(12px + var(--safe-b))}
+  #sheet[open]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:20px}
+  #sheet .grab{display:none}
+  #sheet h2{grid-area:1/1/2/3;margin:4px 4px 8px;font-size:1.2rem}
+  #sizeLabel,#sizeSeg,.sheetrow{grid-column:1}
+  #modeLabel,#modeSeg,.sheetclose{grid-column:2}
+  .sl.two{margin-top:0}
+  .seg.mode button{min-height:92px}
+  .sheetclose{margin-top:12px}
+}
 
 /* 악보 크게 보기는 화면 색과 상관없이 어두운 바탕에 악보만 밝게 둔다(검정·흰색 고정, 다크 대응값이 따로 필요 없다) */
 #viewer{width:100vw;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#111;color:#fff}
@@ -408,7 +424,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 .vbar{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--safe-t)) calc(12px + var(--safe-r)) 8px calc(16px + var(--safe-l));background:#111}
 .vtitle{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .vtitle b{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vtitle small{font-size:.78rem;color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtitle small{font-size:.78rem;color:rgba(255,255,255,.72);text-wrap:balance}
 .vbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-size:.95rem;font-weight:700}
 .vbtn:active{background:rgba(255,255,255,.28)}
 .vbtn.primary{background:#fff;color:#111}
@@ -542,18 +558,20 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
     const name = typeof CHURCH_DATA !== 'undefined' ? CHURCH_DATA.bishop?.name : '';
     return name ? String(text || '').replace(/우리 주교\s*\(\s*\)/g, () => '우리 주교 ' + name) : String(text || '');
   }
+  // 「(루가 1:78-79)」 같은 성서 출처는 줄 끝에서 갈리지 않게 한다(2026-12-26)
+  const sayHtml = t => esc(churchPrayerText(t)).replace(/\([^()&]{1,12}\d+:[\d\-,]{1,9}\)/g, m => `<span class="nw">${m}</span>`);
   // 같은 화자가 이어 말하면 이름은 처음에만 보인다(낭독기에는 그대로 읽힌다, 2026-11-29).
   // 회중이 이어 말하는 글은 절기색 면 하나로 묶는다
   const lineHtml = (l, prev) => {
     if (l.gap) return '<div class="gap"></div>';
     if (l.img) return scoreHtml(l.img, l.alt || '악보');
-    if (l.note) return `<p class="hint">${esc(churchPrayerText(l.text))}</p>`;
+    if (l.note) return `<p class="hint">${sayHtml(l.text)}</p>`;
     if (l.r) {
       const cont = prev && prev.r === l.r && !prev.note && !prev.img;
       const who = `<span class="${cont ? 'sr' : 'who'}">${WHO[l.r]}</span>`;
-      return `<div class="row ${l.r}${cont ? ' cont' : ''}">${who}<span class="tx">${esc(churchPrayerText(l.text))}</span></div>`;
+      return `<div class="row ${l.r}${cont ? ' cont' : ''}">${who}<span class="tx">${sayHtml(l.text)}</span></div>`;
     }
-    return `<p class="plain">${esc(churchPrayerText(l.text))}</p>`;
+    return `<p class="plain">${sayHtml(l.text)}</p>`;
   };
   const LONG = 90;
   const linesHtml = lines => {
@@ -562,14 +580,14 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       const l = lines[i];
       const isSaid = x => x && x.r === 'a' && !x.img && !x.note && !x.gap;
       if (isSaid(l)) {
-        const said = [churchPrayerText(l.text)];
+        const said = [l.text];
         // 한 기도가 빈 줄로 나뉘어 있어도(정심기도 등) 회중이 이어 말하면 한 면에 둔다
         for (;;) {
           const step = isSaid(lines[i + 1]) ? 1 : lines[i + 1]?.gap && isSaid(lines[i + 2]) ? 2 : 0;
           if (!step) break;
-          i += step; said.push(churchPrayerText(lines[i].text));
+          i += step; said.push(lines[i].text);
         }
-        out += `<div class="row a${said.join('').length > LONG ? ' long' : ''}"><span class="who">${WHO.a}</span>${said.map(t => `<span class="tx">${esc(t)}</span>`).join('')}</div>`;
+        out += `<div class="row a${said.join('').length > LONG ? ' long' : ''}"><span class="who">${WHO.a}</span>${said.map(t => `<span class="tx">${sayHtml(t)}</span>`).join('')}</div>`;
       } else out += lineHtml(l, prev);
       if (!l.gap) prev = l;
     }
@@ -882,7 +900,7 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       </div>
 
       <section class="view" id="order" aria-label="예배 순서" hidden>
-        <div class="tabs"><div class="now-row"><b id="nowName">예배 순서</b><span id="nowNo"></span><button type="button" id="foldBtn">다 접기</button><button type="button" id="nowSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정">${GEAR}</button></div><div class="seg4" id="tabs"></div><div class="bar" aria-hidden="true"><i id="nowBar"></i></div></div>
+        <div class="tabs"><div class="now-row"><div class="nm"><b id="nowName">예배 순서</b><span id="nowNo"></span></div><button type="button" id="foldBtn">다 접기</button><button type="button" id="nowSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정">${GEAR}</button></div><div class="seg4" id="tabs"></div><div class="bar" aria-hidden="true"><i id="nowBar"></i></div></div>
         ${sections.map((s, i) => `<h3 class="part" id="part-${i + 1}">${esc(partName(s.title))}</h3><div class="card list items" data-part="part-${i + 1}">${s.items.map(it => itemHtml(it, ++n, ctx)).join('')}</div>`).join('')}
       </section>
 
@@ -1172,7 +1190,8 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
       const m = /^item-(\d+)$/.exec(id), i = m ? m[1] - 1 : id === 'sendoff' ? find('파송성가') : id === 'news' ? find('교회소식') : -1;
       if (rows[i]) { if (fold) { opened.add(i); setFold(true); } return toStop(i); }
       const p = /^part-(\d+)$/.exec(id), end = stops.indexOf($(id));
-      if (p && $(id)) { toEl($(id)); lightRow(flat.findIndex(x => x.part === p[1] - 1)); }
+      // 첫 구역은 막대 바로 아래라 막대가 위에 붙기 직전에 멈춘다. 그만큼 더 올려야 「지금 순서」가 바뀐다
+      if (p && $(id)) { toEl($(id)); window.scrollBy(0, Math.max(0, Math.ceil(tabsEl.getBoundingClientRect().top))); lightRow(flat.findIndex(x => x.part === p[1] - 1)); }
       else if (id === 'order') toEl(tabsEl);
       else if (end >= 0) toStop(end);
     };
