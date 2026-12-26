@@ -222,4 +222,15 @@ describe('순서지 새 디자인', () => {
         expect(seg).toContain('<b>한 번에 보기</b>');
         expect(seg).toContain('<b>순서별로 보기</b>');
     });
+
+    it('눕혀 본 악보가 카메라 구멍에 가리지 않는다', () => {
+        expect(css).toMatch(/\.vbody\{[^}]*margin:0 var\(--safe-r\) 0 var\(--safe-l\)/);
+    });
+
+    it('휴대폰을 돌려도 보던 제목이 머리줄에 가리지 않는다', () => {
+        // 눕히면 머리줄이 한 줄로 줄어든다. 읽는 줄도 방향마다 따로 잡아야 제목이 밀려 들어가지 않는다
+        expect(html).toContain("matchMedia('(orientation:landscape) and (max-height:480px)').matches ? 82 : 130");
+        expect(html).toContain('was: place(el)');
+        expect(html).toContain('savedAt = place(b)');
+    });
 });
