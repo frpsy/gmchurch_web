@@ -57,8 +57,10 @@ const LiturgicalCalendar = (() => {
         ordinary:  { key: "ordinary",  name: "성령강림 후 연중 시기", colorName: "녹색", color: "#4a7038", colorLight: "#eaf0e6", onColor: "#fff",     symbol: "leaf",   note: "그리스도인의 일상"      }
     };
 
-    function compute(today = new Date()) {
-        const day       = startOfDay(today);
+    // 날짜를 주지 않으면 한국의 오늘로 센다(2026-12-27). 시험은 날짜를 직접 준다
+    function compute(today) {
+        const kst       = today || new Date(Date.now() + 9 * 3600000);
+        const day       = today ? startOfDay(today) : new Date(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
         const y         = day.getFullYear();
         const easter    = easterDate(y);
         const ashWed    = addDays(easter, -46);
@@ -614,10 +616,10 @@ const CHURCH_DATA = {
             year: "B년",
             date: "2027년 1월 3일",
             items: [
-                { role: "제1독서", ref: "예레미야 31:7-14" },
-                { role: "시편", ref: "시편 147:12-20" },
-                { role: "서신서", ref: "에페소 1:3-14" },
-                { role: "복음", ref: "요한 1:10-18" }
+                { role: "제1독서", ref: "이사야 60:1-6" },
+                { role: "시편", ref: "시편 72편" },
+                { role: "서신서", ref: "에페소 3:1-12" },
+                { role: "복음", ref: "마태 2:1-6" }
             ]
         },
         main: [
