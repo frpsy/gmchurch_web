@@ -69,7 +69,7 @@ describe('순서지 새 디자인', () => {
         expect(css).toContain('html[data-flow] .item > .body{display:block');
         expect(html).toContain("localStorage.getItem('jubo-view') !== 'step'");
         // 악보가 늦게 떠도 같은 자리를 찾도록 순서 번호와 거리로 기억한다
-        expect(html).toContain("(rows[l.i] || $('news')).getBoundingClientRect().top - (l.f ? l.d");
+        expect(html).toContain("rows[l.i].getBoundingClientRect().top - (l.f ? l.d");
     });
 
     // 2026-12-25 사용자 확정: 처음 온 분께 보는 방식을 움직이는 그림으로 알리되 본문은 막지 않는다
@@ -171,8 +171,12 @@ describe('순서지 새 디자인', () => {
         expect(fn).toContain('btn.hidden = !!lock || !moved || told;');
     });
 
-    it('교회소식은 첫 화면과 예배 순서에서 바로 가고, 인쇄에는 한 번만 나온다', () => {
-        expect(html).toContain('<a class="tab" href="#news">소식</a>');
+    it('구역 탭은 개회·말씀·성찬·파송뿐이고, 교회소식은 파송을 표시한다', () => {
+        expect(html).not.toContain('<a class="tab" href="#news">소식</a>');
+        expect(html).toContain('mark(end ? -1 : x ? x.part : 0);');
+        expect(html).toContain('const x = steps[i], end = x ? null : stops[i]');
+        // 첫 화면의 바로 가기는 탭이 아니므로 유지하고, 인쇄와 한 번에 보기에서 중복하지 않는다.
+        expect(html).toContain('<section id="news" class="dup"');
         expect(html).toMatch(/class="quick">.*href="#news"/);
         expect(css.slice(css.indexOf('@media print'))).toContain('.item > .news-in{display:none}');
     });
@@ -200,11 +204,15 @@ describe('순서지 새 디자인', () => {
 
     it('순서별로 보기에서도 소식까지 넘겨 본다', () => {
         // 예배 순서에 교회소식이 없는 주보만 마지막 순서 다음에 잇고, 번호에는 넣지 않는다
-        expect(html).toContain("const lone = ctx.hasNews && !flat.some(x => x.it.label === '교회소식');");
+        expect(html).toContain("const lone = (ctx.hasNews || lost.news) && !flat.some(x => x.it.label === '교회소식');");
         expect(html).toContain('setupViews(app, steps,');
         expect(html).toContain('id="newsRow"');
-        expect(html).toMatch(/html\[data-flow\] :is\([^)]*#newsRow/);
-        expect(html).toContain('${cur + 1}/${rows.length}` : \'소식\'');
+        expect(html).toContain('lone && i === sections.length - 1 ? itemHtml(steps[flat.length].it, ++n, ctx, true)');
+        expect(html).not.toMatch(/html\[data-flow\] :is\([^)]*#newsRow/);
+        expect(html).toContain('cur < orderCount ? `${names[flat[cur].part]} ${cur + 1}/${orderCount}` : names[flat[cur].part]');
+        expect(html).toContain('numbered ? `${i + 1}/${flat.length}` : x || end ?');
+        // 보충 소식도 실제 .item이므로 접기·모드 전환·읽던 자리 기억이 같은 경로를 따른다.
+        expect(html).toContain('orderCount: flat.length');
     });
 
     it('화면 읽어주기는 옮겨 간 곳부터 읽는다', () => {

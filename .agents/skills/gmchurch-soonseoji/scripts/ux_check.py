@@ -232,15 +232,15 @@ def run(job):
             ok(not broken, f'깨진 그림 {broken}')
             ok('준비 중' not in js("document.getElementById('app').textContent"), '「준비 중」 문구')
             # 한 번에 보기(기본): 열자마자 본문까지 모두 펼쳐져 있다
-            n = js("document.querySelectorAll('.item').length")
+            n = js("document.querySelectorAll('.item:not(#newsRow)').length")
             ok(view() == 'all' and js("document.getElementById('cta').hidden"), '열었을 때 한 번에 보기가 아님')
             ok(js("[...document.querySelectorAll('.item > .body')].every(b=>b.offsetHeight>10)"), '펼치지 않은 본문이 있음')
             ok(js("!document.querySelector('.item > a[href]')"), '순서 이름이 눌림')
             # 순서마다 위쪽 표시가 이름·번호·구역까지 맞는지 본다
-            wrong = js("""async()=>{const R=[...document.querySelectorAll('.item')],T=[...document.querySelectorAll('.tab')],bad=[];
+            wrong = js("""async()=>{const R=[...document.querySelectorAll('.item')],T=[...document.querySelectorAll('.tab')],n=R.filter(e=>e.id!=='newsRow').length,bad=[];
               for(const [i,e] of R.entries()){const h=document.querySelector('.tabs').offsetHeight;scrollTo(0,scrollY+e.getBoundingClientRect().top-h-(i?(innerHeight-h)*.3-10:20));const name=e.querySelector('.lbl b').textContent,part=e.closest('[data-part]').dataset.part.slice(5)-1;
               // 컴퓨터가 바쁘면 표시가 늦게 바뀐다. 맞을 때까지 최대 1.5초 기다린다
-              const right=()=>{const t=T.findIndex(x=>x.getAttribute('aria-current'));return document.getElementById('nowName').textContent===name&&document.getElementById('nowNo').textContent===`${i+1}/${R.length}`&&(name==='교회소식'||t===part)};
+              const right=()=>{const t=T.findIndex(x=>x.getAttribute('aria-current'));return document.getElementById('nowName').textContent===name&&document.getElementById('nowNo').textContent===(i<n?`${i+1}/${n}`:'')&&t===part};
               const end=performance.now()+1500;do await new Promise(r=>setTimeout(r,60));while(!right()&&performance.now()<end);
               if(!right())bad.push(name)}return bad}""")
             ok(not wrong, f'「지금 순서」 표시가 다름 {wrong}')
@@ -273,11 +273,15 @@ def run(job):
                 js("document.querySelector('#order .score').click()"); w(300)
                 pg.tap('#viewerClose'); w(400)
                 ok(js('scrollY') == y and not js('history.state?.dlg'), '악보 창을 닫은 뒤 자리나 기록이 어긋남')
-            if js("!!document.querySelector('.tab[href=\"#news\"]')"):
-                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
-                ok(js("[...document.querySelectorAll('.news')].some(e=>{const t=e.getBoundingClientRect().top;return e.offsetHeight&&t>=0&&t<330})"), '소식 바로 가기')
+            # 소식 탭 없이 파송 구역에 교회소식이 있고, 읽는 동안 파송이 선택된다(2026-12-27).
+            ok(js("[...document.querySelectorAll('.tab')].map(e=>e.textContent).join(',')") == '개회,말씀,성찬,파송', '구역 탭이 네 개가 아님')
+            news_row = """[...document.querySelectorAll('.item')].find(e=>e.querySelector('.lbl b').textContent==='교회소식')"""
+            if js("!!document.querySelector('.quick a')"):
+                ok(js(f"({news_row})?.closest('[data-part]')?.dataset.part") == 'part-4', '교회소식이 파송 구역에 없음')
+                js("document.querySelector('.tab[href=\"#part-4\"]').click()"); w(300)
+                js(f"()=>{{const e={news_row};dispatchEvent(new Event('touchmove'));scrollTo(0,scrollY+e.getBoundingClientRect().top-document.querySelector('.tabs').offsetHeight-12)}}"); w(400)
                 ok(js("[...document.querySelectorAll('.news')].filter(e=>e.offsetHeight).length") == 1, '교회소식이 두 번 나옴')
-                ok(js("document.querySelector('.tab[aria-current]')?.getAttribute('href')") == '#news' and pg.inner_text('#nowName') == '교회소식', '「소식」을 눌러도 표시가 그대로')
+                ok(js("document.querySelector('.tab[aria-current]')?.getAttribute('href')") == '#part-4' and pg.inner_text('#nowName') == '교회소식', '교회소식에서 파송 표시가 아님')
                 ok(abs(js("document.querySelector('.tabs').getBoundingClientRect().top")) < 1, '교회소식에서 위쪽 줄이 밀려 나감')
                 js("scrollTo(0,1e6)"); w(300); pg.evaluate("dispatchEvent(new Event('touchmove'))"); js("scrollBy(0,-3)"); w(300)
                 ok(pg.inner_text('#nowName') == '교회 안내' and abs(js("document.querySelector('.tabs').getBoundingClientRect().top")) < 1, f'맨 아래 표시가 다름 {pg.inner_text("#nowName")}')
@@ -356,29 +360,31 @@ def run(job):
                     js("document.getElementById('ctaMain').click()"); w(40)
             # 예배 순서에 교회소식이 없는 주보는 마지막 순서 다음에 소식이 이어진다(2026-12-26)
             lone = js("!!document.getElementById('newsRow')")
-            has = js("!!document.querySelector('.tab[href=\"#news\"]')")
-            ok(lone == (has and not js("[...document.querySelectorAll('.item .lbl b')].some(e=>e.textContent==='교회소식')")), '순서 뒤에 이은 소식이 빠지거나 두 번 나옴')
+            has = js("!!document.querySelector('.quick a')")
+            ok(lone == (has and not js("[...document.querySelectorAll('.item:not(#newsRow) .lbl b')].some(e=>e.textContent==='교회소식')")), '순서 뒤에 이은 소식이 빠지거나 두 번 나옴')
             if lone:
-                ok(view() == 'item' and pg.inner_text('#navTitle') == '소식' and js("document.querySelectorAll('#item .news article').length") > 0, '마지막 순서 다음에 소식이 안 나옴')
+                ok(view() == 'item' and pg.inner_text('#navTitle') == '파송예식' and js("document.querySelectorAll('#item .news article').length") > 0, '마지막 순서 다음에 소식이 안 나옴')
                 look('순서 뒤의 소식')
                 pg.reload(); w(700)
-                ok(view() == 'item' and pg.inner_text('#navTitle') == '소식', '소식에서 새로고침하면 다른 화면')
+                ok(view() == 'item' and pg.inner_text('#navTitle') == '파송예식', '소식에서 새로고침하면 다른 화면')
                 pg.tap('#ctaPrev'); w(400)
                 ok(f'{n}/{n}' in pg.inner_text('#navTitle'), '소식에서 「이전」을 눌러도 마지막 순서가 아님')
                 pg.tap('#ctaMain'); w(400); pg.tap('#ctaMain'); w(400)
             ok(view() == 'home' and '예배 순서' in pg.inner_text('#ctaMain'), '끝까지 본 뒤 첫 화면이 아님')
             if has:
-                # 목록의 「소식」은 소식 화면을 열고, 뒤로 가면 보던 자리로 돌아온다
-                pg.tap('#ctaMain'); w(400); js("scrollTo(0,300)"); w(100); was = js('scrollY')
-                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
-                ok(view() == 'item' and js("document.querySelectorAll('#item .news article').length") > 0, '목록의 「소식」이 소식 화면을 열지 않음')
+                # 파송 탭의 교회소식 줄에서 순서별 보기로 열고 뒤로 가면 그 줄에 남는다.
+                pg.tap('#ctaMain'); w(400)
+                js("document.querySelector('.tab[href=\"#part-4\"]').click()"); w(400)
+                js(f"({news_row}).querySelector('a').click()"); w(400)
+                ok(view() == 'item' and js("document.querySelectorAll('#item .news article').length") > 0, '파송의 교회소식 줄이 본문을 열지 않음')
                 pg.tap('#navBack'); w(400)
-                ok(view() == 'order' and abs(js('scrollY') - was) < 2, '소식에서 뒤로 가면 목록의 보던 자리가 아님')
-                # 소식을 보다 한 번에 보기로 바꾸면 소식 자리에서 이어 본다
-                js("document.querySelector('.tab[href=\"#news\"]').click()"); w(400)
+                ok(view() == 'order' and js("document.querySelector('.item.now .lbl b')?.textContent") == '교회소식', '소식에서 뒤로 가면 목록의 그 줄이 아님')
+                # 소식을 보다가 보는 방식을 서로 바꾸어도 같은 항목을 읽는다.
+                js(f"({news_row}).querySelector('a').click()"); w(400)
                 pg.tap('#navSize'); w(300); pg.tap('#modeSeg [data-mode="all"]'); w(600)
-                ok(pg.inner_text('#nowName') == '교회소식', '소식을 보다 한 번에 보기로 바꾸면 다른 자리')
+                ok(pg.inner_text('#nowName') == '교회소식' and js("document.querySelector('.tab[aria-current]')?.getAttribute('href')") == '#part-4', '소식을 보다 한 번에 보기로 바꾸면 다른 자리')
                 pg.tap('#nowSize'); w(300); pg.tap('#modeSeg [data-mode="step"]'); w(500)
+                ok(view() == 'item' and js("document.querySelector('#item h2')?.textContent") == '교회소식', '소식을 보다 순서별 보기로 바꾸면 다른 자리')
                 js("localStorage.removeItem('jubo-last')"); pg.evaluate("location.hash=''"); w(400)
             # 하나 보고 뒤로 가면 목록의 그 줄, 새로고침해도 그 순서
             pg.tap('#ctaMain'); w(400)
