@@ -45,6 +45,12 @@ function shieldSVG(colors = SHIELD_COLORS) {
 }
 
 // 오늘 절기의 방패 색. 어느 나라에서 열어도 서울 날짜로 고르고, 계산하지 못하면 기본형을 쓴다
+/* 한국 날짜의 연·월·일을 담은 Date. 해외에서 열어도 주일·절기·「오늘」이 서로 맞는다(2026-12-27) */
+function seoulToday(now = new Date()) {
+    const t = new Date(now.getTime() + 9 * 3600000);
+    return new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+}
+
 function seasonShieldColors(now = new Date()) {
     try {
         const t = new Date(now.getTime() + 9 * 3600000);   // 한국 시간은 늘 UTC+9
@@ -2248,7 +2254,7 @@ const MoreToggle = {
         const body = document.getElementById(btn.getAttribute('aria-controls'));
         if (!body) return;
         if (expand) body.removeAttribute('hidden');
-        else body.setAttribute('hidden', 'until-found');
+        else body.setAttribute('hidden', 'onbeforematch' in document.body ? 'until-found' : '');
         btn.setAttribute('aria-expanded', String(expand));
         btn.innerHTML = `<span>${expand ? '접기' : btn.dataset.openLabel}</span>`
             + '<svg class="more-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
@@ -2963,6 +2969,7 @@ const PageSwitch = {
         const request = { file, controller };
         this._request = request;
         try {
+            if (DayWatch.changed()) throw new Error('day changed');   // 아래 catch가 새로 읽는다
             const entry = this._preloaded.get(file);
             const doc = entry?.doc || await entry?.ready || await this._load(file, controller.signal);
             this._preloaded.delete(file);
@@ -3830,9 +3837,12 @@ const NewsRenderer = {
     // 다음 달)로, 월이 있으면 주보 날짜에서 가장 가까운 앞날로 해석한다. 요일이 이미 있으면 그대로 둔다.
     _withWeekdays(text, bulletinDate) {
         if (!bulletinDate) return text;
-        text = text.replace(/\((\d{1,2}일)\)/g, '$1');   // 「(24일)」에 요일을 붙이면 괄호가 겹친다
+        // 「(24일)」에 요일을 붙이면 괄호가 겹친다. 「어제(26일)」처럼 낱말에 붙은 괄호는 둔다
+        text = text.replace(/(^|[^가-힣])\((\d{1,2}일)\)/g, '$1$2');
         const [by, bm, bd] = bulletinDate.split('-').map(Number);
-        return text.replace(/(?<![\d가-힣])(?<!지난 )(?:(\d{1,2})월 )?(\d{1,2})일(?!\s*\()/g, (all, month, day) => {
+        // lookbehind는 사파리 16.4부터라 쓰면 그 전 아이폰에서 app.js 전체가 읽히지 않는다(2026-12-27)
+        return text.replace(/(?:(\d{1,2})월 )?(\d{1,2})일(?!\s*[()])/g, (all, month, day, at, str) => {
+            if (/(?:[\d가-힣]|지난 )$/.test(str.slice(0, at))) return all;
             let m = month ? Number(month) : bm;
             let y = by;
             const d = Number(day);
@@ -3938,7 +3948,7 @@ const SundaysRenderer = {
 
         const cs = CHURCH_DATA.worship && CHURCH_DATA.worship.liturgicalSeason;
 
-        const now  = new Date();
+        const now  = seoulToday();
         const year = now.getFullYear();
         const mon  = now.getMonth();
         /* 교회력 연도 시작 연도: 대림절 전이면 전년도 대림절에서 시작 */
@@ -4051,7 +4061,7 @@ const SundaysRenderer = {
     },
 
     _lectionaryFindIdx(sundays) {
-        const today = new Date();
+        const today = seoulToday();
         const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
         // 오늘이 주일이면 오늘, 아니면 다가오는 주일. 미리 읽고 오는 분에게 맞춘다(2026-12-25)
         const sunday = new Date(todayDate);
@@ -4371,7 +4381,7 @@ const SundaysRenderer = {
 
     /* 달력 그리드 — 전/다음 달 이동 시 이 부분만 교체 */
     _monthlyGrid(year, month, specialMap, sundayNames = new Map()) {
-        const today      = new Date();
+        const today      = seoulToday();
         const todayDate  = (today.getFullYear() === year && today.getMonth() === month) ? today.getDate() : -1;
         const monthLabel = new Date(year, month).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' });
         const daysInMon  = new Date(year, month + 1, 0).getDate();
@@ -4459,7 +4469,7 @@ const SundaysRenderer = {
         };
         container.addEventListener('click', e => {
             if (e.target.closest('[data-cal-today]')) {
-                const now = new Date();
+                const now = seoulToday();
                 goToMonth(now.getFullYear(), now.getMonth());
                 return;
             }
@@ -4475,7 +4485,7 @@ const SundaysRenderer = {
         container.addEventListener('keydown', e => {
             if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-cal-today]')) {
                 e.preventDefault();
-                const now = new Date();
+                const now = seoulToday();
                 goToMonth(now.getFullYear(), now.getMonth());
             }
         });
@@ -4670,6 +4680,24 @@ const FocusRing = {
     },
 };
 
+/* ── DayWatch — 켜 둔 채 날짜가 바뀌면 새로 읽는다(2026-12-27) ─────────
+   주소·절기·예배 안내는 data.js를 읽을 때 한 번 정해지고 쪽 이동은 본문만 바꾼다. 날이 지나면 옛 주소가 남는다. */
+const DayWatch = {
+    _day: null,
+    _today: () => seoulToday().toDateString(),
+    changed() { return this._day !== null && this._day !== this._today(); },
+    init() {
+        this._day = this._today();
+        const check = () => {
+            if (document.visibilityState !== 'visible' || !this.changed()) return;
+            // 인터넷이 없으면 보던 화면을 둔다
+            fetch(location.href, { cache: 'no-store' }).then(res => { if (res.ok) location.reload(); }).catch(() => {});
+        };
+        document.addEventListener('visibilitychange', check);
+        window.addEventListener('pageshow', event => { if (event.persisted) check(); });
+    },
+};
+
 const App = {
     _page: null,
 
@@ -4696,6 +4724,7 @@ const App = {
 
         // 한 부분이 실패해도 나머지 화면과 기능은 살아 있도록 하나씩 따로 실행한다
         const run = this._run;
+        run('DayWatch', () => DayWatch.init());
         run('FocusRing', () => FocusRing.init());
         run('Analytics', () => Analytics.init());
         run('NavRenderer', () => NavRenderer.render());
@@ -5160,7 +5189,7 @@ const MenuOverlay = {
         const d = CHURCH_DATA;
         const out = [];
         const join = (...parts) => parts.flat().filter(Boolean).join(' ');
-        const add = (label, href, group, text) => { if (label) out.push({ label, href, group, text: text || '' }); };
+        const add = (label, href, group, text) => { if (label) out.push({ label, href, group, text: (text || '').replace(/<\/?[a-z][^>]*>/gi, '') }); };
 
         // 교회 소개 (about.html)
         if (d.anglican) {
@@ -5193,7 +5222,7 @@ const MenuOverlay = {
 
         // 예배와 기도 (worship.html)
         const wor = d.worship || {};
-        (wor.main || []).forEach(m => add(m.title, m.href || 'worship.html#' + m.id, '예배와 기도',
+        (wor.main || []).forEach(m => add(m.title, m.href ? m.href.replace(/^#/, 'worship.html#') : 'worship.html#' + m.id, '예배와 기도',
             join(m.time, m.place, m.detail, m.verse)));
         (wor.resources || []).forEach(r => add(r.title, 'worship.html#resources', '예배 자료', r.desc));
         if (wor.prayer) {
