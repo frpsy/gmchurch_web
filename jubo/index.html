@@ -467,6 +467,7 @@ html:has(dialog[open]){overflow:hidden}
 .vbody.z #viewerPages{width:max(100%,min(200%,1100px))}
 
 /* 다크 모드에서는 하얀 악보가 눈부시지 않게 밝기만 조금 낮춘다(악보 색을 뒤집지는 않는다) */
+html:not([data-view]) .viewbtn{visibility:hidden}
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score{background:#e0e0e0}:root:not([data-theme="light"]) .score img{filter:brightness(.88)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
@@ -574,15 +575,22 @@ html:has(dialog[open]){overflow:hidden}
     }
   }
   let SAVED = false; // 인터넷이 끊겨 저장해 둔 것(jubo/sw.js)을 받았나
+  const OLD = new Set(); // 저장분으로 받은 파일
   const getJson = async path => {
     const r = await (EARLY[path] || fetch(ROOT + path, { cache: 'no-cache' }));
     if (!r.ok) throw new Error(path);
-    if (r.headers.get('x-saved')) SAVED = true;
+    if (r.headers.get('x-saved')) { SAVED = true; OLD.add(path); } else OLD.delete(path);
     return r.json();
   };
   const tryJson = path => getJson(path).catch(() => null);
   // 신호가 약하면 한두 개를 놓친다. 1초 쉬고 한 번 더 받는다(먼저 받기 시작한 EARLY는 이미 실패했으니 버린다)
   const sureJson = path => getJson(path).catch(async () => { delete EARLY[path]; await new Promise(ok => setTimeout(ok, 1000)); return getJson(path); });
+
+  // 저장분이 이번 주보다 오래된 파일이면 한 번 더 받고, 그래도 옛것이면 못 받은 것으로 친다
+  const freshJson = (path, has) => {
+    const get = async () => { const j = await getJson(path); if (OLD.has(path) && !await has(j)) throw new Error(path); return j; };
+    return get().catch(async () => { delete EARLY[path]; await new Promise(ok => setTimeout(ok, 1000)); return get(); }).catch(() => null);
+  };
 
   // 양식의 주교 빈칸은 섬기는 이들과 같은 원본을 사용한다.
   function churchPrayerText(text) {
@@ -840,8 +848,8 @@ html:has(dialog[open]){overflow:hidden}
     return out;
   }
 
-  function newsHtml(items) {
-    if (!items?.length) return '<div class="news"><p class="empty">이번 주 교회소식이 없습니다.</p></div>';
+  function newsHtml(items, past) {
+    if (!items?.length) return `<div class="news"><p class="empty">${past ? '지난 교회소식은 보관하지 않습니다' : '이번 주 교회소식이 없습니다'}.</p></div>`;
     return `<div class="news">${items.map(n =>
       `<article><h3>${esc(n.title)}</h3>${newsContentHtml(n.body.split('\n'))}</article>`
     ).join('')}</div>`;
@@ -919,6 +927,7 @@ html:has(dialog[open]){overflow:hidden}
       <div class="view" id="home">
       ${lost.any ? '<p class="pastnote" role="status">일부 내용을 불러오지 못했습니다.<a href="" onclick="location.reload();return false">다시 불러오기</a></p>' : ''}
       ${latest && key < latest ? `<p class="pastnote" role="note">지난 주보입니다.<a href="./">최신 주보 보기</a></p>` : ''}
+      ${lost.week && key === latest ? '<p class="pastnote" role="status">저장해 둔 지난 순서지입니다.<a href="" onclick="location.reload();return false">다시 불러오기</a></p>' : ''}
       ${GUIDE}
       <article class="card cover">
         ${jubo.cover ? `<img src="${ROOT}${esc(jubo.cover.src)}" alt="${esc(jubo.cover.alt)}" width="${jubo.cover.width || 616}" height="${jubo.cover.height || 410}" style="--r:${((jubo.cover.width || 616) / (jubo.cover.height || 410)).toFixed(4)}" fetchpriority="high">` : ''}
@@ -942,7 +951,7 @@ html:has(dialog[open]){overflow:hidden}
       <div id="tail">
       <section id="news" class="dup" aria-labelledby="h-news">
         <h2 class="h" id="h-news">교회소식</h2>
-        ${lost.news ? '<div class="news"><p class="empty">교회소식을 불러오지 못했습니다.</p></div>' : newsHtml(news)}
+        ${lost.news ? '<div class="news"><p class="empty">교회소식을 불러오지 못했습니다.</p></div>' : newsHtml(news, latest && key < latest)}
         ${sendoff ? `<div class="news-end"><a class="jmp" href="#sendoff">${UP_IC}<span>파송성가로</span></a></div>` : ''}
       </section>
 
@@ -1512,7 +1521,7 @@ html:has(dialog[open]){overflow:hidden}
   document.addEventListener('click', e => { if (!e.target.closest('#viewBtn,#navSize,#nowSize')) return; if (sheet.showModal) openDialog(sheet); else { size = (size + 1) % 3; applySize(); } });
   document.getElementById('sheetClose').addEventListener('click', () => sheet.close());
   // 창 바깥(어두운 곳)을 누르면 닫는다
-  sheet.addEventListener('click', e => { if (e.target === sheet) { const r = sheet.getBoundingClientRect(); if (e.clientY < r.top) sheet.close(); } });
+  sheet.addEventListener('click', e => { if (e.target === sheet) { const r = sheet.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) sheet.close(); } });
   document.getElementById('shareBtn').addEventListener('click', async () => {
     sheet.close();
     // 읽던 순서(#item-7)가 아니라 주보 첫 화면 주소를 보낸다
@@ -1567,16 +1576,19 @@ html:has(dialog[open]){overflow:hidden}
       if (!key) throw new Error('index');
       if (dates.length && !dates.includes(key)) throw new Error('no-week');
       const iso = `${key.slice(0, 4)}-${key.slice(4, 6)}-${key.slice(6)}`;
+      const hasWeek = j => Object.keys(j.weeks || {}).some(w => w >= iso);
+      const bookGet = sureJson(`data/worship/${key}.book.json`);
+      const hasReadings = async j => { const k = new Set(Object.keys(j.readings || {}).map(refKey)); return (await bookGet).sections.every(s => s.items.every(i => !i.kind || k.has(refKey(i.ref)))); };
       const [jubo, book, orderAll, newsAll, versesAll, readingsAll, sizes] = await Promise.all([
-        sureJson(`data/jubo/${key}.json`), sureJson(`data/worship/${key}.book.json`),
-        sureJson('data/worship-order.json').catch(() => null), sureJson('data/bulletin-news.json').catch(() => null), tryJson('data/bulletin-verses.json'),
-        sureJson('data/worship-texts/readings.json').catch(() => null), tryJson('data/worship/score-sizes.json')
+        sureJson(`data/jubo/${key}.json`), bookGet,
+        freshJson('data/worship-order.json', hasWeek), freshJson('data/bulletin-news.json', hasWeek), tryJson('data/bulletin-verses.json'),
+        freshJson('data/worship-texts/readings.json', hasReadings), tryJson('data/worship/score-sizes.json')
       ]);
       SIZES = sizes || {};
       // readings.json 키("마태 5:1-12")를 책 id 기준으로 바꿔 book.json의 긴 책 이름과 맞춘다
       const readings = {};
       Object.entries(readingsAll?.readings || {}).forEach(([k, v]) => { const key = refKey(k); if (key) readings[key] = v; });
-      render({ jubo, book, order: orderAll?.weeks?.[iso], news: newsAll?.weeks?.[iso], verse: versesAll?.weeks?.[iso], readings, dates, lost: { news: !newsAll, readings: !readingsAll, any: !(orderAll && newsAll && readingsAll) } });
+      render({ jubo, book, order: orderAll?.weeks?.[iso], news: newsAll?.weeks?.[iso], verse: versesAll?.weeks?.[iso], readings, dates, lost: { news: !newsAll, readings: !readingsAll, any: !(orderAll && newsAll && readingsAll), week: OLD.has('data/jubo/index.json') && new Date(`${iso}T23:59:59`) < new Date() } });
       if (SAVED) toast('인터넷 연결이 약해 저장해 둔 순서지를 보여 드립니다', 5000);
       if (key === currentKey(dates)) saveOffline();
       keepFresh(key, !!q);
@@ -1588,7 +1600,7 @@ html:has(dialog[open]){overflow:hidden}
         past.querySelectorAll('i[data-d]').forEach(async el => {
           if (el.textContent) return;
           const j = await tryJson(`data/jubo/${el.dataset.d}.json`);
-          if (j?.title) el.textContent = j.title.replace(/^\([^)]*\)\s*/, '').replace(/\s*감사성찬례$/, '');
+          if (j?.title) el.textContent = j.title.replace(/^\([^)]*\)\s*/, '').replace(/\s*감사성찬례$/, ''); else delete past.dataset.loaded;
         });
       });
     } catch (err) {
