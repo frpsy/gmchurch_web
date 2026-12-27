@@ -2888,7 +2888,7 @@ const PageSwitch = {
         window.addEventListener('scroll', () => {
             clearTimeout(timer);
             timer = setTimeout(() => {
-                if (this.canSwitch() && !this._request && this._file(location.pathname) === this._currentFile) this.markPlace();
+                if (!this._request && this._file(location.pathname) === this._currentFile) this.markPlace();
             }, 150);
         }, { passive: true });
     },
@@ -4829,12 +4829,21 @@ const App = {
 
     _handleHashScroll() {
         const hash = window.location.hash;
+        const state = history.state;
+        const came = performance.getEntriesByType?.('navigation')[0]?.type;
+        // 메뉴나 확대창을 연 채 새로고침하면 창은 닫히는데 창이 쌓은 칸만 남아 뒤로 가기가 한 번 헛돈다. 그 칸을 치운다
+        if (state?.overlay && came !== 'navigate') {
+            window.addEventListener('load', () => setTimeout(() => { if (history.state?.overlay && !BackClose._close) history.back(); }), { once: true });
+        }
+        // 뒤로 가기나 새로고침으로 다시 열렸으면 주소의 구역이 아니라 읽던 자리로 간다
+        const saved = hash && came !== 'navigate' && Number.isFinite(state?.swipeScroll);
         if (!hash) { this._allowSmoothScroll(); return; }
         this._allowSmoothScroll(2200);   // 아래 재확인이 끝난 뒤
         // Wait for Pretendard (CDN font) to finish loading so layout is stable
         const ready = (document.fonts && document.fonts.ready)
             ? document.fonts.ready
             : Promise.resolve();
+        if (saved) { ready.then(() => requestAnimationFrame(() => PageSwitch._returnTo(state))); return; }
         const settle = this._hashSettler(hash);
         ready.then(() => requestAnimationFrame(() => this._keepAtHash(hash, settle)));
         window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
@@ -5012,6 +5021,8 @@ const ReadingTools = {
                     button.textContent = label;
                     button.classList.toggle('reading-contents-sub', sub);
                     button.addEventListener('click', () => {
+                        // 창이 쌓은 칸은 옮겨 간 자리가 쓴다. 뒤로 가면 목차를 열기 전에 읽던 자리다
+                        if (BackClose.release()) history.replaceState({ ...history.state, overlay: false }, '');
                         dialog.close();
                         target.setAttribute('tabindex', '-1');
                         target.focus({ preventScroll: true });
@@ -5022,6 +5033,7 @@ const ReadingTools = {
             }
             dialog.showModal();
             dialog.scrollTop = 0;
+            BackClose.opened(() => dialog.close());   // 뒤로 가면 쪽을 떠나지 않고 창만 닫힌다
         };
         bar.addEventListener('click', event => {
             const action = event.target.closest('button')?.dataset.readingAction;
@@ -5029,6 +5041,7 @@ const ReadingTools = {
             if (action === 'top') window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }, { signal });
         dialog.querySelector('.reading-contents-close').addEventListener('click', () => dialog.close(), { signal });
+        dialog.addEventListener('close', () => BackClose.closed(), { signal });
         let pressedBackdrop = false;
         const isBackdrop = event => {
             const rect = dialog.getBoundingClientRect();
