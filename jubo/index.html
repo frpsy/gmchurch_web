@@ -203,9 +203,9 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .item > .body{display:none}
 /* 펼쳐 읽기: 순서마다 카드 하나로 펼쳐, 밀기만 하면 처음부터 끝까지 읽는다. 이름을 누르면 그 순서만 크게 본다 */
 @media screen{
-  /* 상자를 없애야 위에 붙은 줄이 예배 순서가 끝난 뒤의 교회소식·교회 안내까지 따라온다(2026-12-25 사용자 지적) */
+  /* 상자를 없애야 위에 붙은 줄이 파송 구역의 교회소식과 예배 순서 뒤의 교회 안내까지 따라온다 */
   html[data-flow] #order{display:contents;animation:none}
-  html[data-flow] :is(.quick,#readings,#newsRow,#news.dup),html[data-flow] .item .go{display:none}
+  html[data-flow] :is(.quick,#readings,#news.dup),html[data-flow] .item .go{display:none}
   html[data-flow] .item > a{min-height:0;padding:20px 20px 4px}
   html[data-flow] .item > a:last-child{padding-bottom:20px}
   /* 화살표가 없는 보기에서는 그 자리도 비우지 않아 「일어섭니다」가 오른쪽 끝에 맞는다 */
@@ -749,6 +749,7 @@ html:has(dialog[open]){overflow:hidden}
   }
 
   function itemBody(it, ctx) {
+    if (it.label === '교회소식') return ctx.lost.news ? '<p class="hint">교회소식을 불러오지 못했습니다.</p>' : newsHtml(ctx.news);
     let h = '';
     const isHymn = /^성가 /.test(it.ref || '');
     // 독서 본문은 화면 안에서 바로 읽는다(복음은 앞 응답 → 본문 → 끝 응답, 다른 독서는 본문 → 끝 응답)
@@ -770,7 +771,6 @@ html:has(dialog[open]){overflow:hidden}
     if (it.after?.length) h += `<div class="after">${linesHtml(it.after)}</div>`;
     // 예배 자료 누락을 외부 화면 이동으로 대체하지 않는다.
     if (it.kind && !passage) h += `<p class="hint">말씀 본문을 ${ctx.lost.readings ? '불러오지 못했습니다' : '준비 중입니다'}.</p>`;
-    if (it.label === '교회소식' && ctx.lost.news) h += '<p class="hint">교회소식을 불러오지 못했습니다.</p>';
     if (isHymn && !scores.length) h += '<p class="hint">악보를 준비 중입니다.</p>';
     return h;
   }
@@ -789,12 +789,12 @@ html:has(dialog[open]){overflow:hidden}
   const STAND = '<span class="chip">일어섭니다</span>';
   const rowHtml = it => `<span class="lbl"><b role="heading" aria-level="4">${esc(it.label)}</b>${itemText(it) ? `<small>${dots(it)}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
   // 목록 한 줄. 누르면 그 순서 화면으로 간다. 본문(.body)은 인쇄용이며 악보도 여기서 미리 받는다
-  function itemHtml(it, n, ctx) {
+  function itemHtml(it, n, ctx, supplemental = false) {
     // 교회소식은 첫 화면에도 있어 인쇄에서는 뺀다(.news-in)
-    const news = it.label === '교회소식' && ctx.hasNews;
-    const body = news ? newsHtml(ctx.news) : itemBody(it, ctx);
+    const news = it.label === '교회소식';
+    const body = itemBody(it, ctx);
     // 파송성가는 교회소식 끝의 「파송성가로」 단추가 찾아오는 자리다
-    const sid = it.label === '파송성가' ? ' id="sendoff"' : '';
+    const sid = supplemental ? ' id="newsRow"' : it.label === '파송성가' ? ' id="sendoff"' : '';
     return `<div class="item" data-n="${n}"${sid}><a href="#item-${n}">${rowHtml(it)}</a>${body ? `<div class="body${news ? ' news-in' : ''}">${body}</div>` : ''}</div>`;
   }
 
@@ -910,9 +910,9 @@ html:has(dialog[open]){overflow:hidden}
     const app = document.getElementById('app');
     const latest = currentKey(dates), key = jubo.date.replaceAll('-', '');
     const flat = sections.flatMap((s, part) => s.items.map(it => ({ it, part })));
-    // 주보의 예배 순서에 교회소식이 없으면(대축일 등) 순서별로 보기에서는 마지막 순서 다음에 잇는다(2026-12-26 사용자 요청).
-    // 예배 순서가 아니므로 번호에는 넣지 않는다
-    const lone = ctx.hasNews && !flat.some(x => x.it.label === '교회소식');
+    // 교회소식은 파송 구역에 둔다(2026-12-27 사용자 요청). 인쇄 순서에 없으면 파송 끝에 한 항목으로 잇는다.
+    // 보충 소식은 예배 순서가 아니므로 번호에는 넣지 않는다.
+    const lone = (ctx.hasNews || lost.news) && !flat.some(x => x.it.label === '교회소식');
     const steps = lone ? [...flat, { it: { label: '교회소식', lines: [] }, part: sections.length - 1 }] : flat;
     let n = 0;
     app.innerHTML = `
@@ -936,12 +936,11 @@ html:has(dialog[open]){overflow:hidden}
 
       <section class="view" id="order" aria-label="예배 순서" hidden>
         <div class="tabs"><div class="now-row"><div class="nm"><b id="nowName">예배 순서</b><span id="nowNo"></span></div><button type="button" id="foldBtn">다 접기</button><button type="button" id="nowSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정">${GEAR}</button></div><div class="seg4" id="tabs"></div><div class="bar" aria-hidden="true"><i id="nowBar"></i></div></div>
-        ${sections.map((s, i) => `<h3 class="part" id="part-${i + 1}">${esc(partName(s.title))}</h3><div class="card list items" data-part="part-${i + 1}">${s.items.map(it => itemHtml(it, ++n, ctx)).join('')}</div>`).join('')}
-        ${lone ? `<div class="card list" id="newsRow"><a class="go-row" href="#item-${steps.length}"><span class="lbl"><b>교회소식</b></span>${GO}</a></div>` : ''}
+        ${sections.map((s, i) => `<h3 class="part" id="part-${i + 1}">${esc(partName(s.title))}</h3><div class="card list items" data-part="part-${i + 1}">${s.items.map(it => itemHtml(it, ++n, ctx)).join('')}${lone && i === sections.length - 1 ? itemHtml(steps[flat.length].it, ++n, ctx, true) : ''}</div>`).join('')}
       </section>
 
       <div id="tail">
-      <section id="news"${flat.some(x => x.it.label === '교회소식') ? ' class="dup"' : ''} aria-labelledby="h-news">
+      <section id="news" class="dup" aria-labelledby="h-news">
         <h2 class="h" id="h-news">교회소식</h2>
         ${lost.news ? '<div class="news"><p class="empty">교회소식을 불러오지 못했습니다.</p></div>' : newsHtml(news)}
         ${sendoff ? `<div class="news-end"><a class="jmp" href="#sendoff">${UP_IC}<span>파송성가로</span></a></div>` : ''}
@@ -1045,7 +1044,7 @@ html:has(dialog[open]){overflow:hidden}
 
     // 구역 고르기(Ⅰ 개회예식 → 개회). 지금 보는 구역에 불이 켜진다
     const short = t => t.replace(/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX\d.\s]+/, '').replace(/(예식|의 전례|전례)$/, '').trim() || t;
-    document.getElementById('tabs').innerHTML = sections.map((s, i) => `<a class="tab" href="#part-${i + 1}">${esc(short(s.title))}</a>`).join('') + (ctx.hasNews ? '<a class="tab" href="#news">소식</a>' : '');
+    document.getElementById('tabs').innerHTML = sections.map((s, i) => `<a class="tab" href="#part-${i + 1}">${esc(short(s.title))}</a>`).join('');
     const tabs = [...document.querySelectorAll('.tab')];
     // 스크롤이 멈춘 뒤에만 불을 옮긴다. 관성 스크롤 도중 화면을 건드리면 iOS에서 멈추거나 튄다.
     // 구역을 골라 누르면 손으로 다시 밀기 전까지 그 구역에 불을 둔다. 끝 구역은 짧아서 화면 위까지 올라오지 못한다
@@ -1068,8 +1067,8 @@ html:has(dialog[open]){overflow:hidden}
     };
     // 한 번에 보기: 화면 위쪽 3분의 1에 걸친 순서를 「지금 순서」로 보고 이름·번호·막대·구역을 함께 바꾼다.
     // 순서로 바로 옮겨 온 뒤에는 손으로 밀기 전까지 그 순서를 가리킨다.
-    // stops는 예배 순서 전체와, 그 뒤에 따로 나오는 교회소식·교회 안내다
-    const stops = [...app.querySelectorAll('.item'), ...app.querySelectorAll('#news:not(.dup),#info')], head = app.querySelector('.tabs');
+    // stops는 예배 순서와 파송 구역의 보충 소식, 그 뒤의 교회 안내다
+    const stops = [...app.querySelectorAll('.item'), ...app.querySelectorAll('#info')], head = app.querySelector('.tabs');
     const nowName = document.getElementById('nowName'), nowNo = document.getElementById('nowNo'), nowBar = document.getElementById('nowBar'), nowSize = document.getElementById('nowSize');
     let pickedRow = -1, shown = '';
     const lightRow = k => {
@@ -1082,14 +1081,13 @@ html:has(dialog[open]){overflow:hidden}
       const at = `${i}/${root.dataset.fold || ''}`;
       if (at === shown) return i;
       shown = at;
-      const x = flat[i], end = x ? null : stops[i];
+      const x = steps[i], end = x ? null : stops[i], numbered = i >= 0 && i < flat.length;
       nowName.textContent = x ? x.it.label : end ? end.querySelector('h2').textContent : '예배 순서';
-      nowNo.textContent = x ? `${i + 1}/${flat.length}` : end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀어 보세요';
+      nowNo.textContent = numbered ? `${i + 1}/${flat.length}` : x || end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀어 보세요';
       nowNo.className = x ? '' : 'tip';
       nowSize.hidden = i < 0; // 첫 화면에는 맨 위에 같은 단추가 있다
       nowBar.style.transform = `scaleX(${Math.min(1, (i + 1) / flat.length)})`;
-      const news = end ? end.id === 'news' : x?.it.label === '교회소식';
-      mark(news && ctx.hasNews ? tabs.length - 1 : end ? -1 : x ? x.part : 0);
+      mark(end ? -1 : x ? x.part : 0);
       return i;
     };
     ['touchmove', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { picked = pickedRow = -1; }, { passive: true }));
@@ -1103,7 +1101,7 @@ html:has(dialog[open]){overflow:hidden}
         lightPart();
       }, 140);
     }, { passive: true });
-    setupViews(app, steps, i => itemBody(steps[i].it, ctx) || (steps[i].it.label === '교회소식' && ctx.hasNews ? newsHtml(news) : ''), sections.map(s => partName(s.title)), key, { stops, lightRow, lightPart });
+    setupViews(app, steps, i => itemBody(steps[i].it, ctx), sections.map(s => partName(s.title)), key, { stops, lightRow, lightPart, orderCount: flat.length });
   }
 
   // 값이 null이면 속성을 지운다
@@ -1145,7 +1143,7 @@ html:has(dialog[open]){overflow:hidden}
   // 기본은 「한 번에 보기」: 표지부터 끝까지 한 장으로 이어 밀기만 하면 된다(2026-12-25 사용자 요청).
   // 「순서별로 보기」를 고르면 화면 셋(첫 화면 → 예배 순서 → 순서 하나)을 주소 뒤 #으로 옮겨 다닌다.
   // 뒤로 가기와 새로고침이 그대로 되고, 순서 사이를 옮길 때는 기록을 쌓지 않아 뒤로 한 번이면 목록이다
-  function setupViews(app, flat, bodyOf, names, key, { stops, lightRow, lightPart }) {
+  function setupViews(app, flat, bodyOf, names, key, { stops, lightRow, lightPart, orderCount }) {
     const $ = id => document.getElementById(id), root = document.documentElement;
     const views = { home: [$('home'), $('tail')], order: [$('order')], item: [$('item')], all: [$('home'), $('order'), $('tail')] };
     const bar = document.querySelector('.appbar'), nav = $('nav'), cta = $('cta'), main = $('ctaMain'), prevBtn = $('ctaPrev');
@@ -1200,7 +1198,7 @@ html:has(dialog[open]){overflow:hidden}
       const i = view === 'item' ? cur : view === 'all' && tabsEl.getBoundingClientRect().top <= 1 ? topRow() : -1;
       flow = next; origin = null; setFold(false); forget();
       try { localStorage.setItem('jubo-view', flow ? 'all' : 'step'); } catch {}
-      history.replaceState(null, '', i >= rows.length && flow ? '#news' : i >= 0 ? `#item-${i + 1}` : location.pathname + location.search);
+      history.replaceState(null, '', i >= 0 ? `#item-${i + 1}` : location.pathname + location.search);
       document.getElementById('sheet').close();
       view = ''; show();
     };
@@ -1238,7 +1236,7 @@ html:has(dialog[open]){overflow:hidden}
       const i = f ? topRow() : cur;
       if (view === 'item' || f) try { localStorage.setItem(LAST, JSON.stringify({ key, i, y: Math.round(window.scrollY), t: Date.now(), f, d: f ? Math.round(rows[i].getBoundingClientRect().top) : 0 })); } catch {}
     };
-    const placeOf = l => (flow ? window.scrollY + (rows[l.i] || $('news')).getBoundingClientRect().top - (l.f ? l.d : headH() + 12) : l.f ? 0 : l.y);
+    const placeOf = l => (flow ? window.scrollY + rows[l.i].getBoundingClientRect().top - (l.f ? l.d : headH() + 12) : l.f ? 0 : l.y);
     const forget = () => { try { localStorage.removeItem(LAST); } catch {} };
     const find = label => flat.findIndex(x => x.it.label === label);
     const parse = hash => {
@@ -1277,7 +1275,7 @@ html:has(dialog[open]){overflow:hidden}
     const jump = id => {
       const m = /^item-(\d+)$/.exec(id), i = m ? m[1] - 1 : id === 'sendoff' ? find('파송성가') : id === 'news' ? find('교회소식') : -1;
       if (rows[i]) { if (fold) { opened.add(i); setFold(true); } return toStop(i); }
-      const p = /^part-(\d+)$/.exec(id), end = stops.indexOf($(flat[i] ? 'news' : id)); // 순서 뒤에 이은 소식(#item-끝)도 소식 구역으로 간다
+      const p = /^part-(\d+)$/.exec(id), end = stops.indexOf($(id));
       // 첫 구역은 막대 바로 아래라 막대가 위에 붙기 직전에 멈춘다. 그만큼 더 올려야 「지금 순서」가 바뀐다
       if (p && $(id)) { toEl($(id)); window.scrollBy(0, Math.max(0, Math.ceil(tabsEl.getBoundingClientRect().top))); lightRow(flat.findIndex(x => x.part === p[1] - 1)); }
       else if (id === 'order') toEl(tabsEl);
@@ -1326,7 +1324,6 @@ html:has(dialog[open]){overflow:hidden}
     // 글자 크기를 바꾸거나 휴대폰을 돌려 단추 크기가 달라지면 길을 다시 잰다
     if (window.ResizeObserver) new ResizeObserver(() => { if (view === 'home' && lit !== `${main.offsetWidth}x${main.offsetHeight}`) runLight(); }).observe(main);
     window.addEventListener('scroll', () => { if (view === 'all' && !cta.hidden && window.scrollY > 40) cta.hidden = true; }, { passive: true });
-    let viaTab = false; // 「소식」을 눌러 소식으로 갔으면, 뒤로 갈 때 목록의 보던 자리로 돌아온다
     // 화면 읽어주기(VoiceOver)가 옮겨 간 곳부터 읽게 한다. 전에는 목록이 「뒤로」부터 읽혔다(2026-12-26). 눈에 보이는 테두리는 없다
     const say = el => {
       const t = el.matches('section') ? el.querySelector('h2') || el : el;
@@ -1348,7 +1345,7 @@ html:has(dialog[open]){overflow:hidden}
       if (view === 'item') {
         cur = r.i; drawItem(cur);
         const next = flat[cur + 1];
-        $('navTitle').textContent = rows[cur] ? `${names[flat[cur].part]} ${cur + 1}/${rows.length}` : '소식';
+        $('navTitle').textContent = cur < orderCount ? `${names[flat[cur].part]} ${cur + 1}/${orderCount}` : names[flat[cur].part];
         main.textContent = next ? `다음 · ${next.it.label}` : '첫 화면으로';
         if (first === true && saved?.i === cur && !saved.f) y = saved.y;
       } else {
@@ -1365,12 +1362,11 @@ html:has(dialog[open]){overflow:hidden}
         // 순서를 읽다 목록으로 오면 읽던 줄을 가운데에 두고 표시한다
         // 목록을 보다 새로고침되어도 읽던 줄로 돌아온다
         if (first === true && saved && !saved.f) cur = saved.i;
-        const row = view === 'order' && !viaTab && (from === 'item' || (first === true && cur >= 0)) ? rows[cur] || $('newsRow') : null;
+        const row = view === 'order' && (from === 'item' || (first === true && cur >= 0)) ? rows[cur] : null;
         if (view === 'order' && !row) y = at[here.hash] || 0;
         if (view === 'order') lightPart(row ? flat[cur].part : y ? -1 : 0);
         if (row) { spot = row.querySelector('a'); row.classList.toggle('now', row === rows[cur]); y = window.scrollY + row.getBoundingClientRect().top - innerHeight / 2; }
       }
-      if (view !== 'item' || from === 'item') viaTab = false; // 소식에서 다른 순서로 넘어갔으면 읽던 줄로 돌아온다
       window.scrollTo(0, y);
       if (first === true && y) settle('item', () => window.scrollTo(0, placeOf(saved)));
       if (r.to) { r.to.scrollIntoView(); if (view === 'order') lightPart(+r.to.id.slice(5) - 1); }
@@ -1440,7 +1436,6 @@ html:has(dialog[open]){overflow:hidden}
       if (flow) return visit(hash.slice(1));
       // 같은 화면 안의 구역 이동은 기록을 남기지 않고 그 자리로 간다
       if (hash.startsWith('#part-')) { lightPart(+hash.slice(6) - 1); say($(hash.slice(1))); $(hash.slice(1)).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
-      else if (hash === '#news' && view === 'order' && find('교회소식') >= 0) { viaTab = true; go(`#item-${find('교회소식') + 1}`); }
       else go(hash);
     });
     $('navBack').addEventListener('click', () => { if (history.state?.inApp) history.back(); else go(view === 'item' ? '#order' : '', true); });
