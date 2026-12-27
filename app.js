@@ -1900,12 +1900,11 @@ const PhotoGalleryRenderer = {
         });
     },
 
-    // 분류를 바꾸자마자 보일 맨 위 두 장씩은 쪽을 다 연 뒤 미리 받는다. 빈 칸이 먼저 뜨지 않게 하고,
-    // 사파리가 한 장면 늦게 그려 흰 칸이 번쩍이지 않게 바로 푼다(decoding)
+    // 분류를 바꾸자마자 보일 맨 위 두 장씩은 쪽을 다 연 뒤 미리 받는다. 빈 칸이 먼저 뜨지 않게 한다
     _warm(grid, categories, signal) {
         if (navigator.connection?.saveData) return;
         const warm = () => categories.forEach(c =>
-            [...grid.querySelectorAll(`[data-category="${c}"] img`)].slice(0, 2).forEach(img => { img.loading = 'eager'; img.decoding = 'sync'; }));
+            [...grid.querySelectorAll(`[data-category="${c}"] img`)].slice(0, 2).forEach(img => { img.loading = 'eager'; }));
         if (document.readyState === 'complete') warm();
         else window.addEventListener('load', warm, { once: true, signal });
     },
@@ -1941,7 +1940,7 @@ const PhotoGalleryRenderer = {
                                 <span class="photo-placeholder-label">${p.title}</span>
                                 <span class="photo-placeholder-badge">준비중</span>
                                </div>`
-                            : `<img src="${p.thumb}" alt="${p.alt}" ${i === 0 ? 'fetchpriority="high"' : i === 1 ? '' : 'loading="lazy"'} width="480" height="320">`
+                            : `<img src="${p.thumb}" alt="${p.alt}" ${i === 0 ? 'fetchpriority="high"' : i === 1 ? '' : 'loading="lazy"'} decoding="sync" width="480" height="320">`
                         }
                     </button>`;
                 }).join('')}
@@ -2335,7 +2334,8 @@ const ScrollReveal = {
     // 여러 개가 나란한 묶음은 자식 하나하나를 차례로 띄운다
     _groups: '.grid, .story-values, .anglican-pillars, .mission-marks, .liturgy-steps, .resource-grid',
     // 고정·sticky 요소와 탭은 움직이지 않는다(조상에 transform이 걸리면 위치 기준이 바뀐다)
-    _skip: 'dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
+    // 갤러리 사진은 훑어 내려가며 보는 것이라 투명하게 숨겼다 띄우지 않는다(2026-12-27)
+    _skip: '.photo-grid, dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
     // 안으로 들어가 자식을 대상으로 삼는 감싸개
     _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text',
 

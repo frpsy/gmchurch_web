@@ -35,7 +35,13 @@ describe('질문 답과 사진 분류의 움직임(2026-12-27)', () => {
     it('분류마다 맨 위 사진은 미리 받되 데이터 절약 모드는 지킨다', () => {
         expect(gallery).toContain('if (navigator.connection?.saveData) return;');
         expect(gallery).toContain('this._warm(grid, categories, signal);');
-        expect(gallery).toContain("img.decoding = 'sync';");
+        expect(gallery).toContain('decoding="sync"');   // 사파리가 한 장면 늦게 그려 빈 칸이 번쩍이지 않게
+    });
+
+    it('사진은 스크롤하며 손을 대도 하얘지지 않는다', () => {
+        const dim = css.match(/:not\(:where\(([^{]*)\)\):active \{ opacity: 0\.55/)[1];
+        expect(dim).toContain('.photo-item');
+        expect(app).toMatch(/_skip: '\.photo-grid,/);
     });
 
     it('분류 단추는 흐려지지 않는다(흐려지면 선택 바탕이 옆 글자를 덮는다)', () => {
