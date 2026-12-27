@@ -243,4 +243,10 @@ describe('순서지 새 디자인', () => {
         const ci = readFileSync(new URL('../.github/workflows/test.yml', import.meta.url), 'utf8');
         expect(ci).toContain('python3 scripts/clean-hymn-edges.py check');
     });
+
+    it('접어 둔 순서를 펼치면 내용이 화면 안으로 올라오고 이름은 튀지 않는다', () => {
+        expect(html).toContain('if (opened.has(i)) reveal(i);');
+        expect(css).toContain('html[data-flow][data-fold] .item > a{min-height:68px;padding:12px 20px}');
+        expect(css).not.toContain('.item:not(.open) > a{');
+    });
 });
