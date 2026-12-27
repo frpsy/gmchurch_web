@@ -290,8 +290,11 @@ def run(job):
             look('다 접기')
             row = js("[...document.querySelectorAll('.item')].findIndex(e=>e.children.length>1&&e.getBoundingClientRect().top>150)")
             y = js(f"document.querySelectorAll('.item')[{row}].getBoundingClientRect().top")
-            pg.tap(f'.item[data-n="{row + 1}"] > a'); w(300)
-            ok(js(shown) == 1 and abs(js(f"document.querySelectorAll('.item')[{row}].getBoundingClientRect().top") - y) < 2, '접은 뒤 하나만 펼치기')
+            pg.tap(f'.item[data-n="{row + 1}"] > a'); w(900)
+            ok(js(shown) == 1, '접은 뒤 하나만 펼치기')
+            # 펼친 내용이 화면에 다 들어오거나, 길면 이름이 머리줄 바로 아래(12px)에 온다. 이미 다 보이면 움직이지 않는다
+            box = js(f"(()=>{{const r=document.querySelectorAll('.item')[{row}].getBoundingClientRect();return [r.top,r.bottom,document.querySelector('.tabs').getBoundingClientRect().bottom,innerHeight]}})()")
+            ok(box[0] <= y + 2 and box[0] >= box[2] + 10 and (box[1] <= box[3] or abs(box[0] - box[2] - 12) < 3), f'펼친 순서가 화면에 안 들어옴 {y:.0f} → {box}')
             pg.reload(); w(1200)
             ok(js(shown) == 1, '새로고침하면 접은 모양이 풀림')
             pg.tap(f'.item[data-n="{row + 1}"] > a'); w(300)
