@@ -233,4 +233,14 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain('was: place(el)');
         expect(html).toContain('savedAt = place(b)');
     });
+
+    it('글자를 키워도 「일어섭니다」가 오른쪽 끝에 맞고 안내 문구가 말줄임으로 잘리지 않는다', () => {
+        expect(css).toContain('html[data-flow][data-size]:not([data-fold]) .item > a{grid-template-columns:1fr auto}');
+        expect(css).toContain('.now-row .tip{flex:none}');
+    });
+
+    it('순서지 악보에 스캔 자국이 남지 않게 CI가 검사한다', () => {
+        const ci = readFileSync(new URL('../.github/workflows/test.yml', import.meta.url), 'utf8');
+        expect(ci).toContain('python3 scripts/clean-hymn-edges.py check');
+    });
 });

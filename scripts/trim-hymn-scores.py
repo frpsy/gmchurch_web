@@ -39,10 +39,11 @@ def trim(path: Path) -> tuple:
     if not bx:
         return im.size, im.size
     pad = int(w * 0.04)
-    out = im.convert(mode).crop((max(0, bx[0] - pad), max(0, bx[1] - pad), min(w, bx[2] + pad), min(h, bx[3] + pad)))
+    box = (max(0, bx[0] - pad), max(0, bx[1] - pad), min(w, bx[2] + pad), min(h, bx[3] + pad))
+    out = im.convert(mode).crop(box)
     white = 255 if mode == 'L' else (255, 255, 255)
 
-    # 잘라낸 뒤 모서리에 남은 검은 점은 흰색으로
+    # 잘라낸 뒤 모서리에 남은 검은 점은 흰색으로. 여백 안쪽만 지워 출처 줄 첫 글자(「곡조」)를 깎지 않는다(2026-12-27)
     ow, oh = out.size
     cc = int(min(ow, oh) * 0.05)
     g = out.convert('L').load()
@@ -50,7 +51,8 @@ def trim(path: Path) -> tuple:
     for y0, y1, x0, x1 in [(0, cc, 0, cc), (0, cc, ow - cc, ow), (oh - cc, oh, 0, cc), (oh - cc, oh, ow - cc, ow)]:
         for y in range(y0, y1):
             for x in range(x0, x1):
-                if g[x, y] < 90:
+                inside = bx[0] - box[0] <= x < bx[2] - box[0] and bx[1] - box[1] <= y < bx[3] - box[1]
+                if g[x, y] < 90 and not inside:
                     px[x, y] = white
 
     # 긴 빈 띠(어두운 점 4개 이하인 줄이 이어진 구간)는 폭의 5%로 줄인다
