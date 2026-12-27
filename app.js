@@ -1872,17 +1872,24 @@ const PhotoGalleryRenderer = {
         return places;
     },
 
+    // 선택 바탕이 지금 보이는 자리와 너비. 미끄러지던 중이면 그 순간의 값이라 다음 분류로 끊기지 않고 이어진다
+    _pill(label) {
+        const box = label.getBoundingClientRect();
+        const { width, transform } = getComputedStyle(label, '::after');
+        const now = new DOMMatrix(transform === 'none' ? '' : transform);
+        return { center: box.left + box.width / 2 + now.e, width: parseFloat(width) * now.a };
+    },
+
     // 선택 바탕은 앞 분류에서 새 분류로 미끄러진다. 화면 안에서 자리만 바뀐 사진은 옮겨 가고,
     // 나머지는 떠오른다(먼 데서 날아오면 어지럽다). 자리를 모두 잰 뒤에 움직여야 배치를 한 번만 계산한다
     _move(grid, before, label, from) {
         const seen = box => box && box.bottom > 0 && box.top < window.innerHeight;
-        const to = label.getBoundingClientRect();
-        const extra = parseFloat(getComputedStyle(label, '::after').width) - to.width;
+        label.getAnimations({ subtree: true }).forEach(motion => motion.cancel());
+        const to = this._pill(label);
         const photos = [...grid.querySelectorAll('.photo-item')].filter(item => item.style.display !== 'none')
             .map(item => [item, item.getBoundingClientRect(), before.get(item)]).filter(([, now]) => seen(now));
 
-        const shift = from.left + from.width / 2 - to.left - to.width / 2;
-        if (shift) label.animate([{ transform: `translateX(${shift}px) scaleX(${(from.width + extra) / (to.width + extra)})` },
+        label.animate([{ transform: `translateX(${from.center - to.center}px) scaleX(${from.width / to.width})` },
             { transform: 'none' }], { ...this._pace, pseudoElement: '::after' });
         photos.forEach(([item, now, was]) => {
             const x = was ? was.left - now.left : 0, y = was ? was.top - now.top : 0;
@@ -1893,11 +1900,12 @@ const PhotoGalleryRenderer = {
         });
     },
 
-    // 분류를 바꾸자마자 보일 맨 위 두 장씩은 쪽을 다 연 뒤 미리 받는다. 빈 칸이 먼저 뜨지 않게 한다
+    // 분류를 바꾸자마자 보일 맨 위 두 장씩은 쪽을 다 연 뒤 미리 받는다. 빈 칸이 먼저 뜨지 않게 하고,
+    // 사파리가 한 장면 늦게 그려 흰 칸이 번쩍이지 않게 바로 푼다(decoding)
     _warm(grid, categories, signal) {
         if (navigator.connection?.saveData) return;
         const warm = () => categories.forEach(c =>
-            [...grid.querySelectorAll(`[data-category="${c}"] img`)].slice(0, 2).forEach(img => { img.loading = 'eager'; }));
+            [...grid.querySelectorAll(`[data-category="${c}"] img`)].slice(0, 2).forEach(img => { img.loading = 'eager'; img.decoding = 'sync'; }));
         if (document.readyState === 'complete') warm();
         else window.addEventListener('load', warm, { once: true, signal });
     },
@@ -1947,8 +1955,9 @@ const PhotoGalleryRenderer = {
         // 카테고리 필터
         el.querySelectorAll('.photo-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
+                if (btn.classList.contains('is-active')) return;
                 const still = prefersReducedMotion() || !grid.animate;
-                const from = still ? null : el.querySelector('.photo-filter-btn.is-active span').getBoundingClientRect();
+                const from = still ? null : this._pill(el.querySelector('.photo-filter-btn.is-active span'));
                 const before = still ? null : this._places(grid);
                 el.querySelectorAll('.photo-filter-btn')
                   .forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });

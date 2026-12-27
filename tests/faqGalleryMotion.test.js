@@ -26,9 +26,21 @@ describe('질문 답과 사진 분류의 움직임(2026-12-27)', () => {
         expect(move.lastIndexOf('getBoundingClientRect')).toBeLessThan(move.indexOf('.animate('));
     });
 
+    it('미끄러지는 중에 다른 분류를 누르면 선택 바탕이 보이던 자리에서 이어진다', () => {
+        const pill = gallery.slice(gallery.indexOf('    _pill(')).split('\n    },')[0];
+        expect(pill).toContain('new DOMMatrix(');
+        expect(gallery).toContain("this._pill(el.querySelector('.photo-filter-btn.is-active span'))");
+    });
+
     it('분류마다 맨 위 사진은 미리 받되 데이터 절약 모드는 지킨다', () => {
         expect(gallery).toContain('if (navigator.connection?.saveData) return;');
         expect(gallery).toContain('this._warm(grid, categories, signal);');
+        expect(gallery).toContain("img.decoding = 'sync';");
+    });
+
+    it('분류 단추는 흐려지지 않는다(흐려지면 선택 바탕이 옆 글자를 덮는다)', () => {
+        const dim = css.match(/:not\(:where\(([^{]*)\)\):active \{ opacity: 0\.55/)[1];
+        expect(dim).toContain('.photo-filter-btn');
     });
 
     it('미끄러지는 선택 바탕은 다른 분류 글자 뒤로 지나간다', () => {
