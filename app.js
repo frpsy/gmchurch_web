@@ -1861,6 +1861,41 @@ const MediaHubRenderer = {
 
 /* ── PhotoGalleryRenderer ────────────────────────────────── */
 const PhotoGalleryRenderer = {
+    _pace: { duration: 240, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+
+    // 보이는 사진의 지금 자리. 움직이던 중이면 그 자리에서 이어 가도록 재고 나서 멈춘다
+    _places(grid) {
+        const items = [...grid.querySelectorAll('.photo-item')];
+        const places = new Map(items.filter(item => item.style.display !== 'none')
+            .map(item => [item, item.getBoundingClientRect()]));
+        items.forEach(item => item.getAnimations().forEach(motion => motion.cancel()));
+        return places;
+    },
+
+    // 선택 바탕이 앞 분류에서 새 분류로 미끄러진다
+    _slidePill(label, from) {
+        const to = label.getBoundingClientRect();
+        const extra = parseFloat(getComputedStyle(label, '::after').width) - to.width;
+        const shift = from.left + from.width / 2 - to.left - to.width / 2;
+        if (!shift) return;
+        label.animate([{ transform: `translateX(${shift}px) scaleX(${(from.width + extra) / (to.width + extra)})` },
+            { transform: 'none' }], { ...this._pace, pseudoElement: '::after' });
+    },
+
+    // 남는 사진은 새 자리로 옮겨 가고 새로 나온 사진은 떠오른다. 화면 밖 사진은 움직이지 않는다
+    _movePhotos(grid, before) {
+        grid.querySelectorAll('.photo-item').forEach(item => {
+            if (item.style.display === 'none') return;
+            const now = item.getBoundingClientRect();
+            const was = before.get(item);
+            const seen = box => box && box.bottom > 0 && box.top < window.innerHeight;
+            if (!seen(now) && !seen(was)) return;
+            item.animate(was
+                ? [{ transform: `translate(${was.left - now.left}px, ${was.top - now.top}px)` }, { transform: 'none' }]
+                : [{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], this._pace);
+        });
+    },
+
     render(signal) {
         const el = document.getElementById('gallery-full');
         if (!el || !CHURCH_DATA.photoGallery) return;
@@ -1906,6 +1941,9 @@ const PhotoGalleryRenderer = {
         // 카테고리 필터
         el.querySelectorAll('.photo-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
+                const still = prefersReducedMotion() || !grid.animate;
+                const from = still ? null : el.querySelector('.photo-filter-btn.is-active span').getBoundingClientRect();
+                const before = still ? null : this._places(grid);
                 el.querySelectorAll('.photo-filter-btn')
                   .forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
                 btn.classList.add('is-active');
@@ -1918,6 +1956,9 @@ const PhotoGalleryRenderer = {
                     if (match) shown++;
                 });
                 countEl.textContent = `${shown}장`;
+                if (still) return;
+                this._slidePill(btn.querySelector('span'), from);
+                this._movePhotos(grid, before);
             });
         });
 
