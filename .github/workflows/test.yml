@@ -23,6 +23,9 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow
           python3 scripts/hero-tone.py check
+      # 순서지 악보 가장자리에 스캔 자국이 남지 않게 막는다(2026-12-27 사용자 지시)
+      - name: Score edge marks
+        run: python3 scripts/clean-hymn-edges.py check
 
   # 모든 페이지를 브라우저로 열어 콘솔 오류·404·가로 넘침·페이지 전환 리스너 누적을 막는다
   # (scripts/site-check.mjs, docs/perf-refactor-plan.md 0단계). Playwright는 package.json에 넣지 않는다.

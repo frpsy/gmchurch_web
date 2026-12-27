@@ -17,6 +17,7 @@
    - `node scripts/build-worship-slides.js YYYY-MM-DD`
    - `python3 scripts/clean-hymn-edges.py YYYYMMDD`: 가장자리 검은 스캔 띠와 자국을 지운다(2026-11-22 사용자 지시). 악보 내용은 건드리지 않는다.
    - `python3 scripts/trim-hymn-scores.py YYYYMMDD`: 흰 여백과 긴 빈 띠를 줄인다(2026-11-29 승인). 가사·곡조 출처는 남긴다. `trimmed.json`에 적혀 다시 자르지 않는다.
+   - `python3 scripts/clean-hymn-edges.py check`: 가장자리 자국이 남았는지 확인한다. 남으면 CI도 실패한다(2026-12-27 사용자 지시 「자국 재발 방지」). `all`로 지운다.
    - `node scripts/hymnal-web-exclude.js`
 5. 그 주 악보를 한 장에 모아 눈으로 본다. 번호·제목·쪽 순서가 맞는지, 옆 찬송이나 검은 띠가 남았는지 보고 남았으면 손으로 마저 자른다(사례: 65·264·369장, 니케아신경).
 
