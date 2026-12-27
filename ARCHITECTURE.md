@@ -462,7 +462,7 @@ window DOMContentLoaded
       │     각 항목: 제목(링크) | 언론사 · 날짜
       │
       ├── FaqRenderer.render()        → #faq-full (faq.html)
-      │     guide-banner(안내문) + faq-cat × 4 (정체성·신앙·사회참여·함께하기)
+      │     guide-banner(안내문) + faq-cat × 4 (첫 방문·정체성·신앙·사회참여)
       │     각 항목: <details.faq-item> → .faq-q(summary) / .faq-a / .faq-refs(출처)
       │
       ├── SundaysRenderer.render()    → #sundays-full (sundays.html)
@@ -552,11 +552,12 @@ window DOMContentLoaded
 ### faq.html
 ```html
 <div class="page-hero">                       자주 묻는 질문 (FAQ)
+nav.gc-page-nav                              묶음 바로가기 4개(#faqcat-…) + 스크롤 스파이
 <section id="faq"> .container--narrow
   #faq-full                                 ← FaqRenderer.render()
-     guide-banner(안내문) + .faq-cat × 4 (정체성·신앙·사회참여·함께하기)
+     guide-banner(안내문) + .faq-cat × 4 (첫 방문·정체성·신앙·사회참여)
      각 항목 <details.faq-item> → .faq-q(summary) / .faq-a / .faq-refs(출처 링크)
-※ 콘텐츠는 CHURCH_DATA.faq (카테고리 4 · 질문 12 · 출처 링크 17)
+※ 콘텐츠는 CHURCH_DATA.faq (카테고리 4)
 ```
 
 ### media.html

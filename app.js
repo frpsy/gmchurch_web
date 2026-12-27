@@ -4847,6 +4847,7 @@ const App = {
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
         run('VisitSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-visit-section]'), 'visitSection', signal));
         run('GreenChurchSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-gc-section]'), 'gcSection', signal));
+        run('FaqSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-faq-section]'), 'faqSection', signal));
         run('WorshipSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-worship-section]'), 'worshipSection', signal));
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());

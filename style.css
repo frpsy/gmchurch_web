@@ -2670,7 +2670,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     border-radius: var(--radius-md);
 }
 /* 질문이 두 줄이 되면 둘째 줄도 「Q」가 아니라 글자에 맞춘다(2026-12-25) */
-.faq-q-text { position: relative; padding-left: 1.3em; }
+.faq-q-text { position: relative; padding-left: 1.3em; text-wrap: balance; }   /* 「있나요?」만 둘째 줄로 떨어지지 않게(2026-12-27) */
 .faq-q-text::before {
     content: "Q";
     position: absolute;
