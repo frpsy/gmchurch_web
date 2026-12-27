@@ -2573,6 +2573,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 @media (max-width: 640px) {
     .press-group { grid-template-columns: minmax(0, 1fr); }
     .press-year { padding: var(--space-2) var(--space-3) 0; }
+    #press :is(.press-year, .press-item) { padding-inline: 0; }   /* 상자가 없는 목록이라 제목·본문과 같은 선에 세운다 */
     .press-link { font-size: var(--fs-body); }
 }
 
@@ -6259,6 +6260,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 @media (max-width: 900px) {
     .hope-steps { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 1.25rem; }
     .hope-history-inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 560px; }
+    .hope-history-body :is(.section-title, .hope-history-text) { text-align: center; }   /* 한 단으로 쌓이면 다른 구역 제목처럼 가운데 */
 }
 @media (max-width: 768px) {
     .children-lead { font-size: 1rem; }
