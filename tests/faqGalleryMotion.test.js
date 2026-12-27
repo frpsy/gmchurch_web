@@ -41,7 +41,13 @@ describe('질문 답과 사진 분류의 움직임(2026-12-27)', () => {
     it('사진은 스크롤하며 손을 대도 하얘지지 않는다', () => {
         const dim = css.match(/:not\(:where\(([^{]*)\)\):active \{ opacity: 0\.55/)[1];
         expect(dim).toContain('.photo-item');
-        expect(app).toMatch(/_skip: '\.photo-grid,/);
+        expect(app).toMatch(/_skip: '\.photo-grid, \.video-grid, \.shorts-track,/);
+    });
+
+    it('영상 썸네일은 재생 표시가 그림을 덮지 않는다', () => {
+        const badge = css.match(/\n\.video-play-btn \{([^}]*)\}/)[1];
+        expect(badge).not.toMatch(/inset: 0/);
+        expect(badge).toContain('border-radius: 50%');
     });
 
     it('분류 단추는 흐려지지 않는다(흐려지면 선택 바탕이 옆 글자를 덮는다)', () => {

@@ -4253,7 +4253,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .video-thumb {
     position: relative;
     aspect-ratio: 16 / 9;
-    background: var(--green-deep);
+    background: var(--green-light);
     overflow: hidden;
 }
 .video-thumb img {
@@ -4268,22 +4268,25 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
         opacity: 0.85;
     }
 }
+/* 재생 표시는 구석의 작은 원으로 둔다. 그림 전체를 어둡게 덮으면 얼굴과 자막이 안 보인다(2026-12-27) */
 .video-play-btn {
     position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.2rem;
-    color: #fff;
-    opacity: 0;
-    background: rgba(27, 27, 26, 0.6);
-    transition: opacity var(--dur);
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(27, 27, 26, 0.62);
 }
-@media (hover: hover) {
-    .video-card:hover .video-play-btn {
-        opacity: 1;
-    }
+.video-play-btn::before {
+    content: '';
+    width: 0.7rem;
+    height: 0.8rem;
+    margin-left: 0.15rem;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .video-info {
     display: flex;
@@ -4322,8 +4325,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     align-items: center;
     gap: 0.4rem;
     padding: 0.75rem 1.75rem;
-    background: var(--green-deep);
-    color: #fff;
+    background: var(--md-secondary-container);   /* 위의 「나머지 쇼츠」 단추와 같은 옅은 면 */
+    color: var(--heading);
     border-radius: var(--radius-pill);
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -4340,7 +4343,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
         grid-template-columns: 1fr;
         gap: 1.25rem;
     }
-    .video-play-btn { opacity: 0.7; }
 }
 
 /* ── Draft Banner ────────────────────────────────────────── */
@@ -6305,10 +6307,10 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 .shorts-thumb {
     position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden;
-    border-radius: var(--radius-lg); background: var(--green-deep);
+    border-radius: var(--radius-lg); background: var(--green-light);
 }
 .shorts-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (hover: hover) { .shorts-card:hover .video-play-btn { opacity: 1; } }
+.shorts-thumb .video-play-btn { top: 0.6rem; bottom: auto; }   /* 쇼츠는 자막이 가운데와 아래에 많다 */
 .shorts-card-title { font-weight: 700; color: var(--heading); line-height: 1.4; font-size: var(--fs-sm); }
 .shorts-card-desc {
     font-size: var(--fs-md); line-height: 1.5;

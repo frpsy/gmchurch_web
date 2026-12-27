@@ -1759,11 +1759,11 @@ const MediaRenderer = {
         el.innerHTML = `
             <h2 class="sr-only">영상 목록</h2>
             <div class="video-grid">
-                ${videos.map(v => `
+                ${videos.map((v, i) => `
                     <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
                         <div class="video-thumb">
-                            <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" width="480" height="360">
-                            <span class="video-play-btn" aria-hidden="true">▶</span>
+                            <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="" ${i < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="360">
+                            <span class="video-play-btn" aria-hidden="true"></span>
                         </div>
                         <div class="video-info">
                             <span class="video-category">${v.category}</span>
@@ -1810,7 +1810,7 @@ const MediaRenderer = {
                     <a class="shorts-card" href="${url(v.id)}" target="_blank" rel="noopener noreferrer">
                         <span class="shorts-thumb">
                             <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-                            <span class="video-play-btn" aria-hidden="true">▶</span>
+                            <span class="video-play-btn" aria-hidden="true"></span>
                         </span>
                         <span class="video-category">${v.isLatest ? '최신' : v.category}</span>
                         <span class="shorts-card-title">${v.title}</span>
@@ -2334,8 +2334,8 @@ const ScrollReveal = {
     // 여러 개가 나란한 묶음은 자식 하나하나를 차례로 띄운다
     _groups: '.grid, .story-values, .anglican-pillars, .mission-marks, .liturgy-steps, .resource-grid',
     // 고정·sticky 요소와 탭은 움직이지 않는다(조상에 transform이 걸리면 위치 기준이 바뀐다)
-    // 갤러리 사진은 훑어 내려가며 보는 것이라 투명하게 숨겼다 띄우지 않는다(2026-12-27)
-    _skip: '.photo-grid, dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
+    // 사진과 영상 목록은 훑어 내려가며 보는 것이라 투명하게 숨겼다 띄우지 않는다(2026-12-27)
+    _skip: '.photo-grid, .video-grid, .shorts-track, dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
     // 안으로 들어가 자식을 대상으로 삼는 감싸개
     _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text',
 
