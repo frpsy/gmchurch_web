@@ -4021,7 +4021,7 @@ const SundaysRenderer = {
             if (o.readings) {
                 s.bulletinReadings = true;
                 if (o.koreanName) {                      // 특별 주일명을 쓰고 표준 주일명은 부제로 이동
-                    s.standardName = s.koreanName;
+                    if (!o.movedFeast) s.standardName = s.koreanName;   // 옮겨 지키는 축일은 달력에도 축일 이름을 쓴다
                     s.koreanName = o.koreanName;
                 }
                 s.readings = {

@@ -217,7 +217,7 @@ const CHURCH_DATA = {
         weeklyTitle: "토요일의 나눔",
         weeklyIntro: "광명 희망터는 매주 토요일 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다.",
         steps: [
-            { title: "한자리에 모입니다", desc: "봉사자들이 매주 토요일 희망터 주방에 모입니다.", image: { src: "prayer", alt: "주방 조리대 앞에서 두 손을 모으고 기도하는 봉사자들" } },
+            { title: "한자리에 모입니다", desc: "봉사자들이 희망터 주방에 모입니다.", image: { src: "prayer", alt: "주방 조리대 앞에서 두 손을 모으고 기도하는 봉사자들" } },
             { title: "반찬을 만듭니다", desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
             { title: "가정에 전합니다", desc: "만든 반찬을 각 가정에 직접 배달합니다.", image: { src: "handoff", alt: "봉사자가 이웃에게 반찬 봉투를 건네는 모습" } }
         ],
@@ -612,7 +612,7 @@ const CHURCH_DATA = {
             ]
         },
         nextReadings: {
-            week: "성탄 2주일",
+            week: "공현 대축일",
             year: "B년",
             date: "2027년 1월 3일",
             items: [
@@ -930,10 +930,11 @@ const CHURCH_DATA = {
             floorsLabel: "층 안내",
             floors: ["1층 마을거실", "2층 디모테오 성당", "3층 어린이 예배실", "옥상 개인 기도실"],
             mapLabel: "지도에서 새 성당 보기",
-            // 희망터는 2월부터 부천 지역 주민을 대상으로 활동한다(교회 확인, 2026-12-23). until까지는 소개 끝에 text가 붙고, 그 뒤에는 소개가 weeklyIntro로 바뀐다
+            // 희망터 봉사는 2026-12-26에 광명에서 마치고 3월부터 부천 지역에서 다시 시작한다(교회 확인, 2026-12-27). until까지는 소개가 intro, 「활동」 칸이 activity이고, 그 뒤에는 weeklyIntro로 바뀐다
             hope: {
-                text: "2027년 2월부터는 부천 지역 주민을 대상으로 활동할 예정입니다.",
-                until: "2027-01-31",
+                intro: "광명 희망터 봉사는 부천 지역에서 3월부터 다시 시작합니다.",
+                activity: "3월부터 다시",
+                until: "2027-02-28",
                 weeklyIntro: "광명 희망터는 매주 토요일 부천 지역에서 홀로 사는 어르신과 장애인 가정 등 10가정에 반찬을 전합니다."
             },
             info: {
@@ -2255,8 +2256,11 @@ const CHURCH_DATA = {
 function applyChurchMove(data, now = new Date()) {
     const { move } = data.visit;
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
-    if (move) data.hopeCenter.weeklyIntro = today <= move.hope.until
-        ? `${data.hopeCenter.weeklyIntro} ${move.hope.text}` : move.hope.weeklyIntro;
+    if (move) {
+        const paused = today <= move.hope.until;
+        data.hopeCenter.weeklyIntro = paused ? move.hope.intro : move.hope.weeklyIntro;
+        if (paused) data.hopeCenter.facts = data.hopeCenter.facts.map(f => f.label === '활동' ? { ...f, value: move.hope.activity } : f);
+    }
     if (!move || today < move.date) return data;
     const { after } = move;
     Object.assign(data.info, move.info);
