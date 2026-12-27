@@ -1508,7 +1508,6 @@ html[data-theme="dark"] .lit-current-tag {
     background: var(--green-light);
     border-radius: var(--radius-pill);
     padding: 0.25rem 0.7rem;
-    white-space: nowrap;
 }
 .bio-ministry-note {
     display: flex;
@@ -3644,7 +3643,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     .officer-role { width: auto; }
 
     /* Logo intro */
-    .logo-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .logo-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }   /* 1fr이면 글씨를 키웠을 때 로고 상자가 화면 밖으로 나간다 */
     .logo-display { display: flex; flex-direction: column; align-items: center; }
     .logo-elements { grid-template-columns: 1fr; }
     .logo-variant-stage { height: 9.5rem; }

@@ -41,3 +41,45 @@ describe('읽던 자리', () => {
         expect(far.log).toEqual([900]);
     });
 });
+
+// 새로고침하거나 다른 쪽에 갔다가 돌아와도 주소의 구역(#)이 아니라 읽던 자리에 선다(2026-12-27)
+describe('다시 열었을 때', () => {
+    function open(type, state, backClose = { _close: null }) {
+        const log = [], loads = [];
+        const start = app.indexOf('    _handleHashScroll() {');
+        const body = app.slice(start, app.indexOf('    // 처음 열 때는 바로 옮기고', start));
+        const history = { state, back: () => log.push('뒤로') };
+        const page = vm.runInNewContext(`({${body}})`, {
+            window: { location: { hash: '#parking' }, addEventListener: (name, f) => loads.push(f) }, history,
+            performance: { getEntriesByType: () => [{ type }] }, document: {}, BackClose: backClose,
+            requestAnimationFrame: f => f(), setTimeout: f => f(),
+            PageSwitch: { _returnTo: saved => log.push('자리 ' + saved.swipeScroll) },
+        });
+        page._allowSmoothScroll = () => {};
+        page._hashSettler = () => () => {};
+        page._keepAtHash = hash => log.push('구역 ' + hash);
+        page._handleHashScroll();
+        return { log, load: () => loads.forEach(f => f()) };
+    }
+    const settle = () => new Promise(resolve => setImmediate(resolve));
+
+    it('새로고침과 뒤로 가기는 읽던 자리로, 링크로 처음 열면 구역으로 간다', async () => {
+        for (const type of ['reload', 'back_forward']) {
+            const { log } = open(type, { swipeScroll: 1500 });
+            await settle();
+            expect(log).toEqual(['자리 1500']);
+        }
+        const fresh = open('navigate', null);
+        await settle();
+        expect(fresh.log).toEqual(['구역 #parking']);
+    });
+
+    it('창을 연 채 새로고침하면 창이 쌓은 칸을 치우고, 그사이 다시 연 창은 두고 본다', () => {
+        const left = open('reload', { overlay: true });
+        left.load();
+        expect(left.log).toContain('뒤로');
+        const reopened = open('reload', { overlay: true }, { _close() {} });
+        reopened.load();
+        expect(reopened.log).not.toContain('뒤로');
+    });
+});
