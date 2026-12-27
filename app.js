@@ -4814,7 +4814,8 @@ const App = {
         return lift;
     },
 
-    _scrollToHash(hash, { focus = false, instant = false } = {}) {
+    // 주소가 가리키는 접힌 것(교회 소식·질문 답·더 보기)을 펼치고 그 요소를 돌려준다. 화면은 옮기지 않는다
+    _openHash(hash) {
         BulletinRenderer.revealNews(hash);
         // '#'만 있거나 선택자로 쓸 수 없는 해시(텍스트 조각 등)는 무시
         let el = null;
@@ -4822,6 +4823,12 @@ const App = {
         if (!el) return;
         MoreToggle.reveal(el);
         if (el.matches('details.faq-item')) el.open = true;   // 검색에서 고른 질문은 답까지 펼친다
+        return el;
+    },
+
+    _scrollToHash(hash, { focus = false, instant = false } = {}) {
+        const el = this._openHash(hash);
+        if (!el) return;
         if (focus) {
             if (!el.hasAttribute('tabindex') && el.tabIndex < 0) {
                 el.setAttribute('tabindex', '-1');
@@ -4872,7 +4879,7 @@ const App = {
         const ready = (document.fonts && document.fonts.ready)
             ? document.fonts.ready
             : Promise.resolve();
-        if (saved) { ready.then(() => requestAnimationFrame(() => PageSwitch._returnTo(state))); return; }
+        if (saved) { ready.then(() => requestAnimationFrame(() => { this._openHash(hash); PageSwitch._returnTo(state); })); return; }
         const settle = this._hashSettler(hash);
         ready.then(() => requestAnimationFrame(() => this._keepAtHash(hash, settle)));
         window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
@@ -5099,7 +5106,8 @@ window.addEventListener('DOMContentLoaded', () => {
     // Handle same-page hash navigation (dropdown clicks while already on the page)
     // 읽던 자리가 적힌 칸이면 뒤로·앞으로 온 것이다. 구역 처음으로 옮기지 않고 읽던 자리에 둔다
     window.addEventListener('hashchange', () => {
-        if (!Number.isFinite(history.state?.swipeScroll)) App._scrollToHash(window.location.hash);
+        if (Number.isFinite(history.state?.swipeScroll)) App._openHash(window.location.hash);
+        else App._scrollToHash(window.location.hash);
     });
 });
 
@@ -5666,7 +5674,7 @@ const MenuOverlay = {
             if (held) history.replaceState(null, '', url);
             else if (now !== (hash ? '#' + hash : '')) history.pushState(null, '', url);
             NavRenderer._updateActive();
-            requestAnimationFrame(() => hash ? App._scrollToHash('#' + hash) : window.scrollTo({ top: 0, behavior: scrollBehavior() }));
+            requestAnimationFrame(() => hash ? App._scrollToHash('#' + hash, { focus: true }) : window.scrollTo({ top: 0, behavior: scrollBehavior() }));
         } else leave();
     },
 

@@ -4701,10 +4701,12 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     opacity: 0;
     transform: translateY(10px);
     will-change: transform, opacity;
-    transition: opacity var(--dur) ease, transform var(--dur) ease, background var(--dur-fast) ease;
+    transition: opacity var(--dur) ease, transform var(--dur) ease, background var(--dur-fast) ease, visibility var(--dur);
     z-index: 1050;
     pointer-events: none;
+    visibility: hidden;
 }
+#back-to-top.visible { visibility: visible; }
 .reading-tools-active #back-to-top { visibility: hidden; }
 .reading-tools {
     position: fixed;
