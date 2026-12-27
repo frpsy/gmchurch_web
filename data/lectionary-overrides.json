@@ -4,6 +4,7 @@
     "track": "그 주일에 봉독하는 제1독서 트랙 (A=연속 독서, B=짝 독서). RCL은 트랙에 따라 제1독서와 시편이 달라진다.",
     "psalm": "표준 단일 시편(트랙 B값)과 다를 때만 지정 (주로 트랙 A 주간). 주보 성시 그대로.",
     "koreanName": "특별 주일명 (맥추감사주일 등, 표준 주일명과 다를 때만)",
+    "movedFeast": "축일을 주일로 옮겨 지킬 때 true (공현 대축일 등). 달력에도 표준 주일명 대신 koreanName을 쓴다",
     "readings": "표준 독서와 다른 본문 전체 (특별 주일용: firstReading·psalm·secondReading·gospel)"
   },
   "sundays": {
@@ -78,6 +79,8 @@
       "track": "A"
     },
     "2027-01-03": {
+      "koreanName": "공현 대축일",
+      "movedFeast": true,
       "readings": {
         "firstReading": "이사야 60:1-6",
         "psalm": "시편 72편",

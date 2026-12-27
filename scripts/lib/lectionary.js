@@ -34,7 +34,7 @@ export function resolveReadings(sundays, overrides, date) {
             date,
             year: s.year,
             week: o.koreanName || s.koreanName,
-            standardName: s.koreanName,
+            standardName: o.movedFeast ? o.koreanName : s.koreanName,
             track: null,
             fromBulletin: true,
             first:  o.readings.firstReading,
