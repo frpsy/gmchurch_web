@@ -99,7 +99,7 @@ describe('순서지 새 디자인', () => {
     });
 
     it('자료나 악보를 놓치면 다시 받고, 끝내 못 받으면 사실대로 알린다', () => {
-        expect(html).toContain("sureJson('data/worship-texts/readings.json')");
+        expect(html).toContain("freshJson('data/worship-texts/readings.json'");
         expect(html).toContain('일부 내용을 불러오지 못했습니다.');
         expect(html).toContain('교회소식을 불러오지 못했습니다.');
         expect(html).toContain("ctx.lost.readings ? '불러오지 못했습니다' : '준비 중입니다'");

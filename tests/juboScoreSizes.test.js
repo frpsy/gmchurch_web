@@ -27,7 +27,7 @@ describe('순서지 악보 크기 목록', () => {
         for (const f of early) {
             expect(existsSync(new URL(`../${f}`, import.meta.url)), f).toBe(true);
             // 화면이 쓰는 이름과 달라지면 두 번 받는다
-            expect(html).toContain(`Json('${f}')`);
+            expect(html).toContain(`Json('${f}'`);
         }
     });
 });
