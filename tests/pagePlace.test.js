@@ -56,6 +56,7 @@ describe('다시 열었을 때', () => {
             PageSwitch: { _returnTo: saved => log.push('자리 ' + saved.swipeScroll) },
         });
         page._allowSmoothScroll = () => {};
+        page._openHash = hash => log.push('펼침 ' + hash);
         page._hashSettler = () => () => {};
         page._keepAtHash = hash => log.push('구역 ' + hash);
         page._handleHashScroll();
@@ -67,7 +68,7 @@ describe('다시 열었을 때', () => {
         for (const type of ['reload', 'back_forward']) {
             const { log } = open(type, { swipeScroll: 1500 });
             await settle();
-            expect(log).toEqual(['자리 1500']);
+            expect(log).toEqual(['펼침 #parking', '자리 1500']);   // 접힌 것을 편 뒤 자리를 맞춘다
         }
         const fresh = open('navigate', null);
         await settle();
