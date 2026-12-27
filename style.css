@@ -2701,6 +2701,11 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 .faq-a {
     padding: 0 1.4rem 1.3rem;
 }
+/* 펼치면 답이 내려오며 나타난다. 접을 때는 기다리지 않고 바로 닫는다(2026-12-27) */
+@media (prefers-reduced-motion: no-preference) {
+    .faq-item[open] > .faq-a { animation: faq-a-in 0.24s cubic-bezier(0.2, 0, 0, 1); }
+}
+@keyframes faq-a-in { from { opacity: 0; transform: translateY(-6px); } }
 /* 답변은 보통 굵기로 읽히고, 강조는 답변마다 핵심 한 곳만 둔다(2026-12-24, tests/faqEmphasis.test.js) */
 .faq-a-lead,
 .faq-a-text {
@@ -4369,6 +4374,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     gap: clamp(0.25rem, 1vw, 0.75rem);
     margin-bottom: 1.25rem;
     overflow-x: auto;
+    isolation: isolate;   /* 선택 바탕이 옆 분류로 미끄러질 때 글자 뒤로 지나간다 */
 }
 .photo-filter-btn {
     flex: 0 0 auto;
@@ -4386,7 +4392,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .photo-filter-btn span {
     position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
