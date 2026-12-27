@@ -1872,28 +1872,34 @@ const PhotoGalleryRenderer = {
         return places;
     },
 
-    // 선택 바탕이 앞 분류에서 새 분류로 미끄러진다
-    _slidePill(label, from) {
+    // 선택 바탕은 앞 분류에서 새 분류로 미끄러진다. 화면 안에서 자리만 바뀐 사진은 옮겨 가고,
+    // 나머지는 떠오른다(먼 데서 날아오면 어지럽다). 자리를 모두 잰 뒤에 움직여야 배치를 한 번만 계산한다
+    _move(grid, before, label, from) {
+        const seen = box => box && box.bottom > 0 && box.top < window.innerHeight;
         const to = label.getBoundingClientRect();
         const extra = parseFloat(getComputedStyle(label, '::after').width) - to.width;
-        const shift = from.left + from.width / 2 - to.left - to.width / 2;
-        if (!shift) return;
-        label.animate([{ transform: `translateX(${shift}px) scaleX(${(from.width + extra) / (to.width + extra)})` },
-            { transform: 'none' }], { ...this._pace, pseudoElement: '::after' });
-    },
+        const photos = [...grid.querySelectorAll('.photo-item')].filter(item => item.style.display !== 'none')
+            .map(item => [item, item.getBoundingClientRect(), before.get(item)]).filter(([, now]) => seen(now));
 
-    // 남는 사진은 새 자리로 옮겨 가고 새로 나온 사진은 떠오른다. 화면 밖 사진은 움직이지 않는다
-    _movePhotos(grid, before) {
-        grid.querySelectorAll('.photo-item').forEach(item => {
-            if (item.style.display === 'none') return;
-            const now = item.getBoundingClientRect();
-            const was = before.get(item);
-            const seen = box => box && box.bottom > 0 && box.top < window.innerHeight;
-            if (!seen(now) && !seen(was)) return;
-            item.animate(was
-                ? [{ transform: `translate(${was.left - now.left}px, ${was.top - now.top}px)` }, { transform: 'none' }]
+        const shift = from.left + from.width / 2 - to.left - to.width / 2;
+        if (shift) label.animate([{ transform: `translateX(${shift}px) scaleX(${(from.width + extra) / (to.width + extra)})` },
+            { transform: 'none' }], { ...this._pace, pseudoElement: '::after' });
+        photos.forEach(([item, now, was]) => {
+            const x = was ? was.left - now.left : 0, y = was ? was.top - now.top : 0;
+            if (was && !x && !y) return;
+            item.animate(seen(was)
+                ? [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }]
                 : [{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], this._pace);
         });
+    },
+
+    // 분류를 바꾸자마자 보일 맨 위 두 장씩은 쪽을 다 연 뒤 미리 받는다. 빈 칸이 먼저 뜨지 않게 한다
+    _warm(grid, categories, signal) {
+        if (navigator.connection?.saveData) return;
+        const warm = () => categories.forEach(c =>
+            [...grid.querySelectorAll(`[data-category="${c}"] img`)].slice(0, 2).forEach(img => { img.loading = 'eager'; }));
+        if (document.readyState === 'complete') warm();
+        else window.addEventListener('load', warm, { once: true, signal });
     },
 
     render(signal) {
@@ -1957,10 +1963,10 @@ const PhotoGalleryRenderer = {
                 });
                 countEl.textContent = `${shown}장`;
                 if (still) return;
-                this._slidePill(btn.querySelector('span'), from);
-                this._movePhotos(grid, before);
+                this._move(grid, before, btn.querySelector('span'), from);
             });
         });
+        this._warm(grid, categories, signal);
 
         // 라이트박스
         const lb      = document.getElementById('gallery-lightbox');
