@@ -5910,8 +5910,13 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 :where(a[href], button, summary, [role="button"]):not(:where(
     .btn-outline, .btn-live, .btn-hero-primary, .btn-next, .resource-card, .map-btn, .links-card, .video-card, .shorts-card,
     .bulletin-row, .press-link, .iona-link-card, .home-hero-notice, .home-worship-list a, .home-worship-notices a, .home-end-links a,
-    .faq-q, .nav-menu a, .nav-menu button, .nav-menu-trigger, .menu-overlay *, :disabled)):active { opacity: 0.55; transition: none; }
-.faq-q:active { background: var(--soft-hover); }
+    .faq-q, .photo-filter-btn, .nav-menu a, .nav-menu button, .nav-menu-trigger, .menu-overlay *, :disabled)):active { opacity: 0.55; transition: none; }
+/* 아이폰은 손을 뗀 뒤 0.1초쯤 지나 눌림을 처리한다. 그동안 누름 표시를 붙잡아 깜박이지 않게 한다(2026-12-27) */
+.faq-q { transition: background-color 0.18s linear 0.1s; }
+.photo-filter-btn { transition: color 0.12s linear 0.1s; }
+.faq-q:active { background: var(--soft-hover); transition: none; }
+/* 흐리게 하면 미끄러지는 선택 바탕이 옆 분류 글자를 덮는다. 글자색으로만 보인다(2026-12-27) */
+.photo-filter-btn:active { color: var(--heading); transition: none; }
 
 /* ── 터치 기기 탭 반응 ──────────────────────────────────────
    터치 화면은 손을 뗀 뒤에도 hover가 남아 눌린 자국처럼 보인다. 그래서 이 파일의 :hover는 모두
