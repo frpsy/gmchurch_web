@@ -4,6 +4,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 const json = rel => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
 const bcp = json('../data/worship-texts/bcp.json').pages;
 const books = readdirSync(new URL('../data/worship/', import.meta.url)).filter(f => /^\d{8}\.book\.json$/.test(f));
+
+// 2026-12-27 사용자 확정: 회중 응답은 어느 순서에서나 「함께하소서」로 붙여 쓴다
+it('「또한 사제와 함께하소서」 띄어쓰기가 모든 주보에서 같다', () => {
+    const files = ['../data/worship-order.json', '../data/worship-texts/bcp.json', '../data/worship-texts/responses.json',
+        ...readdirSync(new URL('../data/worship/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => `../data/worship/${f}`)];
+    for (const f of files) expect(readFileSync(new URL(f, import.meta.url), 'utf8'), f).not.toContain('사제와 함께 하소서');
+});
 const textOf = it => (it.lines || []).filter(l => l.text && !l.gap).map(l => l.text);
 
 // 순서지에서 성시·기도서 본문이 빠지는 일을 막는다(2026-11-08 영성체후기도 누락 재발방지).
