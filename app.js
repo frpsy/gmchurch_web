@@ -836,7 +836,7 @@ const ChildrenRenderer = {
                 <div>${d.eyebrow ? `<p class="section-eyebrow">${d.eyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 ${service.detail ? `<div class="children-service"><p>${service.detail}</p></div>` : ''}
                 <div class="next-step-cta-actions">
-                    <a class="btn-next" href="visit.html">${d.visitLabel}</a>
+                    <a class="btn-next" href="visit.html">${icon('map')} ${d.visitLabel}</a>
                     <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                 </div>
             </div></section>
@@ -904,7 +904,7 @@ const HopeCenterRenderer = {
                 <div>${d.joinEyebrow ? `<p class="section-eyebrow">${d.joinEyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd><a href="tel:${CHURCH_DATA.info.phone}" class="link-plain">${CHURCH_DATA.info.phone}</a></dd></div></dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next" href="giving.html">${d.givingLabel}</a>
+                    <a class="btn-next" href="giving.html">${icon('hands-heart')} ${d.givingLabel}</a>
                     <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                 </div>
             </div></section>`;
@@ -2866,7 +2866,10 @@ const PageSwitch = {
     init() {
         this._currentFile = this._file(location.pathname);
         window.addEventListener('popstate', event => {
-            if (BackClose.pop()) return;
+            if (BackClose.pop()) {
+                this._holdPlace(event.state);
+                return;
+            }
             // 뒤로 가면 열려 있던 확대창과 메뉴를 먼저 닫는다
             document.getElementById('bulletin-lb')?.close();
             PortraitLightbox.close?.();
@@ -2874,15 +2877,82 @@ const PageSwitch = {
             const file = this._file(location.pathname);
             if (file === this._currentFile) {
                 this.cancel();
+                this._holdPlace(event.state);
                 return;
             }
-            if (this._routes.has(file)) this.go(file + location.hash, false, 0, event.state?.swipeScroll);
+            if (this._routes.has(file)) this.go(file + location.hash, false, 0, event.state);
             else location.reload();
         });
+        // 스크롤이 멈출 때마다 적어 둔다. 떠날 때만 적으면 「뒤로」로 떠난 쪽의 자리가 남지 않아 「앞으로」 갔을 때 엉뚱한 곳에 선다
+        let timer;
+        window.addEventListener('scroll', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (this.canSwitch() && !this._request && this._file(location.pathname) === this._currentFile) this.markPlace();
+            }, 150);
+        }, { passive: true });
     },
 
+    _landmarks() {
+        return Array.from(document.querySelectorAll('main :is(h1, h2, h3, p, li, summary, img)'));
+    },
+
+    // 지금 기록 칸에 읽던 자리를 적는다. 돌아왔을 때 글꼴·그림 때문에 높이가 달라져도 맞출 수 있게 화면 위쪽의 글도 함께 적는다
+    markPlace() {
+        const marks = this._landmarks();
+        const at = marks.findIndex(el => {
+            const { top, height } = el.getBoundingClientRect();
+            return height > 0 && top >= 64 && !el.closest('[hidden]');
+        });
+        const swipeAt = at < 0 ? null : [at, Math.round(marks[at].getBoundingClientRect().top - App._lift(marks[at]))];
+        // 사파리는 짧은 시간에 기록을 너무 자주 고치면 오류를 낸다. 자리를 못 적어도 쪽 이동은 막지 않는다
+        try { history.replaceState({ ...history.state, swipeScroll: window.scrollY, swipeAt }, ''); } catch { /* 다음에 적는다 */ }
+    },
+
+    // 같은 쪽 안에서 뒤로 갈 때(창 닫기·구역 되돌아가기). 주소에 #이 있으면 사파리가 그 구역으로 미끄러져 간다.
+    // 배치는 그대로이므로 몇 장면 동안 읽던 자리에 붙들어 둔다. 방문자가 화면을 건드리면 그만둔다
+    _holdPlace(state) {
+        const top = state?.swipeScroll;
+        if (!Number.isFinite(top)) return;
+        const root = document.documentElement;
+        root.style.scrollBehavior = 'auto';
+        const done = new AbortController();
+        const stop = () => { done.abort(); root.style.scrollBehavior = ''; };
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
+            window.addEventListener(type, stop, { passive: true, signal: done.signal }));
+        const until = performance.now() + 200;
+        const hold = () => {
+            if (done.signal.aborted) return;
+            window.scrollTo({ top, behavior: 'instant' });
+            if (performance.now() < until) requestAnimationFrame(hold);
+            else stop();
+        };
+        hold();
+    },
+
+    // 적어 둔 자리로 돌아간다. 배치가 자리 잡는 동안 몇 번 다시 맞추고, 방문자가 화면을 건드리면 그만둔다
+    _returnTo({ swipeScroll, swipeAt }) {
+        const signal = App._page?.signal;
+        let touched = false;
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
+            window.addEventListener(type, () => { touched = true; }, { once: true, passive: true, signal }));
+        const place = () => {
+            if (touched || signal?.aborted) return;
+            let top = swipeScroll;
+            const el = swipeAt && this._landmarks()[swipeAt[0]];
+            if (el && !el.closest('[hidden]')) {
+                const found = window.scrollY + el.getBoundingClientRect().top - App._lift(el) - swipeAt[1];
+                if (Math.abs(found - swipeScroll) < 600) top = found;   // 크게 다르면 쪽 내용이 바뀐 것이다
+            }
+            if (Math.abs(top - window.scrollY) >= 1) window.scrollTo({ top, behavior: 'instant' });
+        };
+        place();
+        if (swipeScroll > 0) [300, 800, 1800].forEach(ms => setTimeout(place, ms));
+    },
+
+    // saved: 뒤로·앞으로 갈 때 그 칸에 적어 둔 읽던 자리(markPlace)
     // push: true면 뒤로 가기 칸을 더하고, 'replace'면 지금 칸(메뉴가 쌓아 둔 칸)을 새 주소로 바꾼다. 본문을 바꿨으면 true를 돌려준다
-    async go(target, push, travel = 0, scrollTop, velocity = 0) {
+    async go(target, push, travel = 0, saved, velocity = 0) {
         const hashIndex = target.indexOf('#');
         const file = hashIndex < 0 ? target : target.slice(0, hashIndex);
         const hash = hashIndex < 0 ? '' : target.slice(hashIndex);
@@ -2901,7 +2971,7 @@ const PageSwitch = {
             const oldMain = document.querySelector('main');
             if (!newMain || !oldMain) throw new Error('Missing main content');
             const update = () => {
-                if (!controller.signal.aborted) this._replaceMain(doc, newMain, oldMain, file, hash, push, scrollTop);
+                if (!controller.signal.aborted) this._replaceMain(doc, newMain, oldMain, file, hash, push, saved);
             };
             if (travel) await SwipePageTransition.update(travel, update, controller.signal, velocity);
             else update();
@@ -2917,12 +2987,12 @@ const PageSwitch = {
         }
     },
 
-    _replaceMain(doc, newMain, oldMain, file, hash, push, scrollTop) {
+    _replaceMain(doc, newMain, oldMain, file, hash, push, saved) {
         if (!oldMain.isConnected) return;
         const tabWasFocused = oldMain.querySelector('.page-switch')?.contains(document.activeElement);
         if (push === 'replace') history.replaceState({}, '', file + hash);
         else if (push) {
-            history.replaceState({ ...history.state, swipeScroll: window.scrollY }, '');
+            this.markPlace();
             history.pushState({}, '', file + hash);
         }
         this._currentFile = file;
@@ -2936,12 +3006,13 @@ const PageSwitch = {
         const newDescription = doc.querySelector('meta[name="description"]');
         if (description && newDescription) description.content = newDescription.content;
         NavRenderer._updateActive();
-        const fromTop = !hash && !(scrollTop > 0) && window.matchMedia('(max-width: 599px)').matches;
+        const back = Number.isFinite(saved?.swipeScroll);
+        const fromTop = !hash && !(back && saved.swipeScroll > 0) && window.matchMedia('(max-width: 599px)').matches;
         newMain.classList.toggle('is-building', fromTop);
         App.renderMain();
         if (tabWasFocused) document.querySelector('.page-switch [aria-current="page"]')?.focus({ preventScroll: true });
         else if (!hash) this._focusHeading();
-        if (Number.isFinite(scrollTop)) window.scrollTo({ top: scrollTop, behavior: 'instant' });
+        if (back) this._returnTo(saved);
         else if (hash) {
             App._scrollToHash(hash, { focus: !tabWasFocused, instant: true });
             App._keepAtHash(hash);   // 그림이 늦게 떠 밀려도 제자리로 돌아온다
@@ -3288,7 +3359,7 @@ const BackClose = {
     _close: null,
     opened(close) {
         this._close = close;
-        history.replaceState({ ...history.state, swipeScroll: window.scrollY }, '');   // 메뉴에서 다른 쪽으로 갔다가 돌아오면 읽던 자리로
+        PageSwitch.markPlace();   // 메뉴에서 다른 쪽으로 갔다가 돌아오면 읽던 자리로
         history.pushState({ ...history.state, overlay: true }, '');
     },
     closed() {
@@ -4704,6 +4775,16 @@ const App = {
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
 
+    // 스크롤 등장(.reveal)으로 아직 아래로 밀려 있는 거리
+    _lift(el) {
+        let lift = 0;
+        for (let node = el; node; node = node.parentElement) {
+            const t = getComputedStyle(node).transform;
+            if (t && t !== 'none') lift += new DOMMatrixReadOnly(t).m42;
+        }
+        return lift;
+    },
+
     _scrollToHash(hash, { focus = false, instant = false } = {}) {
         BulletinRenderer.revealNews(hash);
         // '#'만 있거나 선택자로 쓸 수 없는 해시(텍스트 조각 등)는 무시
@@ -4730,11 +4811,7 @@ const App = {
         // 위 안쪽 여백이 없는 단락은 CSS scroll-margin-top만큼 띄운다. 브라우저 기본 이동과 같은 자리에 선다.
         const gap = subH && el.matches('.section') ? 0 : parseFloat(getComputedStyle(el).scrollMarginTop) || 16;
         // 스크롤 등장(.reveal) 전의 상자는 아래로 밀려 있다. 그 값을 빼지 않으면 등장한 뒤 제목이 목차 밑으로 올라간다.
-        let lift = 0;
-        for (let node = el; node; node = node.parentElement) {
-            const t = getComputedStyle(node).transform;
-            if (t && t !== 'none') lift += new DOMMatrixReadOnly(t).m42;
-        }
+        const lift = this._lift(el);
         window.scrollTo({
             // 문서 맨 위와의 거리로 잰다. scrollY를 더하면 브라우저가 스크롤하는 중에 두 값이 어긋나 거리가 겹칠 수 있다.
             top: el.getBoundingClientRect().top - document.documentElement.getBoundingClientRect().top - lift - navH - subH - gap,
@@ -4978,7 +5055,10 @@ const ReadingTools = {
 window.addEventListener('DOMContentLoaded', () => {
     App.init();
     // Handle same-page hash navigation (dropdown clicks while already on the page)
-    window.addEventListener('hashchange', () => App._scrollToHash(window.location.hash));
+    // 읽던 자리가 적힌 칸이면 뒤로·앞으로 온 것이다. 구역 처음으로 옮기지 않고 읽던 자리에 둔다
+    window.addEventListener('hashchange', () => {
+        if (!Number.isFinite(history.state?.swipeScroll)) App._scrollToHash(window.location.hash);
+    });
 });
 
 /* ── BackToTop ────────────────────────────────────────── */
