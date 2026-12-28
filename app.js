@@ -4592,18 +4592,39 @@ const SundaysRenderer = {
 
 /* ── App bootstrap ───────────────────────────────────────── */
 // 누름 표시 — 아이폰은 손가락이 닿자마자 :active를 켜서, 스크롤하려고 손만 대도 줄이 회색으로 눌려 보였다(2026-12-28).
-// 닿은 뒤 잠깐은 .no-press로 표시를 미루고, 그 사이 밀기 시작하면 손을 뗄 때까지 켜지 않는다. 이동은 늦추지 않는다.
+// 닿은 뒤 잠깐은 .no-press로 표시를 미루고, 그 사이 밀기 시작하면 손을 뗄 때까지 켜지 않는다.
+// 톡 누르고 떼면 :active가 뜰 틈이 없어 누른 느낌 없이 넘어갔다. .is-pressed로 바로 칠하고, KEEP만큼은 보인 뒤에 넘어간다.
 const TapFeedback = {
     HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
     SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
-    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9,
+    KEEP: 100,   // 넘어가기 전에 눌린 모습을 적어도 이만큼 보인다(ms)
+    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _shownAt: 0, _clear: 0,
     _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
-    _show() { clearTimeout(this._timer); this._mark(false); },
-    _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); },
+    _press(on) { this._els.forEach(el => el.classList.toggle('is-pressed', on)); },
+    _show() {
+        clearTimeout(this._timer);
+        this._mark(false);
+        this._press(true);
+        this._shownAt ||= performance.now();
+    },
+    _reset() {
+        clearTimeout(this._timer);
+        clearTimeout(this._clear);
+        this._mark(false);
+        this._press(false);
+        this._els = [];
+        this._shownAt = 0;
+    },
+    // 다른 쪽으로 가는 링크는 새 쪽이 뜰 때까지, 나머지는 잠깐만 눌린 모습을 둔다
+    _leaving(link) {
+        return link?.origin === location.origin && !link.target && !link.hasAttribute('download')
+            && link.pathname + link.search !== location.pathname + location.search;
+    },
+    _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); this._press(false); this._shownAt = 0; },
     init() {
         const on = (type, fn) => document.addEventListener(type, fn, { capture: true, passive: true });
         on('touchstart', event => {
-            this._show();
+            this._reset();
             const touch = event.touches[0];
             // 줄 전체가 바뀌는 상자는 안쪽 링크와 함께 미룬다
             this._els = ['a[href], button, summary, [role="button"]', '.press-item, .resource-card']
@@ -4623,9 +4644,25 @@ const TapFeedback = {
         on('scroll', () => { this._scrolledAt = performance.now(); if (!this._moved) this._hide(); });
         on('touchcancel', () => this._hide());
         // 짧게 누르고 뗀 때는 곧바로 보여 준다
-        on('touchend', () => { if (!this._moved) this._show(); });
+        on('touchend', () => {
+            if (this._moved || !this._els.length) return;
+            this._show();
+            this._clear = setTimeout(() => this._reset(), this._els.some(el => this._leaving(el)) ? 1500 : 180);
+        });
+        // 다른 처리기가 이미 맡은 누름은 건드리지 않게 맨 마지막에 본다
+        window.addEventListener('click', event => {
+            const link = event.target.closest?.('a[href]');
+            if (!this._shownAt || event.defaultPrevented || !this._els.includes(link) || !this._leaving(link)
+                || event.metaKey || event.ctrlKey || event.shiftKey) return;
+            const wait = this.KEEP - (performance.now() - this._shownAt);
+            if (wait <= 0) return;
+            event.preventDefault();
+            setTimeout(() => location.assign(link.href), wait);
+        });
+        // 뒤로 돌아왔을 때 눌린 채로 남지 않게 한다
+        window.addEventListener('pageshow', () => this._reset());
         // 터치와 마우스를 함께 쓰는 기기에서 마우스로 누를 때 표시가 막혀 있지 않게 한다
-        on('pointerdown', event => { if (event.pointerType === 'mouse') this._show(); });
+        on('pointerdown', event => { if (event.pointerType === 'mouse') this._reset(); });
     }
 };
 
