@@ -1284,32 +1284,30 @@ html[data-theme="dark"] .lit-current-tag {
     overflow-wrap: break-word;
 }
 
-.church-mottoes { display: grid; gap: 0.75rem; max-width: 860px; margin: 0 auto 2.5rem; text-align: center; }
-.church-mottoes > div { padding: 1.25rem 1rem; background: var(--card); border-radius: var(--radius-card); }
-.church-mottoes dt { margin-bottom: 0.4rem; color: var(--md-primary); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.04em; }
-.church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 650; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
-.church-mottoes > div { display: flex; flex-direction: column; justify-content: center; }
-.church-mottoes .church-motto-theme { margin-top: 0.5rem; color: var(--md-primary); font-size: var(--fs-desc); font-weight: 600; }
-.church-mottoes .church-motto-verse { margin-top: 0.75rem; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 400; line-height: 1.7; }
-.church-motto-verse cite { display: block; margin-top: 0.15rem; font-style: normal; }
-@media (min-width: 640px) {
-    .church-mottoes { grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .church-mottoes > div { padding: 1.5rem 1.25rem; }
-}
-
-.philosophy-intro {
-    max-width: 740px;
-    margin: 0 auto 2.5rem;
-    text-align: left;
-}
+/* 교회 이야기: 교회 표어(제목 아래 한 줄) → 소개 글 카드 → 교구 표어 카드 */
+.section-header .philosophy-motto { margin-top: -0.4rem; color: var(--heading); font-size: clamp(1.125rem, 2.2vw, 1.25rem); font-weight: 600; line-height: 1.4; }
+.philosophy-intro,
+.church-mottoes > div { padding: 1.5rem 1.4rem; background: var(--card); border-radius: var(--radius-card); text-align: left; }
+.philosophy-intro { margin: 0 auto 0.75rem; }
 .philosophy-intro p {
     font-size: var(--fs-body);
     color: var(--text);
-    line-height: 1.9;
+    line-height: 1.8;
     margin-bottom: 0.75rem;
     word-break: keep-all;
 }
 .philosophy-intro p:last-child { margin-bottom: 0; }
+.church-mottoes { max-width: 860px; margin: 0 auto 1.75rem; }
+.church-mottoes dt { margin-bottom: 0.35rem; color: var(--text-muted); font-size: var(--fs-label); font-weight: 700; }
+.church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.125rem, 2.2vw, 1.25rem); font-weight: 650; line-height: 1.5; word-break: keep-all; }
+.church-mottoes .church-motto-theme { margin-top: 0.35rem; color: var(--text); font-size: var(--fs-sm); font-weight: 400; line-height: 1.7; }
+.church-mottoes .church-motto-verse { margin-top: 0.75rem; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 400; line-height: 1.7; }
+.church-motto-verse cite { font-style: normal; white-space: nowrap; }
+@media (min-width: 769px) {
+    .philosophy-intro,
+    .church-mottoes > div { padding: 1.6rem 1.8rem; }
+    .philosophy-intro { margin-bottom: 1.25rem; }
+}
 
 .philosophy-closing {
     margin-top: 2.5rem;
@@ -5721,8 +5719,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     /* 블록 사이 간격 */
     .liturgy-guide { margin-top: 1.5rem; }
     .liturgy-section { margin-bottom: 3rem; }
-    .anglican-body, .minister-category, .philosophy-intro { margin-bottom: 1.75rem; }
-    .church-mottoes { margin-bottom: 1.75rem; }
+    .anglican-body, .minister-category { margin-bottom: 1.75rem; }
     .philosophy-closing, .logo-refs, .emmaus-stages { margin-top: 1.75rem; }
     .logo-anglican { margin-top: 2.25rem; padding-top: 1.75rem; }
     .faq-cat, .links-group { margin-bottom: 2rem; }
