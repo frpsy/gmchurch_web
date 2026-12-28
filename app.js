@@ -1666,16 +1666,17 @@ const ClergyRenderer = {
         const { intro, closing } = CHURCH_DATA.philosophy;
         const { vision, motto } = CHURCH_DATA.info;
         const dm = CHURCH_DATA.dioceseMotto || {};
+        const mottoEl = document.getElementById('philosophy-motto');
+        if (mottoEl) mottoEl.textContent = motto;
         el.innerHTML = `
+            <div class="philosophy-intro">
+                ${intro.map(p => `<p>${p}</p>`).join('')}
+            </div>
             <dl class="church-mottoes">
                 <div><dt>교구 표어</dt><dd>${vision}</dd>${dm.theme ? `
                     <dd class="church-motto-theme">${dm.theme}</dd>` : ''}${dm.verse ? `
-                    <dd class="church-motto-verse">“${dm.verse.text}”<cite>${dm.verse.ref}</cite></dd>` : ''}</div>
-                <div><dt>교회 표어</dt><dd>${motto}</dd></div>
-            </dl>
-            <div class="philosophy-intro">
-                ${intro.map(p => `<p>${p}</p>`).join('')}
-            </div>`;
+                    <dd class="church-motto-verse">“${dm.verse.text}” <cite>${dm.verse.ref}</cite></dd>` : ''}</div>
+            </dl>`;
         const end = document.getElementById('philosophy-closing');
         if (end && closing) end.innerHTML = `<div class="philosophy-closing"><p>${closing}</p></div>`;
     }
