@@ -118,8 +118,14 @@ describe('새로고침', () => {
         expect(reload({ swipeScroll: 101 }, { heroHeight: 0 }).log).toEqual(['자리 101']);
     });
 
-    it('새로고침이 아니거나 적어 둔 자리가 없으면 건드리지 않는다', () => {
-        expect(reload({ swipeScroll: 101 }, { type: 'back_forward' }).log).toEqual([]);
+    // 느린 통신에서 홈으로 뒤로 가면 1200이 아니라 355에 섰고, 적어 둔 자리까지 그 값으로 덮였다(2026-12-28)
+    it('뒤로 가서 쪽을 새로 읽을 때는 첫 화면에 걸친 자리도 그대로 돌아간다', () => {
+        expect(reload({ swipeScroll: 1200 }, { type: 'back_forward' }).log).toEqual(['자리 1200']);
+        expect(reload({ swipeScroll: 101 }, { type: 'back_forward' }).log).toEqual(['자리 101']);
+    });
+
+    it('처음 열었거나 적어 둔 자리가 없으면 건드리지 않는다', () => {
+        expect(reload({ swipeScroll: 101 }, { type: 'navigate' }).log).toEqual([]);
         expect(reload(null).log).toEqual([]);
     });
 
