@@ -4597,7 +4597,7 @@ const SundaysRenderer = {
 const TapFeedback = {
     HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
     SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
-    KEEP: 100,   // 넘어가기 전에 눌린 모습을 적어도 이만큼 보인다(ms)
+    KEEP: 50,   // 넘어가기 전에 눌린 모습을 적어도 이만큼 보인다(ms)
     _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _shownAt: 0, _clear: 0,
     _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
     _press(on) { this._els.forEach(el => el.classList.toggle('is-pressed', on)); },
