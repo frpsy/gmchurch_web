@@ -1963,7 +1963,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 마지막 줄의 안쪽 여백만큼 당겨 카드 위아래 여백을 맞춘다 */
 .home main > .section > .container .home-worship-list:last-child { margin-bottom: -0.8rem; }
 @media (hover: hover) { .home .home-worship-list a:hover { background: var(--soft); } }
-.home .home-worship-list a:is(:active:where(:not(.no-press)), .is-pressed) { background: var(--soft-hover); }
+.home .home-worship-list a:is(:active:where(:not(.no-press)), .is-pressed) { background: var(--soft); }
 /* 특별한 날의 예배(성탄 등)는 주일 시각보다 위에 두고, 한 건을 옅은 면 카드 한 장으로 세워 주일 시각과 섞이지 않게 한다 */
 .home-worship-notices { display: grid; gap: 0.625rem; }
 :is(.home, .worship-notices) .home-worship-notices a {
@@ -5895,7 +5895,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 
 /* .no-press는 app.js TapFeedback이 붙인다. 스크롤하려고 손만 댄 줄이 회색으로 눌려 보이지 않게 한다(2026-12-28).
-   다른 쪽으로 가는 링크에는 늘 붙어 표시 없이 바로 넘어간다. .is-pressed는 그 자리에 남는 단추를 톡 눌렀을 때 붙는다.
+   .is-pressed는 톡 누르고 뗀 때 잠깐 붙는다. 이동은 이 표시를 기다리지 않는다.
    누름 표시를 새로 쓸 때는 :is(:active:where(:not(.no-press)), .is-pressed)로 적는다(tests/tapFeedback.test.js가 지킨다). */
 /* 눌린 색은 서서히 진해지지 않고 바로 뜬다. 톡 누르면 다 진해지기 전에 손을 뗀다. 손을 뗀 뒤 사라질 때만 부드럽다 */
 .is-pressed, .is-pressed::before { transition: none !important; }
