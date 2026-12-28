@@ -27,6 +27,11 @@ describe('그림 없는 쪽은 첫 화면 본문을 HTML에 미리 넣는다', (
     it.each(['children', 'faq', 'giving', 'hopecenter', 'press', 'sermons', 'smallgroup'])('%s.html', page => {
         expect(Object.keys(PAGES)).toContain(`${page}.html`);
     });
+
+    // 소그룹 자료의 항목을 바꾸자 같은 값을 쓰는 어린이 예배 쪽에 undefined가 찍힐 뻔했다(2026-12-28)
+    it.each(Object.keys(PAGES))('%s: 빠진 자료가 undefined로 찍히지 않는다', file => {
+        expect(read(file).replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/\bundefined\b/);
+    });
 });
 
 it('빈 「다음 걸음」 상자는 채워지기 전에 보이지 않는다(흔들림 방지)', () => {

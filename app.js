@@ -881,17 +881,21 @@ const HopeCenterRenderer = {
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
             <section class="section hope-intro"><div class="container">
-                <p class="children-lead hope-intro-lead">${d.intro}</p>
-                <dl class="children-service-summary hope-facts">
-                    ${d.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
-                </dl>
-                <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height, true)}</figure>
+                <div class="hope-intro-card">
+                    <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height, true)}</figure>
+                    <div class="hope-intro-body">
+                        <p class="hope-intro-lead">${d.intro}</p>
+                        <dl class="hope-facts">
+                            ${d.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
+                        </dl>
+                    </div>
+                </div>
             </div></section>
             <section class="section gc-section-alt hope-weekly" id="weekly"><div class="container">
-                <div class="children-story-heading">${d.weeklyEyebrow ? `<p class="section-eyebrow">${d.weeklyEyebrow}</p>` : ''}<h2 class="section-title">${d.weeklyTitle}</h2><p class="children-lead">${d.weeklyIntro}</p></div>
+                <div class="children-story-heading">${d.weeklyEyebrow ? `<p class="section-eyebrow">${d.weeklyEyebrow}</p>` : ''}<h2 class="section-title">${d.weeklyTitle}</h2><p class="section-sub">${d.weeklyIntro}</p></div>
                 <ol class="hope-steps">${d.steps.map((st, i) => {
                     const [w, h] = stepSize[st.image.src] || [1440, 960];
-                    return `<li class="hope-step"><figure>${picture(st.image, '(max-width: 1040px) calc(100vw - 2rem), 33vw', w, h)}</figure><div class="hope-step-body"><span class="hope-step-num" aria-hidden="true">0${i + 1}</span><h3>${st.title}</h3><p>${st.desc}</p></div></li>`;
+                    return `<li class="hope-step"><figure class="hope-step-photo--${st.image.src}">${picture(st.image, '(max-width: 600px) 9rem, (max-width: 1040px) calc(100vw - 2rem), 33vw', w, h)}</figure><div class="hope-step-body"><span class="hope-step-num" aria-hidden="true">0${i + 1}</span><h3>${st.title}</h3><p>${st.desc}</p></div></li>`;
                 }).join('')}</ol>
             </div></section>
             <section class="section hope-history" id="history"><div class="container hope-history-inner">
@@ -907,7 +911,7 @@ const HopeCenterRenderer = {
                 <blockquote class="hope-vision-quote"><p>${d.vision}</p></blockquote>
             </div></section>
             <section class="section hope-join" id="join"><div class="container children-join">
-                <div>${d.joinEyebrow ? `<p class="section-eyebrow">${d.joinEyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
+                <div>${d.joinEyebrow ? `<p class="section-eyebrow">${d.joinEyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="section-sub">${d.joinIntro}</p></div>
                 <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd><a href="tel:${CHURCH_DATA.info.phone}" class="link-plain">${CHURCH_DATA.info.phone}</a></dd></div></dl></div>
                 <div class="next-step-cta-actions">
                     <a class="btn-next" href="giving.html">${icon('hands-heart')} ${d.givingLabel}</a>
@@ -1154,32 +1158,19 @@ const SmallGroupRenderer = {
         const { smallgroups } = CHURCH_DATA.community;
         if (!smallgroups) return;
         el.innerHTML = `
-            <div class="liturgy-guide">
-                <div class="liturgy-section">
-                    <p class="liturgy-body">${smallgroups.intro}</p>
-                </div>
-                ${smallgroups.groups.map(g => `
-                <div class="liturgy-section" id="${g.id}">
-                    <div class="info-card info-card--wide">
-                        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
-                            <span style="font-size:2rem;" aria-hidden="true">${icon(g.icon)}</span>
-                            <div>
-                                <h2 class="section-title--sub">${g.title}</h2>
-                            </div>
-                        </div>
-                        <div class="info-row" style="margin-bottom:1.25rem;">
-                            <strong>모임 일정</strong>
-                            <span style="color:var(--green-mid); font-weight:600;">${g.schedule}</span>
-                        </div>
-                        <p style="color:var(--text-muted); font-size:var(--fs-desc); line-height:var(--lh-relaxed); margin-bottom:1.25rem;">${g.desc}</p>
-                        ${g.details && g.details.length ? `
-                        <ul style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:var(--fs-desc); line-height:var(--lh-relaxed);">
-                            ${g.details.map(d => `<li>${d}</li>`).join('')}
-                        </ul>` : ''}
-                    </div>
-                </div>
-                `).join('')}
-            </div>
+            <p class="section-sub">${smallgroups.intro.replace(/([^.]+\.)\s*/g, '<span>$1</span> ').trim()}</p>
+            ${smallgroups.groups.map(g => `
+            <article class="group-card" id="${g.id}">
+                <header class="group-card-head">
+                    <span class="group-card-icon" aria-hidden="true">${icon(g.icon)}</span>
+                    <h2>${g.title}</h2>
+                </header>
+                <p class="group-card-desc">${g.desc}</p>
+                <dl class="group-facts">
+                    ${[{ label: '일정', value: g.schedule }, ...g.facts].map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
+                </dl>
+                ${g.note ? `<p class="group-card-desc">${g.note}</p>` : ''}
+            </article>`).join('')}
         `;
     }
 };
@@ -5395,7 +5386,7 @@ const MenuOverlay = {
                 join(h.summary, h.intro, h.weeklyIntro, h.steps.map(st => join(st.title, st.desc)), h.historyIntro, h.programs.map(p => p.title), h.vision, h.joinIntro));
         }
         if (com.smallgroups) (com.smallgroups.groups || []).forEach(g =>
-            add(g.title, 'smallgroup.html#' + g.id, '소그룹 모임', join(g.en, g.schedule, g.desc, g.details)));
+            add(g.title, 'smallgroup.html#' + g.id, '소그룹 모임', join(g.en, g.schedule, g.desc, g.note, g.facts.map(f => f.value))));
 
         // 미디어 (videos.html)
         if (d.media) (d.media.videos || []).forEach(v => add(v.title, 'videos.html', '영상 갤러리',

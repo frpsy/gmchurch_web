@@ -3714,25 +3714,26 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .emmaus-lead:last-child { margin-bottom: 0; }
 
+/* 이름의 유래와 성서 말씀을 한 카드로 묶는다(2026-12-28) */
 .emmaus-scripture-block {
-    padding: 0.25rem 0 0.25rem 1.1rem;
-    border-left: var(--accent-line) solid var(--gold);
-}
-.emmaus-scripture-ref {
-    font-size: var(--fs-label);
-    font-weight: 700;
-    letter-spacing: var(--ls-label);
-    text-transform: uppercase;
-    color: var(--theme);
-    margin-bottom: 0.75rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border-radius: var(--radius-card);
 }
 .emmaus-scripture {
     font-size: var(--fs-body);
-    line-height: 1.9;
+    font-weight: 500;
+    line-height: 1.8;
     color: var(--heading);
-    margin-bottom: 1.25rem;
+    margin: 1.25rem 0 0.5rem;
     border: none;
     padding: 0;
+}
+.emmaus-scripture-ref {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: 1.25rem;
 }
 .emmaus-scripture-caption {
     font-size: var(--fs-desc);
@@ -3756,11 +3757,16 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 .emmaus-stage-num {
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: var(--theme);
-    line-height: 1;
-    margin-bottom: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.7rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--heading) 9%, var(--white));
+    color: var(--heading);
+    font-size: var(--fs-sm);
+    font-weight: 650;
 }
 .emmaus-stage-en {
     font-size: var(--fs-label);
@@ -6239,9 +6245,15 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 #children-full .children-parents .children-service { background: var(--cream); box-shadow: none; }
 .children-service > p { line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); text-align: center; }
 /* 광명 희망터 (hopecenter.html) — 어린이 예배 페이지의 lead·요약·참여 블록을 재사용 */
-.hope-facts { max-width: 560px; margin-inline: auto; }
-.hope-intro-photo { max-width: 1000px; margin: 2rem auto 0; border-radius: var(--radius-md); overflow: hidden; }
+/* 첫 카드 하나에 사진, 소개, 요약을 묶는다(2026-12-28) */
+.hope-intro-card { max-width: 1000px; margin-inline: auto; background: var(--card); border-radius: var(--radius-card); overflow: hidden; }
+.hope-intro-photo { margin: 0; }
 .hope-intro-photo img { display: block; width: 100%; height: auto; }
+.hope-intro-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 3rem; padding: 2rem 2.25rem; }
+.hope-intro-lead { margin: 0; color: var(--text); font-size: var(--fs-body); line-height: var(--lh-relaxed); }
+.hope-facts { display: flex; justify-content: space-between; gap: .75rem 2rem; margin: 0; }
+.hope-facts dt { margin-bottom: .15rem; color: var(--text-muted); font-size: var(--fs-sm); }
+.hope-facts dd { margin: 0; color: var(--heading); font-weight: 650; white-space: nowrap; }
 .hope-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; max-width: 1080px; margin: 0 auto; padding: 0; counter-reset: none; }
 .hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: var(--radius-card); overflow: hidden; }
 .hope-step figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }
@@ -6263,12 +6275,49 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-vision { padding-block: var(--section-pad); }
 .hope-vision-quote { max-width: var(--content-read); margin: 0 auto; padding: 0; border: 0; text-align: center; }
 .hope-vision-quote p { margin: 0; color: var(--heading); font-size: clamp(1.125rem, 2.2vw, 1.35rem); line-height: 1.75; font-weight: 500; word-break: keep-all; }
+.hope-join .children-service { padding: .25rem 1.25rem; background: var(--card); border-radius: var(--radius-card); }
 .hope-join .children-service dl > div { grid-template-columns: 5.5rem minmax(0,1fr); }
 @media (max-width: 900px) {
     .hope-steps { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 1.25rem; }
-    .hope-history-inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 560px; }
-    .hope-history-body :is(.section-title, .hope-history-text) { text-align: center; }   /* 한 단으로 쌓이면 다른 구역 제목처럼 가운데 */
+    /* 한 단으로 쌓이면 제목, 설명, 사진, 한 일 순서로 읽힌다 */
+    .hope-history-inner { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 560px; }
+    .hope-history-body { display: contents; }
+    .hope-history-body :is(.section-title, .hope-history-text) { text-align: center; }
+    .hope-history-text { margin-bottom: 1.5rem; }
+    .hope-history-photo { order: 1; }
+    .hope-programs { order: 2; margin-top: 1rem; padding: .5rem 1.25rem; background: var(--card); border-radius: var(--radius-card); }
 }
+@media (max-width: 768px) {
+    .hope-intro-body { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+    .hope-facts { gap: .5rem; }
+    .emmaus-scripture-block { padding: 1.25rem; }
+}
+/* 휴대폰에서는 사진을 왼쪽에 작게 두어 세 걸음이 한눈에 들어온다 */
+@media (max-width: 600px) {
+    .hope-steps { gap: .75rem; }
+    .hope-step { flex-direction: row; align-items: stretch; }
+    .hope-step figure { flex: 0 0 38%; aspect-ratio: 1; }
+    .hope-step-photo--handoff img { object-position: 25% 50%; }   /* 잘려도 반찬을 건네는 손이 가운데 보이게 */
+    .hope-step-body { align-self: center; min-width: 0; padding: .75rem 1rem; }
+    .hope-step-num { display: block; width: auto; height: auto; margin-bottom: .1rem; background: none; color: var(--text-muted); }
+    .hope-step h3 { margin-bottom: .25rem; }
+    .hope-step p { font-size: var(--fs-desc); line-height: 1.55; }
+}
+/* 소그룹 모임 (smallgroup.html) — 모임 하나를 카드 하나에 담는다(2026-12-28) */
+#smallgroup-full > .section-sub, .children-story-heading .section-sub, .hope-join .section-sub { margin-inline: auto; text-align: center; text-wrap: balance; }
+#smallgroup-full > .section-sub span { display: inline-block; }   /* 줄은 문장 사이에서만 바뀐다 */
+.group-card { max-width: 760px; margin: 1.5rem auto 0; padding: 2rem 2.25rem; background: var(--card); border-radius: var(--radius-card); }
+.group-card-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.group-card-head h2 { margin: 0; color: var(--heading); font-size: var(--fs-sub); line-height: 1.35; }
+.group-card-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); font-size: 1.35rem; }
+.group-card-desc { margin: 0; color: var(--text); font-size: var(--fs-desc); line-height: var(--lh-relaxed); }
+.group-facts { margin: 1.25rem 0; padding: .5rem 1.25rem; background: var(--cream); border-radius: var(--radius-md); }
+.group-facts > div { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .55rem 0; }
+.group-facts dt { color: var(--text-muted); font-size: var(--fs-sm); }
+.group-facts dd { margin: 0; color: var(--heading); font-weight: 600; }
+html[data-theme="dark"] .group-facts { background: var(--green-light); }
+@media (max-width: 359px) { .hope-facts dd { font-size: var(--fs-sm); } }
+@media (max-width: 768px) { .group-card { padding: 1.5rem 1.25rem; } }
 @media (max-width: 768px) {
     .children-lead { font-size: 1rem; }
     .children-rhythm-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; max-width: 560px; margin-inline: auto; }
@@ -6631,7 +6680,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
 /* 엠마우스 코스 — 휴대폰에서는 번호·아이콘을 이름 옆에 두고, 6회 구성은 카드 하나에 줄로 잇는다. */
 @media (max-width: 768px) {
     .emmaus-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: center; }
-    .emmaus-stage-num { font-size: 2rem; margin: 0; }
+    .emmaus-stage-num { margin: 0; }
     .emmaus-stage-ko { margin: 0; }
     .emmaus-stage-desc { grid-column: 1 / -1; margin-block: 0.875rem 1rem; }
     .emmaus-stage-note { grid-column: 1 / -1; }
