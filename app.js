@@ -3006,6 +3006,26 @@ const PageSwitch = {
         hold();
     },
 
+    // 새로고침하면 첫 장면을 그리기 전에 자리를 정한다. 사파리에 맡기면 맨 위를 먼저 그린 뒤 읽던 자리로 튄다(2026-12-28).
+    // 첫 화면의 제목이 다 넘어가지 않은 자리였으면 맨 위에서 시작한다. 첫 구역(#guide 등)에서 새로고침하면 제목이 말려 올라갔다
+    reopen() {
+        const state = history.state;
+        if (performance.getEntriesByType?.('navigation')[0]?.type !== 'reload' || !Number.isFinite(state?.swipeScroll)) return;
+        const hero = document.querySelector('.page-hero');
+        const top = state.swipeScroll <= 0 || (hero && state.swipeScroll < hero.offsetHeight);   // 0이어도 사파리는 그 전 자리를 꺼내 온다
+        if (state.overlay || !top) {
+            App._openHash(location.hash);
+            this._returnTo(state);
+            return;
+        }
+        history.scrollRestoration = 'manual';   // 브라우저가 옛 자리나 주소의 구역으로 다시 옮기지 않게 한다
+        const giveBack = () => { history.scrollRestoration = 'auto'; };
+        window.addEventListener('load', () => setTimeout(giveBack, 500), { once: true });
+        window.addEventListener('pagehide', giveBack, { once: true });   // 다 뜨기 전에 떠나도 다음에는 브라우저가 자리를 기억한다
+        try { history.replaceState({ ...state, swipeScroll: 0, swipeAt: null }, '', location.pathname + location.search); } catch { /* 자리만 옮긴다 */ }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+
     // 적어 둔 자리로 돌아간다. 배치가 자리 잡는 동안 몇 번 다시 맞추고, 방문자가 화면을 건드리면 그만둔다
     _returnTo({ swipeScroll, swipeAt }) {
         const signal = App._page?.signal;
@@ -3018,7 +3038,9 @@ const PageSwitch = {
             const el = swipeAt && this._landmarks()[swipeAt[0]];
             if (el && !el.closest('[hidden]')) {
                 const found = window.scrollY + el.getBoundingClientRect().top - App._lift(el) - swipeAt[1];
-                if (Math.abs(found - swipeScroll) < 600) top = found;   // 크게 다르면 쪽 내용이 바뀐 것이다
+                const moved = Math.abs(found - swipeScroll);
+                // 크게 다르면 쪽 내용이 바뀐 것이고, 2px 안쪽은 반올림 차이다(새로고침할 때마다 1px씩 밀렸다)
+                if (moved >= 2 && moved < 600) top = found;
             }
             if (Math.abs(top - window.scrollY) >= 1) window.scrollTo({ top, behavior: 'instant' });
         };
@@ -4851,6 +4873,7 @@ const App = {
         run('VisitorCounter', () => VisitorCounter.render());
         this.renderMain();
         run('MoreToggle.init', () => MoreToggle.init());
+        run('reopen', () => PageSwitch.reopen());
         run('hashScroll', () => this._handleHashScroll());
         // 등장 효과는 해시 이동으로 스크롤 위치가 정해진 뒤에 고른다(처음 보이는 요소는 건드리지 않는다)
         run('ScrollReveal', () => ScrollReveal.init(this._page?.signal));

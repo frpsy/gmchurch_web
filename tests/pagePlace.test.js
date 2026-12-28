@@ -84,3 +84,54 @@ describe('다시 열었을 때', () => {
         expect(reopened.log).not.toContain('뒤로');
     });
 });
+
+// 새로고침하면 맨 위가 먼저 보였다가 읽던 자리로 튀었다(2026-12-28)
+describe('새로고침', () => {
+    function reload(state, { type = 'reload', heroHeight = 162 } = {}) {
+        const log = [], loads = [];
+        const start = app.indexOf('    reopen() {');
+        const body = app.slice(start, app.indexOf('    // 적어 둔 자리로 돌아간다.', start));
+        const history = { state, scrollRestoration: 'auto', replaceState(next, _, url) { this.state = next; log.push('주소 ' + url); } };
+        const page = vm.runInNewContext(`({${body}})`, {
+            history, location: { hash: '#guide', pathname: '/worship.html', search: '' },
+            performance: { getEntriesByType: () => [{ type }] },
+            document: { querySelector: () => heroHeight ? { offsetHeight: heroHeight } : null },
+            window: { addEventListener: (name, f) => loads.push(f), scrollTo: ({ top }) => log.push('맨 위 ' + top) },
+            App: { _openHash: () => {} }, setTimeout: f => f(),
+        });
+        page._returnTo = saved => log.push('자리 ' + saved.swipeScroll);
+        page.reopen();
+        return { log, history, load: () => loads.forEach(f => f()) };
+    }
+
+    it('첫 화면의 제목이 걸친 자리였으면 맨 위에서 시작하고 주소의 구역을 뗀다', () => {
+        const { log, history, load } = reload({ swipeScroll: 101, swipeAt: [2, 131] });
+        expect(log).toEqual(['주소 /worship.html', '맨 위 0']);
+        expect(history.state).toMatchObject({ swipeScroll: 0, swipeAt: null });
+        expect(history.scrollRestoration).toBe('manual');
+        load();
+        expect(history.scrollRestoration).toBe('auto');
+    });
+
+    it('더 내려가 읽던 자리와 첫 화면이 없는 쪽은 그 자리로 간다', () => {
+        expect(reload({ swipeScroll: 900 }).log).toEqual(['자리 900']);
+        expect(reload({ swipeScroll: 101 }, { heroHeight: 0 }).log).toEqual(['자리 101']);
+    });
+
+    it('새로고침이 아니거나 적어 둔 자리가 없으면 건드리지 않는다', () => {
+        expect(reload({ swipeScroll: 101 }, { type: 'back_forward' }).log).toEqual([]);
+        expect(reload(null).log).toEqual([]);
+    });
+
+    it('맨 위에서 다시 새로고침해도 맨 위에 둔다', () => {
+        expect(reload({ swipeScroll: 0 }).log).toEqual(['주소 /worship.html', '맨 위 0']);
+        expect(reload({ swipeScroll: 0 }, { heroHeight: 0 }).log).toEqual(['주소 /worship.html', '맨 위 0']);
+    });
+
+    it('반올림 차이로 자리가 1px씩 밀리지 않고, 첫 그림 전에 정한다', () => {
+        const { page, log } = setup({ tops: [10, 81, 300] });
+        page._returnTo({ swipeScroll: 1000, swipeAt: [1, 80] });
+        expect(log).toEqual([]);
+        expect(app.indexOf("run('reopen'")).toBeLessThan(app.indexOf("run('hashScroll'"));
+    });
+});
