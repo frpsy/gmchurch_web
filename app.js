@@ -446,6 +446,8 @@ const NavRenderer = {
             if (isActive) a.setAttribute('aria-current', 'page');
             else a.removeAttribute('aria-current');
         });
+        document.querySelectorAll('#nav-mega .nav-mega-head').forEach(a =>
+            a.classList.toggle('active', a.getAttribute('href') === activeHref));
     }
 };
 
@@ -1744,7 +1746,10 @@ const AboutNavRenderer = {
         const onScroll = () => {
             if (!spyRaf) spyRaf = requestAnimationFrame(() => {
                 spyRaf = null;
-                if (!signal?.aborted) update();
+                if (signal?.aborted) return;
+                // 옮겨 온 쪽을 나눠 그리는 동안에는 구역이 겹쳐 있어 엉뚱한 칸이 켜진다. 다 그린 뒤에 잰다(2026-12-28)
+                if (document.querySelector('main.is-building')) onScroll();
+                else update();
             });
         };
         window.addEventListener('scroll', onScroll, { passive: true, signal });
@@ -3001,10 +3006,12 @@ const PageSwitch = {
     // 첫 화면의 제목이 다 넘어가지 않은 자리였으면 맨 위에서 시작한다. 첫 구역(#guide 등)에서 새로고침하면 제목이 말려 올라갔다
     reopen() {
         const state = history.state;
-        if (performance.getEntriesByType?.('navigation')[0]?.type !== 'reload' || !Number.isFinite(state?.swipeScroll)) return;
+        const came = performance.getEntriesByType?.('navigation')[0]?.type;
+        if (!['reload', 'back_forward'].includes(came) || !Number.isFinite(state?.swipeScroll)) return;
         const hero = document.querySelector('.page-hero');
         const top = state.swipeScroll <= 0 || (hero && state.swipeScroll < hero.offsetHeight);   // 0이어도 사파리는 그 전 자리를 꺼내 온다
-        if (state.overlay || !top) {
+        // 뒤로 가서 쪽을 새로 읽을 때도 같다. 느린 통신에서는 내용이 채워지기 전의 짧은 화면에 맞춰 엉뚱한 곳에 섰다
+        if (came === 'back_forward' || state.overlay || !top) {
             App._openHash(location.hash);
             this._returnTo(state);
             return;
@@ -5660,13 +5667,11 @@ const MenuOverlay = {
                 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
             )).filter(el => el.offsetParent !== null);  // 보이는 요소만 (숨긴 사이트맵/결과 제외)
             if (!focusables.length) return;
-            const first = focusables[0];
-            const last  = focusables[focusables.length - 1];
-            if (e.shiftKey && (document.activeElement === first || !focusables.includes(document.activeElement))) {   // 막 열었을 때는 초점이 창 자체에 있다
-                e.preventDefault(); last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault(); first.focus();
-            }
+            // 사파리는 Tab이 링크와 단추를 건너뛰어 검색칸에서 바로 뒤 화면으로 빠진다. 다음 자리를 직접 고른다(2026-12-28)
+            e.preventDefault();
+            const at = focusables.indexOf(document.activeElement);   // 막 열었을 때는 초점이 창 자체에 있어 -1이다
+            const next = e.shiftKey ? (at <= 0 ? focusables.length : at) - 1 : (at + 1) % focusables.length;
+            focusables[next].focus();
         });
     },
 
