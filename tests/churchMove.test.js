@@ -12,6 +12,8 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
     it('1월 9일 밤까지는 지금 성당을 안내한다', () => {
         const d = at('2027-01-09T23:59:00+09:00');
         expect(d.info.address).toBe('경기도 광명시 아방리 2길 10');
+        expect(d.info.phone).toBe('02-2686-0091');
+        expect(d.info.fax).toBe('02-2686-0092');
         expect(d.visit.move.title).toContain('새 성당');
         expect(d.visit.bus.stop).toBe('온신초등학교앞');
         expect(d.childrenWorship.place).toBe('교육관');
@@ -23,7 +25,9 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(d.info.mapQuery).toBe(d.info.address);
         expect(d.info.postalCode).toBe('14785');
         expect(d.info.geo.latitude).toBeCloseTo(37.47155, 4);
-        expect(d.info.phone).toBe('02-2686-0091');
+        expect(d.info.phone).toBe('02-6212-0091');
+        expect(d.info.fax).toBe('02-6212-0092');
+        expect(JSON.stringify(d)).not.toContain('2686-009');
         expect(d.visit.move).toBeNull();
         expect(d.visit.bus.stop).toBe('부천남부생태공원입구');
         expect(d.visit.bus.trips.map(t => t.no)).toEqual(['56-1', '99', '6614']);
