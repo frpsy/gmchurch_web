@@ -286,7 +286,7 @@ const CHURCH_DATA = {
                 { title: "성탄 밤 감사성찬례", summary: "12월 24일(목) 저녁 8시", when: "24일(목) 저녁 8시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-24" },
                 { title: "성탄 대축일 감사성찬례", summary: "12월 25일(금) 오전 11시", when: "25일(금) 오전 11시", href: "bulletin.html#bulletin-news-2026-12-20", until: "2026-12-25" },
                 // hero: 첫 화면 한 줄의 제목. 앞선 안내(성탄)가 끝나면 이어서 뜬다. 자세한 내용은 visit.move
-                { title: "새 성당으로 옮깁니다", summary: "1월 10일(주일)부터 부천시 소사구 연동로 109", when: "1월 10일(주일)부터", hero: "새 성당으로 옮깁니다", href: "visit.html#new-church", until: "2027-01-24" }
+                { title: "새 성당으로 이전합니다", summary: "1월 10일(주일)부터 부천시 소사구 연동로 109", when: "1월 10일(주일)부터", hero: "새 성당으로 이전합니다", href: "visit.html#new-church", until: "2027-01-24" }
             ]
         },
         sermon: { title: "최근 설교", more: "설교와 강연 보기" },
@@ -915,8 +915,8 @@ const CHURCH_DATA = {
         // 한국 날짜로 date가 되면 파일 끝의 applyChurchMove가 주소·지도·장소를 저절로 바꾸고 move를 치운다. 옮긴 뒤 정리는 docs/dev-guide.md
         move: {
             date: "2027-01-10",
-            title: "1월 10일, 새 성당으로 옮깁니다",
-            linkTitle: "새 성당으로 옮깁니다",   // 맨 위 한 줄. 지금 성당 주소와 길찾기가 먼저 보이게 자세한 안내는 아래에 둔다
+            title: "1월 10일, 새 성당으로 이전합니다",
+            linkTitle: "새 성당으로 이전합니다",   // 맨 위 한 줄. 지금 성당 주소와 길찾기가 먼저 보이게 자세한 안내는 아래에 둔다
             linkWhen: "1월 10일(주일)부터",
             linkMore: "주소 보기",   // 누르면 아래 새 성당 칸으로 내려간다
             imageNote: "새 성당 예상 모습",   // 홈 첫 화면 그림 설명. 옮기는 날부터 저절로 빠진다
@@ -959,7 +959,7 @@ const CHURCH_DATA = {
                 // 자주 묻는 질문에서 장소가 바뀌는 답(id로 찾아 덮어쓴다). move는 movedNotice.until까지만 보인다
                 faq: {
                     move: {
-                        q: "교회가 새 성당으로 옮겼나요?",
+                        q: "교회가 새 성당으로 이전했나요?",
                         a: "네, <strong>2027년 1월 10일(주일)</strong>부터 새 성당에서 예배합니다. 주소는 경기도 부천시 소사구 연동로 109입니다.\n\n버스 노선과 주차 정보는 <a href='visit.html#new-church'>새 성당 안내</a>에서 확인하실 수 있습니다."
                     },
                     parking: { a: "부천시 남부수자원생태공원 주차장(연동로 89)에 <strong>무료로 주차하실 수 있습니다.</strong>\n\n버스로 오시는 방법은 <a href='visit.html#parking'>교통·주차 안내</a>에서 확인하실 수 있습니다." },
@@ -986,11 +986,11 @@ const CHURCH_DATA = {
                 },
                 // 옛 주소로 가는 분이 없게, 축성식이 지나도 옮겼다는 안내를 until까지 둔다(2026-12-23)
                 moved: {
-                    title: "새 성당으로 옮겼습니다",
+                    title: "새 성당으로 이전했습니다",
                     now: "1월 10일(주일)부터 새 성당에서 예배드립니다.",
                     lead: "옛 성당(광명시 아방리 2길 10)이 아니라 새 성당으로 오세요."
                 },
-                movedNotice: { title: "새 성당으로 옮겼습니다", summary: "부천시 소사구 연동로 109로 오세요.", when: "부천시 소사구 연동로 109", hero: "새 성당으로 옮겼습니다", href: "visit.html#new-church", until: "2027-02-28" },
+                movedNotice: { title: "새 성당으로 이전했습니다", summary: "부천시 소사구 연동로 109로 오세요.", when: "부천시 소사구 연동로 109", hero: "새 성당으로 이전했습니다", href: "visit.html#new-church", until: "2027-02-28" },
                 notice: { title: "새 성당 축성식", summary: "1월 24일(주일) 오후 3시 30분", when: "1월 24일(주일) 오후 3시 30분", hero: "새 성당 축성식", href: "visit.html#new-church", until: "2027-01-24" }
             }
         },

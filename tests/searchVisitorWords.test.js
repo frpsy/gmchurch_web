@@ -66,7 +66,7 @@ it.runIf(CHURCH_DATA.visit.move)('첫 화면 한 줄은 성탄 안내가 끝난 
     const home = runInContext('IndexRenderer', sandbox);
     const first = iso => home._activeNotices(notices, new Date(iso))[0]?.hero;
     expect(first('2026-12-25T12:00:00+09:00')).toBeUndefined();
-    expect(first('2026-12-26T12:00:00+09:00')).toBe('새 성당으로 옮깁니다');
+    expect(first('2026-12-26T12:00:00+09:00')).toBe('새 성당으로 이전합니다');
     expect(home._activeNotices(notices, new Date('2027-01-25T00:01:00+09:00'))).toHaveLength(0);
 });
 

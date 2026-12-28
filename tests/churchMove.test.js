@@ -87,7 +87,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
     it('옮겼다는 안내는 1월 10일부터 2월 28일까지 이어진다', () => {
         const { notices } = at('2027-01-10T00:00:00+09:00').home.worship;
         const moved = notices.find(n => n.href === 'visit.html#new-church');
-        expect(moved.hero).toBe('새 성당으로 옮겼습니다');
+        expect(moved.hero).toBe('새 성당으로 이전했습니다');
         expect(moved.until).toBe('2027-02-28');
         expect(at('2027-02-28T23:00:00+09:00').visit.dedication.lead).toContain('새 성당으로 오세요');
         expect(at('2027-03-01T00:01:00+09:00').visit.dedication).toBeNull();
