@@ -64,7 +64,7 @@ describe('홈 카드', () => {
         const outside = css.replace(/@media \(hover: hover\)[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
         expect(outside).not.toMatch(/\.(?:home-(?:more-link|worship-list|worship-notices|end-links|hero-notice)|btn-next--go|visit-move-link|press-item)[^{},]*:hover(?!\s+\.press-)/);
         for (const selector of ['.home .home-worship-list a:is(:active:where(:not(.no-press)), .is-pressed)', ':is(.home, .worship-notices) .home-worship-notices a:is(:active:where(:not(.no-press)), .is-pressed)', '.home-end-links a:is(:active:where(:not(.no-press)), .is-pressed)']) {
-            expect(rule(selector)).toMatch(/background: var\(--soft-hover\)/);
+            expect(rule(selector)).toMatch(selector.includes('list a') ? /background: var\(--soft\)/ : /background: var\(--soft-hover\)/);
         }
     });
 
