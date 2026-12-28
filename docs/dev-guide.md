@@ -32,6 +32,7 @@
 | `videos.html` | 영상 갤러리 (미디어 메뉴) | MediaRenderer |
 | `gallery.html` | 사진 갤러리 (noindex, 미디어 메뉴) | PhotoGalleryRenderer |
 | `links.html` | 관련 기관 (미디어 메뉴) | LinksRenderer |
+| `gfs.html` | 대한성공회 G.F.S. 소개 (관련 기관 카드에서 연결, 메뉴에는 없음) | — |
 | `sundays.html` | 교회력 허브 — 이달의 교회력·전례독서·절기·특별 주일 (교회력 메뉴) | SundaysRenderer |
 | `visit.html` | 오시는 길 | VisitRenderer |
 | `hopecenter.html` | 광명 희망터 상세 | HopeCenterRenderer |

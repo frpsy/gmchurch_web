@@ -56,8 +56,8 @@ describe('다음 걸음 영역', () => {
         const pageOf = key => nextStep.links[key].href.split('#')[0].replace('.html', '');
         const seen = [];
         for (let page = 'faq'; !seen.includes(page); page = pageOf(nextStep.pages[page].actions[0])) seen.push(page);
-        // 헌금 안내는 둘러보기에 넣지 않는다
-        expect([...seen].sort()).toEqual(Object.keys(nextStep.pages).filter(k => k !== 'giving').sort());
+        // 헌금 안내와 G.F.S. 소개(관련 기관 카드에서만 들어가는 쪽)는 둘러보기에 넣지 않는다
+        expect([...seen].sort()).toEqual(Object.keys(nextStep.pages).filter(k => !['giving', 'gfs'].includes(k)).sort());
         expect(pageOf(nextStep.pages[seen.at(-1)].actions[0])).toBe('faq');
     });
 

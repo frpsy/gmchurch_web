@@ -1307,8 +1307,8 @@ const LinksRenderer = {
                 <h2 class="links-group-title">${group.title}</h2>
                 <div class="links-grid">
                     ${group.items.map(item => `
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="links-card">
-                            <span class="links-card-name">${item.name}<span class="sr-only">(새 창)</span></span>
+                        <a href="${item.url}"${/^https?:/.test(item.url) ? ' target="_blank" rel="noopener noreferrer"' : ''} class="links-card">
+                            <span class="links-card-name">${item.name}${/^https?:/.test(item.url) ? '<span class="sr-only">(새 창)</span>' : ''}</span>
                             <span class="links-card-desc">${item.desc}</span>
                         </a>
                     `).join('')}
@@ -2848,6 +2848,7 @@ const PageSwitch = {
         'sundays.html', 'community.html', 'media.html', 'visit.html',
         'gallery.html', 'links.html', 'videos.html', 'press.html', 'sermons.html',
         'children.html', 'emmaus.html', 'faq.html', 'greenchurch.html', 'hopecenter.html', 'smallgroup.html',
+        'gfs.html',
     ]),
 
     _file(href) {
@@ -5297,7 +5298,8 @@ const MenuOverlay = {
     _staticPages: [
         { url: 'about.html',      group: '교회 이야기', sections: ['identity'] },
         { url: 'emmaus.html',      group: '엠마우스 코스' },
-        { url: 'greenchurch.html', group: '녹색교회' }
+        { url: 'greenchurch.html', group: '녹색교회' },
+        { url: 'gfs.html',         group: '대한성공회 G.F.S.', sections: ['history', 'work', 'umulga'] }
     ],
 
     init() {
@@ -5401,7 +5403,7 @@ const MenuOverlay = {
 
         // 관련 기관 (links.html)
         if (d.links) (d.links.groups || []).forEach(gr => (gr.items || []).forEach(it =>
-            add(it.name, 'links.html', '관련 기관', join(gr.title, it.desc))));
+            add(it.name, /^https?:/.test(it.url) ? 'links.html' : it.url, '관련 기관', join(gr.title, it.desc))));
 
         // 자주 묻는 질문 (faq.html) — 답변 본문에서 태그 제거 후 색인
         if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach((it, i) =>
