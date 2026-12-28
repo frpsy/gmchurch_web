@@ -4794,16 +4794,24 @@ const TextFit = {
 
 /* 「구약·서신서」의 가운뎃점이 다음 줄 맨 앞에 오지 않게 앞말에 붙인다(2026-12-22).
    브라우저는 가운뎃점 앞에서도 줄을 바꾸고 CSS로는 막을 수 없다. 데이터에는 줄맞춤 글자를 넣지 않고
-   화면에 그린 뒤 낱말 이음 문자(U+2060, 보이지 않음)만 끼운다. 줄은 가운뎃점 뒤에서 바뀐다. */
+   화면에 그린 뒤 낱말 이음 문자(U+2060, 보이지 않음)만 끼운다. 줄은 가운뎃점 뒤에서 바뀐다.
+   크롬은 「결혼(이혼)을」의 닫는 괄호·따옴표 뒤에서도 줄을 바꿔 조사만 다음 줄에 남긴다. 같은 방법으로 붙인다(2026-12-29). */
 const Middot = {
     PATTERN: /([가-힣)])·(?=[가-힣(])/g,
-    join: text => text.replace(Middot.PATTERN, '$1\u2060·'),
+    CLOSER: /([)\]」』〉》”’])(?=[가-힣])/g,
+    join: text => text.replace(Middot.PATTERN, '$1\u2060·').replace(Middot.CLOSER, '$1\u2060'),
+    // 「<strong>…(축복 기도)</strong>을」처럼 굵은 글씨나 링크가 괄호로 끝나고 조사가 이어지는 자리
+    _afterCloser(node) {
+        const prev = node.previousSibling;
+        return /^[가-힣]/.test(node.data) && !!prev && prev.nodeType === 1
+            && /^(STRONG|B|EM|I|A|SPAN|MARK)$/.test(prev.tagName) && /[)\]」』〉》”’]$/.test(prev.textContent);
+    },
     run(root = document.querySelector('main')) {
         if (!root) return;
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {
             const node = walker.currentNode;
-            const joined = this.join(node.data);
+            const joined = (this._afterCloser(node) ? '\u2060' : '') + this.join(node.data);
             if (joined !== node.data) node.data = joined;
         }
     }

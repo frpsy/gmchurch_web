@@ -6158,6 +6158,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .privacy-doc { max-width: var(--content-read); margin: 0 auto; line-height: var(--lh-relaxed); }
 .privacy-lead { margin-bottom: 1.5rem; color: var(--text-muted); }
 .privacy-h2 { font-size: var(--fs-sub); font-weight: 700; margin: 2rem 0 0.75rem; color: var(--heading); }
+.privacy-doc p + p:not(.privacy-foot) { margin-top: 0.75rem; }
 .privacy-list { margin: 0.75rem 0 1rem 1.25rem; color: var(--text-muted); }
 .privacy-list li { margin-bottom: 0.5rem; }
 .privacy-foot { margin-top: 2.5rem; font-size: var(--fs-md); color: var(--text-muted); }
