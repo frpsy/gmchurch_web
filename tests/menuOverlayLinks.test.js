@@ -169,7 +169,7 @@ describe('전체 메뉴 누름 표시', () => {
         expect(css).toMatch(/^html \{[^}]*-webkit-tap-highlight-color: transparent;/m);
     });
     it('누르는 동안과 이동을 기다리는 동안 같은 바탕을 쓰고, 그 사이를 비우지 않는다', () => {
-        expect(css).toMatch(/:is\(:active, \.is-going\),\s*#main-nav #nav-menu-trigger:active \{ background-color: var\(--cream\); transition: none; \}/);
+        expect(css).toMatch(/:is\(:active:where\(:not\(\.no-press\)\), \.is-going\),\s*#main-nav #nav-menu-trigger:active \{ background-color: var\(--cream\); transition: none; \}/);
         expect(css).toMatch(/#main-nav #nav-menu-trigger \{ transition: background-color 0\.12s linear 0\.12s; \}/);
         expect(css.match(/\.menu-overlay a\.is-going \{([^}]*)\}/)[1].trim()).toBe('background-color: var(--cream);');
     });
