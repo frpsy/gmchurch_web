@@ -407,7 +407,7 @@ window DOMContentLoaded
       │
       ├── ClergyRenderer.render()     → about.html 전용
       │     _logo()       → #logo-content  (교회 로고: 방패, 상징 넷, 색, 조합 셋)
-      │     _clergy()     → #clergy-full   (주교 + 카테고리별 성직자 clergy-card / 임원진 officer-card)
+      │     _clergy()     → #clergy-full   (카테고리별 성직자 clergy-card / 임원진 officer-card + 맨 끝에 주교)
       │       _bioSection(bio) → 타임라인 + 소임 태그 + 교회 밖 활동 + 출처
       │     _philosophy() → #philosophy-full  (비전 소개 두 문단 + 맺음말)
       │

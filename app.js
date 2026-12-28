@@ -1551,6 +1551,8 @@ const ClergyRenderer = {
         if (!el) return;
         const bishop = CHURCH_DATA.bishop;
         const bishopHtml = bishop ? `
+            <div class="minister-category">
+            <h3 class="minister-cat-title">${bishop.sectionTitle}</h3>
             <div class="bishop-card">
                 <div class="bishop-card-inner">
                     ${bishop.photo
@@ -1572,10 +1574,12 @@ const ClergyRenderer = {
                     </div>
                 </div>
             </div>
+            </div>
         ` : '';
         const cats = CHURCH_DATA.ministerSection.categories;
         let firstPriestRendered = false;
-        el.innerHTML = bishopHtml + cats.map(cat => {
+        // 우리 교회 사제 → 사역자 → 교회위원 → 서울교구장 순서(2026-12-28 사용자 선택)
+        el.innerHTML = cats.map(cat => {
             const members = CHURCH_DATA.clergy.filter(c => c.category === cat.id);
             const membersHtml = members.length > 0
                 ? members.map(c => {
@@ -1593,27 +1597,36 @@ const ClergyRenderer = {
                             ${c.quote ? `<div class="quote-block"><p>"${c.quote}"</p></div>` : ''}
                             <p class="clergy-desc">${c.desc}</p>
                             ${c.bio ? this._bioSection(c.bio) : ''}
-                            ${c.contact ? (c.contact.includes('@')
-                                ? `<p style="margin-top:1rem; font-size:var(--fs-md); color:var(--green-mid);">${icon('mail')} <a class="clergy-link" href="mailto:${c.contact}" style="color:inherit;">${c.contact}</a></p>`
-                                : `<p style="margin-top:1rem; font-size:var(--fs-md); color:var(--green-mid);">${icon('phone')} <a class="clergy-link" href="tel:${c.contact}" style="color:inherit;">${c.contact}</a></p>`) : ''}
-                            ${c.kyoboUrl ? `<p style="margin-top:0.6rem; font-size:var(--fs-md);">${icon('books')} <a class="clergy-link" href="${c.kyoboUrl}" target="_blank" rel="noopener" style="color:var(--green-mid); font-weight:600;">저서 보기 (알라딘)</a></p>` : ''}
-                            ${c.blogUrl ? `<p style="margin-top:0.4rem; font-size:var(--fs-md);">${icon('pen')} <a class="clergy-link" href="${c.blogUrl}" target="_blank" rel="noopener" style="color:var(--green-mid); font-weight:600;">블로그 (네이버)</a></p>` : ''}
+                            ${c.contact || c.kyoboUrl || c.blogUrl ? `<div class="clergy-links">
+                                ${c.contact ? (c.contact.includes('@')
+                                    ? `<p>${icon('mail')} <a class="clergy-link" href="mailto:${c.contact}">${c.contact}</a></p>`
+                                    : `<p>${icon('phone')} <a class="clergy-link" href="tel:${c.contact}">${c.contact}</a></p>`) : ''}
+                                ${c.kyoboUrl ? `<p>${icon('books')} <a class="clergy-link" href="${c.kyoboUrl}" target="_blank" rel="noopener">저서 보기 (알라딘)</a></p>` : ''}
+                                ${c.blogUrl ? `<p>${icon('pen')} <a class="clergy-link" href="${c.blogUrl}" target="_blank" rel="noopener">블로그 (네이버)</a></p>` : ''}
+                            </div>` : ''}
                         </div>
                     </div>`;
                 }).join('')
                 : '';
             const officers = (CHURCH_DATA.officers || []).filter(o => o.category === cat.id);
-            const officersHtml = officers.length > 0
-                ? `<div class="officer-card">
+            // 임기가 같은 직분끼리 카드 하나로 묶고 임기는 카드 위에 한 번만 적는다
+            const officerGroups = [];
+            officers.forEach(o => {
+                const last = officerGroups[officerGroups.length - 1];
+                if (last && last.term === o.term) last.items.push(o);
+                else officerGroups.push({ term: o.term, items: [o] });
+            });
+            const officersHtml = officerGroups.map(g => `
+                <div class="officer-card">
+                    ${g.term ? `<p class="officer-term">임기 ${g.term}</p>` : ''}
                     <ul class="officer-list">
-                        ${officers.map(o => `
+                        ${g.items.map(o => `
                         <li class="officer-row">
-                            <span class="officer-role">${o.role}${o.term ? `<span class="officer-term">${o.term}</span>` : ''}</span>
-                            <span class="officer-names">${o.members.join(', ')}</span>
+                            <span class="officer-role">${o.role}</span>
+                            <span class="officer-names">${o.members.map(m => `<span>${m}</span>`).join(' ')}</span>
                         </li>`).join('')}
                     </ul>
-                </div>`
-                : '';
+                </div>`).join('');
             const bodyHtml = (membersHtml + officersHtml) || `<div class="minister-empty">준비 중입니다.</div>`;
             return `
             <div class="minister-category">
@@ -1621,7 +1634,7 @@ const ClergyRenderer = {
                 ${cat.note ? `<p class="minister-cat-note">${cat.note}</p>` : ''}
                 ${bodyHtml}
             </div>`;
-        }).join('');
+        }).join('') + bishopHtml;
     },
 
     _bioSection(bio) {

@@ -495,6 +495,7 @@ const CHURCH_DATA = {
     ],
 
     bishop: {
+        sectionTitle: "서울교구장",
         name: "김장환(엘리야)",
         title: "제7대 서울교구장 주교 · 대한성공회 의장주교",
         diocese: "대한성공회 서울교구",
