@@ -3194,6 +3194,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .ext-mark, .resource-card[target="_blank"] .resource-link::after { margin-inline-start: 0.2em; vertical-align: -0.15em; }
 .ext-mark { color: var(--text-muted); }
 .links-card::after { position: absolute; right: 1.1rem; top: 1.25rem; color: var(--md-primary); }
+/* 우리 사이트 안의 쪽으로 가는 카드(G.F.S.)는 ↗ 대신 꺾쇠 */
+.links-card:not([target="_blank"])::after { width: 0.5rem; height: 0.8rem; right: 1.35rem; top: 1.45rem; -webkit-mask-image: var(--chevron-right); mask-image: var(--chevron-right); }
 .iona-link-card[target="_blank"]::after { align-self: center; }
 @media (max-width: 599px) {
     .liturgy-guide--brand .resource-card[target="_blank"]::after {
@@ -4212,6 +4214,12 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     color: var(--text-muted);
     line-height: 1.6;
 }
+
+/* 잠시 열리지 않는 바깥 사이트 표시 */
+.links-card-badge { display: inline-block; margin-inline-start: 0.35rem; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--green-light); color: var(--text-muted); font-size: var(--fs-label); font-weight: 600; line-height: 1.5; vertical-align: 0.08em; white-space: nowrap; }
+/* G.F.S. 소개 쪽: 카드와 같은 폭으로 링크와 출처를 놓는다 */
+.gfs-links { max-width: 760px; margin: 2.5rem auto 1.25rem; }
+.gfs-source { max-width: 760px; margin-inline: auto; color: var(--text-muted); font-size: var(--fs-sm); line-height: var(--lh-relaxed); }
 
 /* ── Skeleton Loading ─────────────────────────────────── */
 @keyframes skeleton-pulse {
@@ -6312,6 +6320,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .group-card-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); font-size: 1.35rem; }
 .group-card-desc { margin: 0; color: var(--text); font-size: var(--fs-desc); line-height: var(--lh-relaxed); }
 .group-facts { margin: 1.25rem 0; padding: .5rem 1.25rem; background: var(--cream); border-radius: var(--radius-md); }
+.group-facts:last-child { margin-bottom: 0; }
 .group-facts > div { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .55rem 0; }
 .group-facts dt { color: var(--text-muted); font-size: var(--fs-sm); }
 .group-facts dd { margin: 0; color: var(--heading); font-weight: 600; }

@@ -23,7 +23,7 @@
 - 영상 5편(YouTube): 성공회 소개, 주일 애찬 풍경, 설교, 신앙 이야기. 사진 갤러리 `photoGallery`(noindex).
 - SNS: YouTube, Instagram(`anglican_gm`), 네이버 블로그, 서울교구 홈페이지.
 - 관련 기관 4묶음: 대한성공회(교단·서울교구·서울주교좌성당·성공회신문·출판사), 교육·선교(성공회대학교, 여성선교센터, **G.F.S.**, 나눔의 집 협의회), 수도 공동체(성 프란시스 수도회, 성가수도회), 세계성공회(Anglican Communion, 캔터베리 대주교).
-- **G.F.S.** = Girls' Friendly Society, 1875년 영국에서 시작된 성공회 여성 공동체(사이트 `links` 표기). 한국 사이트 gfskorea.org가 2026-12-28에 열리지 않아(503) 홈페이지 링크는 GFS 세계본부의 한국 소개로 바꿨다.
+- **G.F.S.** = Girls' Friendly Society, 1875년 영국에서 시작된 성공회 여성 공동체(사이트 `links` 표기). 한국 사이트 gfskorea.org가 2026-12-28에 열리지 않아(503), GFS 세계본부의 한국 소개(gfsworld.org/gfs-countries/korea)를 간추린 `gfs.html`로 연결한다. 그 쪽에 원문과 한국 사이트 링크를 함께 둔다. 연락처의 개인 이름과 이메일은 싣지 않았다.
 
 
 ## 어린이 예배 소개 (2026-10-18)
