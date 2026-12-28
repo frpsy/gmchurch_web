@@ -63,7 +63,7 @@ describe('홈 카드', () => {
         // 미디어 쿼리 밖에 있는 :hover 규칙만 남긴다
         const outside = css.replace(/@media \(hover: hover\)[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
         expect(outside).not.toMatch(/\.(?:home-(?:more-link|worship-list|worship-notices|end-links|hero-notice)|btn-next--go|visit-move-link|press-item)[^{},]*:hover(?!\s+\.press-)/);
-        for (const selector of ['.home .home-worship-list a:active:where(:not(.no-press))', ':is(.home, .worship-notices) .home-worship-notices a:active:where(:not(.no-press))', '.home-end-links a:active:where(:not(.no-press))']) {
+        for (const selector of ['.home .home-worship-list a:is(:active:where(:not(.no-press)), .is-pressed)', ':is(.home, .worship-notices) .home-worship-notices a:is(:active:where(:not(.no-press)), .is-pressed)', '.home-end-links a:is(:active:where(:not(.no-press)), .is-pressed)']) {
             expect(rule(selector)).toMatch(/background: var\(--soft-hover\)/);
         }
     });
