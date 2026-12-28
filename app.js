@@ -4591,12 +4591,41 @@ const SundaysRenderer = {
 };
 
 /* ── App bootstrap ───────────────────────────────────────── */
-// 카드 탭 피드백 — 이동 전에 눌림 상태가 보이도록 짧게(140ms) 머문 뒤 이동한다.
+// 누름 표시 — 아이폰은 손가락이 닿자마자 :active를 켜서, 스크롤하려고 손만 대도 줄이 회색으로 눌려 보였다(2026-12-28).
+// 닿은 뒤 잠깐은 .no-press로 표시를 미루고, 그 사이 밀기 시작하면 손을 뗄 때까지 켜지 않는다. 이동은 늦추지 않는다.
 const TapFeedback = {
+    HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
+    SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
+    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9,
+    _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
+    _show() { clearTimeout(this._timer); this._mark(false); },
+    _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); },
     init() {
-        // iOS Safari는 touchstart 리스너가 있어야 :active(눌림 표시)가 즉시 적용된다.
-        // 이동을 지연시키지 않는다 — 탭하면 바로 페이지로 간다.
-        document.addEventListener('touchstart', () => {}, { passive: true });
+        const on = (type, fn) => document.addEventListener(type, fn, { capture: true, passive: true });
+        on('touchstart', event => {
+            this._show();
+            const touch = event.touches[0];
+            // 줄 전체가 바뀌는 상자는 안쪽 링크와 함께 미룬다
+            this._els = ['a[href], button, summary, [role="button"]', '.press-item, .resource-card']
+                .map(selector => event.target.closest?.(selector)).filter(Boolean);
+            this._x = touch.clientX;
+            this._y = touch.clientY;
+            // 흐르던 화면을 세우려고 댄 손가락은 누른 것이 아니다
+            this._moved = event.touches.length > 1 || performance.now() - this._scrolledAt < 150;
+            this._mark(true);
+            if (!this._moved) this._timer = setTimeout(() => this._show(), this.HOLD);
+        });
+        on('touchmove', event => {
+            if (this._moved) return;
+            const touch = event.touches[0];
+            if (Math.hypot(touch.clientX - this._x, touch.clientY - this._y) > this.SLOP) this._hide();
+        });
+        on('scroll', () => { this._scrolledAt = performance.now(); if (!this._moved) this._hide(); });
+        on('touchcancel', () => this._hide());
+        // 짧게 누르고 뗀 때는 곧바로 보여 준다
+        on('touchend', () => { if (!this._moved) this._show(); });
+        // 터치와 마우스를 함께 쓰는 기기에서 마우스로 누를 때 표시가 막혀 있지 않게 한다
+        on('pointerdown', event => { if (event.pointerType === 'mouse') this._show(); });
     }
 };
 

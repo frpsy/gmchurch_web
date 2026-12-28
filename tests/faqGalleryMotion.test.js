@@ -39,7 +39,7 @@ describe('질문 답과 사진 분류의 움직임(2026-12-27)', () => {
     });
 
     it('사진은 스크롤하며 손을 대도 하얘지지 않는다', () => {
-        const dim = css.match(/:not\(:where\(([^{]*)\)\):active \{ opacity: 0\.55/)[1];
+        const dim = css.match(/:not\(:where\(([^{]*)\)\):active:where\(:not\(\.no-press\)\) \{ opacity: 0\.55/)[1];
         expect(dim).toContain('.photo-item');
         expect(app).toMatch(/_skip: '\.photo-grid, \.video-grid, \.shorts-track,/);
     });
@@ -51,7 +51,7 @@ describe('질문 답과 사진 분류의 움직임(2026-12-27)', () => {
     });
 
     it('분류 단추는 흐려지지 않는다(흐려지면 선택 바탕이 옆 글자를 덮는다)', () => {
-        const dim = css.match(/:not\(:where\(([^{]*)\)\):active \{ opacity: 0\.55/)[1];
+        const dim = css.match(/:not\(:where\(([^{]*)\)\):active:where\(:not\(\.no-press\)\) \{ opacity: 0\.55/)[1];
         expect(dim).toContain('.photo-filter-btn');
     });
 

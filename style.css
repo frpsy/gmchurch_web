@@ -585,12 +585,12 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 .btn-outline:focus-visible::before, .btn-live:focus-visible::before,
 .btn-hero-primary:focus-visible::before, .btn-next:focus-visible::before { opacity: var(--md-state-focus); }
-.btn-outline:active::before, .btn-live:active::before,
-.btn-hero-primary:active::before, .btn-next:active::before { opacity: var(--md-state-pressed); transition: none; }
+.btn-outline:active:where(:not(.no-press))::before, .btn-live:active:where(:not(.no-press))::before,
+.btn-hero-primary:active:where(:not(.no-press))::before, .btn-next:active:where(:not(.no-press))::before { opacity: var(--md-state-pressed); transition: none; }
 /* 핵심 버튼은 흰 막을 덮지 않고 파랑 자체를 한 단계 바꾼다. 막을 덮으면 색이 뿌옇게 뜬다(2026-12-25) */
 :is(.btn-hero-primary, .btn-next--primary)::before { content: none; }
 @media (hover: hover) { :is(.btn-hero-primary, .btn-next--primary):hover { background: var(--md-cta-hover); } }
-:is(.btn-hero-primary, .btn-next--primary):active { background: var(--md-cta-pressed); }
+:is(.btn-hero-primary, .btn-next--primary):active:where(:not(.no-press)) { background: var(--md-cta-pressed); }
 
 /* 첫 화면 보조 버튼 */
 .btn-outline {
@@ -1727,7 +1727,7 @@ html:not(.is-pointing) #main-nav .nav-menu-trigger:focus-visible {
 }
 .home-hero-notice strong { color: var(--md-primary); }
 @media (hover: hover) { .home-hero-notice:hover { background: var(--soft-hover); } }
-.home-hero-notice:active { background: var(--soft-hover); }
+.home-hero-notice:active:where(:not(.no-press)) { background: var(--soft-hover); }
 /* 첫 화면은 등장 효과 없이 바로 보인다. 투명에서 떠오르게 하면 열 때마다 번쩍이고,
    스와이프 전환과 겹쳐 버벅였다(2026-11-29 전면 개편). 움직임은 스크롤 등장(.reveal)만 쓴다. */
 .home-hero-image {
@@ -1967,7 +1967,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 마지막 줄의 안쪽 여백만큼 당겨 카드 위아래 여백을 맞춘다 */
 .home main > .section > .container .home-worship-list:last-child { margin-bottom: -0.8rem; }
 @media (hover: hover) { .home .home-worship-list a:hover { background: var(--soft); } }
-.home .home-worship-list a:active { background: var(--soft-hover); }
+.home .home-worship-list a:active:where(:not(.no-press)) { background: var(--soft-hover); }
 /* 특별한 날의 예배(성탄 등)는 주일 시각보다 위에 두고, 한 건을 옅은 면 카드 한 장으로 세워 주일 시각과 섞이지 않게 한다 */
 .home-worship-notices { display: grid; gap: 0.625rem; }
 :is(.home, .worship-notices) .home-worship-notices a {
@@ -1980,7 +1980,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .worship-notices .home-worship-notices a { padding-inline: 2.25rem; border-radius: var(--radius-card); background: var(--card); }   /* 위 예배 카드와 같은 흰 면, 같은 왼쪽 선 */
 @media (max-width: 768px) { .worship-notices .home-worship-notices a { padding-inline: 1.25rem; } }
 @media (hover: hover) { :is(.home, .worship-notices) .home-worship-notices a:hover { background: var(--soft-hover); } }
-:is(.home, .worship-notices) .home-worship-notices a:active { background: var(--soft-hover); }
+:is(.home, .worship-notices) .home-worship-notices a:active:where(:not(.no-press)) { background: var(--soft-hover); }
 .home-worship-notices + * { margin-top: 1.25rem; }   /* 다음은 공통 시각 줄이거나, 시각이 서로 다르면 예배 목록이다 */
 /* 넓은 화면은 카드 안쪽을 칸으로 나눈다(2026-12-25). 안내가 둘 이상이면 두 칸, 예배 세 줄은 세 칸, 사진 옆에 연도와 항목을 둔다 */
 @media (min-width: 800px) {
@@ -2068,7 +2068,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 .home-end-label { word-break: keep-all; overflow-wrap: anywhere; }
 .home-end-icon { display: flex; color: var(--md-primary); }
 .home-end-icon .ico { width: 1.15em; height: 1.15em; }
-.home-end-links a:active { background: var(--soft-hover); }
+.home-end-links a:active:where(:not(.no-press)) { background: var(--soft-hover); }
 .home main a:focus-visible {
     outline: 2px solid var(--point);
     outline-offset: 2px;
@@ -2534,7 +2534,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     .press-item:hover { background: var(--green-light); }
     .press-item:hover :is(.press-category, .share-btn:hover) { background: var(--white); }   /* 진해진 카드 면에 묻히지 않게 뒤집는다 */
 }
-.press-item:active { background: var(--green-light); }
+.press-item:active:where(:not(.no-press)) { background: var(--green-light); }
 .press-meta {
     grid-column: 1;
     display: flex;
@@ -2589,7 +2589,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     border-radius: var(--radius-card);
 }
 @media (hover: hover) { #press-table .press-item:hover { background: var(--green-light); } }
-#press-table .press-item:active { background: var(--green-light); }
+#press-table .press-item:active:where(:not(.no-press)) { background: var(--green-light); }
 #press-table .press-link::after { border-radius: var(--radius-md); }
 #press-table .press-mark { grid-row: 1; }
 /* 매체와 달은 한 덩어리로 줄을 바꾼다(320px에서 「12월」만 다음 줄로 떨어지던 것) */
@@ -4126,7 +4126,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 /* 새 성당 이전 안내(2026-12-22): 맨 위 한 줄과 자세한 안내는 PC 두 칸 배치에서도 가로를 다 쓴다 */
 #visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; background: var(--card); }   /* 회백 바탕 위라 흰 면 */
 @media (hover: hover) { #visit-full > .visit-move-link:hover { background: var(--soft-hover); } }
-#visit-full > .visit-move-link:active { background: var(--soft-hover); }
+#visit-full > .visit-move-link:active:where(:not(.no-press)) { background: var(--soft-hover); }
 .visit-move-link > .visit-move-more { color: var(--point); font-weight: 600; white-space: nowrap; }
 /* 새 성당 카드 둘(이전 안내, 교통·주차)은 지금 성당 카드 둘과 같은 두 칸에 높이를 맞춰 둔다(2026-12-24) */
 @media (min-width: 900px) { #visit-full > #new-church:not(.visit-dedication), #visit-full > #new-church-transport { align-self: stretch; } }
@@ -5308,7 +5308,7 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 }
 /* 주보 보기로 들어오면 그 줄에 포커스가 간다. 둥근 상자 안 테두리는 모서리가 잘려 보여 바탕색으로만 표시한다(2026-12-09 사용자 지적) */
 .bulletin-row:focus-visible { outline: none; background: var(--md-secondary-container); }
-.bulletin-row:active { background: var(--md-secondary-container); }
+.bulletin-row:active:where(:not(.no-press)) { background: var(--md-secondary-container); }
 @media (hover: hover) {
     .bulletin-row:hover { background: var(--md-secondary-container); }
 }
@@ -5900,38 +5900,40 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .links-card:focus-visible, .video-card:focus-visible, .shorts-card:focus-visible {
     box-shadow: var(--md-layer-focus);
 }
-.resource-card:active, .map-btn:active, .links-card:active,
-.video-card:active, .shorts-card:active {
+.resource-card:active:where(:not(.no-press)), .map-btn:active:where(:not(.no-press)), .links-card:active:where(:not(.no-press)),
+.video-card:active:where(:not(.no-press)), .shorts-card:active:where(:not(.no-press)) {
     box-shadow: var(--md-layer-pressed);
     transition: none;
 }
 
+/* .no-press는 app.js TapFeedback이 붙인다. 스크롤하려고 손만 댄 줄이 회색으로 눌려 보이지 않게 한다(2026-12-28).
+   :active를 새로 쓸 때는 :active:where(:not(.no-press))로 적는다(tests/tapFeedback.test.js가 지킨다). */
 /* ── 따로 정한 누름 표시가 없는 링크·버튼 ────────────────────
    누르는 동안 살짝 흐려지고 손을 떼면 부드럽게 돌아온다(2026-12-26). 면 색이 바뀌는 부품은 :not()에 적어 겹치지 않게 한다. */
 :where(a[href], button, summary, [role="button"]) { transition: opacity 0.18s linear; }
 :where(a[href], button, summary, [role="button"]):not(:where(
     .btn-outline, .btn-live, .btn-hero-primary, .btn-next, .resource-card, .map-btn, .links-card, .video-card, .shorts-card,
     .bulletin-row, .press-link, .iona-link-card, .home-hero-notice, .home-worship-list a, .home-worship-notices a, .home-end-links a,
-    .faq-q, .photo-filter-btn, .photo-item, .nav-menu a, .nav-menu button, .nav-menu-trigger, .menu-overlay *, :disabled)):active { opacity: 0.55; transition: none; }
+    .faq-q, .photo-filter-btn, .photo-item, .nav-menu a, .nav-menu button, .nav-menu-trigger, .menu-overlay *, :disabled)):active:where(:not(.no-press)) { opacity: 0.55; transition: none; }
 /* 아이폰은 손을 뗀 뒤 0.1초쯤 지나 눌림을 처리한다. 그동안 누름 표시를 붙잡아 깜박이지 않게 한다(2026-12-27) */
 .faq-q { transition: background-color 0.18s linear 0.1s; }
 .photo-filter-btn { transition: color 0.12s linear 0.1s; }
-.faq-q:active { background: var(--soft-hover); transition: none; }
+.faq-q:active:where(:not(.no-press)) { background: var(--soft-hover); transition: none; }
 /* 갤러리 사진(.photo-item)은 누름 표시를 두지 않는다. 스크롤하려고 손만 대도 사진이 하얗게 보였다(2026-12-27 사용자 지적) */
 /* 흐리게 하면 미끄러지는 선택 바탕이 옆 분류 글자를 덮는다. 글자색으로만 보인다(2026-12-27) */
-.photo-filter-btn:active { color: var(--heading); transition: none; }
+.photo-filter-btn:active:where(:not(.no-press)) { color: var(--heading); transition: none; }
 
 /* ── 터치 기기 탭 반응 ──────────────────────────────────────
    터치 화면은 손을 뗀 뒤에도 hover가 남아 눌린 자국처럼 보인다. 그래서 이 파일의 :hover는 모두
    @media (hover: hover) 안에 둔다(2026-12-25, tests/touchHover.test.js가 지킨다). 눌림은 :active로만 보여 준다. */
 @media (hover: none) {
-    a.iona-link-card:active {
+    a.iona-link-card:active:where(:not(.no-press)) {
         background-color: var(--green-light);
         border-color: var(--theme);
         transition: none;
     }
-    .btn-outline:active::before, .btn-live:active::before,
-    .btn-hero-primary:active::before, .btn-next:active::before { opacity: var(--md-state-pressed); }
+    .btn-outline:active:where(:not(.no-press))::before, .btn-live:active:where(:not(.no-press))::before,
+    .btn-hero-primary:active:where(:not(.no-press))::before, .btn-next:active:where(:not(.no-press))::before { opacity: var(--md-state-pressed); }
 }
 
 /* ── 교회 소식 (news.html) — 목록은 .bulletin-list를 재사용 ── */
@@ -6739,7 +6741,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     /* 누름 표시는 옅은 회색 하나만 쓴다(2026-12-25 사용자 지적 「번쩍 깜박거리면서 눌려」). 손을 뗀 뒤 is-going이 붙기까지 바탕이 비면 깜박이므로 잠깐 늦게 지운다 */
     .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close),
     #main-nav #nav-menu-trigger { transition: background-color 0.12s linear 0.12s; }
-    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close):is(:active, .is-going),
+    .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close):is(:active:where(:not(.no-press)), .is-going),
     #main-nav #nav-menu-trigger:active { background-color: var(--cream); transition: none; }
     .menu-overlay-foot .nav-theme-toggle:active { background: color-mix(in srgb, var(--heading) 14%, transparent); }
     .menu-overlay-logo { border-radius: var(--radius-sm); }
