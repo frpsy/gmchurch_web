@@ -1353,32 +1353,29 @@ html[data-theme="dark"] .lit-current-tag {
     border-radius: var(--radius-card);
     padding: 1.5rem 1.9rem;
 }
-.officer-list { list-style: none; display: flex; flex-direction: column; }
+.officer-card + .officer-card { margin-top: 0.75rem; }
+.officer-term { margin-bottom: 0.6rem; font-size: var(--fs-label); color: var(--text-muted); }
+.officer-list { list-style: none; }
 .officer-row {
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
     align-items: baseline;
-    padding: 0.85rem 0;
+    padding: 0.4rem 0;
 }
 .officer-row:first-child { padding-top: 0; }
 .officer-row:last-child { padding-bottom: 0; }
 .officer-role {
     flex-shrink: 0;
-    width: 96px;
-    font-size: var(--fs-label);
-    font-weight: 700;
-    color: var(--theme);
-    letter-spacing: 0.02em;
-}
-.officer-term {
-    display: block;
-    margin-top: 0.15rem;
+    width: 5.25rem;
     font-size: var(--fs-label);
     font-weight: 500;
-    color: var(--text);
-    letter-spacing: 0;
+    color: var(--text-muted);
 }
 .officer-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    min-width: 0;
     color: var(--heading);
     font-size: var(--fs-body);
     font-weight: 500;
@@ -1404,8 +1401,6 @@ html[data-theme="dark"] .lit-current-tag {
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
-    border: 3px solid var(--border);
-    box-shadow: 0 4px 14px rgba(27, 27, 26, 0.10);
 }
 /* 초상 그림 — 원 안을 가득 채우고 얼굴이 잘리지 않게 위쪽 기준으로 맞춘다 */
 .clergy-avatar-img, .bishop-portrait {
@@ -1427,7 +1422,10 @@ html[data-theme="dark"] .lit-current-tag {
 .clergy-title { font-size: var(--fs-md); color: var(--theme); font-weight: 600; margin-top: 0.25rem; letter-spacing: 0.02em; word-break: keep-all; overflow-wrap: break-word; }
 .clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: var(--lh-body); margin-top: 1rem; opacity: 0.85; }
 /* 사제 카드의 연락처·저서·블로그 링크: 레이아웃은 그대로, 누름 영역만 24px 이상으로 */
-.clergy-link { display: inline-block; color: var(--point); padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
+.clergy-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 1rem; font-size: var(--fs-md); }
+.clergy-link { display: inline-block; color: inherit; font-weight: 600; padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
+:is(.clergy-card, .bishop-card) .quote-block { margin-block: 1rem; }
+:is(.clergy-card .clergy-desc, .bishop-card .bishop-desc) { margin-top: 0; }
 
 /* ── Clergy Bio Section ──────────────────────────────────── */
 .bio-section { margin-top: 1.75rem; text-align: left; }
@@ -3640,10 +3638,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     .clergy-card { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1.25rem; }
     .clergy-avatar { margin: 0 auto; }
 
-    /* 임원진 명단 — 좁은 화면에서 직분 라벨을 이름 위로 */
-    .officer-card { padding: 1.5rem 1.25rem; }
-    .officer-row { flex-direction: column; gap: 0.2rem; }
-    .officer-role { width: auto; }
+    /* 임원진 명단 — 이름은 한 사람씩 한 줄 */
+    .officer-card { padding: 1.25rem; }
+    .officer-names { flex-direction: column; }
 
     /* Logo intro */
     .logo-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }   /* 1fr이면 글씨를 키웠을 때 로고 상자가 화면 밖으로 나간다 */
@@ -4844,9 +4841,8 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     #back-to-top { width: 40px; height: 40px; }
 }
 
-/* ── Bishop Card — 주교 강조, 사제 카드와 시각 통일 ───────── */
+/* ── Bishop Card — 사제 카드와 시각 통일 ───────── */
 .bishop-card {
-    margin-bottom: 2.5rem;
     padding: 2.5rem 2rem;
     background: var(--card);
     border-radius: var(--radius-card);
@@ -4866,13 +4862,11 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     align-items: start;
 }
 .bishop-portrait-wrap {
-    width: 148px;
-    height: 148px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
-    border: 3px solid rgba(191, 191, 184, 0.7);   /* 회백 링으로 주교 초상 강조 */
-    box-shadow: 0 6px 22px rgba(27, 27, 26, 0.14);
 }
 .bishop-portrait-fallback {
     width: 100%;
@@ -4935,8 +4929,6 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     .anglican-pillars .anglican-pillar { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.75rem; row-gap: 0.75rem; }
     .anglican-pillar :is(.anglican-pillar-icon, .anglican-pillar-title) { margin: 0; }
     .anglican-pillar .anglican-pillar-desc { grid-column: 1 / -1; }
-    .officer-card .officer-role { display: flex; align-items: baseline; gap: 0.5rem; }
-    .officer-card .officer-term { margin: 0; }
 }
 
 /* ── Portrait Lightbox ───────────────────────────────────── */
@@ -5714,7 +5706,6 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     /* 카드 안쪽 여백 */
     .card, .info-card, .bishop-card { padding: 1.5rem 1.25rem; }
     .emmaus-stage { padding: 1.5rem 1.25rem; }
-    .bishop-card { margin-bottom: 1.75rem; }
 
     /* 블록 사이 간격 */
     .liturgy-guide { margin-top: 1.5rem; }
