@@ -3243,6 +3243,10 @@ const SwipeNavigation = {
         const edgeInset = 12;
         const directionThreshold = 8;
         const navigationThreshold = 42;
+        // 가로로 폭의 60% 넘게 밀었으면 천천히 밀었든, 손을 살짝 되돌렸든, 브라우저가 몸짓을 거둬 갔든 넘긴다(2026-12-29 사용자 지시).
+        const commitRatio = 0.6;
+        const committed = gesture => gesture.horizontal && Number.isFinite(gesture.dx) &&
+            Math.abs(gesture.dx) >= gesture.width * commitRatio;
         const loadWait = 300;
         // 손을 떼기 직전 속도(px/ms)로 빠른 튕김과 되돌리기를 가린다.
         const velocityWindow = 100;
@@ -3414,6 +3418,7 @@ const SwipeNavigation = {
                     start.samples.shift();
                 }
             }
+            start.dx = dx;
             if (reducedMotion.matches) return;
             const direction = Math.sign(dx);
             if (direction !== start.direction) {
@@ -3423,7 +3428,6 @@ const SwipeNavigation = {
                 if (link) PageSwitch.preload(link);
             }
             const limit = start.width * (start.hasDestination ? 0.9 : 0.06);
-            start.dx = dx;
             start.offset = direction * Math.min(Math.abs(dx) * (start.hasDestination ? 0.95 : 0.2), limit);
             if (frame !== null) return;
             frame = requestAnimationFrame(() => {
@@ -3437,7 +3441,10 @@ const SwipeNavigation = {
         document.addEventListener('touchcancel', () => {
             const gesture = start;
             start = null;
-            if (gesture) settle(gesture);
+            if (!gesture) return;
+            // iOS는 천천히 끄는 몸짓을 중간에 거둬 갈 때가 있다. 이미 60%를 넘겼으면 그대로 넘긴다.
+            const next = committed(gesture) ? this._destination(gesture, gesture.dx) : null;
+            settle(gesture, next, Math.sign(gesture.dx || 0));
         }, { passive: true });
         document.addEventListener('touchend', event => {
             const origin = start;
@@ -3454,8 +3461,10 @@ const SwipeNavigation = {
             // 짧아도 빠르게 튕기면 넘긴다.
             const flicked = Math.sign(velocity) === Math.sign(dx) && Math.abs(velocity) >= flickVelocity &&
                 Math.abs(dx) >= flickDistance;
-            const intentional = level && !retreating && (Math.abs(dx) >= navigationThreshold || flicked);
-            const next = intentional && window.getSelection()?.isCollapsed !== false
+            origin.dx = dx;
+            const far = committed(origin);
+            const intentional = far || (level && !retreating && (Math.abs(dx) >= navigationThreshold || flicked));
+            const next = intentional && (far || window.getSelection()?.isCollapsed !== false)
                 ? this._destination(origin, dx)
                 : null;
 

@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 
@@ -374,4 +374,80 @@ it('matches the page slide to the release speed within a gentle range', () => {
     expect(duration(-200, -2.5)).toBe(240);
     // 남은 거리가 짧으면 일정 시간을 끌지 않고 빨리 끝난다
     expect(duration(-90, 0)).toBe(225);
+});
+
+describe('폭의 60% 넘게 밀면 천천히 밀어도 넘어간다 (2026-12-29)', () => {
+    // 390px 폭에서 60%는 234px. 300 → 60은 240px을 민 것이다.
+    const slowDrag = (env, endX = 60) => {
+        env.touch('touchstart', 300, 150, { timeStamp: 0 });
+        env.touch('touchmove', 280, 150, { timeStamp: 300 });
+        env.touch('touchmove', 180, 150, { timeStamp: 1500 });
+        env.touch('touchmove', endX, 150, { timeStamp: 3000 });
+    };
+
+    it.each([true, false])('천천히 60% 넘게 밀고 놓으면 넘어간다 (reduced=%s)', reduced => {
+        const env = setup({ reduced });
+        slowDrag(env);
+        env.frame();
+        env.touch('touchend', 60, 150, { timeStamp: 3100 });
+        expect(env.links[1].click).toHaveBeenCalledOnce();
+    });
+
+    it.each([true, false])('브라우저가 몸짓을 거둬 가도(touchcancel) 60% 넘었으면 넘어간다 (reduced=%s)', reduced => {
+        const env = setup({ reduced });
+        slowDrag(env);
+        env.frame();
+        env.listeners.get('touchcancel')({});
+        expect(env.links[1].click).toHaveBeenCalledOnce();
+    });
+
+    it('touchcancel이라도 60%에 못 미치면 제자리로 돌아간다', () => {
+        const env = setup({ reduced: true });
+        slowDrag(env, 120);
+        env.listeners.get('touchcancel')({});
+        expect(env.links[1].click).not.toHaveBeenCalled();
+    });
+
+    it('글자가 선택된 채로 놓아도 60% 넘었으면 넘어간다', () => {
+        const env = setup({ reduced: true });
+        slowDrag(env);
+        env.context.window.getSelection = () => ({ isCollapsed: false });
+        env.touch('touchend', 60, 150, { timeStamp: 3100 });
+        expect(env.links[1].click).toHaveBeenCalledOnce();
+    });
+
+    it('놓는 순간 손가락이 살짝 뒤로 밀려도 60% 넘었으면 넘어간다', () => {
+        const env = setup({ reduced: true });
+        slowDrag(env, 40);
+        env.touch('touchmove', 52, 150, { timeStamp: 3040 });
+        env.touch('touchend', 60, 150, { timeStamp: 3060 });
+        expect(env.links[1].click).toHaveBeenCalledOnce();
+    });
+
+    it('세로로 조금 흔들렸어도 가로로 60% 넘었으면 넘어간다', () => {
+        const env = setup({ reduced: true });
+        env.touch('touchstart', 300, 150, { timeStamp: 0 });
+        env.touch('touchmove', 270, 155, { timeStamp: 300 });
+        env.touch('touchmove', 60, 330, { timeStamp: 3000 });
+        env.touch('touchend', 60, 330, { timeStamp: 3100 });
+        expect(env.links[1].click).toHaveBeenCalledOnce();
+    });
+
+    it('60% 미만에서 시작점 쪽으로 되돌리며 놓으면 여전히 취소한다', () => {
+        const env = setup({ reduced: true });
+        env.touch('touchstart', 300, 150, { timeStamp: 0 });
+        env.touch('touchmove', 150, 150, { timeStamp: 400 });
+        env.touch('touchmove', 200, 150, { timeStamp: 460 });
+        env.touch('touchend', 230, 150, { timeStamp: 480 });
+        expect(env.links[1].click).not.toHaveBeenCalled();
+    });
+
+    it('두 손가락이 닿으면 60%를 넘었어도 넘기지 않는다', () => {
+        const env = setup({ reduced: true });
+        slowDrag(env);
+        env.touch('touchmove', 60, 150, { timeStamp: 3050, fingers: 2 });
+        env.touch('touchend', 60, 150, { timeStamp: 3100 });
+        env.listeners.get('touchcancel')({});
+        expect(env.links[1].click).not.toHaveBeenCalled();
+    });
 });
