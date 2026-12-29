@@ -1269,9 +1269,9 @@ const VisitRenderer = {
             ${move ? `
             <div class="info-card info-card--wide" id="new-church">
                 <h3>${move.title}</h3>
-                <p><strong>${move.now}</strong></p>
-                <p>${move.lead}</p>
+                <p>${move.now}</p>
                 <div class="visit-contact">
+                    ${move.schedule.map(([k, t]) => `<div class="info-row"><strong>${k}</strong><span>${t}</span></div>`).join('')}
                     <div class="info-row"><strong>${move.addressLabel}</strong><span>${move.info.address}</span></div>
                     <div class="info-row"><strong>${move.jibunLabel}</strong><span>${move.info.addressJibun}</span></div>
                     <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
@@ -5469,7 +5469,7 @@ const MenuOverlay = {
         out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '교회 위치 지도 길찾기 약도 전화번호 팩스 이메일',
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 식당 본당 축성식',
-            v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors, v.move.after.car, busText(v.move.after.bus), v.move.after.parking));
+            v.move.now, v.move.schedule.flat(), v.move.info.address, v.move.info.addressJibun, v.move.floors, v.move.after.car, busText(v.move.after.bus), v.move.after.parking));
         if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
             v.dedication.now, v.dedication.lead));
         if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 지하철 전철 대중교통 주차장 승용차',
