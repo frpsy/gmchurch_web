@@ -23,7 +23,7 @@ describe('전례독서 카드의 성시', () => {
         for (const s of standard()) {
             const r = resolveReadings(standard(), overrides, s.date);
             expect(card(s.date, r.track || 'A'), s.date).toEqual({
-                제1독서: r.first, 성시: r.psalm || '주보에서 확인해 주세요', 제2독서: r.second, 복음: r.gospel
+                제1독서: r.first, 성시: r.psalm || '주보에서 확인하실 수 있습니다', 제2독서: r.second, 복음: r.gospel
             });
         }
     }, 20000);
@@ -32,6 +32,6 @@ describe('전례독서 카드의 성시', () => {
         expect(card('2026-06-14', 'A').성시).toBe('시편 116편');
         expect(card('2026-06-14', 'B').성시).toBe('시편 100');
         expect(card('2026-06-21', 'B').성시).toBe('시편 69:7-10, 16-18');
-        expect(card('2026-06-21', 'A').성시).toBe('주보에서 확인해 주세요');
+        expect(card('2026-06-21', 'A').성시).toBe('주보에서 확인하실 수 있습니다');
     });
 });
