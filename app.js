@@ -5854,8 +5854,18 @@ const MenuOverlay = {
     _excerpt(text, query) {
         const i = text.toLowerCase().indexOf(query.toLowerCase());
         if (i < 0) return '';
-        const start = Math.max(0, i - 30);
-        const end = Math.min(text.length, i + query.length + 60);
+        let start = Math.max(0, i - 30);
+        let end = Math.min(text.length, i + query.length + 60);
+        // 낱말 가운데서 자르면 「광명시」가 「명시」로 보였다. 앞뒤를 띄어쓰기 자리에 맞춘다
+        if (start > 0) {
+            const gap = text.slice(start, i).search(/\s/);
+            if (gap >= 0) start += gap + 1;
+        }
+        if (end < text.length) {
+            const tail = text.slice(i + query.length, end);
+            const gap = tail.search(/\s\S*$/);
+            if (gap >= 0) end = i + query.length + gap;
+        }
         const slice = text.slice(start, end);
         return (start > 0 ? '… ' : '') + this._highlight(slice, query) + (end < text.length ? ' …' : '');
     },
