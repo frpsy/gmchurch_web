@@ -39,4 +39,11 @@ describe('렌더 전 숨김', () => {
         expect(rule).toContain('html.render-pending .home main > .hero { visibility: visible; }');
         expect(rule).toContain('html.render-pending .home #hero-visit { visibility: hidden; }');
     });
+
+    // 「성공회란?」으로 들어오면 교회 소개 맨 위 글이 먼저 보였다가 구역으로 튀었다(2026-12-29)
+    it('주소에 #이 있으면 자리를 잡을 때까지 본문과 푸터를 보이지 않는다', () => {
+        const mark = "if(location.hash.length>1)h.classList.add('to-anchor')";
+        expect(pages.filter(p => !read(p).split('</head>')[0].includes(mark))).toEqual([]);
+        expect(read('style.css')).toMatch(/html\.render-pending\.to-anchor main,\s*html\.render-pending\.to-anchor #main-footer \{ opacity: 0; \}/);
+    });
 });

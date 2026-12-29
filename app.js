@@ -5164,6 +5164,8 @@ const App = {
             ? document.fonts.ready
             : Promise.resolve();
         if (saved) { ready.then(() => requestAnimationFrame(() => { this._openHash(hash); PageSwitch._returnTo(state); })); return; }
+        // 본문을 보이기 전에 먼저 옮긴다. 글꼴을 기다렸다 옮기면 맨 위 글이 보였다가 튀고, 등장 효과도 맨 위를 기준으로 골랐다(2026-12-29)
+        this._scrollToHash(hash, { instant: true });
         const settle = this._hashSettler(hash);
         ready.then(() => requestAnimationFrame(() => this._keepAtHash(hash, settle)));
         window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
