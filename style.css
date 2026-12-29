@@ -2479,7 +2479,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 
 /* ── Bus Chips ──────────────────────────────────────────── */
 .bus-list {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
     margin-top: 0.45rem;
@@ -2773,7 +2773,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { color: var(--season-ink, var(--season)); }
 .liturgy-guide .liturgy-inner-quote    { border-left-color: var(--season); }
 /* 예배 페이지: 구조 요소와 순서 번호는 무채색, 전례색은 절기 표시에만. 번호 면에 금색을 칠하면 갈색으로 보인다(2026-12-25 사용자 지적) */
-.liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
+.liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--gold); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
 .liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
@@ -2836,7 +2836,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
         padding: 2rem 2.25rem;
     }
     .newcomer-visit .info-card h3 { grid-column: 1 / 3; grid-row: 1; margin: 0; }
-    .newcomer-visit .btn-next { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+    /* .btn-next--go의 가운데 맞춤보다 점수가 높아야 카드 오른쪽 선에 맞는다(2026-12-29) */
+    .newcomer-visit .info-card .btn-next--go { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
     .newcomer-visit .info-row {
         grid-row: 2;
         flex-direction: column;
@@ -3121,6 +3122,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     word-break: keep-all;
     overflow-wrap: break-word;
 }
+/* 교회력 절기 카드: 남는 높이를 줄마다 나눠 가지면 카드마다 날짜 줄 높이가 달라진다. 위부터 차례로 쌓는다(2026-12-29) */
+.season-cards .resource-desc { flex-grow: 0; }
 .resource-link { color: var(--md-primary); font-size: var(--fs-md); font-weight: 700; letter-spacing: 0.01em; }
 
 /* 휴대폰: 예배 페이지의 링크 카드는 「아이콘 · 이름 · 설명 · 화살표」 한 줄 목록으로 줄인다 */
@@ -3970,6 +3973,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     letter-spacing: -0.005em;
 }
 .story-value-text + .story-value-text { margin-top: 0.65rem; }
+/* 인용으로 끝나는 카드의 아래 여백을 다른 카드와 같게 한다(2026-12-29) */
+.story-value-text + .quote-block:last-child { margin-bottom: 0; }
 .story-value-text a,
 .logo-ref-text a { color: var(--point); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
