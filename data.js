@@ -851,8 +851,8 @@ const CHURCH_DATA = {
                 icon: "globe",
                 title: "세계성공회 중보기도 목록",
                 en: "Anglican Cycle of Prayer",
-                desc: "세계성공회가 공식 발행한 2023~2026년 기도 목록입니다.",
-                url: "https://www.anglicancommunion.org/wp-content/uploads/2026/02/acp_from-aba-to-divine-hope-via-zululand-2023-to-2026_webpdf.pdf"
+                desc: "세계성공회가 공식 발행한 2027~2030년 기도 목록입니다.",
+                url: "https://www.anglicancommunion.org/cycle-of-prayer/cycle-of-prayer-2027-2030.pdf"
             }
         }
     },

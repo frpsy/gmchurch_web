@@ -258,7 +258,7 @@ site:gmskh.or.kr
 
 **2~4주차 — 개선**
 - [ ] 네이버 블로그 글에 홈페이지 링크 넣기
-- [ ] `sitemap.xml`의 `lastmod` 날짜 최신화
+- [x] `sitemap.xml`의 `lastmod`는 쓰지 않는다. 손으로 맞추면 금방 틀린 날짜가 된다(2026-12-29)
 
 **매달 1회 — 점검**
 - [ ] 구글에 `site:gmskh.or.kr` 검색 → 페이지 수 확인
