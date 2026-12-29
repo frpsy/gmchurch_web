@@ -202,6 +202,12 @@ img { display: block; max-width: 100%; }
 html.render-pending main > :has(:empty[id]),
 html.render-pending main > :has(:empty[id]) ~ *,
 html.render-pending #main-footer { visibility: hidden; }
+/* 휴대폰 홈: 첫 화면 안의 빈 칸(그림 설명·이전 안내) 때문에 제목과 그림까지 app.js를 기다렸다(느린 망에서 약 3초).
+   제목·소개·그림은 자리가 밀리지 않으니 바로 보이고, 그림 설명 아래로 밀리는 예배 시각과 버튼만 기다린다(2026-12-29) */
+@media (max-width: 799px) {
+    html.render-pending .home main > .hero { visibility: visible; }
+    html.render-pending .home #hero-visit { visibility: hidden; }
+}
 
 /* ── Layout ──────────────────────────────────────────────── */
 .container {
@@ -2850,7 +2856,10 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     .newcomer-visit .info-row:last-of-type { margin-bottom: 0; }
     .newcomer-visit .info-row + .info-row { border-left: 1px solid var(--border); padding-left: var(--space-5); }
     .newcomer-visit .info-row strong { min-width: 0; }
+    /* 장소는 주소가 길어 세 칸 아래에 한 줄로 */
+    .newcomer-visit .info-row.worship-place { grid-column: 1 / -1; grid-row: 3; border-left: 0; padding-left: 0; }
 }
+.worship-place-next { display: block; margin-top: var(--space-1); }
 /* 영성체 안내 카드 글 줄간격은 같은 쪽 다른 카드 설명(1.75)에 맞춘다. 장문용 1.9는 카드 안에서 성겨 보였다(2026-12-11) */
 .newcomer-communion :is(.liturgy-body, .liturgy-list li) { line-height: var(--lh-body); }
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
@@ -6285,7 +6294,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-intro-photo img { display: block; width: 100%; height: auto; }
 .hope-intro-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 3rem; padding: 2rem 2.25rem; }
 .hope-intro-lead { margin: 0; color: var(--text); font-size: var(--fs-body); line-height: var(--lh-relaxed); }
-.hope-facts { display: flex; justify-content: space-between; gap: .75rem 2rem; margin: 0; }
+.hope-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin: 0; }
 .hope-facts dt { margin-bottom: .15rem; color: var(--text-muted); font-size: var(--fs-sm); }
 .hope-facts dd { margin: 0; color: var(--heading); font-weight: 650; white-space: nowrap; }
 .hope-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; max-width: 1080px; margin: 0 auto; padding: 0; counter-reset: none; }
@@ -6378,7 +6387,8 @@ html[data-theme="dark"] .group-facts { background: var(--green-light); }
     display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.75rem;
     scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
 }
-.shorts-card {
+/* 카드 안에 숨긴 「(새 창)」 글자가 옆으로 미는 칸 밖으로 나가 쪽을 넓히지 않게 카드를 기준으로 둔다(2026-12-29) */
+.shorts-card { position: relative;
     flex: 0 0 11rem; display: flex; flex-direction: column; gap: 0.35rem;
     scroll-snap-align: start; text-decoration: none; color: var(--text);
 }

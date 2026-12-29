@@ -32,4 +32,11 @@ describe('렌더 전 숨김', () => {
         expect(css).toContain('html.render-pending main > :has(:empty[id]) ~ *,');
         expect(css).toContain('html.render-pending #main-footer { visibility: hidden; }');
     });
+
+    it('휴대폰 홈은 제목과 그림을 먼저 보이고, 밀릴 수 있는 예배 시각과 버튼만 기다린다', () => {
+        const css = read('style.css');
+        const rule = css.slice(css.indexOf('html.render-pending #main-footer'), css.indexOf('/* ── Layout'));
+        expect(rule).toContain('html.render-pending .home main > .hero { visibility: visible; }');
+        expect(rule).toContain('html.render-pending .home #hero-visit { visibility: hidden; }');
+    });
 });
