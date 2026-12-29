@@ -115,3 +115,7 @@ it('방문자가 치는 말로 답이 있는 쪽을 찾는다. 점을 빼거나 
     expect(find('.').length).toBeLessThan(overlay._index.length);
     expect(find('없는말입니다 버스')).toHaveLength(0);
 });
+
+it('검색 발췌는 문장 속 링크와 굵은 글씨 뒤에 빈칸을 만들지 않는다', () => {
+    expect(overlay._plainText('자세한 내용은 <a href="visit.html">새 성당 안내</a>에서 <strong>확인</strong>하실 수 있습니다.<br>끝')).toBe('자세한 내용은 새 성당 안내에서 확인하실 수 있습니다. 끝');
+});

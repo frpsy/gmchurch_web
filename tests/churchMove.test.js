@@ -59,10 +59,10 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
     });
 
     it('사이트 검색의 축성식 항목에 &nbsp;가 글자로 나오지 않는다', () => {
-        const body = app.slice(app.indexOf('    _visitorItems(d, join) {'));
-        const fn = body.slice(0, body.indexOf('\n    },')).replace('_visitorItems', 'function items') + '\n    }';
+        const sandbox = createContext({ window: { addEventListener() {} } });
+        runInContext(app, sandbox);
         const join = (...parts) => parts.flat().filter(Boolean).join(' ');
-        const found = runInContext(`(${fn})`, createContext({}))(at('2027-01-10T09:00:00+09:00'), join);
+        const found = runInContext('MenuOverlay', sandbox)._visitorItems(at('2027-01-10T09:00:00+09:00'), join);
         expect(found.find(i => i.href === 'visit.html#new-church').text).toContain('견진성사');
         expect(found.map(i => i.text).join(' ')).not.toMatch(/&nbsp;|undefined/);
     });
