@@ -181,9 +181,9 @@ describe('전례독서 로딩 실패', () => {
         expect(el.innerHTML).toContain('다시 불러오기');
         expect(el.innerHTML).not.toContain('2026년 7월 12일');
         expect(el.innerHTML).not.toContain('맥추감사주일');
-        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(fetch).toHaveBeenCalledTimes(3);   // 표준 독서 두 해와 주보 기록을 함께 받는다
         await retry();
-        expect(fetch).toHaveBeenCalledTimes(4);
+        expect(fetch).toHaveBeenCalledTimes(6);
     });
 });
 
