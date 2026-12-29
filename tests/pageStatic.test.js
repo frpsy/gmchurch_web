@@ -25,6 +25,11 @@ describe('본문을 HTML에 미리 넣기', () => {
             expect(places, file).toContain(`${ld.address.addressRegion} ${ld.address.addressLocality} ${ld.address.streetAddress} ${ld.address.postalCode}`);
         }
     });
+    it('교회 소개 맨 위 글이 HTML에 있다(늦게 채워지면 아래 카드가 밀린다)', () => {
+        const html = read('about.html');
+        for (const text of [CHURCH_DATA.info.motto, ...CHURCH_DATA.philosophy.intro, CHURCH_DATA.philosophy.closing]) expect(html).toContain(text);
+        expect(html).toMatch(/id="church-identity-meta">[^<]+<\/p>/);
+    });
     it('날짜에 따라 바뀌는 절기와 지도는 넣지 않는다', () => {
         expect(read('worship.html')).toContain('<div class="liturgy-season-badge">&nbsp;</div>');
         expect(read('visit.html')).not.toContain('<iframe');

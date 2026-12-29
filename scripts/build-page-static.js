@@ -21,7 +21,9 @@ export const churchInfo = now => runInContext(`${dataSource(now)}\nCHURCH_DATA.i
 
 // 쪽마다 [렌더러, 채울 칸]. 날짜에 따라 내용이 바뀌는 쪽(교회력·주보)은 넣지 않는다.
 export const PAGES = {
-    'about.html': [['AnglicanRenderer', ['anglican-what', 'anglican-korea']]],
+    // 맨 위 「우리가 지향하는 교회」가 비어 있으면 느린 망에서 글이 늦게 채워지며 아래 카드가 밀린다(2026-12-29)
+    'about.html': [['ClergyRenderer', ['philosophy-motto', 'philosophy-full', 'philosophy-closing']],
+        ['AnglicanRenderer', ['church-identity-meta', 'anglican-what', 'anglican-korea']]],
     'children.html': [['ChildrenRenderer', ['children-full']]],
     'community.html': [['CommunityRenderer', ['community-full']]],
     'faq.html': [['FaqRenderer', ['faq-full']]],
@@ -50,7 +52,7 @@ function withJsonLd(html, now) {
 
 function render(html, name, ids, now) {
     const ver = (html.match(/app\.js\?v=([\w-]+)/) || [])[1];
-    const els = Object.fromEntries(ids.map(id => [id, { innerHTML: '' }]));
+    const els = Object.fromEntries(ids.map(id => [id, { innerHTML: '', textContent: '' }]));
     const noop = () => {};
     const document = {
         getElementById: id => els[id] || null,
@@ -63,7 +65,7 @@ function render(html, name, ids, now) {
     const context = createContext({ document, window, addEventListener: noop, matchMedia: window.matchMedia,
         location: { hash: '', hostname: '', pathname: '/' }, navigator: {}, console, URL });
     runInContext(`${dataSource(now)}\n${read('app.js')}\n${name}.render();`, context);
-    return Object.fromEntries(ids.map(id => [id, tidy(els[id].innerHTML)]));
+    return Object.fromEntries(ids.map(id => [id, tidy(els[id].innerHTML || els[id].textContent)]));
 }
 
 const tidy = html => html
@@ -78,9 +80,9 @@ export function build(file, html, now) {
     for (const [name, ids] of PAGES[file] || []) {
         for (const [id, body] of Object.entries(render(html, name, ids, now))) {
             if (!body) throw new Error(`${file}: ${name}이(가) #${id}를 채우지 않았습니다.`);
-            const slot = new RegExp(`(<div id="${id}"[^>]*>)(?:</div>|[\\s\\S]*?</div><!-- /${id} -->)`);
+            const slot = new RegExp(`(<(div|p)\\b[^>]*\\bid="${id}"[^>]*>)(?:</\\2>|[\\s\\S]*?</\\2><!-- /${id} -->)`);
             if (!slot.test(html)) throw new Error(`${file}: #${id} 칸을 찾지 못했습니다.`);
-            html = html.replace(slot, (_, open) => `${open}\n${body}\n</div><!-- /${id} -->`);
+            html = html.replace(slot, (_, open, tag) => (tag === 'p' ? `${open}${body}</p>` : `${open}\n${body}\n</div>`) + `<!-- /${id} -->`);
         }
     }
     return html;
@@ -88,7 +90,7 @@ export function build(file, html, now) {
 
 // 문구·연락처 검사처럼 원본만 볼 때, 미리 넣은 구간을 비운 HTML을 돌려준다
 export const withoutStatic = html => Object.values(PAGES).flat().flatMap(([, ids]) => ids)
-    .reduce((out, id) => out.replace(new RegExp(`(<div id="${id}"[^>]*>)[\\s\\S]*?(</div><!-- /${id} -->)`), '$1$2'), html);
+    .reduce((out, id) => out.replace(new RegExp(`(<(div|p)\\b[^>]*\\bid="${id}"[^>]*>)[\\s\\S]*?(</\\2><!-- /${id} -->)`), '$1$3'), html);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const check = process.argv.includes('--check');
