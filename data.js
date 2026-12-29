@@ -658,6 +658,7 @@ const CHURCH_DATA = {
             title: "방문 전 확인",
             travelHeading: "오시는 길",
             timeLabel: "시간",
+            placeLabel: "장소",
             durationLabel: "소요 시간",
             duration: "약 1시간",
             childLabel: "어린이 예배",

@@ -932,7 +932,16 @@ const HopeCenterRenderer = {
     }
 };
 
-/* 주일 예배 카드 — 예배 안내의 시간·소요 시간·어린이 예배 */
+/* 예배 장소 한 줄. 검색으로 예배 쪽에 바로 온 분이 옛 성당으로 가지 않게, 옮기는 날 전에는 새 주소도 함께 적는다(2026-12-29).
+   옮기는 날이 되면 applyChurchMove가 info를 새 주소로 바꾸고 move를 비워 한 줄만 남는다. */
+function servicePlace() {
+    const { info, visit } = CHURCH_DATA;
+    const link = (href, text) => `<a href="${href}" class="link-plain">${text}</a>`;
+    const next = visit.move && `<span class="worship-place-next">${visit.move.linkWhen} ${link('visit.html#new-church', visit.move.info.address)}</span>`;
+    return link('visit.html', info.address) + (next || '');
+}
+
+/* 주일 예배 카드 — 예배 안내의 시간·장소·소요 시간·어린이 예배 */
 function sundayServiceCard(main) {
     const f = CHURCH_DATA.worship.firstVisit;
     const sunday = main.find(service => service.id === 'main');
@@ -942,6 +951,7 @@ function sundayServiceCard(main) {
         <div class="info-card" id="${sunday.id}">
             <h3>${sunday.title}</h3>
             ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
+            <div class="info-row worship-place"><strong>${f.placeLabel}</strong><span>${servicePlace()}</span></div>
             ${row(f.durationLabel, f.duration)}
             ${children ? row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${children.place}`) : ''}
             ${children ? `<a class="btn-next btn-next--go" href="${children.href}">${children.linkLabel}</a>` : ''}
@@ -1738,7 +1748,8 @@ const AboutNavRenderer = {
 
     // 현재 보고 있는 섹션을 내비에서 강조 (greenchurch 섹션 내비와 동일 방식)
     // onChange(활성 링크 또는 null): 강조할 섹션이 바뀔 때만 부른다(설교 목차가 그 항목을 목록 안에 보이게 할 때 쓴다)
-    bindSpy(links, section, signal, onChange) {
+    // start: 첫 구역에 닿기 전에도 첫 칸을 켠다. 창이 낮은 PC에서는 맨 위에서 켜진 칸이 없었다(2026-12-29). 설교 목차는 머리말을 읽는 동안 비워 둔다
+    bindSpy(links, section, signal, onChange, start = true) {
         if (!links.length) return;
         const ids = Array.from(links, link => link.dataset[section]);
         const els = ids.map(id => document.getElementById(id));
@@ -1747,7 +1758,7 @@ const AboutNavRenderer = {
         const update = () => {
             pads ||= els.map(el => el ? parseFloat(getComputedStyle(el).paddingTop) || 0 : 0);
             const threshold = window.innerHeight * 0.40;
-            let activeId = null;
+            let activeId = start && els[0] ? ids[0] : null;
             els.forEach((el, i) => {
                 if (el && el.getBoundingClientRect().top + pads[i] <= threshold) activeId = ids[i];
             });
@@ -4238,7 +4249,7 @@ const SundaysRenderer = {
     _refLink(ref) {
         const url = this._bibleUrl(ref);
         if (!url) return `<span class="lectionary-ref">${ref}</span>`;
-        return `<a class="lectionary-ref lectionary-ref-link" href="${url}" target="_blank" rel="noopener noreferrer">${ref}</a>`;
+        return `<a class="lectionary-ref lectionary-ref-link" href="${url}" target="_blank" rel="noopener noreferrer">${ref}<span class="sr-only">(새 창)</span></a>`;
     },
 
     _lectionaryCardHtml(sundays, idx, track) {
@@ -4820,6 +4831,19 @@ const TextFit = {
     }
 };
 
+/* 새 창으로 열리는 본문 링크에 화면 낭독기용 「(새 창)」을 붙인다(2026-12-29). 푸터처럼 이미 적은 링크는 두고, 화면 모습은 바꾸지 않는다. */
+const NewWindowNote = {
+    run(root = document.querySelector('main')) {
+        if (!root) return;
+        root.querySelectorAll('a[target="_blank"]').forEach(a => {
+            const label = a.getAttribute('aria-label');
+            if ((label ?? a.textContent).includes('새 창')) return;
+            if (label) a.setAttribute('aria-label', `${label}(새 창)`);
+            else a.insertAdjacentHTML('beforeend', '<span class="sr-only">(새 창)</span>');
+        });
+    }
+};
+
 /* 「구약·서신서」의 가운뎃점이 다음 줄 맨 앞에 오지 않게 앞말에 붙인다(2026-12-22).
    브라우저는 가운뎃점 앞에서도 줄을 바꾸고 CSS로는 막을 수 없다. 데이터에는 줄맞춤 글자를 넣지 않고
    화면에 그린 뒤 낱말 이음 문자(U+2060, 보이지 않음)만 끼운다. 줄은 가운뎃점 뒤에서 바뀐다.
@@ -4979,6 +5003,7 @@ const App = {
         run('PageTitle', () => PageTitle.watch(signal));
         run('HeroArrows', () => HeroArrows.render(signal));
         run('HeroPictures', () => HeroPictures.watch(signal));
+        run('NewWindowNote', () => NewWindowNote.run());
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
 
@@ -5171,7 +5196,7 @@ const SermonReading = {
             if (top >= list.scrollTop && top + item.offsetHeight <= list.scrollTop + view) return;   // 이미 보이면 그대로
             list.scrollTo({ top: Math.max(0, top - view / 3), behavior: scrollBehavior() });
         };
-        AboutNavRenderer.bindSpy(links, 'sermonSection', signal, reveal);
+        AboutNavRenderer.bindSpy(links, 'sermonSection', signal, reveal, false);
     }
 };
 
