@@ -1636,7 +1636,7 @@ const ClergyRenderer = {
             <li class="bio-milestone">
                 <span class="bio-year">${m.year}</span>
                 <span class="bio-dot"></span>
-                <span class="bio-text">${m.text}${m.first ? ' <span class="bio-first">최초</span>' : ''}</span>
+                <span class="bio-text">${m.text.replace(/ — /g, '\u00a0— ')}${m.first ? ' <span class="bio-first">최초</span>' : ''}</span>
             </li>
         `).join('');
 
@@ -5417,7 +5417,7 @@ const MenuOverlay = {
         // 자주 묻는 질문 (faq.html) — 답변 본문에서 태그 제거 후 색인
         if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach((it, i) =>
             add(it.q, `faq.html#faq-${cat.id}-${i + 1}`, '자주 묻는 질문',
-                join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')),
+                join(cat.title, this._plainText(it.a || '')),
                 it.keys)));
 
         this._visitorItems(d, join).forEach(item => out.push(item));
@@ -5449,12 +5449,17 @@ const MenuOverlay = {
             })));
     },
 
+    // 태그를 걷어 낸 글자. 문장 속 링크·굵은 글씨는 빈칸 없이 걷어야 「안내에서」가 「안내 에서」로 벌어지지 않는다.
+    _plainText(html) {
+        return html.replace(/<\/?(?:a|strong|b|em|i)(?:\s[^>]*)?>/g, '').replace(/<[^>]+>|&nbsp;/g, ' ');
+    },
+
     // 방문자가 자주 찾는 안내(시간·오시는 길·헌금·처음 참여). data.js로 그리는 쪽이라 정적 색인에 없다.
     // keys는 검색에만 쓰는 다른 말이며 결과 발췌에는 보이지 않는다.
     _visitorItems(d, join) {
         const wor = d.worship || {}, f = wor.firstVisit || {}, c = wor.communion, v = d.visit || {}, g = d.giving, info = d.info || {};
         const sunday = (wor.main || []).find(m => m.id === 'main') || {};
-        const plain = (...parts) => join(...parts).replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' ');
+        const plain = (...parts) => this._plainText(join(...parts)).replace(/\s+/g, ' ');
         const item = (label, href, group, keys, ...text) => ({ label, href, group, keys, text: plain(...text) });
         const out = [
             item('예배 안내', 'worship.html#guide', '예배와 기도', '예배 시간 주일 예배 일요일 11시 몇 시 언제',
