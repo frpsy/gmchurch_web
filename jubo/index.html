@@ -945,7 +945,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
 
       <section class="view" id="order" aria-label="예배 순서" hidden>
         <div class="tabs"><div class="now-row"><div class="nm"><b id="nowName">예배 순서</b><span id="nowNo"></span></div><button type="button" id="foldBtn">다 접기</button><button type="button" id="nowSize" aria-haspopup="dialog" aria-controls="sheet" aria-label="보기 설정">${GEAR}</button></div><div class="seg4" id="tabs"></div><div class="bar" aria-hidden="true"><i id="nowBar"></i></div></div>
-        ${sections.map((s, i) => `<h3 class="part" id="part-${i + 1}">${esc(partName(s.title))}</h3><div class="card list items" data-part="part-${i + 1}">${s.items.map(it => itemHtml(it, ++n, ctx)).join('')}${lone && i === sections.length - 1 ? itemHtml(steps[flat.length].it, ++n, ctx, true) : ''}</div>`).join('')}
+        ${sections.map((s, i) => `<h2 class="part" id="part-${i + 1}">${esc(partName(s.title))}</h2><div class="card list items" data-part="part-${i + 1}">${s.items.map(it => itemHtml(it, ++n, ctx)).join('')}${lone && i === sections.length - 1 ? itemHtml(steps[flat.length].it, ++n, ctx, true) : ''}</div>`).join('')}
       </section>
 
       <div id="tail">
