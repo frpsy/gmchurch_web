@@ -5417,7 +5417,7 @@ const MenuOverlay = {
         if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach((it, i) =>
             add(it.q, `faq.html#faq-${cat.id}-${i + 1}`, '자주 묻는 질문',
                 join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')),
-                /반려동물/.test(it.q) && '강아지 고양이 반려견 애완동물')));
+                it.keys)));
 
         this._visitorItems(d, join).forEach(item => out.push(item));
         this._newsItems(d).forEach(item => out.push(item));

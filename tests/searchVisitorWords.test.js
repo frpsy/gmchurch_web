@@ -106,6 +106,9 @@ it('방문자가 치는 말로 답이 있는 쪽을 찾는다. 점을 빼거나 
     expect(first('찬송가')).toContain('worship.html#resources');
     expect(first('개인정보')).toContain('privacy.html');
     expect(find('강아지')[0].label).toContain('반려동물');
+    for (const q of ['엘베', '휠체어', '엘리베이터']) expect(find(q)[0].label, q).toBe('엘리베이터가 있나요?');
+    for (const q of ['복장', '옷차림']) expect(find(q)[0].label, q).toBe('어떤 옷을 입고 가야 하나요?');
+    for (const q of ['수요예배', '온라인 예배']) expect(find(q)[0].label, q).toBe('온라인 예배나 수요 예배도 있나요?');
     expect(first('gfs')).toContain('gfs.html');
     expect(first('G.F.S.')).toContain('gfs.html');
     expect(first('버스 정류장')).toContain('visit.html#parking');

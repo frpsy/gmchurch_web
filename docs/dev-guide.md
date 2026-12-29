@@ -348,7 +348,7 @@ echo "Done: $TODAY"
 - **새 성당 이전(2027년 1월 10일 첫 예배, 24일 축성식)**: 한국 날짜로 1월 10일 0시가 되면 `data.js` 끝의 `applyChurchMove`가 주소·전화·팩스·지도·길찾기·어린이 예배 장소를 새 성당 것으로 바꾸고, 홈과 오시는 길에 축성식 안내를 24일까지 띄운다. 옛 주소로 가는 분이 없게 「새 성당으로 이전했습니다」 안내는 2월 28일까지 둔다(`after.moved`·`movedNotice`). 희망터는 1월 31일까지 「2월부터 부천 지역 주민 대상」 안내가 붙고, 2월 1일부터 소개 글이 부천 지역 기준으로 바뀐다(`move.hope`). 배포는 필요 없다. 검색용 정적 HTML과 구조화 데이터는 `bulletin-sync`가 0시 5분에 다시 만들어 커밋한다. GitHub 예약은 몇 시간 늦을 수 있어, 당일 아침에 안 바뀌었으면 두 저장소에서 손으로 한 번 실행한다. 사람이 할 일은 다음과 같다.
   1. 새 성당의 버스·주차는 `visit.move.after`의 `bus`·`parking`에 있다(2026-12-22). 옮기기 전에는 「새 성당 교통·주차 안내」 카드에, 옮긴 뒤에는 「교통·주차 안내」에 보인다. 버스 노선이 바뀌면 여기만 고친다. 주차장 요금은 확인하지 못해 적지 않았다.
   2. 네이버·카카오·구글 지도의 장소 정보 수정을 요청한다. 새 자리가 등록되면 `visit.move.info.mapQuery`를 교회 이름으로 바꾼다.
-  3. 2월 28일이 지나면 `info`와 어린이 예배 장소, 희망터 소개(`hopeCenter.weeklyIntro`), 자주 묻는 질문의 주차·어린이 답(`faq` 첫 묶음), 연혁 이전 항목(`history.items`)에 새 값을 직접 적고 `visit.move`, `applyChurchMove`, `tests/churchMove.test.js`, `bulletin-sync.yml`의 1월 예약을 지운다. 층 안내는 `visit.floors`와 `labels.floors`로 남긴다. 그다음 `node scripts/build-page-static.js`를 돌린다.
+  3. 2월 28일이 지나면 `info`와 어린이 예배 장소, 희망터 소개(`hopeCenter.weeklyIntro`), 자주 묻는 질문의 주차·엘리베이터·어린이 답(`faq` 첫 묶음), 연혁 이전 항목(`history.items`)에 새 값을 직접 적고 `visit.move`, `applyChurchMove`, `tests/churchMove.test.js`, `bulletin-sync.yml`의 1월 예약을 지운다. 층 안내는 `visit.floors`와 `labels.floors`로 남긴다. 그다음 `node scripts/build-page-static.js`를 돌린다.
   4. `ARCHITECTURE.md`, `docs/seo-guide.md`, `docs/wiki/church.md`, `docs/wiki/site.md`의 옛 주소를 고친다.
 - 자바스크립트가 넣는 첫 그림(어린이·희망터)은 `<head>`에 같은 `imagesrcset`·`imagesizes`로 preload를 둔다. 희망터 3.4초 → 1.9초.
 - JS가 채우는 빈 섹션에 패딩·테두리가 있으면 비어 있는 동안 맨 위에 떴다가 밀려난다(흔들림). `:empty { display: none; }`으로 숨긴다(「다음 걸음」).
