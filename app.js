@@ -2968,6 +2968,7 @@ const PageSwitch = {
     },
 
     async _load(file, signal) {
+        if (file === 'sundays.html') SundaysRenderer._loadSundays();   // 넘어가자마자 달력까지 한 번에 그리게
         const res = await fetch(file, { signal });
         if (!res.ok) throw new Error(String(res.status));
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
@@ -4169,7 +4170,19 @@ const SundaysRenderer = {
             });
         }
         if (specialEl)  specialEl.innerHTML = this._special(d.specialSundays);
+        if (readings) this._holdFor(readings, (monthlyEl || lectionaryEl).closest('main'));
         AboutNavRenderer.bindSpy(document.querySelectorAll('[data-sundays-section]'), 'sundaysSection', signal);
+    },
+
+    // 달력과 전례독서는 독서 자료가 와야 높이가 정해진다. 먼저 그려 두면 아래 글이 밀려 내려가므로 자료를 채운 뒤 보인다(2026-12-29).
+    // sundays.html이 자료를 미리 받아 대개 곧바로 끝난다. 늦으면 1초 뒤 있는 그대로 보인다.
+    // 달력·전례독서를 채우는 then을 모두 건 다음에 불러야 다 채운 화면이 보인다
+    _holdFor(readings, main) {
+        if (!main) return;
+        const show = () => main.classList.remove('is-awaiting');
+        main.classList.add('is-awaiting');
+        readings.then(show, show);
+        setTimeout(show, 1000);
     },
 
     _LECTIONARY_FILES: ['lectionary-year-a.json', 'lectionary-year-b.json'],
@@ -4233,11 +4246,20 @@ const SundaysRenderer = {
         return track === 'B' ? s.readings.psalm : null;
     },
 
-    /* 표준 독서(연도별 파일 병합) + 주보 기록(overrides). 실패 시 빈 배열 — 홈(IndexRenderer)도 사용 */
-    async _loadSundays() {
+    /* 한 번 받은 독서는 다시 쓴다. 못 받았으면 다음에 다시 받는다 */
+    _loadSundays() {
+        this._sundays ||= this._fetchSundays().then(sundays => {
+            if (!sundays.length) this._sundays = null;
+            return sundays;
+        }).catch(() => { this._sundays = null; return []; });   // 자료가 깨졌으면 「다시 불러오기」를 보인다
+        return this._sundays;
+    },
+
+    /* 표준 독서(연도별 파일 병합) + 주보 기록(overrides). 실패 시 빈 배열 */
+    async _fetchSundays() {
         // 연도별 파일을 날짜순 단일 목록으로 병합 — 대림절에 해가 바뀌어도 이어서 표시.
         // ⚠️ scripts/lib/lectionary.js의 STANDARD_FILES·mergeStandards와 동일하게 유지할 것.
-        const results = await Promise.all(this._LECTIONARY_FILES.map(f =>
+        const [overrides, ...results] = await Promise.all(['lectionary-overrides.json', ...this._LECTIONARY_FILES].map(f =>
             fetch('data/' + f).then(r => r.ok ? r.json() : null).catch(() => null)));
         const sundays = results.filter(Boolean)
             .flatMap(d => d.sundays.map(s => ({ ...s, year: d.year })))
@@ -4245,10 +4267,7 @@ const SundaysRenderer = {
         if (!sundays.length) return sundays;
 
         // 주보 기준 실제 봉독 기록 병합 (파일이 없어도 표준 독서로 동작)
-        try {
-            const ovRes = await fetch('data/lectionary-overrides.json');
-            if (ovRes.ok) this._applyOverrides(sundays, (await ovRes.json()).sundays || {});
-        } catch (_) { /* 표준 독서 유지 */ }
+        this._applyOverrides(sundays, overrides?.sundays || {});
         return sundays;
     },
 

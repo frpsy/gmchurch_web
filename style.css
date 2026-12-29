@@ -791,6 +791,8 @@ html.render-pending [data-hero-line] { visibility: hidden; }
 /* 본문을 바꿔 끼운 직후 아직 꺼내지 않은 덩어리(app.js PageSwitch._showRest). 그동안 바닥글이 올라와 보이지 않게 본문을 길게 둔다.
    content-visibility: hidden은 사파리에서 빨라지지 않았다 */
 main.is-building { min-height: 200vh; }
+/* 교회력: 독서 자료를 채우기 전의 달력과 그 아래(app.js SundaysRenderer._holdFor) */
+main.is-awaiting :is(#monthly, #monthly ~ *) { visibility: hidden; }
 main.is-building .section > :not(.container, .is-ready),
 main.is-building .section > .container > :not(.is-ready, [id$="-full"]),
 main.is-building .section > .container > [id$="-full"] > :not(.is-ready) { display: none !important; }
@@ -6151,8 +6153,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-figure figcaption { width: fit-content; margin: 0.5rem auto 0; font-size: var(--fs-label); color: var(--text-muted); text-align: start; line-height: 1.6; }
 .sermon-notes li a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 본문으로 돌아가기: 주석 글에 섞이는 옅은 화살표(2026-12-12 「본문으로」 글자가 이질적). ↑는 이모지로 바뀌지 않는다. 누름 영역은 위 44px. */
-.sermon-notes li a.sermon-backref { position: relative; display: inline; min-width: 0; min-height: 0; margin-left: 0.15em; color: var(--text-muted); white-space: nowrap; }
-.sermon-backref::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 44px; block-size: 30px; transform: translate(-50%, -50%); }
+.sermon-notes li a.sermon-backref { position: relative; display: inline; min-width: 0; min-height: 0; margin-left: 0.15em; color: var(--text-muted); white-space: nowrap; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }   /* 「↑」만 든 글꼴 조각이 늦게 와 줄이 바뀌지 않게 기기 글꼴로 그린다(2026-12-29) */
+/* 누르는 자리는 화살표가 줄 끝에 와도 본문 여백(16px)을 넘지 않는다 */
+.sermon-backref::after { content: ""; position: absolute; right: -14px; top: 50%; inline-size: 44px; block-size: 30px; transform: translateY(-50%); }
 /* 제목 줄 헤딩은 목록 버튼의 모양을 그대로 쓰고, 스크롤 시 고정 머리글에 가리지 않게 여백을 준다 */
 .sermon-heading { margin: 0; font: inherit; font-size: inherit; font-weight: inherit; scroll-margin-top: 5rem; }
 
