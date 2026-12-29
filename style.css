@@ -5053,6 +5053,8 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     background: transparent;
     transition: background-color var(--dur);
 }
+/* 탭 줄은 옆으로 밀리는 상자라 밖으로 그린 테두리는 위아래가 잘린다(2026-12-29) */
+.gc-nav-link:focus-visible { outline-offset: -3px; }
 .gc-nav-link.is-active { color: var(--heading); }
 .gc-nav-link.is-active::after { background: var(--green-light); }
 /* 터치 기기에서 sticky-hover 오작동 방지 — 마우스 환경에서만 hover 적용 */
