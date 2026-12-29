@@ -19,7 +19,7 @@
 - 세례받지 않은 분은 제대 앞에 나와 두 손을 가슴에 X자로 모으면 **강복**을 받는다.
 
 ## 전례 공간 (출처: `worship.spaceGuide`)
-성수대(Holy Water) · 독서대(Ambo) · 제대(Altar) · 성막(Tabernacle, 축성된 성체 보관) · 부활초(Paschal Candle).
+성수대(Holy Water) · 독서대(Ambo) · 제대(Altar) · 성막(Tabernacle, 축성된 성체 보관. '감실'로 바꾸지 않는다, 2026-12-29 확정) · 부활초(Paschal Candle).
 
 ## 성무일과(매일기도)와 자료 (출처: `worship.prayer`, `worship.resources`)
 - 네 가지 기도: **아침기도, 낮기도, 저녁기도(마그니피캇 포함), 밤기도(Compline)**. 기도서 온라인 링크가 `dulkuka12.github.io/kbcp`에 있다.
