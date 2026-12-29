@@ -89,7 +89,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         const moved = notices.find(n => n.href === 'visit.html#new-church');
         expect(moved.hero).toBe('새 성당으로 이전했습니다');
         expect(moved.until).toBe('2027-02-28');
-        expect(at('2027-02-28T23:00:00+09:00').visit.dedication.lead).toContain('새 성당으로 오세요');
+        expect(at('2027-02-28T23:00:00+09:00').visit.dedication.lead).toContain('아니라 새 성당입니다');
         expect(at('2027-03-01T00:01:00+09:00').visit.dedication).toBeNull();
     });
 });

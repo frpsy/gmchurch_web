@@ -880,7 +880,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
   const GEAR = '<svg class="ic" aria-hidden="true"><use href="#gear"/></svg>';
   const PG = '<span class="pg"><i></i><i></i><i></i></span>';
   const GUIDE = `<section class="card guide" id="guide" aria-labelledby="h-guide" hidden>
-        <h2 id="h-guide">편한 방식으로 보세요</h2>
+        <h2 id="h-guide">편한 방식으로 보실 수 있습니다</h2>
         <p>고르지 않고 그냥 내려도 됩니다</p>
         <div class="two">
           <button type="button" data-mode="all"><span class="ph" aria-hidden="true"><span class="reel">${PG.repeat(4)}</span><span class="tap"></span></span><b>한 번에 보기</b><small>위로 밀며 쭉</small></button>
@@ -1003,7 +1003,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       if (await copy(COPY_TEXTS[b.dataset.cp] || '')) {
         b.classList.add('done'); label.textContent = '복사됨';
         clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
-      } else toast('복사하지 못했습니다. 본문을 길게 눌러 복사해 주세요');
+      } else toast('복사하지 못했습니다. 본문을 길게 누르면 복사하실 수 있습니다');
     });
     let vAt = null, vW = innerWidth;
     let opener = null, savedY = 0, savedAt = null, savedW = 0, down = null;
@@ -1092,7 +1092,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       shown = at;
       const x = steps[i], end = x ? null : stops[i], numbered = i >= 0 && i < flat.length;
       nowName.textContent = x ? x.it.label : end ? end.querySelector('h2').textContent : '예배 순서';
-      nowNo.textContent = numbered ? `${i + 1}/${flat.length}` : x || end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀어 보세요';
+      nowNo.textContent = numbered ? `${i + 1}/${flat.length}` : x || end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀면 이어집니다';
       nowNo.className = x ? '' : 'tip';
       nowSize.hidden = i < 0; // 첫 화면에는 맨 위에 같은 단추가 있다
       nowBar.style.transform = `scaleX(${Math.min(1, (i + 1) / flat.length)})`;
@@ -1607,7 +1607,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       const dated = new URLSearchParams(location.search).has('date');
       app.innerHTML = err.message === 'no-week'
         ? '<div id="msg" role="status">이 날짜의 주보는 없습니다.<button type="button" onclick="location.href=\'./\'">최신 주보 보기</button></div>'
-        : `<div id="msg" role="status">주보를 불러오지 못했습니다.<br>인터넷 연결을 확인해 주세요.<button type="button" onclick="location.reload()">다시 불러오기</button>${dated ? '<a href="./">최신 주보 보기</a>' : ''}</div>`;
+        : `<div id="msg" role="status">주보를 불러오지 못했습니다.<br>인터넷 연결을 확인하신 뒤 다시 불러오시면 됩니다.<button type="button" onclick="location.reload()">다시 불러오기</button>${dated ? '<a href="./">최신 주보 보기</a>' : ''}</div>`;
       console.error(err);
     } finally { clearTimeout(slow); }
   })();

@@ -2166,7 +2166,7 @@ const PressRenderer = {
             const url = `${location.origin}${location.pathname}#${article.id}`;
             const result = await SermonShare.send({ title: article.title, url }, navigator);
             const status = button.nextElementSibling;
-            status.textContent = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' }[result] || '';
+            status.textContent = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사하시면 됩니다.' }[result] || '';
             setTimeout(() => { status.textContent = ''; }, 2500);
         };
     }
@@ -3752,7 +3752,7 @@ const BulletinRenderer = {
         const url = `${location.origin}${location.pathname}#bulletin-${newsOpen ? 'news-' : ''}${item.date}`;
         const result = await SermonShare.send({ title: `광명교회 주보 ${item.label}`, url }, navigator);
         const status = button.nextElementSibling;
-        status.textContent = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' }[result] || '';
+        status.textContent = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사하시면 됩니다.' }[result] || '';
         setTimeout(() => { status.textContent = ''; }, 2500);
     },
 
@@ -4223,7 +4223,7 @@ const SundaysRenderer = {
         const firstRef = useB ? s.readings.firstReadingB : s.readings.firstReadingA;
 
         const roles = ['제1독서', '성시', '제2독서', '복음'];
-        const refs  = [firstRef, this._psalmOf(s, useB ? 'B' : 'A') || '주보에서 확인해 주세요', s.readings.secondReading, s.readings.gospel];
+        const refs  = [firstRef, this._psalmOf(s, useB ? 'B' : 'A') || '주보에서 확인하실 수 있습니다', s.readings.secondReading, s.readings.gospel];
         const rows = roles.map((r, i) => `
             <div class="lectionary-row">
                 <span class="lectionary-role">${r}</span>
@@ -4233,7 +4233,7 @@ const SundaysRenderer = {
         // 연중 시기 두 트랙 토글 (짝 독서가 있는 주일에만 노출)
         const hint = s.bulletinTrack
             ? `이 주일은 주보 기준으로 <strong>${s.bulletinTrack === 'A' ? '연속' : '짝'} 독서</strong>를 봉독합니다.`
-            : '사제의 선택에 따라 두 트랙을 오가며 봉독합니다. 이번 주 본문은 주보를 확인해 주세요.';
+            : '사제의 선택에 따라 두 트랙을 오가며 봉독합니다. 이번 주 본문은 주보에서 확인하실 수 있습니다.';
         const toggle = hasB ? `
             <div class="lect-track" role="group" aria-label="독서 트랙 선택">
                 <button type="button" class="lect-track-btn ${useB ? '' : 'is-active'}" data-track="A"
@@ -5085,7 +5085,7 @@ const SermonShare = {
         status.setAttribute('role', 'status');
         actions.prepend(button);
         actions.append(status);
-        const messages = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사해 주세요.' };
+        const messages = { copied: '주소를 복사했습니다.', failed: '주소창의 주소를 복사하시면 됩니다.' };
         button.addEventListener('click', async () => {
             const url = location.origin + location.pathname;
             status.textContent = messages[await this.send({ title: title.textContent, url }, navigator)] || '';

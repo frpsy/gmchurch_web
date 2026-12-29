@@ -28,7 +28,7 @@ describe('주소 복사', () => {
             expect(clipboard.writeText).toHaveBeenCalledWith(btn.dataset.copy);
             expect(status.textContent).toBe('복사됨');
         } else {
-            expect(status.textContent).toContain('길게 눌러 복사');
+            expect(status.textContent).toContain('길게 누르면 복사');
             expect(range.selectNodeContents).toHaveBeenCalledWith(text);
             expect(selection.addRange).toHaveBeenCalledWith(range);
         }
