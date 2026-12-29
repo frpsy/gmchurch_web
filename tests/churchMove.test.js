@@ -35,11 +35,11 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         expect(d.visit.parkingMap.query).toContain('연동로 89');
         expect(d.visit.car).toContain('연동로 89');
         expect(d.visit.floors).toHaveLength(4);
-        expect(d.visit.dedication.lead.replaceAll('&nbsp;', ' ')).toContain('1월 24일');
+        expect(JSON.stringify(d.visit.dedication.schedule)).toContain('1월 24일');
         expect(d.childrenWorship.place).toBe('3층 어린이 예배실');
         expect(d.worship.main.find(s => s.id === 'children').place).toBe('3층 어린이 예배실');
         const text = JSON.stringify([d.info, d.visit, d.home.worship, d.childrenWorship, d.worship.main]);
-        expect(text.replaceAll('옛 성당(광명시 아방리 2길 10)이 아니라', '')).not.toMatch(/아방리|온신초|교육관|지금 성당/);
+        expect(text.replaceAll('옛 성당(광명시 아방리&nbsp;2길&nbsp;10)에서는 예배하지 않습니다', '')).not.toMatch(/아방리|온신초|교육관|지금 성당/);
     });
 
     it('자주 묻는 질문과 연혁도 옮긴 날에 함께 바뀐다', () => {
@@ -89,7 +89,7 @@ describe.runIf(/^\s{8}move: \{/m.test(source))('새 성당 자동 전환', () =>
         const moved = notices.find(n => n.href === 'visit.html#new-church');
         expect(moved.hero).toBe('새 성당으로 이전했습니다');
         expect(moved.until).toBe('2027-02-28');
-        expect(at('2027-02-28T23:00:00+09:00').visit.dedication.lead).toContain('아니라 새 성당입니다');
+        expect(at('2027-02-28T23:00:00+09:00').visit.dedication.lead).toContain('옛 성당');
         expect(at('2027-03-01T00:01:00+09:00').visit.dedication).toBeNull();
     });
 });

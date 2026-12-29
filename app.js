@@ -1290,8 +1290,9 @@ const VisitRenderer = {
             ${v.dedication ? `
             <div class="info-card info-card--wide visit-dedication" id="new-church">
                 <h3>${v.dedication.title}</h3>
-                <p><strong>${v.dedication.now}</strong></p>
+                <p>${v.dedication.now}</p>
                 <p>${v.dedication.lead}</p>
+                ${v.dedication.schedule ? `<div class="visit-contact">${v.dedication.schedule.map(([k, t]) => `<div class="info-row"><strong>${k}</strong><span>${t}</span></div>`).join('')}</div>` : ''}
             </div>` : ''}
         `;
     }
@@ -5471,7 +5472,7 @@ const MenuOverlay = {
         if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 식당 본당 축성식',
             v.move.now, v.move.schedule.flat(), v.move.info.address, v.move.info.addressJibun, v.move.floors, v.move.after.car, busText(v.move.after.bus), v.move.after.parking));
         if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
-            v.dedication.now, v.dedication.lead));
+            v.dedication.now, v.dedication.lead, (v.dedication.schedule || []).flat()));
         if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 지하철 전철 대중교통 주차장 승용차',
             v.car, busText(v.bus), v.parking));
         const seasons = d.sundays?.seasons || [];
