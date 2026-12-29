@@ -2472,11 +2472,11 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 .bank-card {
     background: var(--md-secondary-container);
     border-radius: var(--radius-md);
-    padding: 1.6rem 1.75rem;
+    padding: 1.6rem min(1.75rem, 7.2vw);   /* 글씨를 크게 키워도 계좌번호가 상자를 벗어나지 않게 화면 폭에 맞춘다(2026-12-29) */
     margin-bottom: 1.5rem;
 }
 .bank-card .account {
-    font-size: 1.25rem;
+    font-size: min(1.25rem, 6.2vw);
     font-weight: 700;
     color: var(--heading);
     letter-spacing: 0.02em;
@@ -2861,6 +2861,11 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     .newcomer-visit .info-row.worship-place { grid-column: 1 / -1; grid-row: 3; border-left: 0; padding-left: 0; }
 }
 .worship-place-next { display: block; margin-top: var(--space-1); }
+/* 큰 글씨로 보면 값이 좁은 칸에서 잘게 끊긴다. 11글자가 안 들어가면 이름표 아랫줄로 내린다(2026-12-29) */
+@media (max-width: 699px) {
+    .newcomer-visit .info-row { flex-wrap: wrap; row-gap: 0; }
+    .newcomer-visit .info-row > span { flex: 1 1 11em; }
+}
 /* 영성체 안내 카드 글 줄간격은 같은 쪽 다른 카드 설명(1.75)에 맞춘다. 장문용 1.9는 카드 안에서 성겨 보였다(2026-12-11) */
 .newcomer-communion :is(.liturgy-body, .liturgy-list li) { line-height: var(--lh-body); }
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
@@ -3688,7 +3693,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     .info-row > strong { min-width: 44px; }
     /* 「우편번호」가 44px보다 넓어 그 줄만 밀리지 않게 */
     #visit-full .info-row > strong { min-width: 50px; }
-    #location .map-addr-tag { width: 48px; }   /* 주소 두 줄도 아래 전화·우편번호와 같은 선에서 시작한다 */
+    #location .map-addr-tag { width: max(48px, 3.3em); }   /* 주소 두 줄도 아래 전화·우편번호와 같은 선에서 시작한다 */
 
 }
 
@@ -4032,7 +4037,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .map-addr-tag {
     flex-shrink: 0;
-    width: 44px;
+    width: max(44px, 3.3em);   /* 큰 글씨에서 「도로명」이 끊기지 않게 */
     font-size: var(--fs-label);
     font-weight: 700;
     color: var(--theme);

@@ -3035,6 +3035,10 @@ const PageSwitch = {
         return Array.from(document.querySelectorAll('main :is(h1, h2, h3, p, li, summary, img)'));
     },
 
+    _markText(el) {
+        return el.textContent?.trim().slice(0, 24) || '';
+    },
+
     // 지금 기록 칸에 읽던 자리를 적는다. 돌아왔을 때 글꼴·그림 때문에 높이가 달라져도 맞출 수 있게 화면 위쪽의 글도 함께 적는다
     markPlace() {
         const marks = this._landmarks();
@@ -3043,8 +3047,9 @@ const PageSwitch = {
             return height > 0 && top >= 64 && !el.closest('[hidden]');
         });
         const swipeAt = at < 0 ? null : [at, Math.round(marks[at].getBoundingClientRect().top - App._lift(marks[at]))];
+        const swipeText = at < 0 ? null : this._markText(marks[at]);
         // 사파리는 짧은 시간에 기록을 너무 자주 고치면 오류를 낸다. 자리를 못 적어도 쪽 이동은 막지 않는다
-        try { history.replaceState({ ...history.state, swipeScroll: window.scrollY, swipeAt }, ''); } catch { /* 다음에 적는다 */ }
+        try { history.replaceState({ ...history.state, swipeScroll: window.scrollY, swipeAt, swipeText }, ''); } catch { /* 다음에 적는다 */ }
     },
 
     // 다른 쪽으로 뒤로·앞으로 갈 때 브라우저는 새 쪽의 읽던 자리로 먼저 스크롤한다. 본문은 아직 떠나는 쪽이라
@@ -3107,7 +3112,9 @@ const PageSwitch = {
     },
 
     // 적어 둔 자리로 돌아간다. 배치가 자리 잡는 동안 몇 번 다시 맞추고, 방문자가 화면을 건드리면 그만둔다
-    _returnTo({ swipeScroll, swipeAt }) {
+    // 전례독서처럼 늦게 채워지는 칸이나 글자 맞춤으로 높이가 바뀌면 그 장면을 그리기 전에 맞춘다. 정해 둔 때에만 맞추면
+    // 그사이 어긋난 자리가 보였다가 튄다(2026-12-29, 교회력 74px·엠마우스 55px)
+    _returnTo({ swipeScroll, swipeAt, swipeText }) {
         const signal = App._page?.signal;
         let touched = false;
         ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
@@ -3115,7 +3122,8 @@ const PageSwitch = {
         const place = () => {
             if (touched || signal?.aborted) return;
             let top = swipeScroll;
-            const el = swipeAt && this._landmarks()[swipeAt[0]];
+            let el = swipeAt && this._landmarks()[swipeAt[0]];
+            if (el && swipeText && this._markText(el) !== swipeText) el = null;   // 아직 「불러오는 중」이거나 다른 글이다
             if (el && !el.closest('[hidden]')) {
                 const found = window.scrollY + el.getBoundingClientRect().top - App._lift(el) - swipeAt[1];
                 const moved = Math.abs(found - swipeScroll);
@@ -3125,7 +3133,13 @@ const PageSwitch = {
             if (Math.abs(top - window.scrollY) >= 1) window.scrollTo({ top, behavior: 'instant' });
         };
         place();
-        if (swipeScroll > 0) [300, 800, 1800].forEach(ms => setTimeout(place, ms));
+        if (!(swipeScroll > 0)) return;
+        [300, 800, 1800].forEach(ms => setTimeout(place, ms));
+        const main = document.querySelector?.('main');
+        if (!main || typeof ResizeObserver !== 'function') return;
+        const sized = new ResizeObserver(place);
+        sized.observe(main);
+        setTimeout(() => sized.disconnect(), 2000);
     },
 
     // saved: 뒤로·앞으로 갈 때 그 칸에 적어 둔 읽던 자리(markPlace)

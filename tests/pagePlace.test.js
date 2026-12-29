@@ -40,6 +40,19 @@ describe('읽던 자리', () => {
         far.page._returnTo({ swipeScroll: 900, swipeAt: [1, 80] });
         expect(far.log).toEqual([900]);
     });
+
+    it('같은 순서에 다른 글이 있으면(늦게 채워지는 칸) 그 글을 기준으로 삼지 않는다', () => {
+        const { page, marks, log } = setup({ tops: [10, 234, 300] });
+        marks[1].textContent = '불러오는 중…';
+        page._returnTo({ swipeScroll: 900, swipeAt: [1, 80], swipeText: '나해(B년)' });
+        expect(log).toEqual([900]);
+    });
+
+    it('돌아온 뒤 본문 높이가 바뀌면 그리기 전에 바로 맞춘다', () => {
+        const body = app.slice(app.indexOf('    _returnTo({'), app.indexOf('    // saved: 뒤로·앞으로'));
+        expect(body).toMatch(/new ResizeObserver\(place\)/);
+        expect(body).toContain('sized.disconnect()');
+    });
 });
 
 // 새로고침하거나 다른 쪽에 갔다가 돌아와도 주소의 구역(#)이 아니라 읽던 자리에 선다(2026-12-27)
