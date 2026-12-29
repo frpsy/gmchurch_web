@@ -2490,7 +2490,8 @@ const ScrollProgress = {
             const goal = target();
             const dt = Math.min(now - last, 100); // 탭 복귀 직후의 큰 시간 간격은 잘라낸다
             last = now;
-            current = reduceMotion.matches ? goal : current + (goal - current) * (1 - Math.exp(-dt / TAU));
+            // 손으로 스크롤할 때만 따라 미끄러진다. 쪽을 바꾸거나 읽던 자리로 돌아온 움직임은 곧바로 맞춘다
+            current = reduceMotion.matches || !UserScroll.active ? goal : current + (goal - current) * (1 - Math.exp(-dt / TAU));
             if (Math.abs(goal - current) < EPSILON) {
                 current = goal;
                 rafId = null;
@@ -2709,21 +2710,49 @@ const HeroLine = {
     },
 };
 
+/* ── UserScroll — 방문자가 이 쪽에서 화면을 직접 건드렸는지 ─────────
+   쪽을 그릴 때마다 처음으로 돌린다. 건드리기 전의 스크롤은 읽던 자리로 돌아가는 등 코드가 옮긴 것이므로
+   머리글 글자와 진행 막대가 미끄러지지 않고 곧바로 최종 모습으로 선다(2026-12-29 사용자 지적 「뒤로 가면 튄다」). */
+const UserScroll = {
+    active: false,
+    _bound: false,
+    reset() {
+        this.active = false;
+        if (this._bound || typeof window === 'undefined') return;
+        this._bound = true;
+        const on = () => { this.active = true; };
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
+            window.addEventListener(type, on, { capture: true, passive: true }));
+    }
+};
+
 /* ── PageTitle — 제목이 머리글 뒤로 올라가면 머리글에 그 쪽 제목을 보인다 ─────────
-   모양은 style.css .nav-page-title(휴대폰 폭만). 넓은 화면은 메뉴에 지금 쪽이 표시된다. */
+   모양은 style.css .nav-page-title(휴대폰 폭만). 넓은 화면은 메뉴에 지금 쪽이 표시된다.
+   손으로 스크롤할 때만 글자가 미끄러져 바뀐다. 뒤로 가기·새로고침으로 읽던 자리에 돌아오면 첫 장면부터 제목이 서 있다. */
 const PageTitle = {
     watch(signal) {
         const nav = document.getElementById('main-nav');
         const slot = nav?.querySelector('.nav-page-title');
         if (!slot) return;
-        nav.classList.remove('has-page-title');
         const heading = document.querySelector('.page-hero h1');
-        if (!heading || typeof IntersectionObserver !== 'function') return;
-        const seen = new IntersectionObserver(entries => {
-            const { isIntersecting, boundingClientRect, rootBounds } = entries.at(-1);
-            const hidden = !isIntersecting && boundingClientRect.top < (rootBounds?.top ?? nav.offsetHeight);
+        const apply = hidden => {
+            nav.classList.toggle('page-title-instant', !UserScroll.active);
             if (hidden) slot.textContent = heading.textContent.trim();
             nav.classList.toggle('has-page-title', hidden);
+        };
+        if (!heading || typeof IntersectionObserver !== 'function') { apply(false); return; }
+        const covered = () => {
+            const top = nav.offsetHeight;
+            return heading.getBoundingClientRect().bottom <= top;
+        };
+        // 그리기 직전(스크롤 자리를 정한 뒤)에 한 번 재서 맞춘다. 관찰자의 첫 알림은 한 장면 늦다
+        apply(covered());
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => { if (!signal.aborted) apply(covered()); });
+        }
+        const seen = new IntersectionObserver(entries => {
+            const { isIntersecting, boundingClientRect, rootBounds } = entries.at(-1);
+            apply(!isIntersecting && boundingClientRect.top < (rootBounds?.top ?? nav.offsetHeight));
         }, { rootMargin: `-${nav.offsetHeight}px 0px 0px 0px` });
         seen.observe(heading);
         signal.addEventListener('abort', () => seen.disconnect(), { once: true });
@@ -2972,12 +3001,18 @@ const PageSwitch = {
                 this._holdPlace(event.state);
                 return;
             }
-            if (this._routes.has(file)) this.go(file + location.hash, false, 0, event.state);
+            if (this._routes.has(file)) {
+                this._holdOld(file);
+                this.go(file + location.hash, false, 0, event.state);
+            }
             else location.reload();
         });
         // 스크롤이 멈출 때마다 적어 둔다. 떠날 때만 적으면 「뒤로」로 떠난 쪽의 자리가 남지 않아 「앞으로」 갔을 때 엉뚱한 곳에 선다
         let timer;
+        this._lastScroll = window.scrollY;
         window.addEventListener('scroll', () => {
+            // 뒤로 가기에서 브라우저가 옮기기 전의 자리. 스크롤 알림은 그 이동보다 늦게 오므로 이 값은 떠나는 쪽의 자리다
+            if (!this._request) this._lastScroll = window.scrollY;
             clearTimeout(timer);
             timer = setTimeout(() => {
                 if (!this._request && this._file(location.pathname) === this._currentFile) this.markPlace();
@@ -2999,6 +3034,22 @@ const PageSwitch = {
         const swipeAt = at < 0 ? null : [at, Math.round(marks[at].getBoundingClientRect().top - App._lift(marks[at]))];
         // 사파리는 짧은 시간에 기록을 너무 자주 고치면 오류를 낸다. 자리를 못 적어도 쪽 이동은 막지 않는다
         try { history.replaceState({ ...history.state, swipeScroll: window.scrollY, swipeAt }, ''); } catch { /* 다음에 적는다 */ }
+    },
+
+    // 다른 쪽으로 뒤로·앞으로 갈 때 브라우저는 새 쪽의 읽던 자리로 먼저 스크롤한다. 본문은 아직 떠나는 쪽이라
+    // 그 쪽이 엉뚱한 자리로 튀었다가 바뀌었다(2026-12-29). 새 본문이 들어올 때까지 떠나는 쪽을 제자리에 둔다
+    _holdOld(file) {
+        const from = this._currentFile;
+        const top = this._lastScroll;
+        if (!Number.isFinite(top) || typeof requestAnimationFrame !== 'function') return;
+        const until = performance.now() + 1500;
+        const hold = () => {
+            if (this._currentFile !== from || this._file(location.pathname) !== file || performance.now() > until) return;
+            if (Math.abs(window.scrollY - top) >= 1) window.scrollTo({ top, behavior: 'instant' });
+            requestAnimationFrame(hold);
+        };
+        hold();
+        requestAnimationFrame(hold);
     },
 
     // 같은 쪽 안에서 뒤로 갈 때(창 닫기·구역 되돌아가기). 주소에 #이 있으면 사파리가 그 구역으로 미끄러져 간다.
@@ -3136,7 +3187,7 @@ const PageSwitch = {
         }
         else window.scrollTo({ top: 0, behavior: 'instant' });
         const later = fromTop ? this._showFirst(newMain) : [];
-        TextFit.runVisible();
+        TextFit._steady(() => TextFit.runVisible());   // 읽던 자리에 선 뒤 줄 수가 바뀌어도 보던 글이 움직이지 않게
         this._showRest(later, newMain, () => {
             ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
             // 메뉴가 걷히는 동안은 쉬었다가 화면 밖 문단까지 맞춘다
@@ -4798,10 +4849,25 @@ const TextFit = {
         const rest = this._targets(scope);
         clearTimeout(this._next);
         const step = () => {
-            this.fit(rest.splice(0, 12).filter(el => el.isConnected));
+            this._steady(() => this.fit(rest.splice(0, 12).filter(el => el.isConnected)));
             if (rest.length) this._next = setTimeout(step, 16);
         };
         step();
+    },
+
+    // 읽던 자리로 돌아온 뒤 화면 위쪽 문단의 줄 수가 바뀌면 사파리는 보던 글을 붙잡아 두지 않아 화면이 튄다(2026-12-29).
+    // 손대기 전에는 보던 글의 자리를 재 두었다가 그만큼 되돌린다. 손으로 스크롤하는 중에는 관성을 끊지 않게 두지 않는다
+    _steady(fn) {
+        if (window.scrollY <= 0 || UserScroll.active) { fn(); return; }
+        const anchor = PageSwitch._landmarks().find(el => {
+            const { top, height } = el.getBoundingClientRect();
+            return height > 0 && top >= 0;
+        });
+        const before = anchor?.getBoundingClientRect().top;
+        fn();
+        if (!anchor?.isConnected) return;
+        const moved = anchor.getBoundingClientRect().top - before;
+        if (Math.abs(moved) >= 1) window.scrollTo({ top: window.scrollY + moved, behavior: 'instant' });
     },
 
     init() {
@@ -4942,6 +5008,7 @@ const App = {
         this._page = new AbortController();
         const { signal } = this._page;
         const run = this._run;
+        UserScroll.reset();
         run('ContactBinder', () => ContactBinder.render());
         run('IndexRenderer', () => IndexRenderer.render());
         run('ChurchSky', () => ChurchSky.refresh());

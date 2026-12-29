@@ -5,8 +5,11 @@ import { createContext, runInContext } from 'node:vm';
 
 const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 
-function setup(title) {
+function setup(title, { bottom = 300 } = {}) {
     const classes = new Set(['has-page-title']);
+    const heading = { textContent: ` ${title} `, getBoundingClientRect: () => ({ bottom: heading.bottom }), bottom };
+    const listeners = {};
+    const frames = [];
     const slot = { textContent: '' };
     const nav = {
         offsetHeight: 60,
@@ -16,19 +19,22 @@ function setup(title) {
     let notify, closed = false;
     const context = createContext({
         URL, console, setTimeout, clearTimeout,
-        window: { addEventListener() {} },
+        window: { addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); } },
+        requestAnimationFrame: fn => frames.push(fn),
         document: {
             addEventListener() {}, getElementById: () => nav,
-            querySelector: () => (title ? { textContent: ` ${title} ` } : null),
+            querySelector: () => (title ? heading : null),
         },
         IntersectionObserver: function (fn) { notify = fn; return { observe() {}, disconnect() { closed = true; } }; },
     });
     runInContext(source, context);
     const page = new AbortController();
     context.signal = page.signal;
-    runInContext('PageTitle.watch(signal)', context);
+    runInContext('UserScroll.reset(); PageTitle.watch(signal)', context);
     const move = (isIntersecting, top) => notify([{ isIntersecting, boundingClientRect: { top }, rootBounds: { top: 60 } }]);
-    return { classes, slot, move, page, isClosed: () => closed };
+    const frame = () => frames.splice(0).forEach(fn => fn());
+    const touch = () => (listeners.touchstart || []).forEach(fn => fn());
+    return { classes, slot, move, page, heading, frame, touch, isClosed: () => closed };
 }
 
 describe('머리글의 쪽 제목', () => {
@@ -52,5 +58,32 @@ describe('머리글의 쪽 제목', () => {
 
     it('홈처럼 제목이 없는 쪽으로 오면 교회 이름을 되돌린다', () => {
         expect(setup('').classes.has('has-page-title')).toBe(false);
+    });
+
+    // 2026-12-29 사용자 지적: 공동체를 조금 내린 뒤 소그룹에 갔다가 뒤로 오면 교회 이름이 보였다가 「공동체」로 미끄러져 바뀌었다
+    it('읽던 자리로 돌아오면 그리기 전에 제목을 세우고 미끄러지지 않는다', () => {
+        const { classes, slot, heading, frame } = setup('공동체');
+        expect(classes.has('has-page-title')).toBe(false);
+        heading.bottom = -200;   // 그사이 읽던 자리로 스크롤했다
+        frame();
+        expect(classes.has('has-page-title')).toBe(true);
+        expect(slot.textContent).toBe('공동체');
+        expect(classes.has('page-title-instant')).toBe(true);
+    });
+
+    it('처음부터 제목이 가려진 자리면 첫 판단부터 제목을 보인다', () => {
+        const { classes } = setup('교회 소개', { bottom: 20 });
+        expect(classes.has('has-page-title')).toBe(true);
+        expect(classes.has('page-title-instant')).toBe(true);
+    });
+
+    it('손으로 스크롤한 뒤에는 부드러운 전환을 그대로 쓴다', () => {
+        const { classes, move, touch } = setup('미디어');
+        move(false, 10);
+        expect(classes.has('page-title-instant')).toBe(true);   // 브라우저가 옮긴 자리
+        touch();
+        move(true, 70);
+        expect(classes.has('page-title-instant')).toBe(false);
+        expect(classes.has('has-page-title')).toBe(false);
     });
 });
