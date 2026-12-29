@@ -38,6 +38,20 @@ it('쪽을 다 그린 뒤에 지금 보는 구역을 강조한다', () => {
     expect(frames).toHaveLength(0);
 });
 
+it('쪽을 옮기면 PC 펼침 메뉴의 하위 쪽 표시도 함께 바뀐다', () => {
+    const subs = ['greenchurch.html', 'about.html#history', 'links.html'].map(href => ({ getAttribute: () => href, classList: classes() }));
+    subs[0].classList.toggle('is-current', true);
+    const context = createContext({
+        window: { location: { pathname: '/links.html', hash: '' }, addEventListener() {} },
+        document: { addEventListener() {}, querySelectorAll: s => (s === '#nav-mega li a' ? subs : []) },
+        CHURCH_DATA: { navigation: [{ href: 'about.html', items: [{ href: 'links.html' }] }] },
+        setTimeout: vi.fn(),
+    });
+    runInContext(source, context);
+    runInContext('NavRenderer._updateActive()', context);
+    expect(subs.map(a => a.classList.has('is-current'))).toEqual([false, false, true]);
+});
+
 it('쪽을 옮기면 PC 전체 메뉴의 지금 쪽 표시도 함께 바뀐다', () => {
     const heads = ['about.html', 'worship.html'].map(href => ({ getAttribute: () => href, classList: classes() }));
     heads[0].classList.toggle('active', true);

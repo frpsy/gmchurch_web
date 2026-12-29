@@ -162,6 +162,17 @@ describe('전체 메뉴 지금 쪽 표시', () => {
     });
 });
 
+describe('전체 메뉴 지금 보는 곳 글자', () => {
+    // 휴대폰에서 묶음이 모두 접혀 있으면 굵기만으로는 어느 줄인지 알 수 없었다(2026-12-29)
+    const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+    it('지금 쪽 이름 옆에 보이고, 낭독기는 두 번 읽지 않는다', () => {
+        expect(css).toMatch(/\.menu-sitemap a\[aria-current="page"\]::after \{\s*content: "지금 보는 곳";\s*content: "지금 보는 곳" \/ "";/);
+    });
+    it('하위 쪽이면 접힌 묶음 이름 옆에만 보인다', () => {
+        expect(css).toMatch(/\.menu-sitemap-toggle\[aria-expanded="false"\]\) > a\[aria-current="true"\]::after/);
+    });
+});
+
 describe('전체 메뉴 누름 표시', () => {
     // 사파리의 진한 회색 누름 표시가 겹치고, 손을 뗀 뒤 바탕이 비었다가 다시 칠해져 번쩍이고 깜박였다(2026-12-25).
     const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');

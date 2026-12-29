@@ -231,7 +231,7 @@ const NavRenderer = {
         const mega = CHURCH_DATA.navigation.map(item => `
             <div class="nav-mega-col">
                 <a href="${item.href}" class="nav-mega-head${item.href === activeHref ? ' active' : ''}">${item.label}</a>
-                ${(item.items || []).length ? `<ul>${item.items.map(sub => `<li><a href="${sub.href}">${sub.label}</a></li>`).join('')}</ul>` : ''}
+                ${(item.items || []).length ? `<ul>${item.items.map(sub => `<li><a href="${sub.href}"${sub.href === currentPage ? ' class="is-current"' : ''}>${sub.label}</a></li>`).join('')}</ul>` : ''}
             </div>`).join('');
 
         nav.innerHTML = `
@@ -448,6 +448,9 @@ const NavRenderer = {
         });
         document.querySelectorAll('#nav-mega .nav-mega-head').forEach(a =>
             a.classList.toggle('active', a.getAttribute('href') === activeHref));
+        // 펼친 메뉴에서도 지금 보는 하위 쪽을 굵은 글자로 알린다(2026-12-29)
+        document.querySelectorAll('#nav-mega li a').forEach(a =>
+            a.classList.toggle('is-current', a.getAttribute('href') === currentPage));
     }
 };
 

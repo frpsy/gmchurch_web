@@ -448,6 +448,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         word-break: keep-all;
     }
     #main-nav .nav-mega a.nav-mega-head { color: var(--md-primary); font-weight: 700; }
+    #main-nav .nav-mega a.is-current { color: var(--heading); font-weight: 700; }
     #main-nav .nav-mega a:hover { color: var(--text); background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
     .nav-mega a:focus-visible { outline-color: var(--point); outline-offset: -3px; }
 }
@@ -1630,9 +1631,9 @@ html[data-theme="dark"] .lit-current-tag {
 #main-nav :is(.nav-link:hover, .nav-item:hover > .nav-link, .nav-link.active) {
     color: var(--md-primary);
 }
-/* PC 머리글의 지금 쪽: 밑줄 대신 옅은 알약 */
+/* PC 머리글의 지금 쪽: 밑줄 대신 쪽 안 목차와 같은 회백 알약과 굵기(2026-12-29) */
 @media (min-width: 769px) {
-    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--cream); }
+    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--green-light); font-weight: 600; }
 }
 html:not(.is-pointing) #main-nav .nav-menu-trigger:focus-visible {
     color: var(--heading);
@@ -5181,6 +5182,19 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 }
 @media (hover: hover) { .menu-sitemap-title:hover { color: var(--theme); } }
 .menu-sitemap-list { list-style: none; }
+/* 전체 메뉴의 지금 쪽: 이름 옆에 작은 글자로 알린다. 굵기만으로는 접힌 휴대폰 메뉴에서 어느 줄인지 알 수 없었다(2026-12-29).
+   면을 칠하면 누른 자국처럼 보이므로 글자만 쓴다. 하위 쪽이면 휴대폰에서 접힌 동안만 묶음 이름 옆에 보인다. 화면 낭독기는 aria-current로 읽는다. */
+.menu-sitemap a[aria-current] { color: var(--heading); }
+.menu-sitemap-list a[aria-current] { font-weight: 700; }
+.menu-sitemap a[aria-current="page"]::after {
+    content: "지금 보는 곳";
+    content: "지금 보는 곳" / "";
+    margin-left: 0.5rem;
+    color: var(--text-muted);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0;
+}
 .menu-sitemap-toggle, .menu-overlay-logo { display: none; }
 .menu-overlay-foot { flex-shrink: 0; padding: 0.75rem 1.25rem; }
 .nav-theme-toggle {
@@ -6786,12 +6800,19 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
     .menu-sitemap-toggle[aria-expanded="true"] + .menu-sitemap-list { display: block; }
     .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; margin: 0 -0.5rem; padding: 0 0.75rem; color: var(--text); font-size: 1.0625rem; }
-    /* 지금 보는 쪽은 바탕을 칠하지 않고 굵은 글자로만 알린다. 회색 바탕은 방금 누른 자국이 남은 것처럼 보였다(2026-12-25 사용자 지적) */
-    .menu-sitemap a[aria-current] { color: var(--heading); }
+    /* 지금 보는 쪽은 바탕을 칠하지 않고 글자로만 알린다. 회색 바탕은 방금 누른 자국이 남은 것처럼 보였다(2026-12-25 사용자 지적) */
+    .menu-sitemap-group:has(> .menu-sitemap-toggle[aria-expanded="false"]) > a[aria-current="true"]::after {
+        content: "지금 보는 곳";
+        content: "지금 보는 곳" / "";
+        margin-left: 0.5rem;
+        color: var(--text-muted);
+        font-size: var(--fs-label);
+        font-weight: 500;
+        letter-spacing: 0;
+    }
     /* 누른 뒤 남는 hover가 바탕을 칠하거나 글자를 밀지 않게 한다 */
     @media (hover: hover) { .menu-overlay .menu-sitemap-list li a:hover { padding-left: 0.75rem; } }
     @media (hover: hover) { .menu-overlay .menu-sitemap-list li a:not(.is-going, :active):hover { background: none; } }
-    .menu-sitemap-list a[aria-current] { font-weight: 700; }
     /* 누름 표시는 옅은 회색 하나만 쓴다(2026-12-25 사용자 지적 「번쩍 깜박거리면서 눌려」). 손을 뗀 뒤 is-going이 붙기까지 바탕이 비면 깜박이므로 잠깐 늦게 지운다 */
     .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close),
     #main-nav #nav-menu-trigger { transition: background-color 0.12s linear 0.12s; }
