@@ -5348,7 +5348,7 @@ const MenuOverlay = {
         const d = CHURCH_DATA;
         const out = [];
         const join = (...parts) => parts.flat().filter(Boolean).join(' ');
-        const add = (label, href, group, text) => { if (label) out.push({ label, href, group, text: (text || '').replace(/<\/?[a-z][^>]*>/gi, '') }); };
+        const add = (label, href, group, text, keys) => { if (label) out.push({ label, href, group, keys, text: (text || '').replace(/<\/?[a-z][^>]*>/gi, '') }); };
 
         // 교회 소개 (about.html)
         if (d.anglican) {
@@ -5383,7 +5383,7 @@ const MenuOverlay = {
         const wor = d.worship || {};
         (wor.main || []).forEach(m => add(m.title, m.href ? m.href.replace(/^#/, 'worship.html#') : 'worship.html#' + m.id, '예배와 기도',
             join(m.time, m.place, m.detail, m.verse)));
-        (wor.resources || []).forEach(r => add(r.title, 'worship.html#resources', '예배 자료', r.desc));
+        (wor.resources || []).forEach(r => add(r.title, 'worship.html#resources', '예배 자료', r.desc, /성가/.test(r.title) && '찬송가 찬양'));
         if (wor.prayer) {
             (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과',
                 join(o.en, o.desc, '매일기도')));
@@ -5416,7 +5416,8 @@ const MenuOverlay = {
         // 자주 묻는 질문 (faq.html) — 답변 본문에서 태그 제거 후 색인
         if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach((it, i) =>
             add(it.q, `faq.html#faq-${cat.id}-${i + 1}`, '자주 묻는 질문',
-                join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')))));
+                join(cat.title, (it.a || '').replace(/<[^>]+>/g, ' ')),
+                /반려동물/.test(it.q) && '강아지 고양이 반려견 애완동물')));
 
         this._visitorItems(d, join).forEach(item => out.push(item));
         this._newsItems(d).forEach(item => out.push(item));
@@ -5455,7 +5456,7 @@ const MenuOverlay = {
         const plain = (...parts) => join(...parts).replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' ');
         const item = (label, href, group, keys, ...text) => ({ label, href, group, keys, text: plain(...text) });
         const out = [
-            item('예배 안내', 'worship.html#guide', '예배와 기도', '예배 시간 주일 예배 일요일 11시',
+            item('예배 안내', 'worship.html#guide', '예배와 기도', '예배 시간 주일 예배 일요일 11시 몇 시 언제',
                  sunday.title, sunday.time, sunday.place, f.duration),
             item(f.joinTitle, 'worship.html#firsttime', '예배와 기도', '처음 새신자 첫 방문',
                  (f.tips || []).map(t => join(t.title, t.text))),
@@ -5465,13 +5466,13 @@ const MenuOverlay = {
         if (g) out.push(item('헌금 안내', 'giving.html', '헌금', '헌금 계좌 은행 후원 기부금 영수증',
             g.bankName, g.bank, g.holder, g.receiptInfo));
         const busText = b => b ? [b.stopLabel, b.stop, ...(b.trips ? b.trips.map(t => `${t.from} ${t.no}번 ${t.time}`) : b.routes.map(r => r.no)), b.note] : [];
-        out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '위치 지도 길찾기 전화번호 팩스 이메일',
+        out.push(item('주소·연락처', 'visit.html#location', '오시는 길', '교회 위치 지도 길찾기 약도 전화번호 팩스 이메일',
             info.address, info.addressJibun, '전화', info.phone, info.email));
         if (v.move) out.push(item(v.move.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 주소 카페 식당 본당 축성식',
             v.move.now, v.move.info.address, v.move.info.addressJibun, v.move.floors, v.move.after.car, busText(v.move.after.bus), v.move.after.parking));
         if (v.dedication) out.push(item(v.dedication.title, 'visit.html#new-church', '오시는 길', '새 성당 새성당 새 성전 이사 이전 축성 견진',
             v.dedication.now, v.dedication.lead));
-        if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 주차장 승용차',
+        if (v.car) out.push(item('교통·주차', 'visit.html#parking', '오시는 길', '버스 지하철 전철 대중교통 주차장 승용차',
             v.car, busText(v.bus), v.parking));
         const seasons = d.sundays?.seasons || [];
         if (seasons.length) out.push(item('절기 안내', 'sundays.html#seasons', '교회력', '전례색 예전색 절기 색',
@@ -5482,6 +5483,7 @@ const MenuOverlay = {
         if (kids) out.push(item(kids.title, kids.href, '예배와 기도', '영아 유아 아기 아이 자녀 주일학교', kids.time, kids.place));
         const film = (d.media?.hub?.cards || []).find(card => card.href === 'videos.html');
         if (film) out.push(item(film.title, film.href, '미디어', '유튜브 동영상 쇼츠', film.desc));
+        out.push(item('개인정보 처리방침', 'privacy.html', '안내', '개인정보 보호'));
         return out.filter(i => i.label);
     },
 
@@ -5852,6 +5854,37 @@ const MenuOverlay = {
         return (start > 0 ? '… ' : '') + this._highlight(slice, query) + (end < text.length ? ' …' : '');
     },
 
+    _find(q) {
+        const ql = q.toLowerCase();
+        // 「예배시간」처럼 붙여 쓰거나 「gfs」처럼 점을 빼고 써도 찾는다
+        const squash = t => t.toLowerCase().replace(/[\s.·\u2060]+/g, '');
+        const match = (item, word) => {
+            const qs = squash(word) || word;
+            return {
+                inLabel: squash(item.label).includes(qs),
+                inGroup: item.group.toLowerCase().includes(word),
+                // 짧은 말은 띄어쓰기를 무시하면 엉뚱한 곳(「이 사람」의 「이사」)이 걸려 세 글자부터 붙여서도 찾는다
+                inText: !!item.text && (item.text.toLowerCase().includes(word) || qs.length > 2 && squash(item.text).includes(qs)),
+                inKeys: !!item.keys && squash(item.keys).includes(qs)
+            };
+        };
+        const any = m => m.inLabel || m.inGroup || m.inKeys || m.inText;
+        const hits = [];
+        this._index.forEach(item => {
+            const m = match(item, ql);
+            const passage = item.passages?.find(entry => entry.text.toLowerCase().includes(ql));
+            if (any(m) || passage) hits.push({ item, ...m, passage });
+        });
+        // 「교회 전화번호」처럼 이어진 말이 어디에도 없으면, 낱말이 모두 들어 있는 곳을 찾는다
+        const words = ql.split(/\s+/);
+        if (!hits.length && words.length > 1) this._index.forEach(item => {
+            const ms = words.map(word => match(item, word));
+            if (ms.every(any)) hits.push({ item, inLabel: ms.some(m => m.inLabel), inGroup: false, inKeys: ms.some(m => m.inKeys) });
+        });
+        // 라벨 일치 우선, 다음 찾는 말(keys), 그룹, 그다음 본문 일치
+        return hits.sort((a, b) => (b.inLabel - a.inLabel) || (b.inKeys - a.inKeys) || (b.inGroup - a.inGroup));
+    },
+
     _search(raw) {
         const q = raw.trim();
         this._scroller.scrollTop = 0;   // 검색어가 바뀌면 첫 결과부터 보인다
@@ -5866,21 +5899,7 @@ const MenuOverlay = {
         this._loadStaticPages();   // 여는 순간이 아니라 첫 검색 때 받는다. 여는 동작과 겹치면 버벅인다
         this._loadSermonBodies();
         this._overlay?.classList.remove('is-entering');   // 검색어를 지워 목록으로 돌아올 때는 다시 재생하지 않는다
-        const ql = q.toLowerCase();
-        const squash = t => t.toLowerCase().replace(/\s+/g, '');   // 「예배시간」처럼 붙여 써도 찾는다
-        const qs = squash(q);
-        const hits = [];
-        this._index.forEach(item => {
-            const inLabel = squash(item.label).includes(qs);
-            const inGroup = item.group.toLowerCase().includes(ql);
-            // 짧은 말은 띄어쓰기를 무시하면 엉뚱한 곳(「이 사람」의 「이사」)이 걸려 세 글자부터 붙여서도 찾는다
-            const inText  = !!item.text && (item.text.toLowerCase().includes(ql) || qs.length > 2 && squash(item.text).includes(qs));
-            const inKeys  = !!item.keys && squash(item.keys).includes(qs);
-            const passage = item.passages?.find(entry => entry.text.toLowerCase().includes(ql));
-            if (inLabel || inGroup || inKeys || inText || passage) hits.push({ item, inLabel, inGroup, inKeys, passage });
-        });
-        // 라벨 일치 우선, 다음 찾는 말(keys), 그룹, 그다음 본문 일치
-        hits.sort((a, b) => (b.inLabel - a.inLabel) || (b.inKeys - a.inKeys) || (b.inGroup - a.inGroup));
+        const hits = this._find(q);
 
         this._sitemap.hidden = true;
         this._results.hidden = false;

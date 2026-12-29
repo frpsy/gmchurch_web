@@ -95,3 +95,20 @@ it('전례독서는 오늘이 주일이면 오늘, 아니면 다가오는 주일
     expect(at(2026, 12, 26)).toBe('2026-12-27');
     expect(at(2026, 12, 28)).toBe('2027-01-03');
 });
+
+it('방문자가 치는 말로 답이 있는 쪽을 찾는다. 점을 빼거나 낱말을 띄어 써도 된다(2026-12-29)', () => {
+    overlay._buildIndex();
+    const find = q => overlay._find(q).map(h => h.item);
+    const first = q => find(q).slice(0, 3).map(i => i.href);
+    expect(first('지하철')).toContain('visit.html#parking');
+    expect(first('교회 위치')).toContain('visit.html#location');
+    expect(first('몇시')).toContain('worship.html#guide');
+    expect(first('찬송가')).toContain('worship.html#resources');
+    expect(first('개인정보')).toContain('privacy.html');
+    expect(find('강아지')[0].label).toContain('반려동물');
+    expect(first('gfs')).toContain('gfs.html');
+    expect(first('G.F.S.')).toContain('gfs.html');
+    expect(first('버스 정류장')).toContain('visit.html#parking');
+    expect(find('.').length).toBeLessThan(overlay._index.length);
+    expect(find('없는말입니다 버스')).toHaveLength(0);
+});
