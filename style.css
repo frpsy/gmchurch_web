@@ -1843,7 +1843,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 .home main > .section .section-title {
     margin-bottom: 0;
-    font-size: clamp(1.625rem, 2.5vw, 2rem);   /* 카드 안 제목 26~32px(2026-12-24) */
+    /* 카드 안 제목: 휴대폰 24px에서 PC 32px까지 폭에 따라 이어진다. 휴대폰 26px은 커 보인다는 사용자 지적으로 절충해 줄였다(2026-12-29) */
+    font-size: clamp(1.5rem, 0.875rem + 1.5vw, 2rem);
     font-weight: 700;
 }
 
