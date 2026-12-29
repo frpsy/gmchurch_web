@@ -1201,9 +1201,16 @@ const GivingRenderer = {
                     <p class="sub">예금주 ${holder}</p>
                 </div>
                 <p style="font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8;" id="report">${report}</p>
-                ${receiptInfo ? `<p style="margin-top:0.8rem; font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8;">${receiptInfo.replace(/\. (?=\S)/g, '.<br>')}</p>` : ''}
+                ${receiptInfo ? `<p style="margin-top:0.8rem; font-size:var(--fs-desc); color:var(--text-muted); line-height:1.8;">${this._receipt(receiptInfo)}</p>` : ''}
             </div>
         `;
+    },
+
+    // 기부금 영수증은 사무실에 물어야 하므로 「교회 사무실」 옆에 누르면 바로 걸리는 번호를 둔다(2026-12-29)
+    _receipt(text) {
+        const { phone } = CHURCH_DATA.info;
+        return text.replace(/\. (?=\S)/g, '.<br>')
+            .replace('교회 사무실', `교회 사무실(<a href="tel:${phone}" class="link-plain">${phone}</a>)`);
     }
 };
 
