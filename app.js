@@ -3112,7 +3112,7 @@ const PageSwitch = {
     },
 
     // 적어 둔 자리로 돌아간다. 배치가 자리 잡는 동안 몇 번 다시 맞추고, 방문자가 화면을 건드리면 그만둔다
-    // 전례독서처럼 늦게 채워지는 칸이나 글자 맞춤으로 높이가 바뀌면 그 장면을 그리기 전에 맞춘다. 정해 둔 때에만 맞추면
+    // 전례독서처럼 늦게 채워지는 칸 때문에 높이가 바뀌면 그 장면을 그리기 전에 맞춘다. 정해 둔 때에만 맞추면
     // 그사이 어긋난 자리가 보였다가 튄다(2026-12-29, 교회력 74px·엠마우스 55px)
     _returnTo({ swipeScroll, swipeAt, swipeText }) {
         const signal = App._page?.signal;
@@ -3212,11 +3212,8 @@ const PageSwitch = {
         }
         else window.scrollTo({ top: 0, behavior: 'instant' });
         const later = fromTop ? this._showFirst(newMain) : [];
-        TextFit._steady(() => TextFit.runVisible());   // 읽던 자리에 선 뒤 줄 수가 바뀌어도 보던 글이 움직이지 않게
         this._showRest(later, newMain, () => {
             ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
-            // 메뉴가 걷히는 동안은 쉬었다가 화면 밖 문단까지 맞춘다
-            setTimeout(() => { if (this._currentFile === file) TextFit.run(); }, 250);
         });
         setTimeout(() => SwipeNavigation.warm(), 400);   // 이웃 쪽 미리 받기는 화면이 다 바뀐 뒤에
     },
@@ -4788,129 +4785,6 @@ const TapFeedback = {
     }
 };
 
-/* ── TextFit ─────────────────────────────────────────────── */
-// 모바일 본문 줄 끝 맞춤: 글자 단위로 줄을 바꾸는 왼쪽 정렬 문단마다 자간(-0.02~+0.015em)을 줄 끝 편차가 가장 작은 값으로 정한다.
-// 어절 간격은 건드리지 않고, 변화량은 눈에 띄지 않는 범위로 제한한다. 대상 목록은 style.css의 ≤480px 본문 규칙과 같다.
-const TextFit = {
-    SELECTOR: '.story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc, ' +
-        '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, ' +
-        '.worship-card-detail, .logo-desc, .bio-ministry-note',
-    CANDIDATES: [0, -0.01, -0.02, 0.01, 0.015],
-    _isMobile() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 480px)').matches; },
-
-    // 줄 끝 편차(글자 크기 대비) 제곱합 + 마지막 줄이 한두 글자뿐인 경우 + 0에서 벗어난 정도
-    _score(el, ls) {
-        const cs = getComputedStyle(el);
-        const fs = parseFloat(cs.fontSize) || 16;
-        const lh = parseFloat(cs.lineHeight) || fs * 1.6;
-        const box = el.getBoundingClientRect();
-        const right = box.right - (parseFloat(cs.paddingRight) || 0);
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const lines = new Map();
-        for (const r of range.getClientRects()) {
-            if (r.width < 1) continue;
-            const k = Math.round((r.top - box.top) / lh);
-            const cur = lines.get(k) || { right: 0, left: Infinity };
-            cur.right = Math.max(cur.right, r.right);
-            cur.left = Math.min(cur.left, r.left);
-            lines.set(k, cur);
-        }
-        const keys = [...lines.keys()].sort((a, b) => a - b);
-        let score = Math.abs(ls) * 5;
-        keys.slice(0, -1).forEach(k => {
-            const d = Math.min((right - lines.get(k).right) / fs, 1.5);
-            score += d * d;
-        });
-        const last = lines.get(keys[keys.length - 1]);
-        if (keys.length > 1 && last && (last.right - last.left) < fs * 2.5) score += 2;
-        return score;
-    },
-
-    // 문단마다 자간을 바꾸고 재면 그때마다 화면 배치를 다시 계산해 넘어가는 순간이 버벅였다(2026-12-26).
-    // 같은 자간을 모든 문단에 먼저 주고 한꺼번에 재어, 배치 계산을 후보 수만큼만 한다
-    fit(els) {
-        const todo = els.map(el => ({ el, width: Math.round(el.getBoundingClientRect().width), best: 0, score: Infinity }))
-            .filter(({ el, width }) => width && el.dataset.fitWidth !== String(width) && !el.querySelector('br'));
-        if (!todo.length) return;
-        const space = (el, ls) => { el.style.letterSpacing = ls ? `${ls}em` : ''; };
-        this.CANDIDATES.forEach(ls => {
-            todo.forEach(({ el }) => space(el, ls));
-            todo.forEach(item => {
-                const score = this._score(item.el, ls);
-                if (score < item.score - 1e-9) { item.best = ls; item.score = score; }
-            });
-        });
-        todo.forEach(({ el, width, best }) => {
-            space(el, best);
-            el.dataset.fitWidth = String(width);
-        });
-    },
-
-    _targets(scope, only = '*') {
-        return Array.from(scope.querySelectorAll(this.SELECTOR)).filter(el => el.matches(only))
-            .filter(el => el.offsetParent !== null && el.textContent.trim().length >= 30);
-    },
-
-    // 지금 보이는 문단만 맞춘다. 본문을 바꿔 끼운 직후, 그리기 전에 불러 글자가 나중에 움직이지 않게 한다
-    runVisible() {
-        if (!this._isMobile()) return;
-        this.fit(this._targets(document, ':not(.is-later *)').filter(el => {
-            const box = el.getBoundingClientRect();
-            return box.bottom > 0 && box.top < window.innerHeight;
-        }));
-    },
-
-    run(root) {
-        const scope = root || document;
-        if (!this._isMobile()) {
-            scope.querySelectorAll(this.SELECTOR).forEach(el => {
-                el.style.letterSpacing = '';
-                delete el.dataset.fitWidth;
-            });
-            return;
-        }
-        // 여러 번에 나눠 한다. 한 번에 다 하면 그동안 화면이 손가락을 따라오지 못한다
-        const rest = this._targets(scope);
-        clearTimeout(this._next);
-        const step = () => {
-            this._steady(() => this.fit(rest.splice(0, 12).filter(el => el.isConnected)));
-            if (rest.length) this._next = setTimeout(step, 16);
-        };
-        step();
-    },
-
-    // 읽던 자리로 돌아온 뒤 화면 위쪽 문단의 줄 수가 바뀌면 사파리는 보던 글을 붙잡아 두지 않아 화면이 튄다(2026-12-29).
-    // 손대기 전에는 보던 글의 자리를 재 두었다가 그만큼 되돌린다. 손으로 스크롤하는 중에는 관성을 끊지 않게 두지 않는다
-    _steady(fn) {
-        if (window.scrollY <= 0 || UserScroll.active) { fn(); return; }
-        const anchor = PageSwitch._landmarks().find(el => {
-            const { top, height } = el.getBoundingClientRect();
-            return height > 0 && top >= 0;
-        });
-        const before = anchor?.getBoundingClientRect().top;
-        fn();
-        if (!anchor?.isConnected) return;
-        const moved = anchor.getBoundingClientRect().top - before;
-        if (Math.abs(moved) >= 1) window.scrollTo({ top: window.scrollY + moved, behavior: 'instant' });
-    },
-
-    init() {
-        const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-        ready.then(() => this.run());
-        window.addEventListener('load', () => this.run());
-        let timer;
-        window.addEventListener('resize', () => {
-            clearTimeout(timer);
-            timer = setTimeout(() => this.run(), 150);
-        });
-        // 접혀 있던 FAQ 등 details가 열릴 때 그 안의 문단을 맞춘다
-        document.addEventListener('toggle', e => {
-            if (e.target && e.target.matches && e.target.matches('details')) this.run(e.target);
-        }, true);
-    }
-};
-
 /* 새 창으로 열리는 본문 링크에 화면 낭독기용 「(새 창)」을 붙인다(2026-12-29). 푸터처럼 이미 적은 링크는 두고, 화면 모습은 바꾸지 않는다. */
 const NewWindowNote = {
     run(root = document.querySelector('main')) {
@@ -5024,7 +4898,6 @@ const App = {
         run('PortraitLightbox', () => PortraitLightbox.init());
         run('MenuOverlay', () => MenuOverlay.init());
         run('TapFeedback', () => TapFeedback.init());
-        run('TextFit', () => TextFit.init());
         document.addEventListener('click', e => {
             if (e.target.matches('.map-copy-btn')) MapHelper.copyAddr(e.target);
         });

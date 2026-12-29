@@ -82,26 +82,10 @@ describe('진행 막대는 손으로 스크롤할 때만 미끄러진다', () =>
     });
 });
 
-describe('글자 맞춤이 화면 위쪽 문단을 바꿔도 보던 글이 움직이지 않는다', () => {
-    it('읽던 자리에 선 뒤 위쪽 문단이 한 줄 늘면 그만큼 되돌린다', () => {
-        const { context, window } = setup('/about.html');
-        window.scrollY = 900;
-        let shift = 0;
-        const anchor = { isConnected: true, closest: () => null, getBoundingClientRect: () => ({ top: 120 + shift, height: 30 }) };
-        runInContext('UserScroll.reset()', context);
-        runInContext('PageSwitch', context)._landmarks = () => [anchor];
-        runInContext('TextFit', context)._steady(() => { shift = 28; });
-        expect(window.scrollTo).toHaveBeenCalledWith({ top: 928, behavior: 'instant' });
-    });
-
-    it('맨 위이거나 손으로 스크롤하는 중이면 건드리지 않는다', () => {
-        const { context, window, fire } = setup('/about.html');
-        const fit = runInContext('TextFit', context);
-        runInContext('UserScroll.reset()', context);
-        fit._steady(() => {});
-        window.scrollY = 900;
-        fire('touchstart');
-        fit._steady(() => {});
-        expect(window.scrollTo).not.toHaveBeenCalled();
+describe('글이 뜬 뒤에 글자 간격을 바꾸지 않는다', () => {
+    // 문단마다 자간을 다시 정하던 처리(TextFit)는 쪽을 열 때마다 글이 늘었다 줄어드는 것처럼 보여 뺐다(2026-12-29)
+    it('app.js는 글자·낱말 간격을 손대지 않는다', () => {
+        const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+        expect(source).not.toMatch(/\.style\.(letterSpacing|wordSpacing)|setProperty\(\s*['"](letter|word)-spacing/);
     });
 });
