@@ -30,6 +30,12 @@ describe('캐시 번호', () => {
     it('cache-bust 커밋 메시지는 얕은 checkout에서도 있는 HEAD를 쓴다', () => {
         expect(read('.github/workflows/cache-bust.yml')).not.toMatch(/HEAD~1/);
     });
+
+    it('다른 병합이 먼저 올라가 push가 거절되면 최신 main으로 다시 한다', () => {
+        const yml = read('.github/workflows/cache-bust.yml');
+        expect(yml).toMatch(/for try in [\s\S]*if git push origin HEAD:main; then exit 0; fi[\s\S]*git fetch --depth=1 origin main\s+git reset --hard FETCH_HEAD\s+done/);
+        expect(yml).not.toMatch(/push[^\n]*(--force|-f\b)/);
+    });
 });
 
 describe('캐시 번호 작업은 파일 번호만 바꾼다', () => {
