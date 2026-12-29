@@ -13,7 +13,7 @@ describe('순서지 화면 규칙', () => {
 
     it('바로가기 탭은 예배 구역 이름으로 채운다', () => {
         expect(html).toContain('href="#part-${i + 1}"');
-        expect(html).toMatch(/<h3 class="part" id="part-/);
+        expect(html).toMatch(/<h2 class="part" id="part-/);
     });
 
     it('악보는 지연 로딩하지 않고 누르면 크게 본다', () => {
