@@ -660,9 +660,7 @@ const IndexRenderer = {
         const el = document.getElementById('hero-notice');
         if (!el) return;
         const { noticeTitle, notices } = CHURCH_DATA.home.worship;
-        const all = this._activeNotices(notices);
-        // 성격이 다른 안내(성탄 예배, 새 성당 이전)는 한 줄에 섞지 않고 앞선 것부터 보인다
-        const active = all.filter(n => n.hero === all[0].hero);
+        const active = this._heroNotices(notices);
         el.innerHTML = active.length ? `
             <a class="home-hero-notice" href="${active[0].href}">
                 <strong>${active[0].hero || noticeTitle}</strong>
@@ -723,6 +721,12 @@ const IndexRenderer = {
         `;
     },
 
+    // 첫 화면 버튼 아래 한 줄에 보이는 안내. 성격이 다른 안내(성탄 예배, 새 성당 이전)는 한 줄에 섞지 않고 앞선 것부터 보인다
+    _heroNotices(notices, now = new Date()) {
+        const all = this._activeNotices(notices, now);
+        return all.filter(n => n.hero === all[0].hero);
+    },
+
     // until 날짜가 지나지 않은 안내만 고른다. 해외에서 열어도 한국 날짜로 본다.
     _activeNotices(notices = [], now = new Date()) {
         const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
@@ -738,8 +742,10 @@ const IndexRenderer = {
         // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다.
         const times = [...new Set(main.map(w => w.time).filter(Boolean))];
         const sharedTime = times.length === 1 ? times[0] : '';
-        // 성탄처럼 주일이 아닌 날의 예배는 그날까지만 맨 위에 보인다
-        const notices = this._activeNotices(home.notices);
+        // 성탄처럼 주일이 아닌 날의 예배는 그날까지만 맨 위에 보인다.
+        // 첫 화면 버튼 아래 한 줄이 이미 알리는 안내는 되풀이하지 않는다(새 성당 이전이 한 화면에 세 번 보였다, 2026-12-29)
+        const shown = this._heroNotices(home.notices);
+        const notices = this._activeNotices(home.notices).filter(n => !shown.includes(n));
         el.innerHTML = `
             ${notices.length ? `<ul class="home-worship-list home-worship-notices">
                 ${notices.map(n => `
