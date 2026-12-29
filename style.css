@@ -202,6 +202,12 @@ img { display: block; max-width: 100%; }
 html.render-pending main > :has(:empty[id]),
 html.render-pending main > :has(:empty[id]) ~ *,
 html.render-pending #main-footer { visibility: hidden; }
+/* 휴대폰 홈: 첫 화면 안의 빈 칸(그림 설명·이전 안내) 때문에 제목과 그림까지 app.js를 기다렸다(느린 망에서 약 3초).
+   제목·소개·그림은 자리가 밀리지 않으니 바로 보이고, 그림 설명 아래로 밀리는 예배 시각과 버튼만 기다린다(2026-12-29) */
+@media (max-width: 799px) {
+    html.render-pending .home main > .hero { visibility: visible; }
+    html.render-pending .home #hero-visit { visibility: hidden; }
+}
 
 /* ── Layout ──────────────────────────────────────────────── */
 .container {
