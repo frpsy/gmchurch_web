@@ -1237,7 +1237,7 @@ const VisitRenderer = {
             const f = CHURCH_DATA.worship.firstVisit;
             contactEl.innerHTML = `
                 <div class="section-header"><h2 class="section-title">${f.contactTitle}</h2></div>
-                <div class="newcomer-actions">
+                <div class="next-step-cta-actions">
                     ${primary.contact ? `<a href="mailto:${primary.contact}" class="btn-next" aria-label="${primary.name} ${f.mailLabel}">${icon('mail')} ${f.mailLabel}</a>` : ''}
                     <a href="tel:${phone}" class="btn-next" aria-label="교회 사무실 ${phone}에 전화">${icon('phone')} ${phone}</a>
                 </div>`;
