@@ -2927,12 +2927,14 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 
 /* 마무리 버튼(「다음 걸음」·「참여 안내」·「함께하기」)은 두 개가 칸을 나눠 넓게 채운다. */
 .next-step-cta .next-step-cta-actions,
-.children-join .next-step-cta-actions {
+.children-join .next-step-cta-actions,
+#visit-contact .next-step-cta-actions {
     width: 100%;
     max-width: 30rem;
 }
 .next-step-cta .btn-next,
-.children-join .btn-next {
+.children-join .btn-next,
+#visit-contact .btn-next {
     flex: 1 1 8rem;
     min-height: 3.25rem;
     padding-inline: 1rem;
@@ -4125,6 +4127,10 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 /* 홈 예배 섹션 — 예배 카드 아래 다가오는 주일 카드 */
 
 .visit-contact { margin-top: 1.5rem; }
+
+/* 문의하기는 위 카드와 같은 회색 바탕이라, 두 구역 여백이 겹쳐 두 배로 보이지 않게 한쪽만 둔다(2026-12-29 사용자 지적 「여백」) */
+.section:has(+ #contact) { padding-bottom: 0; }
+#visit-contact .next-step-cta-actions { margin-inline: auto; }
 
 /* 새 성당 이전 안내(2026-12-22): 맨 위 한 줄과 자세한 안내는 PC 두 칸 배치에서도 가로를 다 쓴다 */
 #visit-full > .visit-move-link { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto 1.25rem; background: var(--card); }   /* 회백 바탕 위라 흰 면 */

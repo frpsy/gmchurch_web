@@ -41,7 +41,7 @@ describe('마무리 버튼 개수', () => {
     });
 
     it('참여 버튼과 다음 걸음 버튼은 같은 모양을 쓴다', () => {
-        expect(css).toMatch(/\.next-step-cta \.btn-next,\n\.children-join \.btn-next \{\n    flex: 1 1 8rem;/);
+        expect(css).toMatch(/\.next-step-cta \.btn-next,\n\.children-join \.btn-next,\n#visit-contact \.btn-next \{\n    flex: 1 1 8rem;/);
         expect(css).not.toContain('.children-join .btn-next--primary { grid-column');
     });
 });
