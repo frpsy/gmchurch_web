@@ -21,21 +21,27 @@ jobs:
         with:
           ref: main
 
-      - name: Inject commit SHA as asset version
-        run: |
-          SHA=$(git rev-parse --short HEAD)
-          # 순서지(jubo/)도 ../data.js를 불러오므로 같은 번호를 붙인다
-          # 파일 이름 뒤의 번호만 바꾼다. 유튜브 주소(watch?v=영상)까지 바꾸면 링크가 깨진다(2026-12-24)
-          sed -i -E "s/(\.[a-z0-9]+)\?v=[A-Za-z0-9_-]*/\1?v=${SHA}/g" *.html jubo/*.html
-
-      - name: Commit if changed
+      # 도는 사이 다른 병합이 먼저 올라가면 push가 거절된다(2026-12-27 #1564). 최신 main을 받아 번호를 다시 만든다
+      - name: Inject commit SHA as asset version and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # 얕은 checkout이라 부모 커밋이 없다. 커밋 전에 지금 HEAD(번호를 만든 커밋)를 잡아 둔다
-          SRC=$(git rev-parse --short HEAD)
-          git diff --quiet && echo "No changes" || (
+          for try in 1 2 3 4 5; do
+            # 맨 위가 이미 번호 커밋이면 그 앞의 병합까지 모두 담겨 있다
+            if git log -1 --format=%s | grep -q '^chore: cache-bust asset refs'; then echo "Already up to date"; exit 0; fi
+            # 얕은 checkout이라 부모 커밋이 없다. 커밋 전에 지금 HEAD(번호를 만든 커밋)를 잡아 둔다
+            SHA=$(git rev-parse --short HEAD)
+            # 순서지(jubo/)도 ../data.js를 불러오므로 같은 번호를 붙인다
+            # 파일 이름 뒤의 번호만 바꾼다. 유튜브 주소(watch?v=영상)까지 바꾸면 링크가 깨진다(2026-12-24)
+            sed -i -E "s/(\.[a-z0-9]+)\?v=[A-Za-z0-9_-]*/\1?v=${SHA}/g" *.html jubo/*.html
+            if git diff --quiet; then echo "No changes"; exit 0; fi
             git add *.html jubo/*.html
-            git commit -m "chore: cache-bust asset refs → ${SRC}"
-          )
-          git push
+            git commit -m "chore: cache-bust asset refs → ${SHA}"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "push가 거절돼 최신 main으로 다시 합니다(${try}/5)"
+            sleep $((try * 2))
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+          done
+          echo "::error::캐시 번호를 다섯 번 올리지 못했습니다"
+          exit 1
