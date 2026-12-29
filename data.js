@@ -1915,7 +1915,7 @@ const CHURCH_DATA = {
                 date: "2026.06",
                 src: "images/gallery/worship/outdoor-eucharist-v2.webp",
                 thumb: "images/gallery/worship/outdoor-eucharist-v2-thumb.webp",
-                alt: "광명교회 예배와 기도"
+                alt: "숲속에서 드리는 감사성찬례"
             },
             {
                 id: "harvest-altar",
