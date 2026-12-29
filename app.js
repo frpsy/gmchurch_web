@@ -2097,11 +2097,13 @@ const HistoryRenderer = {
         const h = CHURCH_DATA.history;
         if (!el || !h) return;
         // 같은 해 둘째 항목부터 연도를 비우므로, 핵심/전체 목록을 각각 따로 그린다
+        // 「3-5」 같은 지번이 붙임표에서 두 줄로 갈라지지 않게 묶는다(2026-12-29)
+        const lot = text => text.replace(/\d+-\d+,?/g, '<span class="nowrap">$&</span>');
         const list = (items) => items.map((m, i) => `
             <li class="bio-milestone">
                 <span class="bio-year">${i === 0 || items[i - 1].year !== m.year ? m.year : ''}</span>
                 <span class="bio-dot"></span>
-                <span class="bio-text"><span class="history-date">${m.date}</span>${m.text}${m.first ? ' <span class="bio-first">최초</span>' : ''}</span>
+                <span class="bio-text"><span class="history-date">${m.date}</span>${lot(m.text)}${m.first ? ' <span class="bio-first">최초</span>' : ''}</span>
             </li>`).join('');
         const keyItems = h.items.filter(m => m.key);
         el.innerHTML = `
