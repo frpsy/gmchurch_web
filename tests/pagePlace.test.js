@@ -72,6 +72,7 @@ describe('다시 열었을 때', () => {
         page._openHash = hash => log.push('펼침 ' + hash);
         page._hashSettler = () => () => {};
         page._keepAtHash = hash => log.push('구역 ' + hash);
+        page._scrollToHash = hash => log.push('바로 ' + hash);
         page._handleHashScroll();
         return { log, load: () => loads.forEach(f => f()) };
     }
@@ -84,8 +85,9 @@ describe('다시 열었을 때', () => {
             expect(log).toEqual(['펼침 #parking', '자리 1500']);   // 접힌 것을 편 뒤 자리를 맞춘다
         }
         const fresh = open('navigate', null);
+        expect(fresh.log).toEqual(['바로 #parking']);   // 본문을 보이기 전에, 기다리지 않고 옮긴다(2026-12-29)
         await settle();
-        expect(fresh.log).toEqual(['구역 #parking']);
+        expect(fresh.log).toEqual(['바로 #parking', '구역 #parking']);
     });
 
     it('창을 연 채 새로고침하면 창이 쌓은 칸을 치우고, 그사이 다시 연 창은 두고 본다', () => {
