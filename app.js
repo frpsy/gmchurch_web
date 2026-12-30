@@ -4108,6 +4108,12 @@ const NewsRenderer = {
         };
         this._withWeekdays(post.body, bulletinDate).split('\n').forEach(raw => {
             // "- 내용" 줄은 목록으로 그린다. 글머리표만 한 줄에 남지 않게 한다.
+            const apply = /^신청하기 (https:\/\/[^\s<>"']+)$/.exec(raw);
+            if (apply) {
+                flush();
+                blocks.push(`<a class="btn-next btn-next--primary" href="${this._escape(apply[1])}" target="_blank" rel="noopener noreferrer">신청하기</a>`);
+                return;
+            }
             const bullet = raw.match(/^\s*[-·•]\s+(.+)$/);
             const line = bullet ? bullet[1] : raw;
             const m = line.match(this._META_LINE);
