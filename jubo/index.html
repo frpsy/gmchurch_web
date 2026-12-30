@@ -143,6 +143,7 @@ html:is([data-view="order"],[data-view="all"]) main.wrap{padding-bottom:calc(80p
 .guide{padding:20px 16px 16px;text-align:center}
 .guide[hidden] + .card{margin-top:0}
 .guide h2{font-size:1.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.guide .nw{display:inline-block}
 .guide .nw .ic{width:1.2em;height:1.2em;vertical-align:-.24em}
 .guide > p{text-wrap:balance;margin-top:2px;color:var(--ink-3);font-size:.92rem}
 .guide .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}
@@ -242,15 +243,14 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .now-row .tip{flex:none}
 .now-row button{flex:none;width:44px;height:44px;margin-right:-4px;padding:0;background:none;color:var(--ink-2)}
 #nowSize:not([hidden]){display:grid;place-items:center}
-/* 두 단추는 같은 흰 바탕으로 짝을 맞춘다. 보이는 높이는 32px, 누르는 곳은 44px다(2026-12-26) */
+/* 설정만 바탕을 두고 접기 단추는 글자로 둔다. 보이는 높이는 32px, 누르는 곳은 44px다(2026-12-26) */
 .now-row button{position:relative;z-index:0}
-.now-row button::before{content:"";position:absolute;inset:6px 0;z-index:-1;border-radius:10px;background:var(--card)}
+.now-row #nowSize::before{content:"";position:absolute;inset:6px 4px;z-index:-1;border-radius:10px;background:var(--card)}
 .now-row button:active{opacity:.55}
 .now-row #foldBtn{width:auto;margin:0;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap}
 .now-row #nowSize{margin-left:-4px}
-.now-row #nowSize::before{inset:6px 4px}
 .now-row .ic{width:20px;height:20px}
-.bar{display:none;height:3px;margin-top:8px;border-radius:3px;background:var(--seg);overflow:hidden}
+.bar{display:none;height:2px;margin-top:4px;border-radius:3px;background:var(--seg);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--fill);transform:scaleX(0);transform-origin:0 0;transition:transform .2s}
 @media screen{html[data-flow] .bar{display:block}}
 .seg4{display:flex;padding:4px;border-radius:14px;background:var(--seg)}
@@ -297,7 +297,7 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .reading{margin-top:16px;color:var(--ink);font-size:1.14rem;line-height:1.85}
 :is(.reading,.psalm) .rt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;color:var(--ink-3);font-size:.94rem;font-weight:700;line-height:1.4}
 .reading sup{margin-right:2px;color:var(--ink-3);font-size:.66em;font-weight:700}
-/* 말씀 복사(2026-12-13 사용자 요청 「본문 말씀 복사 버튼 작게」): 성서 본문(독서·복음·성시)에만 둔다. 주소·계좌 복사는 여전히 두지 않는다.
+/* 말씀·계좌번호 복사 단추.
    보이는 크기는 작게, 누르는 곳은 위아래로 넓혀 44px를 맞춘다 */
 .cpy,.jmp{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 11px 0 9px;border-radius:999px;background:var(--bg);color:var(--ink-2);font-size:.8rem;font-weight:650;line-height:1;text-decoration:none;-webkit-user-select:none;user-select:none}
 .cpy::after{content:"";position:absolute;inset:-8px -6px}
@@ -306,12 +306,12 @@ html[data-size] .item .go{grid-area:1/3/3/4}
 .cpy:active,.jmp:active{opacity:.6}
 .cpy.done{background:var(--tint);color:var(--tc)}
 /* 악보: 어두운 화면에서도 흰 종이 위에 둔다 */
-.score{display:block;width:100%;margin-top:14px;padding:6px 0 0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--seg);cursor:zoom-in}
+.score{display:flex;flex-direction:column;width:100%;margin-top:14px;padding:0 0 6px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--seg);cursor:zoom-in}
 .score img{display:block;width:100%;height:auto}
 /* 이어 붙인 쪽은 여백이 겹친다. darken은 겹친 흰 바탕이 앞 쪽 악보를 가리거나 어두워지지 않게 한다 */
 .score img+img,#viewerPages img+img{position:relative;mix-blend-mode:darken}
-/* 「크게」는 악보 아래 빈 줄에 둔다. 악보 위에 얹으면 마지막 줄 음표와 가사를 가린다(2026-12-25) */
-.score .zm{display:flex;align-items:center;gap:4px;width:max-content;min-height:32px;margin:6px 10px 10px auto;padding:0 11px 0 9px;border-radius:999px;background:rgba(25,31,40,.08);color:#333d4b;font-size:.8rem;font-weight:700;line-height:1;pointer-events:none}
+/* 여러 쪽을 붙이는 순서는 그대로 두고 「크게」는 첫 오선 앞의 별도 줄에 둔다. */
+.score .zm{order:-1;display:flex;align-items:center;gap:4px;width:max-content;min-height:32px;margin:8px 10px 6px auto;padding:0 11px 0 9px;border-radius:999px;background:rgba(25,31,40,.08);color:#333d4b;font-size:.8rem;font-weight:700;line-height:1;pointer-events:none}
 /* 못 받은 악보도 제 크기만큼 자리를 비워 둔다. 접었다 펴면 옛 아이폰에서 읽던 줄이 화면 몇 장씩 밀렸다(2026-12-25) */
 .score.bad{position:relative;min-height:96px}
 .score.bad::before{content:"악보를 불러오지 못했습니다. 누르면 다시 받습니다.";position:absolute;inset:var(--miss,0) 0 auto;padding:22px 18px 24px;color:#4e5968;font-size:1rem;font-weight:600;line-height:1.5;text-align:center;text-wrap:balance;word-break:keep-all}
@@ -347,9 +347,11 @@ html[data-view="home"] .cta .main::after{content:"";position:absolute;inset:0;z-
 
 /* 교회소식·교회 안내 */
 h2.h{margin:34px 6px 12px;font-size:1.45rem;font-weight:800;letter-spacing:-.04em}
-.news article{padding:20px 22px;border-radius:24px;background:var(--card)}
-.news article + article{margin-top:12px}
-.news h3{margin-bottom:6px;font-size:1.12rem;font-weight:700;line-height:1.4;letter-spacing:-.03em}
+#news .news{padding:0 20px;border-radius:24px;background:var(--card)}
+.news article{padding:18px 0}
+.news article + article{border-top:1px solid var(--seg)}
+:is(#item,#order) .news article:last-child{padding-bottom:0}
+.news h3{margin-bottom:6px;color:var(--ink);font-size:1.12rem;font-weight:800;line-height:1.4;letter-spacing:-.03em}
 .news p{color:var(--ink-2);font-size:1rem;white-space:pre-line}
 .news ul{list-style:none;margin-top:6px}
 .news li{position:relative;padding-left:1em;color:var(--ink-2);font-size:1rem}
@@ -361,11 +363,18 @@ h2.h{margin:34px 6px 12px;font-size:1.45rem;font-weight:800;letter-spacing:-.04e
 .news a{font-weight:600;text-underline-offset:3px}
 .news .nowrap{white-space:nowrap}
 .news .empty{padding:20px 22px;border-radius:24px;background:var(--card);color:var(--ink-3)}
-:is(#item,#order) .news article{margin-top:12px;background:var(--bg)}
 /* 교회소식을 다 읽은 뒤 파송성가로 돌아가는 작은 단추(2026-12-13) */
 .news-end{display:flex;justify-content:flex-end;margin:14px 6px 0}
 #tail .jmp{background:var(--card)}
-.kv{display:grid;grid-template-columns:auto 1fr;column-gap:18px;padding:12px 22px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:12px 20px}
+.kv .route{display:flex;align-items:center;gap:6px;width:fit-content;min-height:44px;margin:4px 0 0;padding:0}
+.kv .account{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.kv .motto,.kv .motto + dd{border-top:1px solid var(--seg);margin-top:8px;padding-top:16px}
+@media(max-width:360px){
+  html[data-size] .kv{grid-template-columns:1fr}
+  html[data-size] .kv dt{padding-bottom:0}
+  html[data-size] .kv .motto + dd{border:0;margin:0;padding-top:8px}
+}
 .kv dt,.kv dd{padding:8px 0}
 .kv dt{color:var(--ink-3);font-weight:600}
 .kv dd a{font-weight:700;text-decoration:none}
@@ -518,7 +527,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     </div>
     <p class="sl two" id="modeLabel">보는 방식</p>
     <div class="seg mode play" id="modeSeg" role="group" aria-labelledby="modeLabel">
-      <button type="button" data-mode="all"><span class="ph" aria-hidden="true"><span class="reel"><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span></span><span class="tap"></span></span><b>한 번에 보기</b><small>위로 밀며 쭉</small></button>
+      <button type="button" data-mode="all"><span class="ph" aria-hidden="true"><span class="reel"><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span></span><span class="tap"></span></span><b>한 번에 보기</b><small>스크롤하며 보기</small></button>
       <button type="button" data-mode="step"><span class="ph" aria-hidden="true"><span class="reel side"><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span><span class="pg"><i></i><i></i><i></i></span></span><span class="next"></span><span class="tap"></span></span><b>순서별로 보기</b><small>눌러서 한 장씩</small></button>
     </div>
     <button class="sheetrow" id="shareBtn" type="button">
@@ -637,7 +646,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
   const COPY_TEXTS = [];
   const CPY_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3"/></svg>';
   const UP_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></svg>';
-  const copyBtn = (ref, text) => `<button type="button" class="cpy" data-cp="${COPY_TEXTS.push(text) - 1}" aria-label="${esc(ref)} 말씀 복사">${CPY_IC}<span aria-live="polite">복사</span></button>`;
+  const copyBtn = (ref, text, label = `${ref} 말씀 복사`) => `<button type="button" class="cpy" data-cp="${COPY_TEXTS.push(text) - 1}" aria-label="${esc(label)}">${CPY_IC}<span aria-live="polite">복사</span></button>`;
   // 성시는 절 번호가 있는 줄에서 새 절을 시작하고, 번호 없는 줄은 앞 절에 잇는다. 끝의 영광송은 성서 본문이 아니라 빼고 복사한다
   const psalmCopy = (ref, lines) => {
     const out = [];
@@ -795,6 +804,8 @@ html:not([data-view]) .viewbtn{visibility:hidden}
   // 줄이 바뀌는 자리의 가운뎃점은 보이지 않게 한다. 점은 조각 앞에 그리고, 줄 맨 앞에 온 점은 바깥 상자가 가린다
   const dotted = t => (t ? `<span class="dots"><span>${t.split(' · ').map(x => `<i>${esc(x)}</i>`).join(' ')}</span></span>` : '');
   const dots = it => dotted(itemText(it));
+  // 본문 머리에 출처가 있을 때만 부제에서 뺀다. 접힌 목록과 통신 장애 때는 유지한다.
+  const detailDots = it => dots({ ...it, ref: '' });
   const STAND = '<span class="chip">일어섭니다</span>';
   const rowHtml = it => `<span class="lbl"><b role="heading" aria-level="4">${esc(it.label)}</b>${itemText(it) ? `<small>${dots(it)}</small>` : ''}</span>${it.stand ? STAND : ''}${GO}`;
   // 목록 한 줄. 누르면 그 순서 화면으로 간다. 본문(.body)은 인쇄용이며 악보도 여기서 미리 받는다
@@ -890,7 +901,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
         <h2 id="h-guide">편한 방식으로 보실 수 있습니다</h2>
         <p>고르지 않고 그냥 내려도 됩니다</p>
         <div class="two">
-          <button type="button" data-mode="all"><span class="ph" aria-hidden="true"><span class="reel">${PG.repeat(4)}</span><span class="tap"></span></span><b>한 번에 보기</b><small>위로 밀며 쭉</small></button>
+          <button type="button" data-mode="all"><span class="ph" aria-hidden="true"><span class="reel">${PG.repeat(4)}</span><span class="tap"></span></span><b>한 번에 보기</b><small>스크롤하며 보기</small></button>
           <button type="button" data-mode="step"><span class="ph" aria-hidden="true"><span class="reel side">${PG.repeat(3)}</span><span class="next"></span><span class="tap"></span></span><b>순서별로 보기</b><small>눌러서 한 장씩</small></button>
         </div>
         <p>보는 방식과 글자 크기는 위쪽 <span class="nw">${GEAR} 설정에서</span> 언제든 바꿀 수 있습니다</p>
@@ -965,14 +976,13 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       <section id="info" aria-labelledby="h-info">
         <h2 class="h" id="h-info">교회 안내</h2>
         <dl class="card kv">
-            ${info.address ? `<dt>주소</dt><dd><span>${esc(info.address)}${info.postalCode ? `<br><span class="by">우편번호 ${esc(info.postalCode)}</span>` : ''}</span></dd>` : ''}
+            <dt>주소</dt><dd>${esc(info.address)}${info.postalCode ? `<br><span class="by">우편번호 ${esc(info.postalCode)}</span>` : ''}<a class="route" href="${ROOT}visit.html">${use('map')}오시는 길${GO}</a></dd>
             ${info.phone ? `<dt>전화</dt><dd><a href="tel:${esc(info.phone.replace(/-/g, ''))}">${esc(info.phone)}</a></dd>` : ''}
-            ${giving.bank ? `<dt>봉헌계좌</dt><dd><span>${esc(giving.bankName || '')} <span class="nw">${esc(giving.bank)}</span><br><span class="by">${esc(giving.holder || '')}</span></span></dd>` : ''}
-            ${vision ? `<dt>교구 표어</dt><dd>${esc(vision)}</dd>` : ''}
+            ${giving.bank ? `<dt>봉헌계좌</dt><dd>${esc(giving.bankName || '')} <span class="account"><span class="nw">${esc(giving.bank)}</span>${copyBtn('봉헌계좌', giving.bank.replace(/-/g, ''), '봉헌계좌 번호 복사')}</span><span class="by">${esc(giving.holder || '')}</span></dd>` : ''}
+            ${vision ? `<dt class="motto">교구 표어</dt><dd>${esc(vision)}</dd>` : ''}
             ${motto ? `<dt>교회 표어</dt><dd>${esc(motto)}</dd>` : ''}
         </dl>
         <div class="card links">
-            <a class="btn" href="${ROOT}visit.html">${use('map')}오시는 길${GO}</a>
             ${dates.length > 1 ? `<details class="past" id="past"><summary class="btn">${use('calendar')}지난 주보${GO}</summary><ol>${dates.map(d => {
               const label = `${Number(d.slice(4, 6))}월 ${Number(d.slice(6))}일`;
               return d === key ? `<li><span class="now" aria-current="page"><b>${label}</b><i data-d="${d}">지금 보는 주보</i></span></li>` : `<li><a href="./?date=${d}"><b>${label}</b><i data-d="${d}"></i></a></li>`;
@@ -1001,7 +1011,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     const setZoom = on => { const o = vSpot(); vBody.classList.toggle('z', on); vGo(o); vZoom.setAttribute('aria-pressed', String(on)); vZoom.textContent = on ? '화면에 맞추기' : '더 크게'; };
     // 열 때 읽던 자리를 기억하고, 닫을 때 그 자리로 돌아간다(2026-11-29 사용자 요청).
     // 악보나 빈 곳을 한 번 누르면 닫힌다. 확대한 악보를 끌어 옮길 때는 닫지 않는다(10px 넘게 움직이면 누름이 아니다)
-    // 말씀 복사: 누르면 본문(출처 포함)을 복사하고 단추 글자가 잠깐 「복사됨」으로 바뀐다
+    // 말씀은 출처를 포함하고 봉헌계좌는 번호만 복사한다. 단추 글자가 잠깐 「복사됨」으로 바뀐다
     app.addEventListener('click', async e => {
       const b = e.target.closest('.cpy');
       if (!b) return;
@@ -1010,7 +1020,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       if (await copy(COPY_TEXTS[b.dataset.cp] || '')) {
         b.classList.add('done'); label.textContent = '복사됨';
         clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
-      } else toast('복사하지 못했습니다. 본문을 길게 누르면 복사하실 수 있습니다');
+      } else toast('복사하지 못했습니다. 복사할 내용을 길게 누르면 복사하실 수 있습니다');
     });
     let vAt = null, vW = innerWidth;
     let opener = null, savedY = 0, savedAt = null, savedW = 0, down = null;
@@ -1099,7 +1109,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       shown = at;
       const x = steps[i], end = x ? null : stops[i], numbered = i >= 0 && i < flat.length;
       nowName.textContent = x ? x.it.label : end ? end.querySelector('h2').textContent : '예배 순서';
-      nowNo.textContent = numbered ? `${i + 1}/${flat.length}` : x || end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '아래로 밀면 이어집니다';
+      nowNo.textContent = numbered ? `${i + 1}/${flat.length}` : x || end ? '' : root.dataset.fold ? '누르면 펼쳐집니다' : '스크롤하며 보기';
       nowNo.className = x ? '' : 'tip';
       nowSize.hidden = i < 0; // 첫 화면에는 맨 위에 같은 단추가 있다
       nowBar.style.transform = `scaleX(${Math.min(1, (i + 1) / flat.length)})`;
@@ -1177,6 +1187,10 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       rows.forEach((x, n) => {
         const l = x.firstElementChild, press = flow && fold && x.childElementCount > 1;
         x.classList.toggle('open', opened.has(n));
+        if (x.querySelector('.rt')) {
+          const sub = l.querySelector('small'), it = flat[n].it;
+          if (sub) sub.innerHTML = flow && (!fold || opened.has(n)) ? detailDots(it) : dots(it);
+        }
         setAttr(l, 'href', !flow || press ? `#item-${n + 1}` : null);
         setAttr(l, 'role', press ? 'button' : null);
         setAttr(l, 'aria-expanded', press ? String(opened.has(n)) : null);
@@ -1266,7 +1280,8 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       return { view: 'home' };
     };
     const drawItem = i => {
-      const { it } = flat[i], text = dots(it), body = bodyOf(i);
+      const { it } = flat[i], body = bodyOf(i);
+      const text = rows[i].querySelector('.rt') ? detailDots(it) : dots(it);
       views.item[0].innerHTML = `<div class="view"><header class="itop${body ? '' : ' solo'}">${it.stand ? STAND : ''}<h2 tabindex="-1">${esc(it.label)}</h2>${text ? `<p>${text}</p>` : ''}</header>${body ? `<div class="body">${body}</div>` : ''}</div>`;
       // 목록에서 이미 받아 둔 악보를 그대로 쓴다. 다시 받은 악보는 주소에 ?r=이 붙어 있어, 처음 주소로 또 청하면 인터넷이 끊긴 곳에서 빈칸이 된다(2026-12-25)
       const had = rows[i]?.querySelectorAll('.score img') || [];

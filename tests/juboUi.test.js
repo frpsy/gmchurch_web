@@ -60,13 +60,14 @@ describe('순서지 화면 규칙', () => {
     });
 
     // 2026-12-13 사용자 요청 「본문 말씀 복사 버튼 작게」: 성서 본문(독서·복음·성시)에만 복사 단추를 둔다.
-    // 주소·계좌 복사는 2026-11-05 지시대로 여전히 두지 않는다
-    it('복사 단추는 성서 본문에만 작게 둔다', () => {
+    // 주소에는 복사 단추를 두지 않고 봉헌계좌는 번호만 복사한다(2026-12-30)
+    it('복사 단추는 성서 본문과 봉헌계좌에만 작게 둔다', () => {
         const btns = html.match(/<button[^>]*class="cpy"/g) || [];
         expect(btns).toHaveLength(1);
         expect(html).toMatch(/readingHtml = \(it, p\) => [^\n]*copyBtn\(/);
         expect(html).toMatch(/psalmHtml = \(lines, ref\) => [^\n]*copyBtn\(/);
-        expect((html.match(/copyBtn\(/g) || []).length).toBe(2);
+        expect(html).toContain("copyBtn('봉헌계좌', giving.bank.replace(/-/g, ''), '봉헌계좌 번호 복사')");
+        expect((html.match(/copyBtn\(/g) || []).length).toBe(3);
         expect(html).toMatch(/\.cpy::after\{content:"";position:absolute;inset:-8px -6px\}/);
     });
 
