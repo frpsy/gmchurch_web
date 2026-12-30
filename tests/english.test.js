@@ -62,7 +62,15 @@ describe('영어 화면', () => {
 });
 
 describe('머리글 구분선(2026-12-31 사용자 지시)', () => {
-    it('머리글 아래에 연회색 선 하나를 둔다', () => {
-        expect(read('style.css')).toMatch(/#main-nav::after \{[^}]*height: 1px;[^}]*background: var\(--border\);/);
+    it('머리글 아래 연회색 선은 맨 위에서 숨고 내리면 나타난다', () => {
+        expect(read('style.css')).toMatch(/#main-nav::after \{[^}]*height: 1px;[^}]*background: var\(--border\);[^}]*opacity: 0;/);
+        expect(read('style.css')).toContain('#main-nav.scrolled::after { opacity: 1; }');
+        expect(read('app.js')).toContain("header.classList.toggle('scrolled', window.scrollY > 8)");
+    });
+
+    it('쪽 안 목차가 붙는 쪽은 선이 목차 아래 하나만 남는다', () => {
+        const css = read('style.css');
+        expect(css).toContain('#main-nav.has-page-title:has(~ main .gc-page-nav)::after { opacity: 0; }');
+        expect(css).toContain('#main-nav.has-page-title ~ main .gc-page-nav { border-bottom-color: var(--border); }');
     });
 });

@@ -1632,15 +1632,22 @@ html[data-theme="dark"] .lit-current-tag {
     border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
 }
 #main-nav.scrolled { box-shadow: none; }
-/* 머리글과 본문을 가르는 연회색 선(2026-12-31 사용자 지시 「피그마처럼 상단에 연한 그레이 구분선」). 가로선을 쓰지 않는 규칙의 예외는 이 한 곳이다 */
+/* 머리글과 본문을 가르는 연회색 선. 맨 위에서는 숨기고, 내려서 글이 머리글 밑으로 지나갈 때만 나타난다
+   (2026-12-31 사용자 지시. 늘 보이는 선은 흰 바탕끼리 나눠 튀었다). 가로선을 쓰지 않는 규칙의 예외는 이 한 곳이다 */
 #main-nav::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
     height: 1px;
     background: var(--border);
+    opacity: 0;
+    transition: opacity 0.2s ease;
     pointer-events: none;
 }
+#main-nav.scrolled::after { opacity: 1; }
+/* 쪽 안 목차가 머리글에 붙는 쪽은 둘이 한 덩어리로 보이게, 제목이 가려지면 선을 목차 아래로 넘긴다 */
+#main-nav.has-page-title:has(~ main .gc-page-nav)::after { opacity: 0; }
+#main-nav.has-page-title ~ main .gc-page-nav { border-bottom-color: var(--border); }
 /* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
    흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -5057,6 +5064,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     top: var(--nav-h);
     z-index: 900;
     border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
     padding: 0;
 }
 .gc-page-nav .container {
