@@ -20,7 +20,7 @@ WIDE = """()=>{const b=document.documentElement.clientWidth;return [...document.
 SMALL = """()=>[...document.querySelectorAll('button,.item>a,.go-row,.btn,.tab,.quick a,.now-row button')].filter(e=>e.getClientRects().length&&!e.matches('.cpy')&&(e.offsetHeight<44||e.offsetWidth<44)).map(e=>(e.id||e.className)+e.offsetWidth+'x'+e.offsetHeight).slice(0,3)"""
 
 # 「크게」 표지가 악보 그림 위에 얹히면 음표와 가사를 가린다
-COVER = """()=>[...document.querySelectorAll('.score')].filter(s=>s.getClientRects().length&&s.querySelector('.zm').getBoundingClientRect().top<Math.max(...[...s.querySelectorAll('img')].map(i=>i.getBoundingClientRect().bottom))-1).map(s=>s.dataset.title)"""
+COVER = """()=>[...document.querySelectorAll('.score')].filter(s=>s.getClientRects().length&&s.querySelector('.zm').getBoundingClientRect().bottom>Math.min(...[...s.querySelectorAll('img')].map(i=>i.getBoundingClientRect().top))+1).map(s=>s.dataset.title)"""
 
 
 # 표지는 어떤 비율이든 카드 폭을 꽉 채운다

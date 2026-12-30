@@ -215,8 +215,16 @@ async function juboSmoke(browser, base) {
                 const body = el.querySelector('.body');
                 if (!body) return; // 설교·교회소식처럼 본문이 없는 순서
                 const name = el.querySelector('.lbl b')?.textContent || '?';
+                const reference = body.querySelector('.rt > span')?.textContent.match(/\d+.*$/)?.[0];
+                if (reference && el.querySelector('.lbl').innerText.includes(reference)) out.push(`성경 구절 중복: ${name}`);
                 if (!body.textContent.trim() && !body.querySelector('img')) out.push(`본문이 비었습니다: ${name}`);
             });
+            document.querySelectorAll('.item .score').forEach(score => {
+                const zoom = score.querySelector('.zm')?.getBoundingClientRect();
+                if (!zoom || zoom.bottom > score.querySelector('img').getBoundingClientRect().top + 1) out.push('악보 위 확대 표시 위치 오류');
+            });
+            if (!document.querySelector('#info .kv a[href$="visit.html"]')) out.push('주소 아래 오시는 길 누락');
+            if (document.querySelector('.kv .account') && !document.querySelector('.account button[aria-label="봉헌계좌 번호 복사"]')) out.push('계좌번호 복사 누락');
             document.querySelectorAll('.item .score img').forEach(i => {
                 if (!(i.complete && i.naturalWidth > 0)) out.push(`악보가 뜨지 않습니다: ${(i.getAttribute('src') || '').slice(-40)}`);
             });
