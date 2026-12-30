@@ -145,17 +145,18 @@ const CHURCH_DATA = {
             }
         ],
         "storyEyebrow": "활동 모습",
-        // 2026-12-30 교회학교에서 받은 대림절 사진. 선물은 주보(12-13·12-20) 「마구간 봉헌 안내」의 희망터 성탄 선물이다
+        // 2026-12-30 교회학교에서 받은 대림절 사진과 제목
         "adventTitle": "아이들과 함께한 대림절",
-        "adventIntro": "함께 영성체를 하고 마구간에 성탄 선물을 봉헌했습니다.",
         "adventPhotos": [
             {
                 "src": "advent-communion",
-                "alt": "영성체 시간에 성작 앞에 선 어린이와 차례를 기다리는 어린이들"
+                "alt": "영성체 시간에 성작 앞에 선 어린이와 차례를 기다리는 어린이들",
+                "caption": "어린이 영성체"
             },
             {
                 "src": "advent-gifts",
-                "alt": "마구간 앞에 성탄 선물을 놓는 어린이와 어른"
+                "alt": "성탄 구유 앞에 선물을 놓는 어린이와 어른",
+                "caption": "성탄 구유의 아기 예수님께 드리는 어려운 이웃들을 위한 선물"
             }
         ],
         "storyTitle": "아이들이 벽에 그린 그림",
@@ -209,7 +210,7 @@ const CHURCH_DATA = {
         "parentsPhoto": {
             "src": "parents-class",
             "alt": "성당에 둘러앉아 사제의 이야기를 듣는 양육자들",
-            "caption": "양육자 교육 ‘신앙으로 양육하기’"
+            "caption": "서울교구 선교교육국 한주희 사제 초청 신앙교육 특강"
         },
         "parentsScheduleLabel": "일정",
         "parentsPlaceLabel": "장소",

@@ -843,8 +843,8 @@ const ChildrenRenderer = {
                 <div class="children-rhythm-grid">${d.rhythm.map((r,i) => `<article><div><span class="section-eyebrow" aria-hidden="true">0${i+1}</span><h3>${r.title}</h3></div><p>${r.desc}</p></article>`).join('')}</div>
             </div></section>
             <section class="section gc-section-alt children-story"><div class="container">
-                <div class="children-story-heading">${d.storyEyebrow ? `<p class="section-eyebrow">${d.storyEyebrow}</p>` : ''}<h2 class="section-title">${d.adventTitle}</h2><p class="children-lead">${d.adventIntro}</p></div>
-                <div class="children-photo-grid children-photo-grid--portrait">${d.adventPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}</figure>`).join('')}</div>
+                <div class="children-story-heading">${d.storyEyebrow ? `<p class="section-eyebrow">${d.storyEyebrow}</p>` : ''}<h2 class="section-title">${d.adventTitle}</h2></div>
+                <div class="children-photo-grid children-photo-grid--portrait">${d.adventPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}<figcaption>${p.caption}</figcaption></figure>`).join('')}</div>
                 <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.storyTitle}</h2><p class="children-lead">${d.storyIntro}</p></div>
                 <div class="children-photo-grid">${d.photos.map(p => `<figure>${picture(p.src, p.alt)}</figure>`).join('')}</div>
                 <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.cardTitle}</h2><p class="children-lead">${d.cardIntro}</p></div>
