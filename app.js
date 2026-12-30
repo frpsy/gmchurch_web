@@ -316,7 +316,7 @@ const NavRenderer = {
 
         if (header) {
             window.addEventListener('scroll', () => {
-                header.classList.toggle('scrolled', window.scrollY > 50);
+                header.classList.toggle('scrolled', window.scrollY > 8);   // 머리글 아래 선을 켠다
             }, { passive: true });
         }
 
