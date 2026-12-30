@@ -203,6 +203,8 @@ describe('순서지 새 디자인', () => {
     });
 
     it('순서별로 보기에서도 소식까지 넘겨 본다', () => {
+        // 링크가 있어도 한 번에 보기에서 바로가기 묶음을 숨기면 사용할 수 없다.
+        expect(css.slice(0, css.indexOf('@media print'))).not.toMatch(/\.quick\b[^{]*\{[^}]*display\s*:\s*none/);
         // 예배 순서에 교회소식이 없는 주보만 마지막 순서 다음에 잇고, 번호에는 넣지 않는다
         expect(html).toContain("const lone = (ctx.hasNews || lost.news) && !flat.some(x => x.it.label === '교회소식');");
         expect(html).toContain('setupViews(app, steps,');
