@@ -3,5 +3,7 @@ User-agent: *
 Allow: /
 # 주보 PDF·쪽 그림에는 교우 이름이 있어 검색에서 뺀다(bulletin.html의 noindex와 같은 뜻)
 Disallow: /bulletins/
+# 반주용 악보 그림은 교회 안에서만 본다(화면은 score/index.html의 noindex)
+Disallow: /data/score/
 
 Sitemap: https://frpsy.github.io/gmchurch_web/sitemap.xml

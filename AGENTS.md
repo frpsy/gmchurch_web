@@ -63,6 +63,7 @@
 | 작업 | 문서 |
 |---|---|
 | 주보 이미지 등록·주보제작·주보검수·순서지(모바일 주보 `jubo/`) | `docs/mobile-bulletin-rules.md`(운영 원칙, 우선) → `docs/bulletin-procedure.md`(절차) → `.agents/skills/gmchurch-soonseoji/SKILL.md`(순서지 제작 절차와 규칙의 원본) |
+| 반주자용 모바일 악보(`score/`), 찬양 PDF | `.agents/skills/gmchurch-score/SKILL.md` |
 | 페이지·메뉴·CSS·새 페이지·유튜브 영상/쇼츠 추가 | `docs/dev-guide.md` |
 | 디자인·UX 개선, 화면 검수 | `.agents/skills/web-page-improve/SKILL.md`(순서·이력·점검 스크립트) |
 | 데이터 스키마·렌더러·CSS 목록 | `ARCHITECTURE.md` |

@@ -1,32 +1,57 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const dir = new URL('../data/score/', import.meta.url);
+const text = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const json = f => JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
+const names = d => readdirSync(new URL(d, dir)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort();
+const songs = json('songs.json');
 
 describe('반주용 악보(score/)', () => {
-    it('최신 날짜의 자료가 있다', () => {
-        expect(existsSync(new URL(`${json('index.json').latest}.json`, dir))).toBe(true);
+    it('곡 목록이 src와 같고 그림이 빠짐없이 있다(아니면 scripts/score.py build)', () => {
+        expect(Object.keys(songs).sort()).toEqual(names('src/'));
+        for (const id of Object.keys(songs)) {
+            expect(id).toMatch(/^[a-z0-9-]+$/);
+            const { title, key } = json(`src/${id}.json`);
+            expect([songs[id].title, songs[id].key]).toEqual([title, key]);
+        }
     });
 
-    for (const f of readdirSync(dir).filter(f => /^\d{8}\.json$/.test(f))) {
-        it(`${f}: 그림 크기와 단 위치가 맞는다`, () => {
-            for (const s of json(f).songs) {
-                const png = readFileSync(new URL(s.src, dir));
-                expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([s.width, s.height]);
-                const end = s.lines.reduce((y, [top, h, mid]) => {
-                    expect(top).toBe(y);
-                    expect(mid).toBeGreaterThan(0);
-                    expect(mid).toBeLessThan(s.width);
-                    return y + h;
-                }, 0);
-                expect(end).toBe(s.height);
-            }
-        });
-    }
+    it('그림 크기·판 번호·단 위치가 맞는다', () => {
+        for (const [id, s] of Object.entries(songs)) {
+            const png = readFileSync(new URL(`songs/${id}.png`, dir));
+            expect([png.readUInt32BE(16), png.readUInt32BE(20)], id).toEqual([s.width, s.height]);
+            expect(createHash('md5').update(png).digest('hex').slice(0, 8), id).toBe(s.v);
+            const end = s.lines.reduce((y, [top, h, mid]) => {
+                expect(top).toBe(y);
+                expect(mid).toBeGreaterThanOrEqual(0);
+                expect(mid).toBeLessThan(s.width);
+                return y + h;
+            }, 0);
+            expect(end).toBe(s.height);
+        }
+    });
+
+    it('예배 목록이 weeks와 같고, 없는 곡을 가리키지 않는다', () => {
+        expect(json('index.json').weeks).toEqual(names('weeks/').map(d => {
+            const w = json(`weeks/${d}.json`);
+            expect(w.date).toBe(d);
+            w.songs.forEach(s => expect(songs, s.id).toHaveProperty([s.id]));
+            return { date: w.date, name: w.name, songs: w.songs.map(s => s.id) };
+        }));
+    });
+
+    it('원본 파일이 저장소에 있다', () => {
+        for (const id of names('src/')) for (const p of json(`src/${id}.json`).parts) {
+            expect(existsSync(new URL(`../${p.pdf || p.file}`, import.meta.url)), id).toBe(true);
+        }
+    });
 
     it('검색에 나오지 않고 홈페이지에서 링크하지 않는다', () => {
-        expect(readFileSync(new URL('../score/index.html', import.meta.url), 'utf8')).toContain('noindex');
-        expect(readFileSync(new URL('../data.js', import.meta.url), 'utf8')).not.toMatch(/['"]score\//);
+        expect(text('../score/index.html')).toContain('noindex');
+        expect(text('../scripts/robots.official.txt')).toContain('Disallow: /data/score/');
+        expect(text('../data.js')).not.toMatch(/['"]score\//);
+        expect(text('../sitemap.xml')).not.toContain('/score');
     });
 });
