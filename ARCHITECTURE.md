@@ -697,7 +697,7 @@ nav.gc-page-nav                              묶음 바로가기 4개(#faqcat-�
 | `.worship-resources` | 예배와 기도 「공동기도서와 성가」 안의 예배 자료 묶음(소제목 + `.resource-grid`) |
 | `.space-grid` / `.space-item` | 전례 공간 안내 카드 (아이콘 + 국문/영문명 + 설명) |
 | `.resource-grid` / `.resource-card` | 예배 자료 외부 링크 카드 (hover lift) |
-| `.weekly-prayer` | 예배와 기도 매일 대도 카드(세계성공회·서울교구). 최신 주보 한 주만 그린다(`docs/weekly-prayer.md`) |
+| `.weekly-prayer` | 예배와 기도 매일 대도 카드(세계성공회·서울교구). 한 주만 그리고 월요일 0시에 다음 주로 바뀐다(`docs/weekly-prayer.md`) |
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
 | `.nav-badge` | 내비 하위 메뉴 상태 칩 (골드, 예: "임시") |
 | `.draft-banner` | 임시/초안 페이지 상단 안내 배너 (골드) |

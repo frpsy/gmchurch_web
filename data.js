@@ -891,6 +891,7 @@ const CHURCH_DATA = {
                 seoulLabel: "서울교구",
                 sourceLabel: "서울주교좌성당 주보",
                 sourceUrl: "https://www.cathedral.or.kr/main/sub.html?pageCode=17",
+                // 이번 주 7일. 새 주보가 들어오면 다음 주 7일을 뒤에 붙이고, 화면은 월요일 0시에 바뀐다(docs/weekly-prayer.md)
                 days: [
                     { date: "2026-12-28", feasts: ["사도 성 요한"], world: "아일랜드성공회 데리·래포교구", seoul: "내리교회, 흥왕리교회, 선수리교회, 희망터지역아동센터" },
                     { date: "2026-12-29", feasts: ["죄 없는 아기들의 순교", "토마스 베켓"], world: "방글라데시성공회 다카교구", seoul: "장화리교회, 삼흥리교회, 석포리교회, 옹진노인복지센터" },
