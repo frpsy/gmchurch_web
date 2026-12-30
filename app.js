@@ -816,9 +816,9 @@ const ChildrenRenderer = {
         const d = CHURCH_DATA.childrenWorship;
         const service = CHURCH_DATA.worship.main.find(w => w.id === 'children');
         const parents = (CHURCH_DATA.community.smallgroups?.groups || []).find(g => g.id === 'parents');
-        const picture = (name, alt, portrait = false) => portrait
+        const picture = (name, alt, portrait = false, sizes = '(max-width: 1040px) 50vw, 40vw') => portrait
             ? `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 480w, images/children/${name}.webp 640w" sizes="(max-width: 768px) 50vw, 400px" alt="${alt}" width="640" height="914" loading="lazy" decoding="async">`
-            : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="(max-width: 1040px) 50vw, 40vw" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
+            : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="${sizes}" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
         el.innerHTML = `
             <div class="page-hero">
                 <div class="container">
@@ -843,7 +843,9 @@ const ChildrenRenderer = {
                 <div class="children-rhythm-grid">${d.rhythm.map((r,i) => `<article><div><span class="section-eyebrow" aria-hidden="true">0${i+1}</span><h3>${r.title}</h3></div><p>${r.desc}</p></article>`).join('')}</div>
             </div></section>
             <section class="section gc-section-alt children-story"><div class="container">
-                <div class="children-story-heading">${d.storyEyebrow ? `<p class="section-eyebrow">${d.storyEyebrow}</p>` : ''}<h2 class="section-title">${d.storyTitle}</h2><p class="children-lead">${d.storyIntro}</p></div>
+                <div class="children-story-heading">${d.storyEyebrow ? `<p class="section-eyebrow">${d.storyEyebrow}</p>` : ''}<h2 class="section-title">${d.adventTitle}</h2><p class="children-lead">${d.adventIntro}</p></div>
+                <div class="children-photo-grid children-photo-grid--portrait">${d.adventPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}</figure>`).join('')}</div>
+                <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.storyTitle}</h2><p class="children-lead">${d.storyIntro}</p></div>
                 <div class="children-photo-grid">${d.photos.map(p => `<figure>${picture(p.src, p.alt)}</figure>`).join('')}</div>
                 <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.cardTitle}</h2><p class="children-lead">${d.cardIntro}</p></div>
                 <div class="children-photo-grid children-photo-grid--portrait">${d.cardPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}</figure>`).join('')}</div>
@@ -859,6 +861,7 @@ const ChildrenRenderer = {
             </div></section>
             ${parents ? `<section class="section gc-section-alt children-parents"><div class="container children-join">
                 <div><h2 class="section-title">${parents.title}</h2><p class="children-lead">${d.parentsIntro}</p></div>
+                <figure class="children-parents-photo">${picture(d.parentsPhoto.src, d.parentsPhoto.alt, false, '(max-width: 600px) 92vw, 560px')}<figcaption>${d.parentsPhoto.caption}</figcaption></figure>
                 <div class="children-service"><dl>
                     <div><dt>${d.parentsScheduleLabel}</dt><dd>${parents.schedule}</dd></div>
                     <div><dt>${d.parentsPlaceLabel}</dt><dd>${d.parentsPlace}</dd></div>
