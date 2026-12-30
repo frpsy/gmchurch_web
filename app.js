@@ -1106,21 +1106,19 @@ const WorshipRenderer = {
         `;
     },
 
-    // 오늘(한국 날짜)이 든 월~주일 한 주의 기도제목. 그 주 자료가 없으면 칸을 통째로 뺀다(2026-12-30)
+    // 최신 주보 한 주의 대도. 마지막 날(주일)이 지나면 칸을 뺀다. 오늘은 한국 날짜로 본다(2026-12-30)
     _weeklyPrayer(weekly, now = new Date()) {
-        if (!weekly) return '';
+        const days = weekly?.days || [];
         const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
-        const shift = (date, n) => new Date(Date.parse(date + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
-        const weekday = date => new Date(date + 'T00:00:00Z').getUTCDay();
-        const monday = shift(today, -((weekday(today) + 6) % 7));
-        const days = weekly.days.filter(d => d.date >= monday && d.date <= shift(monday, 6));
-        if (!days.length) return '';
+        if (!days.length || days[days.length - 1].date < today) return '';
+        const label = date => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일`;
+        const weekday = date => ['주일', '월', '화', '수', '목', '금', '토'][new Date(date + 'T00:00:00Z').getUTCDay()];
         return `<div class="weekly-prayer">
-            <h3 class="weekly-prayer-title">${weekly.title}</h3>
+            <h3 class="weekly-prayer-title">${label(days[0].date)} ~ ${label(days[days.length - 1].date)}</h3>
             <p class="weekly-prayer-note">${weekly.note}</p>
             <dl>${days.map(d => `
                 <div${d.date === today ? ' class="is-today" aria-current="date"' : ''}>
-                    <dt>${Number(d.date.slice(5, 7))}/${Number(d.date.slice(8))}<span>${d.date === today ? '오늘' : '일월화수목금토'[weekday(d.date)]}</span></dt>
+                    <dt><span class="weekly-prayer-date">${label(d.date)}(${weekday(d.date)})${d.date === today ? ' <em>오늘</em>' : ''}</span>${d.feasts.map(f => ` <span class="weekly-prayer-feast">${f}</span>`).join('')}</dt>
                     <dd><span class="sr-only">${weekly.worldLabel} </span><strong>${d.world}</strong></dd>
                     <dd><span class="sr-only">${weekly.seoulLabel} </span>${d.seoul}</dd>
                 </div>`).join('')}
@@ -1150,17 +1148,9 @@ const WorshipRenderer = {
                     </div>
                 </div>
                 <div class="liturgy-section" id="intercession">
-                    <h2 class="section-title">세계성공회 중보기도</h2>
-                    <p class="liturgy-body liturgy-body--lead">세계성공회(Anglican Communion)는 기도 달력을 펴냅니다. 날마다 정해진 교구와 지역 교회를 함께 기억하며 기도합니다. 이 기도로 165개 이상의 나라에 있는 성공회 공동체와 하나로 이어집니다.</p>
+                    <h2 class="section-title">${prayer.weekly.title}</h2>
+                    <p class="liturgy-body liturgy-body--lead">세계성공회(Anglican Communion)는 기도 달력을 펴냅니다. 날마다 정해진 교구와 지역 교회를 함께 기억하며 기도합니다. 이 기도로 165개 이상의 나라에 있는 성공회 공동체와 하나로 이어집니다. 서울교구의 교회와 기관도 날마다 함께 기억합니다.</p>
                     ${this._weeklyPrayer(prayer.weekly)}
-                    <div class="resource-grid resource-grid--single">
-                        <a class="resource-card" href="${prayer.intercession.url}" target="_blank" rel="noopener noreferrer">
-                            <span class="resource-icon" aria-hidden="true">${icon(prayer.intercession.icon)}</span>
-                            <h3 class="resource-title">${prayer.intercession.title}</h3>
-                            <p class="resource-desc">${prayer.intercession.desc}</p>
-                            <span class="resource-link">PDF 내려받기</span>
-                        </a>
-                    </div>
                 </div>
             </div>
         `;
@@ -5448,8 +5438,8 @@ const MenuOverlay = {
         if (wor.prayer) {
             (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과',
                 join(o.en, o.desc, '매일기도')));
-            const ic = wor.prayer.intercession;
-            if (ic) add(ic.title, 'worship.html#intercession', '예배와 기도', join(ic.en, ic.desc));
+            const ic = wor.prayer.weekly;
+            if (ic) add(ic.title, 'worship.html#intercession', '예배와 기도', join('Anglican Cycle of Prayer', ic.note));
         }
         // 전례 공간 안내 (worship.html에서 렌더)
         if (wor.spaceGuide) (wor.spaceGuide.items || []).forEach(s =>

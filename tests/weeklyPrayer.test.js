@@ -1,4 +1,4 @@
-// 이번 주 기도(세계성공회·서울교구) — 대성당 주보에서 매주 옮긴다(docs/weekly-prayer.md)
+// 매일 대도(세계성공회·서울교구) — 대성당 주보에서 매주 옮긴다(docs/weekly-prayer.md)
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
@@ -9,37 +9,43 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const { weekly } = CHURCH_DATA.worship.prayer;
 const source = read('app.js').match(/_weeklyPrayer\(weekly, now = new Date\(\)\) \{[\s\S]*?\n    \},/)[0].replace(/,$/, '');
 const render = runInContext(`({ ${source} })`, createContext({ Intl, Date }))._weeklyPrayer;
-const sample = { ...weekly, days: ['2026-12-28', '2027-01-03', '2027-01-04'].map(date => ({ date, world: `세계 ${date}`, seoul: '서울' })) };
+const at = time => render(weekly, new Date(time));
+const DAY = 86400000;
+const last = weekly.days.at(-1).date;
 
-describe('이번 주 기도', () => {
-    it('자료는 월요일부터 이어지는 7일 묶음이고 두 주를 넘지 않는다', () => {
-        const dates = weekly.days.map(d => d.date);
-        expect(dates.length % 7).toBe(0);
-        expect(dates.length).toBeLessThanOrEqual(14);
-        dates.forEach((date, i) => {
+describe('매일 대도(중보기도)', () => {
+    it('자료는 최신 주보의 월요일부터 주일까지 한 주만 있다', () => {
+        expect(weekly.days).toHaveLength(7);
+        weekly.days.forEach(({ date }, i) => {
             expect(new Date(date + 'T00:00:00Z').getUTCDay(), date).toBe((i + 1) % 7);
-            if (i % 7) expect(Date.parse(date) - Date.parse(dates[i - 1]), date).toBe(86400000);
+            expect(Date.parse(date) - Date.parse(weekly.days[0].date), date).toBe(i * DAY);
         });
-        expect([...dates].sort()).toEqual(dates);
     });
-    it('두 기도가 모두 있고 나눔표(/)가 남아 있지 않다', () => {
-        for (const d of weekly.days) for (const text of [d.world, d.seoul]) {
-            expect(text.trim(), d.date).not.toBe('');
-            expect(text, d.date).not.toMatch(/[/?<>]/);
+    it('두 기도와 축일 칸이 있고 나눔표(/)가 남아 있지 않다', () => {
+        for (const d of weekly.days) {
+            expect(Array.isArray(d.feasts), d.date).toBe(true);
+            for (const text of [d.world, d.seoul, ...d.feasts]) {
+                expect(text.trim(), d.date).not.toBe('');
+                expect(text, d.date).not.toMatch(/[/?<>]/);
+            }
         }
     });
-    it('한국 날짜로 오늘이 든 주만 보인다', () => {
-        const sunday = render(sample, new Date('2027-01-03T14:59:00Z'));   // 한국 1월 3일 23:59
-        expect(sunday).toContain('세계 2026-12-28');
-        expect(sunday).not.toContain('세계 2027-01-04');
-        expect(sunday.match(/aria-current/g)).toHaveLength(1);
-        const monday = render(sample, new Date('2027-01-03T15:00:00Z'));   // 한국 1월 4일 0시
-        expect(monday).toContain('세계 2027-01-04');
-        expect(monday).not.toContain('세계 2027-01-03');
+    it('7일의 날짜와 축일을 모두 보이고 오늘은 한 번만 표시한다', () => {
+        const html = at(`${last}T14:59:00Z`);   // 한국 주일 23:59
+        expect(html.match(/<dt>/g)).toHaveLength(7);
+        for (const f of weekly.days.flatMap(d => d.feasts)) expect(html).toContain(f);
+        expect(html.match(/aria-current/g)).toHaveLength(1);
+        expect(html).toContain('(주일) <em>오늘</em>');
     });
-    it('그 주 자료가 없으면 칸을 뺀다', () => {
-        expect(render(sample, new Date('2027-01-12T03:00:00Z'))).toBe('');
+    it('새 주보를 토요일에 올리면 월요일 전에도 보인다', () => {
+        const html = at(Date.parse(weekly.days[0].date) - 2 * DAY);
+        expect(html).toContain('weekly-prayer');
+        expect(html).not.toContain('aria-current');
+    });
+    it('마지막 주일이 지나면 칸을 뺀다', () => {
+        expect(at(`${last}T15:00:00Z`)).toBe('');   // 한국 월요일 0시
         expect(render(undefined)).toBe('');
+        expect(render({ days: [] })).toBe('');
     });
     it('날짜에 따라 바뀌므로 HTML에는 미리 넣지 않는다', () => {
         expect(read('worship.html')).not.toContain('class="weekly-prayer"');
