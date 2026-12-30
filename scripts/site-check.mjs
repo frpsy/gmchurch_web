@@ -172,6 +172,16 @@ async function juboSmoke(browser, base) {
         page.on('requestfailed', r => { if (r.url().startsWith(base)) issues.push(`요청 실패(${r.failure()?.errorText}): ${r.url().slice(base.length)}`); });
         await page.goto(`${base}jubo/index.html?date=${d}`, { waitUntil: 'networkidle' });
         await settle(page);
+        // 소식이 있는 주에는 표지에서 실제로 눌러 파송 안의 첫 소식까지 도달해야 한다.
+        if (await page.locator('.item .news article').count()) {
+            try {
+                await page.locator('.quick a[href="#news"]').click({ timeout: 4000 });
+                await page.waitForFunction(() => {
+                    const title = document.querySelector('.item .news article h3')?.getBoundingClientRect();
+                    return title && title.height > 0 && title.top >= document.querySelector('.tabs').getBoundingClientRect().bottom && title.top < innerHeight;
+                }, null, { timeout: 4000 });
+            } catch (e) { issues.push('교회소식 바로가기 이동 실패: ' + e.message.slice(0, 120)); }
+        }
         // 악보는 지연 로딩이라 펼친 항목의 이미지를 바로 받게 한 뒤 기다린다
         await page.evaluate(async () => {
             const imgs = [...document.querySelectorAll('.item .score img')];
