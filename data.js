@@ -145,6 +145,20 @@ const CHURCH_DATA = {
             }
         ],
         "storyEyebrow": "활동 모습",
+        // 2026-12-30 교회학교에서 받은 대림절 사진과 제목
+        "adventTitle": "아이들과 함께한 대림절",
+        "adventPhotos": [
+            {
+                "src": "advent-communion",
+                "alt": "영성체 시간에 성작 앞에 선 어린이와 차례를 기다리는 어린이들",
+                "caption": "어린이 영성체"
+            },
+            {
+                "src": "advent-gifts",
+                "alt": "성탄 구유 앞에 선물을 놓는 어린이와 어른",
+                "caption": "성탄 구유의 아기 예수님께 드리는 어려운 이웃들을 위한 선물"
+            }
+        ],
         "storyTitle": "아이들이 벽에 그린 그림",
         "storyIntro": "아이들이 직접 색을 고르고 붓으로 그렸습니다.",
         "photos": [
@@ -193,6 +207,11 @@ const CHURCH_DATA = {
         "joinIntro": "궁금한 점은 교회로 문의하시면 안내해 드립니다.",
         "contactLabel": "어린이 예배 문의",
         "parentsIntro": "가정의 신앙 교육을 이야기하고 서로를 위해 기도합니다.",
+        "parentsPhoto": {
+            "src": "parents-class",
+            "alt": "성당에 둘러앉아 사제의 이야기를 듣는 양육자들",
+            "caption": "서울교구 선교교육국 한주희 사제 초청 신앙교육 특강"
+        },
         "parentsScheduleLabel": "일정",
         "parentsPlaceLabel": "장소",
         "parentsPlace": "교회 내 소모임 공간",
