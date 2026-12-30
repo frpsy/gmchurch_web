@@ -1,0 +1,28 @@
+{
+ "title": "나의 아버지",
+ "key": "G",
+ "parts": [
+  {
+   "pdf": "data/hymnal-2015/sources/praise/20270117-praise-bundle.pdf",
+   "image": 4,
+   "cuts": [
+    232,
+    770,
+    1250,
+    1714,
+    2220,
+    2676,
+    3113
+   ]
+  },
+  {
+   "pdf": "data/hymnal-2015/sources/praise/20270117-praise-bundle.pdf",
+   "image": 5,
+   "cuts": [
+    4,
+    143,
+    283
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "date": "20270117",
+ "name": "연중 2주일 온 가족 예배",
+ "songs": [
+  {
+   "id": "neowa-naneun-gwangmyeong",
+   "tab": "입당 1"
+  },
+  {
+   "id": "modeun-geot-doesineun-yesu",
+   "tab": "입당 2",
+   "note": "B♭ 키로"
+  },
+  {
+   "id": "hymn-092-juneun-bichisini",
+   "tab": "층계"
+  },
+  {
+   "id": "dangsineun-sarang-batgi-wihae",
+   "tab": "봉헌·평화의 인사",
+   "short": "봉헌"
+  },
+  {
+   "id": "naui-abeoji-bapa-kurindu",
+   "tab": "영성체"
+  },
+  {
+   "id": "nae-yeonghone-haetbit",
+   "tab": "파송"
+  }
+ ]
+}

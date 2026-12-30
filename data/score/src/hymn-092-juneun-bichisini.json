@@ -1,0 +1,18 @@
+{
+ "title": "주님은 빛이시니 (성가 92)",
+ "mids": {
+  "0": 0.5015,
+  "1": 0.4575
+ },
+ "parts": [
+  {
+   "pdf": "data/hymnal-2015/sources/praise/20270117-praise-bundle.pdf",
+   "image": 2,
+   "cuts": [
+    200,
+    813,
+    1390
+   ]
+  }
+ ]
+}

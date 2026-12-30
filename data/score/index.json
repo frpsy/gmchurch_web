@@ -1,1 +1,16 @@
-{ "latest": "20270117" }
+{
+ "weeks": [
+  {
+   "date": "20270117",
+   "name": "연중 2주일 온 가족 예배",
+   "songs": [
+    "neowa-naneun-gwangmyeong",
+    "modeun-geot-doesineun-yesu",
+    "hymn-092-juneun-bichisini",
+    "dangsineun-sarang-batgi-wihae",
+    "naui-abeoji-bapa-kurindu",
+    "nae-yeonghone-haetbit"
+   ]
+  }
+ ]
+}
