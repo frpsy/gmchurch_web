@@ -156,6 +156,21 @@ async function smoke(browser, base) {
     return problems;
 }
 
+/* 교회소식의 신청하기 버튼: 보이는 것이 있고 글자와 바탕의 대비가 4.5:1 이상인지 본다. */
+const applyButtonIssues = (page, view) => page.evaluate(v => {
+    const shown = [...document.querySelectorAll('.news a.jmp')].filter(a => a.getBoundingClientRect().height > 0);
+    if (!shown.length) return [`${v}: 신청하기 버튼이 보이지 않습니다`];
+    const lum = c => {
+        const [r, g, b] = c.match(/[\d.]+/g).map(x => (x / 255 <= 0.04045 ? x / 255 / 12.92 : ((x / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    return shown.some(a => {
+        const s = getComputedStyle(a);
+        const [hi, lo] = [lum(s.color), lum(s.backgroundColor)].sort((x, y) => y - x);
+        return (hi + 0.05) / (lo + 0.05) < 4.5;
+    }) ? [`${v}: 신청하기 버튼 글자가 바탕과 구분되지 않습니다`] : [];
+}, view);
+
 /* 순서지: 등록된 날짜마다 열어 빈 칸·준비 중 문구·깨진 악보를 본다(2026-11-29 렌더링 실수 재발 방지).
  * 본문은 순서 하나 화면(#item-n)에서 읽는다. 목록 안의 숨은 본문이 같은 내용이라 그것으로 빈 칸과 악보를 본다(2026-12-24). */
 async function juboSmoke(browser, base) {
@@ -208,6 +223,15 @@ async function juboSmoke(browser, base) {
             return out;
         });
         issues.push(...found);
+        // 신청하기 버튼은 두 보기 모두에서 글자가 보여야 한다(순서별로 보기에서만 흰 바탕에 흰 글씨였다, 2026-12-30)
+        if (await page.locator('.news a.jmp').count()) {
+            issues.push(...await applyButtonIssues(page, '한 번에 보기'));
+            await page.evaluate(() => localStorage.setItem('jubo-view', 'step'));
+            await page.goto(`${base}jubo/index.html?date=${d}&view=step`, { waitUntil: 'networkidle' });
+            await settle(page);
+            await page.locator('.quick a[href="#news"]').click({ timeout: 4000 }).catch(() => issues.push('순서별로 보기: 교회소식 바로가기를 누를 수 없습니다'));
+            issues.push(...await applyButtonIssues(page, '순서별로 보기'));
+        }
         await ctx.close();
         return { page: `jubo/index.html?date=${d}`, issues: [...new Set(issues)] };
     });
