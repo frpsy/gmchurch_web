@@ -153,7 +153,7 @@ describe('사이트 검색에서 설교와 강연 찾기', () => {
   it('문단에서 찾은 구절과 이동 링크를 글마다 한 번 보여준다', () => {
     const app = read('app.js');
     const search = vm.runInNewContext(app.slice(app.indexOf('const MenuOverlay = {')) + '\nMenuOverlay;', {
-      CHURCH_DATA: { navigation: [], sermons }
+      CHURCH_DATA: { navigation: [], sermons }, isEnglish: () => false
     });
     search._buildIndex();
     search._results = {};

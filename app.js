@@ -75,11 +75,17 @@ function wordmarkSVG(part) {
         : `<svg class="brand-denomination" viewBox="0 0 154.2 34.9" aria-hidden="true" focusable="false"><path fill="currentColor" d="${WORDMARK_DENOMINATION}"/></svg>`;
 }
 
+// 영어 화면인지. <head> 첫 스크립트가 localStorage gm-lang을 보고 정한다. 문장은 i18n-en.js가 바꾼다
+const isEnglish = () => typeof document !== 'undefined' && document.documentElement?.lang === 'en';
+
 // 머리글용. 좁은 자리에 맞춰 두 줄로 쌓은 홈페이지 배열이며 BI 문서 6쪽의 조합은 아니다(교회 소개는 문서 배열)
 function brandLockup() {
+    // 영어 화면의 교회 이름은 교회 유리문 표기를 따른다(2026-12-31 사용자 확인). 영문 글자 도안이 없어 본문 글꼴로 쓴다
+    const name = isEnglish() ? '<span class="nav-logo-en"><small>The Anglican Church of Korea</small>Gwangmyung Church</span>'
+        : wordmarkSVG('denomination') + wordmarkSVG('name');
     return `
         <span class="nav-logo-mark" aria-hidden="true">${shieldSVG(seasonShieldColors())}</span>
-        <span class="nav-logo-text" aria-hidden="true">${wordmarkSVG('denomination')}${wordmarkSVG('name')}</span>
+        <span class="nav-logo-text" aria-hidden="true">${name}</span>
     `;
 }
 
@@ -279,6 +285,14 @@ const NavRenderer = {
             else delete root.dataset.theme;
             try { dark ? localStorage.setItem('gm-theme', 'dark') : localStorage.removeItem('gm-theme'); } catch (e) { /* 저장소 차단 시 이번 페이지만 */ }
             sync();
+        });
+    },
+
+    // 영어·한국어 전환(2026-12-31 사용자 지시). 고른 값을 저장하고 쪽을 새로 읽는다
+    _bindLang() {
+        document.getElementById('nav-lang-toggle')?.addEventListener('click', () => {
+            try { isEnglish() ? localStorage.removeItem('gm-lang') : localStorage.setItem('gm-lang', 'en'); } catch (e) { return; /* 저장소 차단 */ }
+            location.reload();
         });
     },
 
@@ -4838,7 +4852,7 @@ const NewWindowNote = {
         if (!root) return;
         root.querySelectorAll('a[target="_blank"]').forEach(a => {
             const label = a.getAttribute('aria-label');
-            if ((label ?? a.textContent).includes('새 창')) return;
+            if (/새 창|new window/.test(label ?? a.textContent)) return;
             if (label) a.setAttribute('aria-label', `${label}(새 창)`);
             else a.insertAdjacentHTML('beforeend', '<span class="sr-only">(새 창)</span>');
         });
@@ -5397,14 +5411,16 @@ const MenuOverlay = {
         });
         this._extractContent().forEach(addItem);
         this._index = Array.from(map.values());
+        if (isEnglish()) this._index.forEach(item => { item.label = GmEn.text(item.label); item.group = GmEn.text(item.group); });
     },
 
     // CHURCH_DATA 본문을 페이지#앵커에 매핑해 검색 항목으로 추출
     _extractContent() {
         const d = CHURCH_DATA;
         const out = [];
-        const join = (...parts) => parts.flat().filter(Boolean).join(' ');
-        const add = (label, href, group, text, keys) => { if (label) out.push({ label, href, group, keys, text: (text || '').replace(/<\/?[a-z][^>]*>/gi, '') }); };
+        const en = s => (isEnglish() ? GmEn.plainText(String(s)) : s);   // 영어 화면은 영어로 찾는다(2026-12-31)
+        const join = (...parts) => parts.flat().filter(Boolean).map(en).join(' ');
+        const add = (label, href, group, text, keys) => { if (label) out.push({ label, href, group, keys, text: en((text || '').replace(/<\/?[a-z][^>]*>/gi, '')) }); };
 
         // 교회 소개 (about.html)
         if (d.anglican) {
@@ -5472,7 +5488,7 @@ const MenuOverlay = {
         // 자주 묻는 질문 (faq.html) — 답변 본문에서 태그 제거 후 색인
         if (d.faq) (d.faq.categories || []).forEach(cat => (cat.items || []).forEach((it, i) =>
             add(it.q, `faq.html#faq-${cat.id}-${i + 1}`, '자주 묻는 질문',
-                join(cat.title, this._plainText(it.a || '')),
+                join(cat.title, this._plainText(en(it.a || ''))),
                 it.keys)));
 
         this._visitorItems(d, join).forEach(item => out.push(item));
@@ -5595,6 +5611,8 @@ const MenuOverlay = {
                 const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
                 const main = doc.getElementById('main-content');
                 if (!main) return;
+                const group = isEnglish() ? GmEn.text(pg.group) : pg.group;
+                if (isEnglish()) GmEn.translate(main);
                 let added = 0;
                 main.querySelectorAll('[id]').forEach(sec => {
                     if (STRUCT.has(sec.id)) return;
@@ -5603,7 +5621,7 @@ const MenuOverlay = {
                     const label = heading ? heading.textContent.trim() : '';
                     if (!label) return;
                     this._index.push({
-                        label, href: pg.url + '#' + sec.id, group: pg.group,
+                        label, href: pg.url + '#' + sec.id, group,
                         badge: null, text: sec.textContent.replace(/\s+/g, ' ').trim()
                     });
                     added++;
@@ -5611,7 +5629,7 @@ const MenuOverlay = {
                 if (!added) {
                     const h = main.querySelector('h1');
                     this._index.push({
-                        label: (h ? h.textContent : pg.group).trim(), href: pg.url, group: pg.group,
+                        label: (h ? h.textContent : group).trim(), href: pg.url, group,
                         badge: null, text: main.textContent.replace(/\s+/g, ' ').trim()
                     });
                 }
@@ -5675,6 +5693,10 @@ const MenuOverlay = {
                         <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                         <span class="nav-theme-label">다크 모드</span>
                     </button>
+                    <button class="nav-theme-toggle" id="nav-lang-toggle" type="button" lang="${isEnglish() ? 'ko' : 'en'}">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.8 12h16.4M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        <span translate="no">${isEnglish() ? '한국어' : 'English'}</span>
+                    </button>
                 </div>
             </div>
         `;
@@ -5686,6 +5708,7 @@ const MenuOverlay = {
         this._scroller = el.querySelector('.menu-overlay-scroll');
         this._status = el.querySelector('.menu-results-status');
         NavRenderer._bindTheme();
+        NavRenderer._bindLang();
     },
 
     _bindEvents() {
