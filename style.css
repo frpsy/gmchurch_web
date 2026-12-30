@@ -375,8 +375,9 @@ html:not(.is-pointing) .nav-menu-trigger:focus-visible { color: #fff; background
 html.en-pending body { visibility: hidden; }
 .nav-logo-en { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
 .nav-logo-en small { display: block; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0; }
-html[lang="en"] :is(.bus-trip > span:last-child, .btn-next) { white-space: normal; }
-html[lang="en"] .btn-next { max-width: 100%; }
+html[lang="en"] :is(.bus-trip > span:last-child, #new-church .btn-next--go) { white-space: normal; }
+html[lang="en"] #new-church .btn-next--go { max-width: 100%; }
+html[lang="en"] .photo-filter-btn { padding-inline: 0.75rem; }
 html[lang="en"] .hero-title-key { white-space: normal; }
 html[lang="en"] :is(.menu-sitemap a[aria-current="page"], .menu-sitemap-group:has(> .menu-sitemap-toggle[aria-expanded="false"]) > a[aria-current="true"])::after { content: "You are here"; content: "You are here" / ""; }
 html[lang="en"] .lit-cal-label { font-size: 0.625rem; letter-spacing: -0.03em; hyphens: auto; -webkit-hyphens: auto; }
