@@ -371,6 +371,17 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 html:not(.is-pointing) .nav-menu-trigger:focus-visible { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; }
 @media (hover: hover) { .nav-menu-trigger:hover { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; } }
 .nav-menu-trigger svg { display: block; }
+/* 영어 화면(2026-12-31, i18n-en.js). 사전을 받아 바꾸기 전에 한국어가 먼저 보이지 않게 가린다 */
+html.en-pending body { visibility: hidden; }
+.nav-logo-en { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-logo-en small { display: block; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0; }
+html[lang="en"] :is(.bus-trip > span:last-child, #new-church .btn-next--go) { white-space: normal; }
+html[lang="en"] #new-church .btn-next--go { max-width: 100%; }
+html[lang="en"] .photo-filter-btn { padding-inline: 0.75rem; }
+html[lang="en"] .hero-title-key { white-space: normal; }
+html[lang="en"] :is(.menu-sitemap a[aria-current="page"], .menu-sitemap-group:has(> .menu-sitemap-toggle[aria-expanded="false"]) > a[aria-current="true"])::after { content: "You are here"; content: "You are here" / ""; }
+html[lang="en"] .lit-cal-label { font-size: 0.625rem; letter-spacing: -0.03em; hyphens: auto; -webkit-hyphens: auto; }
+.en-note { margin: 0 auto var(--space-5); color: var(--text-muted); font-size: var(--fs-md); text-align: center; }
 /* 화면 모드 단추: 밝은 화면에서는 달, 어두운 화면에서는 해를 보인다 */
 .nav-theme-toggle .icon-sun,
 html[data-theme="dark"] .nav-theme-toggle .icon-moon { display: none; }
@@ -1621,6 +1632,15 @@ html[data-theme="dark"] .lit-current-tag {
     border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
 }
 #main-nav.scrolled { box-shadow: none; }
+/* 머리글과 본문을 가르는 연회색 선(2026-12-31 사용자 지시 「피그마처럼 상단에 연한 그레이 구분선」). 가로선을 쓰지 않는 규칙의 예외는 이 한 곳이다 */
+#main-nav::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+}
 /* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
    흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -5246,7 +5266,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     letter-spacing: 0;
 }
 .menu-sitemap-toggle, .menu-overlay-logo { display: none; }
-.menu-overlay-foot { flex-shrink: 0; padding: 0.75rem 1.25rem; }
+.menu-overlay-foot { display: flex; gap: 0.5rem; flex-shrink: 0; padding: 0.75rem 1.25rem; }
 .nav-theme-toggle {
     display: inline-flex;
     align-items: center;

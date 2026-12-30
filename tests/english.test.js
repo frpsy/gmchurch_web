@@ -1,0 +1,68 @@
+// 영어 화면(2026-12-31 사용자 지시 「설정 내 버튼 눌러 전부 영어로 변경. 영어권사용자위한」)
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const read = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+const { GmEn, EN_DICT, EN_NOTES, CHURCH_DATA } = vm.runInNewContext(
+    `${read('i18n-en-dict.js')}\n${read('i18n-en.js')}\n${read('data.js')}\n({ GmEn, EN_DICT, EN_NOTES, CHURCH_DATA });`, {});
+const HAN = /[가-힣]/;
+
+describe('영어 화면', () => {
+    it('사전 값은 비지 않고, 문장 속 태그는 열쇠에 있는 번호를 한 번씩만 여닫는다', () => {
+        const tags = s => s.match(/<\/?\d+>/g) || [];
+        for (const [ko, en] of Object.entries(EN_DICT)) {
+            expect(en.trim(), ko).not.toBe('');
+            const used = tags(en);
+            expect(new Set(used).size, ko).toBe(used.length);
+            for (const tag of used) expect(tags(ko), ko).toContain(tag);
+            for (const tag of used.filter(t => t[1] !== '/')) expect(en.indexOf(tag), ko).toBeLessThan(en.indexOf(tag.replace('<', '</')));
+        }
+    });
+
+    it('메뉴 이름을 모두 옮긴다', () => {
+        for (const top of CHURCH_DATA.navigation)
+            for (const { label } of [top, ...(top.items || [])]) expect(GmEn.text(label), label).not.toMatch(HAN);
+    });
+
+    it('날짜·시각·성서 구절은 규칙으로 옮긴다', () => {
+        expect(GmEn.text('2027년 1월 10일(주일)')).toBe('Sunday, January 10, 2027');
+        expect(GmEn.text('연중 3주일')).toBe('Third Sunday in Ordinary Time');
+        expect(GmEn.text('이사 52:7-10')).toBe('Isaiah 52:7–10');
+        expect(GmEn.text('시편 98')).toBe('Psalm 98');
+        expect(GmEn.text('나해(B년)')).toBe('Year B');
+    });
+
+    it('사전에 없는 문장은 한국어 그대로 둔다', () => {
+        expect(GmEn.text('아무 데도 없는 문장입니다.')).toBe('아무 데도 없는 문장입니다.');
+    });
+
+    it('교회 이름은 현관 표기 Gwangmyung Church를 쓴다', () => {
+        const all = Object.values(EN_DICT).join('\n');
+        expect(all).not.toMatch(/Gwangmyeong Church/i);
+        expect(read('app.js')).toContain('<small>The Anglican Church of Korea</small>Gwangmyung Church');
+    });
+
+    it('app.js를 쓰는 모든 페이지가 영어를 고른 사람에게만 영어 파일을 준다', () => {
+        const pages = fs.readdirSync(new URL('../', import.meta.url)).filter(name => name.endsWith('.html') && read(name).includes('app.js'));
+        expect(pages.length).toBeGreaterThan(20);
+        for (const name of pages) {
+            const html = read(name);
+            expect(html.split('</head>')[0], name).toMatch(/gm-lang'\)==='en'\)\{h\.lang='en'.*document\.write\('<script src="i18n-en-dict\.js\?v=\w+" defer><\\\/script><script src="i18n-en\.js\?v=\w+" defer>/);
+            expect(html, name).not.toMatch(/^\s*<script[^>]*src="i18n-en/m);
+        }
+    });
+
+    it('전환 단추는 화면 모드 단추 옆에 있고, 원문 칸에는 영어 안내를 단다', () => {
+        const app = read('app.js');
+        expect(app.match(/id="nav-lang-toggle"/g)).toHaveLength(1);
+        expect(app.indexOf('id="nav-lang-toggle"')).toBeGreaterThan(app.indexOf('id="nav-theme-toggle"'));
+        expect(EN_NOTES.map(([selector]) => selector)).toEqual(expect.arrayContaining(['#sermons-full', '#bulletin-full', '#press-table']));
+    });
+});
+
+describe('머리글 구분선(2026-12-31 사용자 지시)', () => {
+    it('머리글 아래에 연회색 선 하나를 둔다', () => {
+        expect(read('style.css')).toMatch(/#main-nav::after \{[^}]*height: 1px;[^}]*background: var\(--border\);/);
+    });
+});
