@@ -911,6 +911,8 @@ const HopeCenterRenderer = {
                     const [w, h] = stepSize[st.image.src] || [1440, 960];
                     return `<li class="hope-step"><figure class="hope-step-photo--${st.image.src}">${picture(st.image, '(max-width: 600px) 9rem, (max-width: 1040px) calc(100vw - 2rem), 33vw', w, h)}</figure><div class="hope-step-body"><span class="hope-step-num" aria-hidden="true">0${i + 1}</span><h3>${st.title}</h3><p>${st.desc}</p></div></li>`;
                 }).join('')}</ol>
+                <h3 class="hope-prayers-title" id="prayers">${d.prayersTitle}</h3>
+                <div class="hope-prayers">${d.prayers.map(p => `<article class="hope-prayer"><h4>${p.title}</h4><p>${p.text}</p><p>${p.closing}</p></article>`).join('')}</div>
             </div></section>
             <section class="section hope-history" id="history"><div class="container hope-history-inner">
                 <figure class="hope-history-photo">${picture(d.historyImage, '(max-width: 768px) calc(100vw - 2rem), 50vw', 1280, 853)}<figcaption>${d.historyImage.caption}</figcaption></figure>
@@ -5451,7 +5453,7 @@ const MenuOverlay = {
         if (d.hopeCenter) {
             const h = d.hopeCenter;
             add(h.title, 'hopecenter.html', '광명 희망터',
-                join(h.summary, h.intro, h.weeklyIntro, h.steps.map(st => join(st.title, st.desc)), h.historyIntro, h.programs.map(p => p.title), h.vision, h.joinIntro));
+                join(h.summary, h.intro, h.weeklyIntro, h.steps.map(st => join(st.title, st.desc)), h.prayers.map(p => join(p.title, p.text)), h.historyIntro, h.programs.map(p => p.title), h.vision, h.joinIntro));
         }
         if (com.smallgroups) (com.smallgroups.groups || []).forEach(g =>
             add(g.title, 'smallgroup.html#' + g.id, '소그룹 모임', join(g.en, g.schedule, g.desc, g.note, g.facts.map(f => f.value))));

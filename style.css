@@ -6344,6 +6344,13 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-step-num { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .7rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); font-size: var(--fs-sm); font-weight: 650; }
 .hope-step h3 { margin: 0 0 .5rem; font-size: var(--fs-lead); line-height: 1.35; color: var(--heading); }
 .hope-step p { margin: 0; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
+/* 희망터의 기도: 만들 때·배달할 때를 나란히, 휴대폰은 위아래로 둔다(2026-12-30) */
+.hope-prayers-title { margin: clamp(2.25rem, 5vw, 3.25rem) 0 1.25rem; text-align: center; color: var(--heading); font-size: var(--fs-lead); }
+.hope-prayers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; max-width: 1080px; margin: 0 auto; }
+.hope-prayer { padding: 1.5rem; background: var(--card); border-radius: var(--radius-card); }
+.hope-prayer h4 { margin: 0 0 .6rem; color: var(--heading); font-size: var(--fs-body); }
+.hope-prayer p { margin: 0; color: var(--text); line-height: var(--lh-relaxed); word-break: keep-all; overflow-wrap: break-word; }
+.hope-prayer p + p { margin-top: .5rem; }
 .hope-history { padding-block: var(--section-pad); }
 .hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
 .hope-history-photo { margin: 0; min-width: 0; }
