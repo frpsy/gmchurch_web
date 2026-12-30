@@ -3099,6 +3099,19 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .office-intro          { margin-bottom: 1.5rem; }
 .resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */
 .resource-grid--single { --resource-cols: 1; grid-template-columns: 1fr; }
+/* 이번 주 기도(세계성공회·서울교구): 날짜 옆에 두 기도를 위아래로 둔다(2026-12-30) */
+.weekly-prayer { background: var(--card); border-radius: var(--radius-card); padding: 1.6rem; margin-bottom: 1.25rem; }
+.weekly-prayer-title { font-size: var(--fs-body); font-weight: 700; color: var(--heading); margin-bottom: .35rem; }
+.weekly-prayer dl { margin: .6rem 0; }
+.weekly-prayer dl > div { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: .75rem; padding: .7rem 0; }
+.weekly-prayer dt { grid-row: 1 / span 2; font-size: var(--fs-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.weekly-prayer dt span { display: block; }
+.weekly-prayer dd { grid-column: 2; margin: 0; font-size: var(--fs-desc); line-height: 1.6; color: var(--text-muted); word-break: keep-all; overflow-wrap: break-word; }
+.weekly-prayer dd strong { color: var(--heading); font-weight: 600; }
+.weekly-prayer .is-today dt { color: var(--heading); font-weight: 700; }
+.weekly-prayer-note { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
+.weekly-prayer-source a { color: var(--md-primary); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 599px) { .weekly-prayer { padding: 1.25rem 1rem; margin-bottom: .625rem; } }
 /* 카드가 네 장일 때 3+1로 한 장만 남지 않게 2×2로 놓는다 (성무일과) */
 @media (min-width: 600px) {
     .resource-grid.resource-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
