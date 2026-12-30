@@ -1110,9 +1110,12 @@ const WorshipRenderer = {
 
     // 최신 주보 한 주의 대도. 마지막 날(주일)이 지나면 칸을 뺀다. 오늘은 한국 날짜로 본다(2026-12-30)
     _weeklyPrayer(weekly, now = new Date()) {
-        const days = weekly?.days || [];
+        const all = weekly?.days || [];
         const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
-        if (!days.length || days[days.length - 1].date < today) return '';
+        // 새 주보는 토요일에 미리 들어온다. 주일까지는 이번 주를, 월요일부터 다음 주를 보인다
+        const end = all.findIndex((d, i) => i % 7 === 6 && d.date >= today);
+        if (end < 0) return '';
+        const days = all.slice(end - 6, end + 1);
         const label = date => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일`;
         const weekday = date => ['주일', '월', '화', '수', '목', '금', '토'][new Date(date + 'T00:00:00Z').getUTCDay()];
         return `<div class="weekly-prayer">
