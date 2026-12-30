@@ -3098,20 +3098,28 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .liturgy-body--lead    { margin-bottom: 1.5rem; }
 .office-intro          { margin-bottom: 1.5rem; }
 .resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */
-.resource-grid--single { --resource-cols: 1; grid-template-columns: 1fr; }
-/* 이번 주 기도(세계성공회·서울교구): 날짜 옆에 두 기도를 위아래로 둔다(2026-12-30) */
-.weekly-prayer { background: var(--card); border-radius: var(--radius-card); padding: 1.6rem; margin-bottom: 1.25rem; }
+/* 매일 대도(세계성공회·서울교구): 휴대폰은 날짜·축일 아래에 기도를 쌓고, 넓은 화면은 주보 표처럼 날짜 칸을 왼쪽에 둔다(2026-12-30) */
+.weekly-prayer { background: var(--card); border-radius: var(--radius-card); padding: 1.25rem 1rem; }
 .weekly-prayer-title { font-size: var(--fs-body); font-weight: 700; color: var(--heading); margin-bottom: .35rem; }
 .weekly-prayer dl { margin: .6rem 0; }
-.weekly-prayer dl > div { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: .75rem; padding: .7rem 0; }
-.weekly-prayer dt { grid-row: 1 / span 2; font-size: var(--fs-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.weekly-prayer dt span { display: block; }
-.weekly-prayer dd { grid-column: 2; margin: 0; font-size: var(--fs-desc); line-height: 1.6; color: var(--text-muted); word-break: keep-all; overflow-wrap: break-word; }
+.weekly-prayer dl > div { padding: .8rem 0; }
+.weekly-prayer dt { font-size: var(--fs-sm); line-height: 1.6; color: var(--text-muted); word-break: keep-all; margin-bottom: .15rem; }
+.weekly-prayer-date { color: var(--heading); margin-right: .35rem; white-space: nowrap; }
+.weekly-prayer-date em { font-style: normal; }
+.weekly-prayer-feast + .weekly-prayer-feast::before { content: "· "; }
+.weekly-prayer .is-today .weekly-prayer-date { font-weight: 700; }
+.weekly-prayer dd { margin: 0; font-size: var(--fs-desc); line-height: 1.6; color: var(--text-muted); word-break: keep-all; overflow-wrap: break-word; }
 .weekly-prayer dd strong { color: var(--heading); font-weight: 600; }
-.weekly-prayer .is-today dt { color: var(--heading); font-weight: 700; }
 .weekly-prayer-note { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
 .weekly-prayer-source a { color: var(--md-primary); text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 599px) { .weekly-prayer { padding: 1.25rem 1rem; margin-bottom: .625rem; } }
+@media (min-width: 600px) {
+    .weekly-prayer { padding: 1.6rem; }
+    .weekly-prayer dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1rem; }
+    .weekly-prayer dt { grid-row: 1 / span 2; margin: 0; }
+    .weekly-prayer dd { grid-column: 2; }
+    .weekly-prayer dt > span { display: block; margin: 0; }
+    .weekly-prayer-feast + .weekly-prayer-feast::before { content: none; }
+}
 /* 카드가 네 장일 때 3+1로 한 장만 남지 않게 2×2로 놓는다 (성무일과) */
 @media (min-width: 600px) {
     .resource-grid.resource-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3182,7 +3190,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     .liturgy-guide--brand .resource-desc { line-height: 1.6; }
     .liturgy-guide--brand .resource-card::after { content: ""; grid-column: 4; grid-row: 1 / span 3; align-self: center; color: var(--md-primary); width: 0.5rem; height: 0.8rem; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; }
     /* 동작 이름은 화살표가 대신한다(낭독기에는 남긴다). PDF 내려받기는 눌러야 아는 정보라 글자를 둔다 */
-    .liturgy-guide--brand .resource-grid:not(.resource-grid--single) .resource-link { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .liturgy-guide--brand .resource-grid .resource-link { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (max-width: 374px) {
@@ -3199,7 +3207,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .resource-footnote { font-size: var(--fs-label); color: var(--text-muted); margin-top: 0.4rem; }
 .resource-grid--hub .resource-link { margin-top: auto; padding-top: 1rem; }
 .resource-grid--hub .resource-link::after,
-.liturgy-guide--brand .resource-grid:not(.resource-grid--single) .resource-link::after { content: " →"; content: " →" / ""; }
+.liturgy-guide--brand .resource-grid .resource-link::after { content: " →"; content: " →" / ""; }
 @media (min-width: 700px) {
     .resource-grid.resource-grid--hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -3250,7 +3258,6 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
         -webkit-mask-image: var(--external-mark);
         mask-image: var(--external-mark);
     }
-    .liturgy-guide--brand .resource-grid--single .resource-card[target="_blank"] .resource-link::after { content: none; }
 }
 
 /* Lectionary Calendar */
