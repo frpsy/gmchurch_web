@@ -122,7 +122,7 @@ def main(key):
             pal = sheet.point(lambda v: round(v / 17)).convert('P')
             pal.putpalette([v for i in range(16) for v in [i * 17] * 3])
             pal.save(dest / f'{n}.png', bits=4, optimize=True)
-            item = {k: song[k] for k in ('tab', 'title', 'key', 'note') if k in song}
+            item = {k: song[k] for k in ('tab', 'short', 'title', 'key', 'note') if k in song}
             item.update(src=f'{key}/{n}.png', width=WIDTH, height=y, lines=lines)
             songs.append(item)
             print(n, song['title'], (WIDTH, y), [round(l[2] / WIDTH, 2) for l in lines], (dest / f'{n}.png').stat().st_size // 1024, 'KB')
