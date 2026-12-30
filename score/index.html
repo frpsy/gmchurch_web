@@ -18,7 +18,7 @@
   :root {
     color-scheme: light;
     --ink: #1d1d1f; --sub: #515154; --blue: #0066cc;
-    --glass: rgba(255, 255, 255, .62); --edge: rgba(255, 255, 255, .9);
+    --glass: rgba(246, 246, 248, .78); --edge: rgba(255, 255, 255, .9);
     --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px);
     --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px);
     --bar: 48px;
@@ -29,13 +29,6 @@
     font-family: -apple-system, 'Pretendard Variable', Pretendard, system-ui, sans-serif;
     color: var(--ink); -webkit-text-size-adjust: 100%; user-select: none; -webkit-user-select: none;
   }
-  /* 막대 뒤로만 번지는 빛. 악보가 놓인 자리는 흰색을 지킨다 */
-  .glow { position: fixed; z-index: 1; mix-blend-mode: multiply; left: -10%; right: -10%; bottom: -60px; height: 140px; filter: blur(26px); opacity: .5; pointer-events: none;
-    background: radial-gradient(closest-side, #ff9f6b, transparent) 0 50% / 38% 100% no-repeat,
-      radial-gradient(closest-side, #ff6bb5, transparent) 32% 60% / 40% 100% no-repeat,
-      radial-gradient(closest-side, #8f7bff, transparent) 66% 60% / 40% 100% no-repeat,
-      radial-gradient(closest-side, #4db8ff, transparent) 100% 50% / 38% 100% no-repeat;
-    transition: opacity .3s; }
   #pager { position: fixed; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
     scrollbar-width: none; overscroll-behavior: none; }
   #pager::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; }
@@ -54,10 +47,9 @@
     width: min(calc(100% - 14px - var(--l) - var(--r)), 620px); height: var(--bar); padding: 4px; display: flex; gap: 2px;
     border-radius: 999px; background: var(--glass); border: 1px solid var(--edge);
     -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
-    box-shadow: 0 8px 28px rgba(30, 20, 80, .18), inset 0 1px 1px #fff, inset 0 -1px 2px rgba(120, 110, 200, .16);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18), inset 0 1px 1px #fff, 0 0 0 .5px rgba(0, 0, 0, .08);
     transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), opacity .25s; }
   .bare nav { transform: translate(-50%, 90px); opacity: 0; visibility: hidden; transition: transform .3s, opacity .2s, visibility 0s .3s; }
-  .bare .glow { opacity: 0; }
   #tabs { position: relative; flex: 1; display: flex; min-width: 0; }
   nav button { position: relative; flex: 1 1 0; min-width: 0; border: 0; border-radius: 999px; background: none; padding: 0;
     color: var(--ink); font: 600 12px/1 inherit; font-family: inherit; letter-spacing: -.04em; white-space: nowrap; cursor: pointer; }
@@ -65,14 +57,14 @@
   nav button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
   #tabs button[aria-current] { color: var(--blue); font-weight: 750; }
   #lens { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: rgba(255, 255, 255, .85);
-    box-shadow: 0 2px 9px rgba(30, 20, 80, .16), inset 0 0 0 .5px rgba(255, 255, 255, .9); transition: transform .42s cubic-bezier(.3, 1.3, .5, 1); }
+    box-shadow: 0 2px 9px rgba(0, 0, 0, .16), inset 0 0 0 .5px rgba(255, 255, 255, .9); transition: transform .42s cubic-bezier(.3, 1.3, .5, 1); }
   #big { flex: 0 0 46px; margin-left: 2px; background: var(--ink); color: #fff; }
   @media (min-width: 600px) { nav button { font-size: 14px; } #big { flex-basis: 64px; } }
 
   #toast { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--b) + var(--bar) + 18px); transform: translate(-50%, 14px) scale(.94);
     max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; font-size: 15px; font-weight: 650; letter-spacing: -.02em; text-align: center;
     background: rgba(255, 255, 255, .78); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
-    box-shadow: 0 10px 34px rgba(30, 20, 80, .2); opacity: 0; pointer-events: none; transition: opacity .22s, transform .35s cubic-bezier(.3, 1.3, .5, 1); }
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .2); opacity: 0; pointer-events: none; transition: opacity .22s, transform .35s cubic-bezier(.3, 1.3, .5, 1); }
   .bare #toast { bottom: calc(var(--b) + 18px); }
   #toast.on { opacity: 1; transform: translate(-50%, 0); }
   #toast b { margin-left: 7px; color: var(--blue); font-weight: 700; }
@@ -82,7 +74,6 @@
   </style>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
   <main id="pager" aria-label="악보"></main>
   <nav aria-label="곡 고르기"><div id="tabs"><span id="lens" aria-hidden="true"></span></div><button id="big" type="button">크게</button></nav>
   <div id="toast" role="status"></div>
