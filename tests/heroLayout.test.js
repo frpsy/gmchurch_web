@@ -29,6 +29,15 @@ describe('페이지 히어로', () => {
         expect(rules.join('')).toContain('background: var(--white)');
     });
 
+    it('휴대폰은 제목과 목차를 흰 카드 한 장으로 묶고, 목차는 머리글에 붙은 뒤에만 바탕을 깐다(2026-12-31)', () => {
+        const css = read('style.css');
+        const cards = css.slice(css.indexOf('휴대폰 하위 쪽: 제목도 구역도'));
+        expect(cards).toContain('@media screen and (max-width: 768px)');
+        expect(cards).toMatch(/\.page-hero::before \{[^}]*border-radius: 28px;[^}]*background: var\(--white\)/);
+        expect(cards).toContain('#main-nav:not(.tabs-stuck) ~ main .gc-page-nav { background: none;');
+        expect(read('app.js')).toContain("classList.toggle('tabs-stuck'");
+    });
+
     it.each(heroPages)('%s: 페이지 안 탭은 히어로 바로 아래에 있다', file => {
         const html = read(file);
         const nav = html.indexOf('<nav class="gc-page-nav"');
