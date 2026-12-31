@@ -4371,27 +4371,27 @@ const SundaysRenderer = {
 
     /* 성서 본문 참조 → 공동번역(COG) 온라인 성서 URL. 첫 장·절로 이동 */
     _bibleBooks: {
-        '창세':'gen','출애굽기':'exo','출애굽':'exo','탈출':'exo','레위':'lev','민수':'num','신명기':'deu','신명':'deu',
-        '여호수아':'jos','판관기':'jdg','판관':'jdg','룻기':'rut',
-        '사무엘상':'1sa','사무엘하':'2sa','열왕기상':'1ki','열왕기하':'2ki',
-        '역대상':'1ch','역대하':'2ch','에즈라':'ezr','느헤미야':'neh','에스델':'est','에스더':'est',
-        '욥기':'job','시편':'psa','잠언':'pro','전도서':'ecc','아가':'sng',
-        '이사야':'isa','예레미야':'jer','애가':'lam','에제키엘':'ezk','에스겔':'ezk','다니엘':'dan',
-        '호세아':'hos','요엘':'jol','아모스':'amo','오바댜':'oba','요나':'jon','미가':'mic',
-        '나훔':'nam','하박국':'hab','스바니야':'zep','스바냐':'zep','학개':'hag','즈가리야':'zec','스가랴':'zec','말라기':'mal',
-        '마태':'mat','마가':'mrk','마르코':'mrk','마르':'mrk','누가':'luk','루가':'luk','요한1서':'1jn','요한2서':'2jn','요한3서':'3jn',
-        '요한일서':'1jn','요한이서':'2jn','요한삼서':'3jn','요한':'jhn','사도행전':'act',
-        '로마':'rom','고린토전서':'1co','고린토전':'1co','고린도전':'1co','고린토후서':'2co','고린토후':'2co','고린도후':'2co',
+        '창세':'gen','출애굽기':'exod','출애굽':'exod','탈출':'exod','레위':'lev','민수':'num','신명기':'deut','신명':'deut',
+        '여호수아':'josh','판관기':'judg','판관':'judg','룻기':'ruth',
+        '사무엘상':'1sam','사무엘하':'2sam','열왕기상':'1kgs','열왕기하':'2kgs',
+        '역대상':'1chr','역대하':'2chr','에즈라':'ezra','느헤미야':'neh','에스델':'esth','에스더':'esth',
+        '욥기':'job','시편':'ps','잠언':'prov','전도서':'eccl','아가':'song',
+        '이사야':'isa','예레미야':'jer','애가':'lam','에제키엘':'ezek','에스겔':'ezek','다니엘':'dan',
+        '호세아':'hos','요엘':'joel','아모스':'amos','오바댜':'obad','요나':'jonah','미가':'mic',
+        '나훔':'nah','하박국':'hab','스바니야':'zeph','스바냐':'zeph','학개':'hag','즈가리야':'zech','스가랴':'zech','말라기':'mal',
+        '마태':'matt','마가':'mark','마르코':'mark','마르':'mark','누가':'luke','루가':'luke','요한1서':'1john','요한2서':'2john','요한3서':'3john',
+        '요한일서':'1john','요한이서':'2john','요한삼서':'3john','요한':'john','사도행전':'acts',
+        '로마':'rom','고린토전서':'1cor','고린토전':'1cor','고린도전':'1cor','고린토후서':'2cor','고린토후':'2cor','고린도후':'2cor',
         '갈라디아':'gal','에페소':'eph','에베소':'eph',
-        '필립비':'php','빌립보':'php','골로사이':'col','골로새':'col',
-        '데살로니카전서':'1th','데살로니카후서':'2th','데살로니가전서':'1th','데살로니가후서':'2th','살전':'1th','살후':'2th',
-        '디모테오전서':'1ti','디모테오후서':'2ti','디모데전서':'1ti','디모데후서':'2ti','디도':'tit','빌레몬':'phm','필레몬':'phm','히브리':'heb',
-        '야고보':'jas','베드로전서':'1pe','베드로후서':'2pe','유다':'jud','묵시록':'rev','요한계시록':'rev',
+        '필립비':'phil','빌립보':'phil','골로사이':'col','골로새':'col',
+        '데살로니카전서':'1thess','데살로니카후서':'2thess','데살로니가전서':'1thess','데살로니가후서':'2thess','살전':'1thess','살후':'2thess',
+        '디모테오전서':'1tim','디모테오후서':'2tim','디모데전서':'1tim','디모데후서':'2tim','디도':'titus','빌레몬':'phlm','필레몬':'phlm','히브리':'heb',
+        '야고보':'jas','베드로전서':'1pet','베드로후서':'2pet','유다':'jude','묵시록':'rev','요한계시록':'rev',
         // 공동번역 약어(설교 봉독 표기)
-        '열왕상':'1ki','열왕하':'2ki','이사':'isa','예레':'jer','에제':'ezk','다니':'dan',
-        '사도':'act','1고린':'1co','2고린':'2co','갈라':'gal','에페':'eph','필립':'php','골로':'col',
-        '1데살':'1th','2데살':'2th','1디모':'1ti','2디모':'2ti','히브':'heb','야고':'jas',
-        '1베드':'1pe','2베드':'2pe','1요한':'1jn','2요한':'2jn','3요한':'3jn','묵시':'rev'
+        '열왕상':'1kgs','열왕하':'2kgs','이사':'isa','예레':'jer','에제':'ezek','다니':'dan',
+        '사도':'acts','1고린':'1cor','2고린':'2cor','갈라':'gal','에페':'eph','필립':'phil','골로':'col',
+        '1데살':'1thess','2데살':'2thess','1디모':'1tim','2디모':'2tim','히브':'heb','야고':'jas',
+        '1베드':'1pet','2베드':'2pet','1요한':'1john','2요한':'2john','3요한':'3john','묵시':'rev'
     },
     _bibleUrl(ref) {
         if (!ref) return null;
@@ -4402,11 +4402,15 @@ const SundaysRenderer = {
             if (r.startsWith(key) && (!name || key.length > name.length)) name = key;
         }
         if (!name) return null;
-        const m = r.slice(name.length).trim().match(/^(\d+)(?::(\d+))?/);
+        const m = r.slice(name.length).trim().match(/^(\d+)(?::([\d\s,\-–~]+))?(:)?/);
         if (!m) return null;
-        let url = 'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=COG'
-                + '&book=' + this._bibleBooks[name] + '&chap=' + m[1];
-        if (m[2]) url += '&sec=' + m[2];
+        let url = 'https://viamedia.anglican.kr/' + this._bibleBooks[name] + '/' + m[1];
+        if (m[2]) {
+            // 장을 넘는 범위(52:13-53:12)는 첫 절만 짚는다
+            const verses = m[3] ? String(parseInt(m[2], 10))
+                : m[2].replace(/\s/g, '').replace(/[–~]/g, '-').replace(/[,\-]+$/, '');
+            url += '/' + verses;
+        }
         return url;
     },
     _refLink(ref) {
