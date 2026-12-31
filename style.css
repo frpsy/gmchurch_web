@@ -6988,3 +6988,29 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     /* 교회력 「현재 절기」: 안쪽 여백을 다른 카드와 같은 20px로 */
     .sundays-season-hero { padding: 1.5rem 1.25rem; }
 }
+
+/* 휴대폰 카드 리듬(2026-12-31 사용자 지시 「카드 간격이랑 안쪽 여백도 통일」).
+   누르는 목록과 번호 붙은 짧은 항목 사이는 12px, 글을 읽는 설명 카드 사이는 20px, 카드 안쪽 좌우 여백은 모두 20px.
+   새 카드도 이 값을 쓴다. PC는 바꾸지 않는다. */
+@media screen and (max-width: 768px) {
+    .resource-grid.resource-grid--hub,
+    .liturgy-guide--brand .resource-grid.resource-grid { gap: 0.75rem; }
+    .anglican-korea-text .iona-link-card + .iona-link-card { margin-top: 0.75rem; }
+
+    .page-hero ~ * :is(.grid, .emmaus-join-grid, .emmaus-stages, .liturgy-steps) { row-gap: 1.25rem; }
+    .clergy-card + .clergy-card,
+    .officer-card + .officer-card,
+    .group-card + .group-card,
+    .info-card--wide + .info-card--wide { margin-top: 1.25rem; }
+    .philosophy-intro { margin-bottom: 1.25rem; }
+
+    .philosophy-intro, .church-mottoes > div, .philosophy-closing,
+    .story-value, .space-item, .liturgy-step, .weekly-prayer, .hope-prayer, .bank-card,
+    #press-table .press-item, .section#resources .resource-card,
+    .resource-grid:not(.season-cards) .resource-card,
+    .sermon-card--feature .sermon-card-link,
+    .video-info, .faq-q, .faq-a, .bulletin-row, .sermon-list .bulletin-row { padding-inline: 1.25rem; }
+    .links-card { padding-left: 1.25rem; }
+    .resource-grid.resource-grid--hub a.resource-card { padding-right: 2.5rem; }
+    .resource-grid--hub a.resource-card::after { right: 1.25rem; }
+}
