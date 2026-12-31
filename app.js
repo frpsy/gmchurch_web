@@ -2916,7 +2916,7 @@ const HeroPictures = {
 
     _source(file) {
         if (file === 'index.html') return {
-            sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px',
+            sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, 800px',
             srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign3-${w}.webp ${w}w`).join(', '),
         };
         return null;
