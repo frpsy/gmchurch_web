@@ -38,6 +38,7 @@
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
     --bar-glass-on: rgba(220, 220, 220, 0.88);   /* 화면을 내린 상단바. 흰 바탕(#fff)·회색 구역(#f5f5f5)뿐 아니라 회색 버튼(#ececec)과도 구분된다. 235일 때는 버튼과 한 덩어리로 보였다(2026-12-31) */
+    --bar-solid:    #e6e6e6;   /* 회색 구역 위에서 보이는 상단바 색. 푸터가 써서 위아래가 짝이 된다(2026-12-31 사용자 지시) */
     --bar-pill:     #ffffff;   /* 회색 유리 위의 지금 위치 알약 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
@@ -3506,7 +3507,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 /* ── Footer ──────────────────────────────────────────────── */
 #main-footer {
-    background: var(--green-light);
+    background: var(--bar-solid);
     color: var(--text-muted);
     padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.25rem, 2.5vw, 2rem);
     text-align: start;
@@ -4716,6 +4717,7 @@ html[data-theme="dark"] {
     --text-muted:   #abaaa9;
     --heading:      #f3f2f2;
     --bar-glass-on: rgba(52, 52, 52, 0.88);
+    --bar-solid:    #303030;
     --bar-pill:     #4a4949;
     /* Borders */
     --border:       #373636;
