@@ -6974,24 +6974,23 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
    설교 원고는 제목 띠(.page-hero)가 없어 읽는 모양 그대로다. 인쇄는 종이 흰색을 쓰므로 화면에만 건다. */
 @media screen and (max-width: 768px) {
     main:has(.page-hero) {
-        --sheet-top: calc(var(--nav-h) + 0.75rem);
         --card: var(--cream);
-        background: linear-gradient(var(--white), var(--white)) no-repeat 0 calc(var(--sheet-top) + 28px);
+        background: linear-gradient(var(--white), var(--white)) no-repeat 0 calc(var(--nav-h) + var(--radius-card));   /* 상단바와 틈을 두면 회색이 이어져 상단바가 두꺼워 보인다(2026-12-31) */
     }
     html[data-theme="dark"] main:has(.page-hero) { --card: var(--green-light); }
     .page-hero, .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) {
         position: relative;
         isolation: isolate;
-        padding: calc(var(--nav-h) + 2rem) 1.25rem 1.25rem;
+        padding: calc(var(--nav-h) + 1.5rem) 1.25rem 1.25rem;
         background: none;
         box-shadow: none;
     }
     .page-hero::before {
         content: "";
         position: absolute;
-        inset: var(--sheet-top) 0 0;
+        inset: var(--nav-h) 0 0;
         z-index: -1;
-        border-radius: 28px 28px 0 0;
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
         background: var(--white);
     }
     .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) { padding-bottom: 0.375rem; }
@@ -7005,7 +7004,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .gc-page-nav + #worship-services > .section:first-child { padding-top: 1.25rem; }
 
     /* 화살표는 제목 줄에 맞춘다 */
-    .hero-arrow { top: calc(var(--nav-h) + 2rem + 2.25rem * var(--lh-tight) / 2 - 22px); }
+    .hero-arrow { top: calc(var(--nav-h) + 1.5rem + 2.25rem * var(--lh-tight) / 2 - 22px); }
     .hero-arrow--prev { left: 1.25rem; }
     .hero-arrow--next { right: 1.25rem; }
     .page-hero.is-pulling, .page-hero.is-pulling:has(+ :is(.gc-page-nav, .side-nav-host)) { box-shadow: none; }
