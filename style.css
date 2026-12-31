@@ -1629,18 +1629,25 @@ html[data-theme="dark"] .lit-current-tag {
 .section--white { background: var(--white); }
 
 #main-nav {
-    background: var(--bar-solid);
+    /* 보이는 회색은 아래 ::before가 칠한다. 아이폰 사파리는 여기 적힌 바탕색으로 시계 자리를 칠하므로 흰색을 적어 두되,
+       background-clip: text로 상단바에는 그려지지 않게 해 유리가 뒤를 비추게 한다(2026-12-31 사용자 지시, 애플 참고) */
+    background: var(--white);
+    -webkit-background-clip: text;
+    background-clip: text;
     border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
+}
+#main-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bar-solid);
 }
 /* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
    흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    #main-nav:not(.mega-open) { background: var(--bar-glass-on); }   /* 색은 머리글에 직접 둔다. 아이폰 사파리가 이 색으로 맨 윗줄(시계 자리)을 칠한다 */
     #main-nav:not(.mega-open)::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
+        background: var(--bar-glass-on);
         -webkit-backdrop-filter: saturate(180%) blur(18px);
         backdrop-filter: saturate(180%) blur(18px);
     }

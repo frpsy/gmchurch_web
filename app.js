@@ -260,7 +260,7 @@ const NavRenderer = {
                 <div class="nav-actions">
                     <button class="nav-lang" data-lang-toggle type="button" translate="no" lang="${isEnglish() ? 'ko' : 'en'}"${isEnglish() ? '' : ' aria-label="English (EN)"'}>${isEnglish() ? '한국어' : 'EN'}</button>
                     <button class="nav-menu-trigger" id="nav-menu-trigger" aria-label="전체 메뉴 보기 및 검색" aria-haspopup="dialog">
-                        <svg class="icon-search" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
+                        <svg class="icon-search" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="6.45" cy="6.45" r="5.85" stroke-width="1.2"/><path d="M10.9 10.9l4.25 4.25" stroke-width="1.7"/></g></svg>
                         <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 5h18M2 12h18M2 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     </button>
                     <button class="nav-toggle" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
@@ -281,11 +281,9 @@ const NavRenderer = {
         header.classList.toggle('bar-instant', !UserScroll.active);
     },
 
-    // 휴대폰 맨 윗줄(시계 자리)을 상단바와 같은 색으로 맞춘다. 전체 메뉴가 열리면 그 바탕색이다. 상단바 값은 style.css --bar-glass-on을 흰·검은 바탕에 얹은 색이다
+    // 휴대폰 맨 윗줄(시계 자리)은 상단바가 아니라 쪽 바탕(style.css --white)과 같은 색이다(2026-12-31 사용자 지시, 애플 참고)
     syncBarColor() {
-        const dark = document.documentElement.dataset.theme === 'dark';
-        const glass = !document.querySelector('.menu-overlay.is-open');
-        const color = glass ? (dark ? '#313131' : '#f6f6f6') : (dark ? '#1e1e1e' : '#ffffff');
+        const color = document.documentElement.dataset.theme === 'dark' ? '#1e1e1e' : '#ffffff';
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta && meta.content !== color) meta.content = color;
     },
@@ -5713,7 +5711,7 @@ const MenuOverlay = {
                 <div class="menu-overlay-bar">
                     <a href="index.html" class="menu-overlay-logo" aria-label="${CHURCH_DATA.info.name}">${brandLockup()}</a>
                     <div class="menu-search-box">
-                        <svg class="menu-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
+                        <svg class="menu-search-icon" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="6.45" cy="6.45" r="5.85" stroke-width="1.2"/><path d="M10.9 10.9l4.25 4.25" stroke-width="1.7"/></g></svg>
                         <input id="menu-search-input" class="menu-search-input" type="search" inputmode="search"
                                placeholder="메뉴·내용 검색" autocomplete="off" aria-label="메뉴 검색">
                     </div>
@@ -6132,7 +6130,6 @@ const MenuOverlay = {
         this._used = true;
         this._overlay.classList.remove('is-ready');
         this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
-        NavRenderer.syncBarColor();
         this._overlay.setAttribute('aria-hidden', 'false');
         this._trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
@@ -6165,7 +6162,6 @@ const MenuOverlay = {
         this._overlay.classList.toggle('is-gone', gone);
         setTimeout(() => { if (this._used && !this._overlay.classList.contains('is-open')) this._reset(); }, 300);   // 사라지는 동안에는 그대로 둔다
         this._overlay.classList.remove('is-open', 'is-entering');
-        NavRenderer.syncBarColor();
         this._overlay.setAttribute('aria-hidden', 'true');
         this._trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';

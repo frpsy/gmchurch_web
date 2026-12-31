@@ -66,17 +66,18 @@ describe('회색 유리 상단바(2026-12-31 사용자 확정)', () => {
     const css = read('style.css');
 
     it('맨 위에서부터 선 없이 회색 유리다', () => {
-        expect(css).toContain('#main-nav:not(.mega-open) { background: var(--bar-glass-on); }');
+        expect(css).toContain('#main-nav:not(.mega-open)::before {\n        background: var(--bar-glass-on);');
         expect(css).not.toContain('.scrolled');
         expect(css).toMatch(/#main-nav\.has-page-title ~ main \.gc-page-nav \{ background-color: var\(--bar-glass-on\); \}/);
         expect(css).not.toContain('#main-nav::after');
         expect(css).toContain('#main-nav.bar-instant, ');
     });
 
-    it('휴대폰 맨 윗줄 색도 상단바를 따라 바뀐다', () => {
+    it('휴대폰 맨 윗줄은 쪽 바탕과 같은 흰색이다', () => {
         const app = read('app.js');
-        expect(app).toContain("glass ? (dark ? '#313131' : '#f6f6f6') : (dark ? '#1e1e1e' : '#ffffff')");
-        expect(app.match(/syncBarColor\(\);/g)).toHaveLength(3);   // 화면 모드, 메뉴 열기·닫기
+        expect(app).toContain("dataset.theme === 'dark' ? '#1e1e1e' : '#ffffff'");
+        expect(css).toMatch(/#main-nav \{[^}]*background: var\(--white\);\s*-webkit-background-clip: text;\s*background-clip: text;/);
+        expect(app.match(/syncBarColor\(\);/g)).toHaveLength(1);   // 화면 모드
     });
 
     it('유리 색과 알약 색은 밝은 화면과 어두운 화면에 따로 있다', () => {
