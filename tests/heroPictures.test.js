@@ -33,7 +33,7 @@ describe('갈 쪽의 첫 화면 그림 미리 받기', () => {
         expect(Object.keys(inHtml)).toEqual(['index.html']);   // 하위 쪽은 그림이 없다(2026-12-26)
         for (const [file, [srcset, sizes]] of Object.entries(inHtml)) {
             pictures.warm(file);
-            expect([made.at(-1).srcset.replaceAll('church-night', 'church-day'), made.at(-1).sizes], file).toEqual([srcset, sizes]);
+            expect([made.at(-1).srcset.replaceAll(/church-(dawn|night)/g, 'church-day'), made.at(-1).sizes], file).toEqual([srcset, sizes]);
         }
     });
 

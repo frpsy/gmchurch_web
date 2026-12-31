@@ -2687,26 +2687,28 @@ const SwipePageTransition = {
 
 SwipePageTransition.init();
 
-/* ── ChurchSky — 홈 첫 화면 건물 그림을 해가 떠 있으면 낮, 지면 밤으로 바꾼다(2026-12-24 사용자 지시) ── */
+/* ── ChurchSky — 홈 첫 화면 건물 그림을 새벽·낮·밤으로 바꾼다(2026-12-24, 새벽은 2026-12-31 사용자 지시) ── */
 // 새 성당 자리에서 본 해의 높이를 계산하므로 계절마다 다른 일출·일몰을 따르고, 보는 사람의 시간대와 상관없다.
 // index.html 머리의 짧은 스크립트가 같은 계산으로 첫 그림을 고른다. 계산을 바꾸면 양쪽을 함께 고친다(tests/churchSky.test.js).
 const ChurchSky = {
-    isNight(time) {
+    // 새벽(dawn)은 오전에 해 높이가 -6°~6°인 동안이다. 해 뜨기 30분쯤 전부터 뜬 뒤 40분쯤까지다.
+    phase(time) {
         const r = Math.PI / 180, d = time / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r;
         const l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r;
         const dec = Math.asin(Math.sin(e) * Math.sin(l)), ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
         const h = (280.4606 + 360.9856473 * d + 126.82) * r - ra, lat = 37.46 * r;
-        return Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h) < -.01454;
+        const up = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h);
+        return Math.sin(h) < 0 && Math.abs(up) < .10453 ? 'dawn' : up < -.01454 ? 'night' : 'day';
     },
 
     // 아직 화면에 없는 문서(PageSwitch가 받은 쪽)는 바로 바꾼다.
     apply(root, time = Date.now()) {
         const img = root.querySelector?.('.home-hero-image');
         if (!img) return;
-        const sky = this.isNight(time) ? 'night' : 'day';
+        const sky = this.phase(time);
         for (const name of ['srcset', 'src']) {
             const now = img.getAttribute(name);
-            if (now) img.setAttribute(name, now.replace(/church-(?:day|night)-/g, `church-${sky}-`));
+            if (now) img.setAttribute(name, now.replace(/church-(?:dawn|day|night)-/g, `church-${sky}-`));
         }
         img.removeAttribute('loading');
     },
@@ -2715,11 +2717,11 @@ const ChurchSky = {
     _loading: null,
     async refresh(time = Date.now()) {
         const img = document.querySelector('.home-hero-image');
-        const sky = this.isNight(time) ? 'night' : 'day';
+        const sky = this.phase(time);
         if (!img || this._loading || img.getAttribute('srcset').includes(`church-${sky}-`)) return;
         const next = this._loading = new Image();
         next.sizes = img.getAttribute('sizes');
-        next.srcset = img.getAttribute('srcset').replace(/church-(?:day|night)-/g, `church-${sky}-`);
+        next.srcset = img.getAttribute('srcset').replace(/church-(?:dawn|day|night)-/g, `church-${sky}-`);
         try {
             await next.decode();
             for (const { name, value } of img.attributes) if (!['src', 'srcset', 'sizes'].includes(name)) next.setAttribute(name, value);
@@ -2728,7 +2730,7 @@ const ChurchSky = {
         finally { this._loading = null; }
     },
 
-    // 열어 둔 화면도 해가 지면 바뀐다. 다른 앱에 다녀오거나 뒤로 가기로 돌아왔을 때는 바로 맞춘다.
+    // 열어 둔 화면도 해가 뜨고 지면 바뀐다. 다른 앱에 다녀오거나 뒤로 가기로 돌아왔을 때는 바로 맞춘다.
     init() {
         const update = () => { if (!document.hidden) this.refresh(); };
         setInterval(update, 60000);
@@ -2920,7 +2922,7 @@ const HeroPictures = {
     _source(file) {
         if (file === 'index.html') return {
             sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px',
-            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.isNight(Date.now()) ? 'night' : 'day'}-sign2-${w}.webp ${w}w`).join(', '),
+            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign3-${w}.webp ${w}w`).join(', '),
         };
         return null;
     },
