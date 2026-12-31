@@ -260,6 +260,7 @@ const NavRenderer = {
                 </a>
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
+                    <button class="nav-lang" data-lang-toggle type="button" translate="no" lang="${isEnglish() ? 'ko' : 'en'}"${isEnglish() ? '' : ' aria-label="English (EN)"'}>${isEnglish() ? '한국어' : 'EN'}</button>
                     <button class="nav-menu-trigger" id="nav-menu-trigger" aria-label="전체 메뉴 보기 및 검색" aria-haspopup="dialog">
                         <svg class="icon-search" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
                         <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 5h18M2 12h18M2 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -321,7 +322,9 @@ const NavRenderer = {
 
     // 영어·한국어 전환(2026-12-31 사용자 지시). 고른 값을 저장하고 쪽을 새로 읽는다
     _bindLang() {
-        document.getElementById('nav-lang-toggle')?.addEventListener('click', () => {
+        // 메뉴바(PC)·전체 메뉴·푸터의 단추가 모두 같은 일을 한다. 푸터는 쪽마다 다시 그리므로 문서에서 받는다
+        document.addEventListener('click', e => {
+            if (!e.target.closest?.('[data-lang-toggle]')) return;
             try { isEnglish() ? localStorage.removeItem('gm-lang') : localStorage.setItem('gm-lang', 'en'); } catch (e) { return; /* 저장소 차단 */ }
             location.reload();
         });
@@ -563,6 +566,7 @@ const FooterRenderer = {
                     <nav class="footer-bottom-links" aria-label="하단 안내">
                         <a href="giving.html" class="footer-privacy-link">헌금 안내</a>
                         <a href="privacy.html" class="footer-privacy-link">개인정보 처리방침</a>
+                        <button class="footer-privacy-link footer-lang" data-lang-toggle type="button" translate="no" lang="${isEnglish() ? 'ko' : 'en'}">${isEnglish() ? '한국어' : 'English'}</button>
                     </nav>
                 </div>
             </div>
@@ -2690,26 +2694,28 @@ const SwipePageTransition = {
 
 SwipePageTransition.init();
 
-/* ── ChurchSky — 홈 첫 화면 건물 그림을 해가 떠 있으면 낮, 지면 밤으로 바꾼다(2026-12-24 사용자 지시) ── */
+/* ── ChurchSky — 홈 첫 화면 건물 그림을 새벽·낮·밤으로 바꾼다(2026-12-24, 새벽은 2026-12-31 사용자 지시) ── */
 // 새 성당 자리에서 본 해의 높이를 계산하므로 계절마다 다른 일출·일몰을 따르고, 보는 사람의 시간대와 상관없다.
 // index.html 머리의 짧은 스크립트가 같은 계산으로 첫 그림을 고른다. 계산을 바꾸면 양쪽을 함께 고친다(tests/churchSky.test.js).
 const ChurchSky = {
-    isNight(time) {
+    // 새벽(dawn)은 오전에 해 높이가 -6°~6°인 동안이다. 해 뜨기 30분쯤 전부터 뜬 뒤 40분쯤까지다.
+    phase(time) {
         const r = Math.PI / 180, d = time / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r;
         const l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r;
         const dec = Math.asin(Math.sin(e) * Math.sin(l)), ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
         const h = (280.4606 + 360.9856473 * d + 126.82) * r - ra, lat = 37.46 * r;
-        return Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h) < -.01454;
+        const up = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(h);
+        return Math.sin(h) < 0 && Math.abs(up) < .10453 ? 'dawn' : up < -.01454 ? 'night' : 'day';
     },
 
     // 아직 화면에 없는 문서(PageSwitch가 받은 쪽)는 바로 바꾼다.
     apply(root, time = Date.now()) {
         const img = root.querySelector?.('.home-hero-image');
         if (!img) return;
-        const sky = this.isNight(time) ? 'night' : 'day';
+        const sky = this.phase(time);
         for (const name of ['srcset', 'src']) {
             const now = img.getAttribute(name);
-            if (now) img.setAttribute(name, now.replace(/church-(?:day|night)-/g, `church-${sky}-`));
+            if (now) img.setAttribute(name, now.replace(/church-(?:dawn|day|night)-/g, `church-${sky}-`));
         }
         img.removeAttribute('loading');
     },
@@ -2718,11 +2724,11 @@ const ChurchSky = {
     _loading: null,
     async refresh(time = Date.now()) {
         const img = document.querySelector('.home-hero-image');
-        const sky = this.isNight(time) ? 'night' : 'day';
+        const sky = this.phase(time);
         if (!img || this._loading || img.getAttribute('srcset').includes(`church-${sky}-`)) return;
         const next = this._loading = new Image();
         next.sizes = img.getAttribute('sizes');
-        next.srcset = img.getAttribute('srcset').replace(/church-(?:day|night)-/g, `church-${sky}-`);
+        next.srcset = img.getAttribute('srcset').replace(/church-(?:dawn|day|night)-/g, `church-${sky}-`);
         try {
             await next.decode();
             for (const { name, value } of img.attributes) if (!['src', 'srcset', 'sizes'].includes(name)) next.setAttribute(name, value);
@@ -2731,7 +2737,7 @@ const ChurchSky = {
         finally { this._loading = null; }
     },
 
-    // 열어 둔 화면도 해가 지면 바뀐다. 다른 앱에 다녀오거나 뒤로 가기로 돌아왔을 때는 바로 맞춘다.
+    // 열어 둔 화면도 해가 뜨고 지면 바뀐다. 다른 앱에 다녀오거나 뒤로 가기로 돌아왔을 때는 바로 맞춘다.
     init() {
         const update = () => { if (!document.hidden) this.refresh(); };
         setInterval(update, 60000);
@@ -2923,7 +2929,7 @@ const HeroPictures = {
     _source(file) {
         if (file === 'index.html') return {
             sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px',
-            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.isNight(Date.now()) ? 'night' : 'day'}-sign2-${w}.webp ${w}w`).join(', '),
+            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign3-${w}.webp ${w}w`).join(', '),
         };
         return null;
     },
@@ -5736,7 +5742,7 @@ const MenuOverlay = {
                         <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                         <span class="nav-theme-label">다크 모드</span>
                     </button>
-                    <button class="nav-theme-toggle" id="nav-lang-toggle" type="button" lang="${isEnglish() ? 'ko' : 'en'}">
+                    <button class="nav-theme-toggle" id="nav-lang-toggle" data-lang-toggle type="button" lang="${isEnglish() ? 'ko' : 'en'}">
                         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.8 12h16.4M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                         <span translate="no">${isEnglish() ? '한국어' : 'English'}</span>
                     </button>
@@ -5962,13 +5968,38 @@ const MenuOverlay = {
         ));
     },
 
+    // 자음만 친 말(「ㄹㄱ」)이면 첫소리 줄로, 아니면 빈 글자로 돌려준다. 자판이 「ㄺ」처럼 합친 겹자음은 푼다(2026-12-31 사용자 지시)
+    _chosung(query) {
+        const pairs = { ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ' };
+        const q = query.replace(/\s+/g, '').replace(/[ㄱ-ㅎ]/g, c => pairs[c] || c);
+        return /^[ㄱ-ㅎ]+$/.test(q) ? q : '';
+    },
+
+    // 첫소리 줄이 낱말 첫머리부터 이어지는 자리 [시작, 끝]. 띄어쓰기는 건너뛴다(「ㄱㅎㄹㄱ」→「교회 로고」)
+    _chosungRange(text, cho) {
+        const first = c => (c >= '가' && c <= '힣' ? 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c.charCodeAt(0) - 0xac00) / 588)] : '');
+        for (let i = 0; i < text.length; i++) {
+            if (first(text[i]) !== cho[0] || i && /[\p{L}\p{N}]/u.test(text[i - 1])) continue;
+            let at = i, n = 0;
+            for (; at < text.length && n < cho.length; at++) {
+                if (/[\s·]/.test(text[at])) continue;
+                if (first(text[at]) !== cho[n]) break;
+                n++;
+            }
+            if (n === cho.length) return [i, at];
+        }
+        return null;
+    },
+
     // 검색어와 일치하는 부분을 <mark>로 강조 (텍스트·검색어 모두 이스케이프)
     _highlight(text, query) {
+        const cho = this._chosung(query);
         const i = text.toLowerCase().indexOf(query.toLowerCase());
-        if (i < 0) return this._escape(text);
-        return this._escape(text.slice(0, i))
-            + '<mark>' + this._escape(text.slice(i, i + query.length)) + '</mark>'
-            + this._escape(text.slice(i + query.length));
+        const range = cho ? this._chosungRange(text, cho) : i < 0 ? null : [i, i + query.length];
+        if (!range) return this._escape(text);
+        return this._escape(text.slice(0, range[0]))
+            + '<mark>' + this._escape(text.slice(...range)) + '</mark>'
+            + this._escape(text.slice(range[1]));
     },
 
     // 본문 일치 위치 주변을 발췌해 강조 (라벨/그룹 일치 시에는 미표시)
@@ -5993,6 +6024,16 @@ const MenuOverlay = {
 
     _find(q) {
         const ql = q.toLowerCase();
+        const cho = this._chosung(q);
+        if (cho) {   // 자음만 치면 제목과 찾는 말에서만 찾는다. 본문까지 보면 엉뚱한 결과가 넘친다
+            // 제목의 맨 앞에서 맞으면 먼저, 그다음 제목 속 낱말, 그다음 찾는 말
+            const at = text => (text && this._chosungRange(text, cho) || [-1])[0];
+            return this._index.map(item => {
+                const label = at(item.ko || item.label);
+                return { item, inLabel: label >= 0, inGroup: false, inKeys: at(item.keys) >= 0, atStart: label === 0 };
+            }).filter(h => h.inLabel || h.inKeys)
+                .sort((a, b) => (b.atStart - a.atStart) || (b.inLabel - a.inLabel));
+        }
         // 「예배시간」처럼 붙여 쓰거나 「gfs」처럼 점을 빼고 써도 찾는다
         const squash = t => t.toLowerCase().replace(/[\s.·\u2060]+/g, '');
         const match = (item, word) => {

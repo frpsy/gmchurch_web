@@ -1,4 +1,4 @@
-// 홈 첫 화면 건물 그림의 낮·밤 전환(2026-12-24 사용자 지시)
+// 홈 첫 화면 건물 그림의 새벽·낮·밤 전환(2026-12-24, 새벽은 2026-12-31 사용자 지시)
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -16,10 +16,10 @@ function runHead(time) {
     const context = { Date: { now: () => time }, Image: class {} };
     context.window = context;
     vm.runInNewContext(inline, context);
-    return { night: context.churchNight, pic: context.churchPic };
+    return { sky: context.churchSky, pic: context.churchPic };
 }
 
-describe('해 지는 시각', () => {
+describe('해 뜨고 지는 시각', () => {
     // 부천·서울의 일출·일몰(분 단위 반올림)에서 10분 앞뒤를 본다
     it.each([
         ['2026-12-24', '07:44', '17:19'],
@@ -27,14 +27,16 @@ describe('해 지는 시각', () => {
         ['2027-06-21', '05:11', '19:57'],
         ['2027-09-23', '06:20', '18:28'],
     ])('%s: %s에 뜨고 %s에 진다', (day, rise, set) => {
-        const at = (hm, min) => ChurchSky.isNight(kst(`${day}T${hm}:00`) + min * 60000);
-        expect([at(rise, -10), at(rise, 10), at(set, -10), at(set, 10)]).toEqual([true, false, false, true]);
+        const at = (hm, min) => ChurchSky.phase(kst(`${day}T${hm}:00`) + min * 60000);
+        // 새벽은 해 뜨기 30분쯤 전부터 뜬 뒤 40분쯤까지. 저녁에는 새벽 그림이 나오지 않는다
+        expect([-50, -20, 0, 25, 60].map(m => at(rise, m))).toEqual(['night', 'dawn', 'dawn', 'dawn', 'day']);
+        expect([-10, 10].map(m => at(set, m))).toEqual(['day', 'night']);
     });
 
     it('index.html 머리 스크립트가 app.js와 같은 판단을 한다', () => {
         for (let i = 0; i < 2000; i++) {
             const time = kst('2026-12-24T00:00:00') + i * 263 * 60000;
-            expect(runHead(time).night, new Date(time).toISOString()).toBe(ChurchSky.isNight(time));
+            expect(runHead(time).sky, new Date(time).toISOString()).toBe(ChurchSky.phase(time));
         }
     });
 });
@@ -47,13 +49,16 @@ describe('그림 바꾸기', () => {
         return { map, getAttribute: n => map[n] ?? null, setAttribute: (n, v) => { map[n] = v; }, removeAttribute: n => { delete map[n]; } };
     };
 
-    it('밤에는 밤 그림, 낮에는 낮 그림으로 되돌아온다', () => {
+    it('밤, 새벽, 낮 차례로 그림이 바뀐다', () => {
         const img = image();
         const doc = { querySelector: () => img };
         ChurchSky.apply(doc, kst('2026-12-24T20:00:00'));
-        expect(img.map.src).toBe('images/hero/church-night-sign2-720.webp');
+        expect(img.map.src).toBe('images/hero/church-night-sign3-720.webp');
         expect(img.map.srcset).not.toContain('church-day');
         expect(img.map.loading).toBeUndefined();
+        ChurchSky.apply(doc, kst('2026-12-25T07:44:00'));
+        expect(img.map.src).toBe('images/hero/church-dawn-sign3-720.webp');
+        expect(img.map.srcset).not.toMatch(/church-(day|night)/);
         ChurchSky.apply(doc, kst('2026-12-25T11:00:00'));
         expect([img.map.src, img.map.srcset]).toEqual([attr('src'), attr('srcset')]);
     });
@@ -64,7 +69,9 @@ describe('그림 바꾸기', () => {
         expect(day.sizes).toBe(attr('sizes'));
         const night = runHead(kst('2026-12-24T20:00:00')).pic;
         expect(night.srcset).toBe(attr('srcset').replaceAll('church-day-', 'church-night-'));
-        for (const [src] of `${day.srcset} ${night.srcset}`.matchAll(/images\/\S+\.webp/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
+        const dawn = runHead(kst('2026-12-25T07:44:00')).pic;
+        expect(dawn.srcset).toBe(attr('srcset').replaceAll('church-day-', 'church-dawn-'));
+        for (const [src] of `${day.srcset} ${dawn.srcset} ${night.srcset}`.matchAll(/images\/\S+\.webp/g)) expect(existsSync(new URL(src, root)), src).toBe(true);
     });
 
     it('고르기 전에 낮 그림을 먼저 받지 않게 loading="lazy"로 두고, 받아 둔 그림으로 바로 바꿔 끼운다', () => {
