@@ -328,7 +328,9 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 .nav-logo-mark { width: 34px; flex-shrink: 0; }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
-.nav-logo-text { display: flex; flex-direction: column; gap: 4px; }
+.brand-wordmark { display: block; width: 200px; height: auto; }
+.brand-wordmark-sub { fill: var(--text-muted); }   /* 영문은 한글보다 연하게(2026-12-31 사용자 지시) */
+@media (max-width: 1099px) { .brand-wordmark { width: 176px; } }   /* 960px 영어 메뉴가 밀리지 않는 폭 */
 /* 휴대폰에서 제목이 머리글 뒤로 올라가면 교회 이름 자리에 그 쪽 제목을 보인다(app.js PageTitle, 2026-12-26 사용자 확정). 방패는 그대로 둔다 */
 .nav-page-title { display: none; }
 @media (max-width: 768px) {
@@ -353,8 +355,6 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { #main-nav :is(.nav-logo-text, .nav-page-title) { transition: none; } }
 /* 뒤로 가기·새로고침·쪽 바꾸기로 읽던 자리에 서면 글자를 미끄러뜨리지 않고 곧바로 바꾼다(app.js PageTitle·UserScroll, 2026-12-29) */
 #main-nav.page-title-instant :is(.nav-logo-text, .nav-page-title) { transition: none; }
-:is(.nav-logo, .menu-overlay-logo) .brand-denomination { width: 45px; }
-:is(.nav-logo, .menu-overlay-logo) .brand-name { width: 74px; }
 
 .nav-menu { display: flex; list-style: none; height: 100%; align-items: center; margin-left: auto; }
 
@@ -373,8 +373,6 @@ html:not(.is-pointing) .nav-menu-trigger:focus-visible { color: #fff; background
 .nav-menu-trigger svg { display: block; }
 /* 영어 화면(2026-12-31, i18n-en.js). 사전을 받아 바꾸기 전에 한국어가 먼저 보이지 않게 가린다 */
 html.en-pending body { visibility: hidden; }
-.nav-logo-en { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
-.nav-logo-en small { display: block; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0; }
 html[lang="en"] :is(.bus-trip > span:last-child, #new-church .btn-next--go) { white-space: normal; }
 html[lang="en"] #new-church .btn-next--go { max-width: 100%; }
 html[lang="en"] .photo-filter-btn { padding-inline: 0.75rem; }
