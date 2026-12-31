@@ -19,6 +19,25 @@ describe('성무일과 앱(daily-office)', () => {
     it('오프라인 저장 목록이 실제 파일과 맞는다', () => {
         const sw = read('sw.js');
         expect(sw).toContain(name);
-        expect(sw).toContain(crypto.createHash('md5').update(html).digest('hex'));
+        const files = [...sw.matchAll(/\{url:"([^"]+)",revision:(?:"([0-9a-f]{32})"|null)\}/g)];
+        expect(files.length).toBeGreaterThan(20);
+        for (const [, url, revision] of files) {
+            const body = fs.readFileSync(`daily-office/${url}`);
+            if (revision) expect(crypto.createHash('md5').update(body).digest('hex'), url).toBe(revision);
+        }
+    });
+    it('새 판을 넣어도 고친 버그가 돌아오지 않는다(2026-12-31)', () => {
+        const js = read(`assets/${name}`);
+        for (const [what, code] of [
+            ['뒤로 가기', 'addEventListener("popstate"'],
+            ['기도 중 새로고침 막기', 'history.state?.view==="office"?window.setTimeout(go,1e3)'],
+            ['낭독 중 선택 변경', 'new Event("stop-reading")'],
+            ['밤기도 둘째 기도 묶음', '/^이어서/.test(y.text)'],
+            ['낮기도 끝 응답', 'y.type==="rubric"||y.type==="versicle")m()'],
+            ['고친 글 바로 받기', '{cache:"no-cache"}'],
+        ]) expect(js, what).toContain(code);
+        expect(js, '요엘 3장').not.toContain('fromChapter:3,toChapter:4');
+        expect(js, '본문을 단추로 싸지 않기').not.toContain('눌러서 즐겨찾기·공유');
+        expect(read('sw.js'), '새 판은 신호를 받은 뒤 넘겨받기').toContain('t.data==="skip-waiting"&&self.skipWaiting()');
     });
 });

@@ -5,6 +5,11 @@
  *   ② 설정 화면의 「개인 기도용」 문구
  *   ③ 성서 본문 내려받기 빼기: 설정의 전체 내려받기 단추와, 읽은 장을 기기에 저장하던 기능(sw.js).
  *      이미 저장된 본문은 앱을 다시 열 때 지운다. 예식문·시편·성서정과는 그대로 오프라인에서 쓴다
+ *   ④~⑲ 쓰면서 막히던 곳(뒤로 가기·날짜 넘김·낭독·설치 안내 등). EDITS의 설명을 본다
+ * EDITS를 고쳤으면 이미 맞춘 파일이 아니라 원본에서 다시 만든다(지금 판의 원본은 커밋 9e61b409c):
+ *   rm daily-office/assets/index-*.js
+ *   git checkout 9e61b409c -- daily-office/assets daily-office/index.html daily-office/sw.js
+ * 자료(data/)만 고쳤을 때도 한 번 돌리면 sw.js의 지문이 맞춰진다.
  * 오프라인 저장(sw.js) 때문에 내용을 바꾸면 파일 이름과 index.html 지문도 함께 바꾼다.
  *
  * 사용: node scripts/prepare-daily-office.mjs   이미 맞춰져 있으면 아무것도 바꾸지 않는다 */
@@ -18,20 +23,129 @@ const EDITS = [
     ['{theme:"system",fontScale:', '{theme:"light",fontScale:'],
     ['개인 기도용으로 만든 앱입니다.', '광명교회 홈페이지에서 함께 쓰는 기도 앱입니다.'],
     ["f.jsxs(Il,{title:\"오프라인으로 쓰기\",hint:`예식문·시편·성서정과는 이미 기기에 저장되어 있습니다. 성서 본문 1,329장은 읽은 곳부터 저장되며, 여기서 한꺼번에 받아 둘 수도 있습니다.${h!==null?` (현재 ${h}장 저장됨)`:\"\"}`,children:[f.jsx(\"button\",{className:\"tap rounded-full border px-4 py-2 text-sm\",style:{borderColor:\"var(--control)\",color:\"var(--accent)\"},disabled:v!==null,onClick:async()=>{y(\"내려받는 중… 0%\");const g=await Xp(z=>y(`내려받는 중… ${Math.round(z.done/z.total*100)}% (${z.done}/${z.total})`));y(`${g.total}장을 모두 저장했습니다.`),m(await ih())},children:\"성서 본문 전체 내려받기 (약 10MB)\"}),v&&f.jsx(\"p\",{className:\"mt-2 text-sm\",style:{color:\"var(--ink-muted)\"},children:v})]})",
-     'f.jsx(Il,{title:"오프라인으로 쓰기",hint:"예식문·시편·성서정과는 인터넷이 닿지 않는 곳에서도 보실 수 있습니다. 성서 본문은 인터넷에 연결되어 있을 때 보입니다."})'],
+     'f.jsx(Il,{title:"오프라인으로 쓰기",hint:"예식문·시편·성서정과는 인터넷이 닿지 않는 곳에서도 보실 수 있습니다. 성서 본문은 인터넷에 연결되어 있을 때 보입니다.",children:!x1()&&f.jsx("button",{className:"btn",onClick:()=>window.dispatchEvent(new Event("show-install")),children:"홈 화면에 추가하기"})})'],
     // 인터넷이 끊기면 독서 자리에 「Failed to fetch」가 나오던 것
     ['verses:h,error:v.message}}', 'verses:h,error:v instanceof TypeError?"인터넷에 연결되면 성서 본문이 보입니다.":v.message}}'],
+    // ── 쓰면서 막히던 곳(2026-12-31 검수) ──
+    // ④ 성서 본문을 한 번 못 받으면 인터넷이 돌아와도 계속 안 보이던 것
+    ['Rm.set(c,i)),i}', 'Rm.set(c,i),i.catch(()=>Rm.delete(c))),i}'],
+    // 공식 서버가 json을 30일 캐시해, 고친 글이 늦게 보이던 것. 바뀌지 않은 파일은 304로 끝난다
+    ['fetch(`${M0}/${c}`)', 'fetch(`${M0}/${c}`,{cache:"no-cache"})'],
+    ['let H=!0;return b(!0),tp(c).then(q=>H&&v(q)).finally(()=>H&&b(!1)),()=>{H=!1}},[c,o])',
+     'let H=!0,done=!1;const q=()=>{done||(b(!0),tp(c).then(G=>{done=!G.error,H&&v(G)}).finally(()=>H&&b(!1)))};return q(),window.addEventListener("online",q),()=>{H=!1,window.removeEventListener("online",q)}},[c,o])'],
+    // ⑤ 화면을 옮기면 맨 위부터 보이고, 휴대폰의 「뒤로」가 앱을 나가지 않고 오늘 화면으로 간다.
+    //    자정이 지나면 오늘 날짜로 바뀐다(기도하는 중에는 그대로 두고 나올 때 바꾼다)
+    ['m=mt(rc(new Date)),[v,y]=et.useState(m),[b,g]=et.useState("today"),[z,A]=et.useState("morning"),',
+     '[m,setDay]=et.useState(()=>mt(rc(new Date))),[v,y]=et.useState(()=>history.state?.date||m),[b,setView]=et.useState(()=>history.state?.view||"today"),[z,A]=et.useState(()=>history.state?.office||"morning"),[,tick]=et.useState(0),'
+     + 'g=(Z,K)=>{if(Z===b){window.scrollTo(0,0);return}if(Z==="today"){setView(Z),history.state?.view&&history.back();return}const ct={view:Z,office:K,date:v===m?void 0:v};history.state?.view?history.replaceState(ct,""):history.pushState(ct,""),setView(Z)},'
+     + 'popFx=et.useEffect(()=>{history.scrollRestoration="manual";const Z=K=>{K.state?.office&&A(K.state.office),K.state?.view&&y(K.state.date||mt(rc(new Date))),setView(K.state?.view||"today")};return window.addEventListener("popstate",Z),()=>window.removeEventListener("popstate",Z)},[]),'
+     + 'topFx=et.useLayoutEffect(()=>{window.scrollTo(0,0)},[b,z]),'
+     + 'dayFx=et.useEffect(()=>{if(b==="office")return;const Z=()=>{if(document.visibilityState==="hidden")return;tick(ct=>ct+1);const K=mt(rc(new Date));K!==m&&(setDay(K),y(ct=>ct===m?K:ct))};Z();const K=window.setInterval(Z,3e4);return document.addEventListener("visibilitychange",Z),()=>{window.clearInterval(K),document.removeEventListener("visibilitychange",Z)}},[m,b]),'],
+    ['onOpen:Z=>{A(Z),g("office")},onShiftDay:at,', 'onOpen:Z=>{A(Z),g("office",Z)},onShiftDay:at,onToday:()=>y(m),'],
+    // ⑥ 다른 날을 보다가 오늘로 돌아올 길이 없던 것
+    ['onClick:()=>g(Z.id),"aria-current"', 'onClick:()=>{Z.id==="today"&&y(m),g(Z.id)},"aria-current"'],
+    ['onGuide:v,isToday:y}', 'onGuide:v,isToday:y,onToday:goToday}'],
+    ['f.jsx("span",{style:{color:"var(--accent)"},children:"다른 날 보기"})', 'f.jsx("button",{className:"btn",onClick:goToday,children:"오늘로"})'],
+    ['className:"-ml-1"}),"어제"]', 'className:"-ml-1"}),y?"어제":"전날"]'],
+    ['children:["내일",', 'children:[y?"내일":"다음 날",'],
+    ['onClick:y,children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),"오늘"]', 'onClick:y,children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),"뒤로"]'],
+    ['onClick:c,children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),"오늘"]', 'onClick:c,children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),"뒤로"]'],
+    ['children:["고른 날: ",c,', 'children:["고른 날: ",Ah(c),'],
+    // ⑦ 교회 홈페이지로 돌아가는 길, 이모티콘 빼기
+    ['f.jsxs("button",{className:"no-print btn mt-4",onClick:v,children:["성무일과 지침",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]})',
+     'f.jsxs("div",{className:"no-print mt-4 flex flex-wrap gap-2",children:[f.jsxs("button",{className:"btn",onClick:v,children:["성무일과 지침",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]}),f.jsxs("a",{className:"btn",href:"../",children:["교회 홈페이지",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]})]})'],
+    ['children:["🔥 ",r,"일째', 'children:[r,"일째'],
+    // ⑧ 낭독: 「다음·이전」을 누르면 건너뛰거나 멈추던 것, 오늘의 시편·독서·본기도를 빼고 읽던 것, 지시문까지 읽던 것
+    ['const i=new SpeechSynthesisUtterance(', 'const i=this.utt=new SpeechSynthesisUtterance('],
+    ['i.onend=()=>{this.cursor++,this.speakCurrent()},i.onerror=()=>this.onChange?.("idle",-1)', 'i.onend=()=>{this.utt===i&&(this.cursor++,this.speakCurrent())},i.onerror=()=>this.utt===i&&this.onChange?.("idle",-1)'],
+    ['stop(){this.supported&&(window.speechSynthesis.cancel(),', 'stop(){this.supported&&(this.utt=null,window.speechSynthesis.cancel(),window.speechSynthesis.resume(),'],
+    ['if(c.lectionaryLinked&&b){if((v.block.title??"").includes("독서 후 송가")){if(m=!0,o){const z=hf(o.table,i,c.office,o.isFeast);for(const A of[0,1]){',
+     'if(c.lectionaryLinked&&b){const sec=v.block.title??"",say=(id,t)=>{const x=ic(t??"");x&&h.push({id,text:x})};'
+     + 'if(o&&sec.includes("오늘의 시편")){say(`blk-${y}`,sec);for(const q of o.psalms){const P=o.psalter.get(q.number);if(!P)continue;say("ps",`시편 ${q.number}편`);let on="out";for(const x of P.verses)x.part||(x.n!=="¶"&&(on=H0(x.n,q.verses)),on!=="out"&&say("ps",x.text));say("ps",P.gloria)}m=!0;return}'
+     + 'if(o&&sec.includes("성서독서")){say(`blk-${y}`,sec);m=!0;return}'
+     + 'if(o&&sec.includes("오늘의 본기도")){say(`blk-${y}`,sec),say("collect-lead","기도합시다."),say("collect-text",o.collect);m=!0;return}'
+     + 'if(sec.includes("독서 후 송가")){if(m=!0,o){const z=hf(o.table,i,c.office,o.isFeast);for(const A of o.readings.keys()){const rd=o.readings[A];rd&&rd.verses.length&&(say("rd",`${A+1}독서는 ${rd.bookName}의 말씀입니다.`),rd.verses.forEach(x=>say("rd",x.text)),say("rd","주님의 말씀입니다."),say("rd","하느님께 감사합니다."));'],
+    ['const g=(z,A)=>{if(z.type==="title")return;', 'const g=(z,A)=>{if(z.type==="title"||z.type==="rubric")return;'],
+    ['{day:z,lectionary:A}=i,[w,H]=et.useState(null),', '{day:z,lectionary:A}=i,[w,H]=et.useState(null),[readTxt,setReadTxt]=et.useState({}),'],
+    ['Z=G.readings??Rh(D.length),K=hf(r.canticleTable,z,c.office,at),',
+     'readFx=et.useEffect(()=>{if(!c.lectionaryLinked||!o)return;let on=!0;const ld=()=>Promise.all(D.map(j=>tp(j.reference).catch(()=>({verses:[]})).then(x=>[j.reference,x]))).then(x=>on&&setReadTxt(Object.fromEntries(x)));return ld(),window.addEventListener("online",ld),()=>{on=!1,window.removeEventListener("online",ld)}},[D,o,c]),Z=G.readings??Rh(D.length),K=hf(r.canticleTable,z,c.office,at),'],
+    ['{list:r.canticles,table:r.canticleTable,isFeast:at}),[c,z,G,r.canticles,r.canticleTable,at])',
+     '{list:r.canticles,table:r.canticleTable,isFeast:at,psalter:r.psalter,psalms:(c.office==="evening"?A?.eveningPsalms:A?.morningPsalms)??[],readings:D.filter((j,Y)=>Z&1<<Y).map(j=>o?readTxt[j.reference]:void 0),collect:ft[Math.min(G.collect??0,ft.length-1)]?.text}),[c,z,G,r.canticles,r.canticleTable,at,readTxt,o])'],
+    // 읽는 줄 강조가 다른 줄로 어긋나던 것, 낭독 중에 시편·송가를 바꾸면 옛 것을 계속 읽던 것, 본문이 오기 전에 누르면 독서를 빼던 것
+    ['r(b==="idle"||g<0?null:c[g]?.id??null)', 'r(b==="idle"||g<0?null:m.current.chunks[g]?.id??null)'],
+    ['et.useEffect(()=>()=>m.current?.stop(),[])', 'et.useEffect(()=>{const s=()=>m.current?.stop();return window.addEventListener("stop-reading",s),()=>{window.removeEventListener("stop-reading",s),s()}},[])'],
+    ['kt=(j,Y)=>R(L=>({...L,[j]:Y}))', 'kt=(j,Y)=>{window.dispatchEvent(new Event("stop-reading")),R(L=>({...L,[j]:Y}))}'],
+    ['function xp({chunks:c,rate:i,onSpeaking:r})', 'function xp({chunks:c,rate:i,onSpeaking:r,ready:rdy})'],
+    ['y=({label:b,onClick:g,primary:z=!1})=>f.jsx("button",{onClick:g,"aria-label":b,className:"tap inline-flex', 'y=({label:b,onClick:g,primary:z=!1,off:dis})=>f.jsx("button",{onClick:g,disabled:dis,"aria-label":b,className:"tap disabled:opacity-35 inline-flex'],
+    ['{label:"▶ 낭독",primary:!0,', '{label:"▶ 낭독",primary:!0,off:!rdy,'],
+    ['f.jsx(xp,{chunks:O,', 'f.jsx(xp,{ready:!c.lectionaryLinked||!o||D.every(j=>readTxt[j.reference]),chunks:O,'],
+    // ⑨ 열자마자 화면을 가리던 설치 안내를 설정 안으로 옮김
+    ['try{if(localStorage.getItem($m))return}catch{}const v=b=>', 'const v=b=>'],
+    ['const y=window.setTimeout(()=>i(!0),1800);return()=>{window.removeEventListener("beforeinstallprompt",v),window.clearTimeout(y)}',
+     'const y=()=>i(!0);return window.addEventListener("show-install",y),()=>{window.removeEventListener("beforeinstallprompt",v),window.removeEventListener("show-install",y)}'],
+    ['children:"홈 화면에 담아 두세요"', 'children:"홈 화면에 추가하기"'],
+    ['f.jsx("b",{children:"공유 버튼"}),"을 누르세요."', 'f.jsx("b",{children:"공유 버튼"}),"을 누릅니다."'],
+    ['["2. 목록을 내려 ",f.jsx("b",{children:"「홈 화면에 추가」"}),"를 고르세요."]', '["2. 목록을 내려 ",f.jsx("b",{children:"「홈 화면에 추가」"}),"를 고릅니다."]'],
+    ['f.jsx("b",{children:"⋮"})," 를 누르세요."', 'f.jsx("b",{children:"⋮"}),"를 누릅니다."'],
+    ['" 또는 ",f.jsx("b",{children:"「홈 화면에 추가」"}),"를 고르세요."', '" 또는 ",f.jsx("b",{children:"「홈 화면에 추가」"}),"를 고릅니다."'],
+    ['children:"그냥 둘러보기"', 'children:"닫기"'],
+    // ⑩ 상태 막대 색을 앱 밝기에 맞춤(기기는 어둡고 앱은 밝을 때 위쪽만 검게 보이던 것)
+    ['{document.documentElement.dataset.theme=K0(c,i)}', '{const o=document.documentElement.dataset.theme=K0(c,i);document.querySelector("meta[name=theme-color]").content=o==="dark"?"#16181a":"#faf8f4"}'],
+    // ── 에이전트 검수에서 나온 것(2026-12-31) ──
+    // ⑪ 예식문 묶음: 낮기도 끝 응답이 9번 기도를 고를 때만 나오던 것, 밤기도 9~11번과 12~13번이 한 상자로 합쳐져 뒤 기도가 빠지던 것
+    ['else if(y.type==="rubric"&&v(b,r[r.length-1].n)){h=y;return}else if(y.type==="rubric")m();', 'else if(y.type==="rubric"&&!/^이어서/.test(y.text)&&v(b,r[r.length-1].n)){h=y;return}else if(y.type==="rubric"||y.type==="versicle")m();'],
+    // ⑫ 새 판이 올라오면 기도 중에도 새로고침되던 것. 오늘 화면에 있을 때만 새 판으로 바꾼다(sw.js의 SKIP과 짝)
+    ['()=>{!c||i||(i=!0,window.location.reload())}', '()=>{if(!c||i)return;i=!0;const go=()=>{history.state?.view==="office"?window.setTimeout(go,1e3):window.location.reload()};go()}'],
+    ['const o=()=>{r.update().catch(()=>{})};', 'const o=()=>{r.update().catch(()=>{})},w=()=>{r.waiting&&!history.state?.view&&r.waiting.postMessage("skip-waiting")};w(),window.setInterval(w,5e3);'],
+    // ⑬ 본문이 통째로 「단추」여서 화면 낭독기가 글을 못 읽던 것. 누르는 동작은 그대로 두고, 낭독기·키보드용 단추를 따로 둔다
+    ['{role:"button",tabIndex:0,"aria-label":`${c} — 눌러서 즐겨찾기·공유`,onClick:()=>y(A=>!A),onKeyDown:A=>{(A.key==="Enter"||A.key===" ")&&(A.preventDefault(),y(w=>!w))},', '{onClick:()=>y(A=>!A),'],
+    ['children:h}),v&&f.jsxs("div",{className:"no-print mt-1 flex', 'children:h}),f.jsx("button",{className:"no-print sr-only","aria-expanded":v,onClick:()=>y(A=>!A),children:`${c} 즐겨찾기·공유`}),v&&f.jsxs("div",{className:"no-print act-bar mt-1 flex'],
+    // ⑭ 카드 공유: 취소하면 오류가 남던 것, 파일 이름이 「시편 119장」으로 적히던 것
+    ['return await navigator.share({files:[o],text:c.reference}),"shared"', 'try{return await navigator.share({files:[o],text:c.reference}),"shared"}catch(e){if(e.name==="AbortError")return"canceled";throw e}'],
+    ['z(A==="shared"?"공유했습니다":"이미지를 내려받았습니다")', 'A!=="canceled"&&z(A==="shared"?"공유했습니다":"이미지를 내려받았습니다")'],
+    ['i=i.replace(/^시편\\s*(\\d+):([\\d\\-\\u2013,\\s]+)편$/,"시편 $1편 $2절"),', 'i=i.replace(/^시편\\s*(\\d+):([\\d\\-\\u2013,\\s()]+)편?$/,"시편 $1편 $2절").replace(/(\\d+):(\\d+)\\s*[-\\u2013]\\s*(\\d+):(\\d+)/g,"$1장 $2절-$3장 $4절"),'],
+    // ⑮ 같은 구절을 담을 때마다 즐겨찾기가 늘던 것
+    ['id:crypto.randomUUID(),savedAt', 'id:`${c.type}|${c.reference}`,savedAt'],
+    // ⑯ 켜 둔 채 날이 지나면 끊긴 연속 일수가 남던 것
+    ['v=et.useMemo(()=>f1(r,mt(rc(new Date)),i),[r,i])', 'v=f1(r,mt(rc(new Date)),i)'],
+    // ⑰ 알림: 시각을 먼저 정하고 허용하면 안 오던 것, 안드로이드에서 new Notification이 막혀 있는 것
+    ['if(!h||!("Notification"in window)||Notification.permission!=="granted")return;', 'if(!h||!("Notification"in window))return;'],
+    ['K=window.setInterval(()=>{const ct=new Date,lt=', 'K=window.setInterval(()=>{if(Notification.permission!=="granted")return;const ct=new Date,lt='],
+    ['new Notification("성무일과",{body:`${I} 시간입니다.`,tag:V})', 'navigator.serviceWorker?.ready.then(q=>q.showNotification("성무일과",{body:`${I} 시간입니다.`,tag:V}))'],
+    // ⑱ 어두운 화면으로 달력을 열 때 전례색 점이 밝은 화면 색으로 남던 것
+    ['d1().then(m=>{i(m),o(!0)})', 'd1().then(m=>{qs(m.theme),i(m),o(!0)})'],
+    // ⑲ 「요엘 3:1-4:8」이 4:1부터 나오던 것. 정과표가 이미 공동번역 장절이라 3장을 4장으로 바꾸면 안 된다
+    [',{fromChapter:3,toChapter:4,verseOffset:0,note:"개신교 요엘 3장은 공동번역 4장이다"}', ''],
+];
+const HTML_EDITS = [
+    ['<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />\n    <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />', '<meta name="theme-color" content="#faf8f4" />'],
+    // 차례로: 아이폰은 16px보다 작은 선택 칸을 누르면 확대한다 / 본문을 누르면 나오는 단추가 화면 밖에 생기던 것 / 키보드로 옮겨 갔을 때만 보이는 단추
+    // / 큰 글자에서 안내 창 제목이 잘리던 것 / 독서 목록 날짜와 글자 크기 단추의 누르는 높이 / 흐린 글자 대비 4.5:1
+    ['<title>성무일과</title>', `<title>성무일과</title>
+    <style>
+      select, input[type=time] { font-size: max(16px, var(--text-sm)) !important; }
+      .act-bar { position: sticky; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 5; padding: .4rem; border-radius: 1rem; background: var(--paper-raised); box-shadow: 0 2px 12px #0003; }
+      .sr-only:focus-visible { position: static; width: auto; height: auto; margin: 0; clip-path: none; clip: auto; min-height: 44px; }
+      [role=dialog] > div { max-height: 100dvh; overflow-y: auto; }
+      .office-section > button.text-left { display: block; width: 100%; min-height: 44px; }
+      [aria-label="글자 크기"] button { min-height: 44px; }
+      button[aria-pressed] .ml-2 { opacity: 1 !important; }
+      .reading-block, .season-wash header { --ink-faint: var(--ink-muted); }
+    </style>`],
 ];
 const SW_EDITS = [
     [",e.registerRoute(({url:e})=>e.pathname.includes(\"/data/bible/\"),new e.StaleWhileRevalidate({cacheName:\"bible-chapters\",plugins:[new e.ExpirationPlugin({maxEntries:1400,maxAgeSeconds:31536e3}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),\"GET\")",
      ',self.addEventListener("activate",t=>t.waitUntil(caches.delete("bible-chapters")))'],
+    // 새 판이 바로 넘겨받지 않고, 앱이 오늘 화면에서 신호를 보낼 때 바꾼다
+    ['self.skipWaiting(),', 'self.addEventListener("message",t=>{t.data==="skip-waiting"&&self.skipWaiting()}),'],
 ];
 const md5 = text => crypto.createHash('md5').update(text).digest('hex');
 const read = name => fs.readFileSync(path.join(APP, name), 'utf8');
 
 function apply(text, edits, where) {
     for (const [from, to] of edits) {
-        if (text.includes(to)) continue;
+        // 바꾼 뒤 문구가 다른 곳에 이미 있을 수 있으므로(「닫기」), 고칠 자리가 남았는지로 판단한다
+        if (to.includes(from) ? text.includes(to) : !text.includes(from) && text.includes(to)) continue;
         if (text.split(from).length !== 2) throw new Error(`${where}에서 고칠 자리를 찾지 못했습니다: ${from.slice(0, 80)}`);
         text = text.replace(from, () => to);
     }
@@ -46,9 +160,11 @@ if (!sw.includes(oldName) || !sw.includes(md5(html))) throw new Error('sw.js에�
 
 const js = apply(oldJs, EDITS, '앱');
 const newName = js === oldJs ? oldName : `index-${md5(js).slice(0, 8)}.js`;
-const newHtml = html.replaceAll(oldName, newName);
-const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replace(md5(html), md5(newHtml));
-if (js === oldJs && newSw === sw) {
+const newHtml = apply(html, HTML_EDITS, 'index.html').replaceAll(oldName, newName);
+// 목록에 있는 파일의 지문을 모두 실제 파일로 다시 계산한다. 자료(data/)만 고쳐도 이미 쓰던 분에게 새 글이 간다
+const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replace(/\{url:"([^"]+)",revision:"[0-9a-f]{32}"\}/g,
+    (_, url) => `{url:"${url}",revision:"${md5(url === 'index.html' ? newHtml : fs.readFileSync(path.join(APP, url)))}"}`);
+if (js === oldJs && newHtml === html && newSw === sw) {
     console.log('이미 맞춰져 있습니다.');
 } else {
     if (newName !== oldName) fs.unlinkSync(path.join(APP, 'assets', oldName));
