@@ -5777,6 +5777,7 @@ const MenuOverlay = {
                     <div class="menu-sitemap">${this._sitemapHtml()}</div>
                     <div class="menu-results" hidden></div>
                     <p class="sr-only menu-results-status" role="status"></p>
+                    <div class="menu-overlay-rest" data-close aria-hidden="true"></div>
                 </div>
                 <div class="menu-overlay-foot">
                     <button class="nav-theme-toggle" id="nav-theme-toggle" type="button">
@@ -5788,6 +5789,7 @@ const MenuOverlay = {
                         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.8 12h16.4M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                         <span translate="no">${isEnglish() ? '한국어' : 'English'}</span>
                     </button>
+                    <div class="menu-overlay-rest" data-close aria-hidden="true"></div>
                 </div>
             </div>
         `;
@@ -5808,8 +5810,8 @@ const MenuOverlay = {
         this._trigger.addEventListener('click', () => this.open());
 
         this._fastTap(this._overlay, target => {
-            const el = target.closest('button, a');
-            return el && (el.matches('button') || this._leaves(el) || this._samePage(el.getAttribute('href') || '')) ? el : null;
+            const el = target.closest('button, a, .menu-overlay-rest');
+            return el && (el.matches('button, .menu-overlay-rest') || this._leaves(el) || this._samePage(el.getAttribute('href') || '')) ? el : null;
         });
         // 손가락이 닿은 쪽부터 받는다. 떼기까지 걸리는 시간만큼 먼저 준비된다
         this._overlay.addEventListener('pointerdown', (e) => {
@@ -6182,6 +6184,9 @@ const MenuOverlay = {
         if (!this._overlay.classList.contains('is-ready')) this._prepare();
         clearTimeout(this._readyTimer);
         this._used = true;
+        // 사파리는 뒤로 가기 칸을 쌓는 순간의 화면을 찍어 두었다가 밀어서 돌아올 때 먼저 보여 준다.
+        // 메뉴를 그린 뒤에 쌓으면 X가 있는 메뉴 화면이 비쳤다가 ☰로 튄다(2026-12-31 사용자 지적). 그리기 전에 쌓는다
+        BackClose.opened(() => this.close());
         this._overlay.classList.remove('is-ready');
         this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
         this._overlay.setAttribute('aria-hidden', 'false');
@@ -6192,11 +6197,10 @@ const MenuOverlay = {
         if (!matchMedia('(max-width: 768px)').matches) setTimeout(() => this._input.focus(), 60);
         // 열리는 순간에는 메뉴가 아직 visibility:hidden이라 초점을 받지 못한다. 휴대폰에서도 잠깐 뒤에 옮긴다(2026-12-22)
         else setTimeout(() => this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true }), 60);
-        // 뒤로 가기 칸과 그림 미리 받기는 메뉴가 한 번 그려진 다음에 한다. 그 전에 닫거나 떠나면 하지 않는다
+        // 그림 미리 받기는 메뉴가 한 번 그려진 다음에 한다. 그 전에 닫거나 떠나면 하지 않는다
         const run = this._afterOpen = () => {
             if (this._afterOpen !== run) return;
             this._afterOpen = null;
-            BackClose.opened(() => this.close());
             HeroPictures.warmAll();
             if (PageSwitch.canSwitch()) this._warmPages([...this._sitemap.querySelectorAll('.menu-sitemap-title')]);
         };

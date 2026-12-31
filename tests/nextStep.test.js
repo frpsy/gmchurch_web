@@ -63,7 +63,7 @@ describe('다음 걸음 영역', () => {
 
     it('본문 끝에 핵심 버튼이 이미 있는 페이지는 quiet로 두어 진한 버튼이 연달아 보이지 않게 한다(2026-12-09)', () => {
         const quiet = Object.entries(nextStep.pages).filter(([, p]) => p.quiet).map(([k]) => k).sort();
-        expect(quiet).toEqual(['children', 'hopecenter', 'videos']);
+        expect(quiet).toEqual(['children', 'hopecenter']);
         const app = readFileSync(join(root, 'app.js'), 'utf-8');
         expect(app).toMatch(/i === 0 && !p\.quiet \? ' btn-next--primary'/);
     });
