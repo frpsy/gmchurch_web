@@ -3567,6 +3567,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 #main-footer .footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.125rem; }
 #main-footer .footer-privacy-link { white-space: nowrap; }
+#main-footer .footer-lang { padding-inline: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 
 @media (max-width: 900px) {
     #main-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 0; }
@@ -6861,7 +6862,15 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
 /* 휴대폰: ☰ 메뉴와 검색이 같은 전체 메뉴(여섯 묶음)를 두 번 보여 줬다. 버튼 하나(☰)로 합쳐
    검색창이 위에 있는 전체 메뉴를 연다. PC는 위 메뉴줄이 있으니 돋보기 그대로(2026-12-12) */
 #nav-menu-trigger .icon-menu { display: none; }
+/* 한·영 전환: PC는 돋보기 옆, 휴대폰은 전체 메뉴 안, 푸터에는 둘 다(2026-12-31 사용자 확정) */
+.nav-lang { min-width: 44px; height: 44px; padding: 0 0.5rem; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text-muted); font-family: inherit; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.nav-lang:focus-visible { color: var(--heading); }
+@media (hover: hover) { .nav-lang:hover { color: var(--heading); background: var(--cream); } }
+/* 영어 메뉴는 글자가 길어 좌우 여백을 줄여야 돋보기가 본문 오른쪽 선 안에 든다 */
+@media (min-width: 769px) { html[lang="en"] #main-nav .nav-link { padding-inline: 0.8rem; } }
+@media (min-width: 769px) and (max-width: 1080px) { html[lang="en"] #main-nav .nav-link { padding-inline: 0.42rem; } }
 @media (max-width: 768px) {
+    .nav-lang { display: none; }
     #main-nav .nav-toggle { display: none; }
     #nav-menu-trigger .icon-search { display: none; }
     #nav-menu-trigger .icon-menu { display: block; }
