@@ -319,7 +319,11 @@ const NavRenderer = {
         document.addEventListener('click', e => {
             if (!e.target.closest?.('[data-lang-toggle]')) return;
             try { isEnglish() ? localStorage.removeItem('gm-lang') : localStorage.setItem('gm-lang', 'en'); } catch (e) { return; /* 저장소 차단 */ }
-            location.reload();
+            // 주소에 ?lang=이 남아 있으면 새로 읽을 때 되돌아가므로 뺀다
+            const url = new URL(location.href);
+            if (!url.searchParams.has('lang')) return location.reload();
+            url.searchParams.delete('lang');
+            location.replace(url.href);
         });
     },
 

@@ -53,6 +53,28 @@ describe('영어 화면', () => {
         }
     });
 
+    it('?lang=en 주소로 열면 그 언어를 저장하고, 단추로 바꿀 때는 주소에서 뺀다', () => {
+        const head = read('visit.html').split('</head>')[0];
+        const boot = head.match(/<script>(\(\(\)=>\{const h=.*?)<\/script>/)[1];
+        const open = (search, saved) => {
+            const store = new Map(saved ? [['gm-lang', saved]] : []);
+            const root = { dataset: {}, classList: { add() {}, remove() {} } };
+            vm.runInNewContext(boot, {
+                document: { documentElement: root, write() {} }, location: { search, hash: '' },
+                localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+                addEventListener() {}, setTimeout() {},
+            });
+            return root.lang ?? 'ko';
+        };
+        expect(open('?lang=en')).toBe('en');
+        expect(open('?a=1&lang=ko', 'en')).toBe('ko');
+        expect(open('', 'en')).toBe('en');
+        expect(open('?lang=english')).toBe('ko');
+        for (const name of fs.readdirSync(new URL('../', import.meta.url)).filter(n => n.endsWith('.html') && read(n).includes('app.js')))
+            expect(read(name).split('</head>')[0], name).toContain("exec(location.search);if(q)localStorage.setItem('gm-lang',q[1]);");
+        expect(read('app.js')).toContain("url.searchParams.delete('lang')");
+    });
+
     it('전환 단추는 화면 모드 단추 옆에 있고, 원문 칸에는 영어 안내를 단다', () => {
         const app = read('app.js');
         expect(app.match(/id="nav-lang-toggle"/g)).toHaveLength(1);

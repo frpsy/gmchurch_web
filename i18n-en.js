@@ -99,7 +99,8 @@ const GmEn = (() => {
         made.prepend(lead);
         made.append(...kept, trail);
         parent.insertBefore(made, at);
-        els.forEach(el => attrs(el));
+        // 링크에 붙인 화면 낭독기용 「(새 창)」은 문장 열쇠에 들지 않아 따로 옮긴다
+        els.forEach(el => { attrs(el); el.querySelectorAll('.sr-only').forEach(walk); });
     };
     function walk(el) {
         if (/^(SCRIPT|STYLE|NOSCRIPT|IFRAME)$/.test(el.tagName) || el.getAttribute('translate') === 'no' || !HAN.test(el.textContent)) return;
