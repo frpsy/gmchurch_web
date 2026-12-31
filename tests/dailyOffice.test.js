@@ -26,6 +26,26 @@ describe('성무일과 앱(daily-office)', () => {
             if (revision) expect(crypto.createHash('md5').update(body).digest('hex'), url).toBe(revision);
         }
     });
+    it('정과표의 장절이 공동번역에 있는 절이고, 고친 정과와 송가가 그대로다', () => {
+        const lectionary = read('data/lectionary.json');
+        const missing = [];
+        for (const [, ref] of lectionary.matchAll(/"((?:이사|즈가|미가|요나|사무상|욥기) [\d:, -]+)"/g)) {
+            const id = { 이사: 'isa', 즈가: 'zech', 미가: 'mic', 요나: 'jonah', 사무상: '1sam', 욥기: 'job' }[ref.split(' ')[0]];
+            let chapter;
+            for (const [, ch, verse] of ref.matchAll(/(?:(\d+):)?(\d+)/g)) {
+                chapter = ch ?? chapter;
+                const { verses } = JSON.parse(read(`data/bible/${id}-${chapter}.json`));
+                if (!verses.some(v => v.number === Number(verse))) missing.push(`${ref} → ${chapter}:${verse}`);
+            }
+        }
+        expect(missing).toEqual([]);
+        for (const ref of ['미가 4:1-5, 5:1-3', '욥기 40:1, 40:25-41:3', '이사 9:7-16', '이사 9:17-10:4', '사무상 21:1-16', '사무상 24:1-23', '요나 1:1-2:1', '요나 2:2-11'])
+            expect(lectionary).toContain(`"${ref}"`);
+        expect(lectionary.match(/"즈가 2:14-17"/g)).toHaveLength(2);
+        const thursday = JSON.parse(read('data/canticles.json')).table.find(r => r.day === 'thursday' && r.office === 'morning' && r.season === 'ordinary');
+        expect(thursday.canticles).toEqual(['모세송가', '이사야 첫째 송가']);
+        expect(read(`assets/${name}`), '2032년 재의 수요일').toContain('c===2032?-45:-46');
+    });
     it('새 판을 넣어도 고친 버그가 돌아오지 않는다(2026-12-31)', () => {
         const js = read(`assets/${name}`);
         for (const [what, code] of [
