@@ -65,9 +65,11 @@ describe('머리글 글자', () => {
     it('두 한글 이름을 한 줄에 같은 크기로, 영문을 그 위에 연하게 둔다', () => {
         const html = logo.brandLockup();
         expect(html.match(/<svg class="brand-wordmark"/g)).toHaveLength(1);
-        // 대한성공회 도안 높이 34.9 × 배율 = 광명교회 도안 높이 58.7
-        expect(34.9 * Number(html.match(/scale\(([\d.]+)\)/)[1])).toBeCloseTo(58.7, 1);
-        expect(html.match(/translate\([\d.]+ 33\)/g)).toHaveLength(2);   // 한글 두 도안만 내린다
+        const [, line] = html.match(/<path d="([^"]+)" transform="translate\(0 33\)"\/>/);
+        const n = line.match(/[\d.]+/g).map(Number);
+        expect(Math.max(...n.filter((_, i) => i % 2 === 0))).toBeCloseTo(491, 0);   // 영문과 같은 폭
+        const bottom = 33 + Math.max(...n.filter((_, i) => i % 2));
+        expect(Number(html.match(/viewBox="0 0 491 ([\d.]+)"/)[1])).toBeGreaterThan(bottom + 1);   // 아랫줄이 잘리지 않는 여유
         expect(html).toMatch(/class="brand-wordmark-sub" d="[^"]+"\/>/);
         expect(css).toMatch(/\.brand-wordmark-sub \{ fill: var\(--text-muted\)/);
     });

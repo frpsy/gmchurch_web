@@ -330,7 +330,7 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 .nav-logo-mark { width: 30px; flex-shrink: 0; }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
-.brand-wordmark { display: block; width: 180px; height: auto; }
+.brand-wordmark { display: block; width: 180px; height: auto; overflow: visible; }
 .brand-wordmark-sub { fill: var(--text-muted); }   /* 영문은 한글보다 연하게(2026-12-31 사용자 지시) */
 @media (max-width: 1099px) { .brand-wordmark { width: 158px; } .nav-logo-mark { width: 26px; } }   /* 960px 영어 메뉴가 밀리지 않는 폭 */
 /* 휴대폰에서 제목이 머리글 뒤로 올라가면 교회 이름 자리에 그 쪽 제목을 보인다(app.js PageTitle, 2026-12-26 사용자 확정). 방패는 그대로 둔다 */
