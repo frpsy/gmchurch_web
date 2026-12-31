@@ -62,12 +62,13 @@ describe('머리글 방패의 절기 색', () => {
 });
 
 describe('머리글 글자', () => {
-    it('두 한글 이름을 한 줄에 같은 크기로, 영문을 그 아래 연하게 둔다', () => {
+    it('두 한글 이름을 한 줄에 같은 크기로, 영문을 그 위에 연하게 둔다', () => {
         const html = logo.brandLockup();
         expect(html.match(/<svg class="brand-wordmark"/g)).toHaveLength(1);
         // 대한성공회 도안 높이 34.9 × 배율 = 광명교회 도안 높이 58.7
         expect(34.9 * Number(html.match(/scale\(([\d.]+)\)/)[1])).toBeCloseTo(58.7, 1);
-        expect(html).toMatch(/class="brand-wordmark-sub"[^>]*translate\(0 73\)/);
+        expect(html.match(/translate\([\d.]+ 33\)/g)).toHaveLength(2);   // 한글 두 도안만 내린다
+        expect(html).toMatch(/class="brand-wordmark-sub" d="[^"]+"\/>/);
         expect(css).toMatch(/\.brand-wordmark-sub \{ fill: var\(--text-muted\)/);
     });
 });

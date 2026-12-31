@@ -82,13 +82,13 @@ function wordmarkSVG(part) {
 const isEnglish = () => typeof document !== 'undefined' && document.documentElement?.lang === 'en';
 
 // 머리글용 글자. BI 도안을 쓰되 배열은 홈페이지용이다(2026-12-31 사용자 지시, 교회 소개는 문서 배열).
-// 한국어 화면: 「대한성공회」와 「광명교회」를 같은 크기로 한 줄에 놓고, 연한 영문을 같은 폭으로 아래에 둔다
+// 한국어 화면: 「대한성공회」와 「광명교회」를 같은 크기로 한 줄에 놓고, 연한 영문을 같은 폭으로 위에 둔다
 // 영어 화면: BI 영문 로고타입 두 줄
 function headerWordmarkSVG() {
-    const [height, name, denominationY] = isEnglish()
-        ? [58.5, `<path d="${WORDMARK_EN_NAME}" transform="translate(0 30.5)"/>`, 0]
-        : [92.3, `<path d="${WORDMARK_DENOMINATION}" transform="scale(1.682)"/><path d="${WORDMARK_NAME}" transform="translate(281.7)"/>`, 73];
-    return `<svg class="brand-wordmark" viewBox="0 0 491 ${height}" fill="currentColor" aria-hidden="true" focusable="false">${name}<path class="brand-wordmark-sub" d="${WORDMARK_EN_DENOMINATION}" transform="translate(0 ${denominationY})"/></svg>`;
+    const [height, name] = isEnglish()
+        ? [58.5, `<path d="${WORDMARK_EN_NAME}" transform="translate(0 30.5)"/>`]
+        : [92.3, `<path d="${WORDMARK_DENOMINATION}" transform="translate(0 33) scale(1.682)"/><path d="${WORDMARK_NAME}" transform="translate(281.7 33)"/>`];
+    return `<svg class="brand-wordmark" viewBox="0 0 491 ${height}" fill="currentColor" aria-hidden="true" focusable="false">${name}<path class="brand-wordmark-sub" d="${WORDMARK_EN_DENOMINATION}"/></svg>`;
 }
 
 function brandLockup() {
