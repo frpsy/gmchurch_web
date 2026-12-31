@@ -61,16 +61,24 @@ describe('영어 화면', () => {
     });
 });
 
-describe('머리글 구분선(2026-12-31 사용자 지시)', () => {
-    it('머리글 아래 연회색 선은 맨 위에서 숨고 내리면 나타난다', () => {
-        expect(read('style.css')).toMatch(/#main-nav::after \{[^}]*height: 1px;[^}]*background: var\(--border\);[^}]*opacity: 0;/);
-        expect(read('style.css')).toContain('#main-nav.scrolled::after { opacity: 1; }');
+describe('회색 유리 상단바(2026-12-31 사용자 확정)', () => {
+    const css = read('style.css');
+
+    it('화면을 내리면 선 없이 회색 유리로 바뀐다', () => {
+        expect(css).toMatch(/#main-nav\.scrolled:not\(\.mega-open\),\n#main-nav\.has-page-title ~ main \.gc-page-nav \{ background-color: var\(--bar-glass-on\); \}/);
+        expect(css).not.toContain('#main-nav::after');
         expect(read('app.js')).toContain("header.classList.toggle('scrolled', window.scrollY > 8)");
+        expect(css).toContain('#main-nav.bar-instant, ');
     });
 
-    it('쪽 안 목차가 붙는 쪽은 선이 목차 아래 하나만 남는다', () => {
-        const css = read('style.css');
-        expect(css).toContain('#main-nav.has-page-title:has(~ main .gc-page-nav)::after { opacity: 0; }');
-        expect(css).toContain('#main-nav.has-page-title ~ main .gc-page-nav { border-bottom-color: var(--border); }');
+    it('휴대폰 맨 윗줄 색도 상단바를 따라 바뀐다', () => {
+        const app = read('app.js');
+        expect(app).toContain("glass ? (dark ? '#313131' : '#ededed') : (dark ? '#1e1e1e' : '#ffffff')");
+        expect(app.match(/syncBarColor\(\);/g)).toHaveLength(4);   // 스크롤, 화면 모드, 메뉴 열기·닫기
+    });
+
+    it('유리 색과 알약 색은 밝은 화면과 어두운 화면에 따로 있다', () => {
+        expect(css.match(/--bar-glass-on:/g)).toHaveLength(2);
+        expect(css.match(/--bar-pill:/g)).toHaveLength(2);
     });
 });

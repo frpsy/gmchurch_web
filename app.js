@@ -272,6 +272,25 @@ const NavRenderer = {
         this._bindEvents();
     },
 
+    // 화면을 내리면 머리글을 회색 유리로 바꾼다. 손으로 스크롤할 때만 서서히 바뀌고, 뒤로 가기·쪽 바꾸기에서는 곧바로 제 색으로 선다
+    syncBar() {
+        const header = document.querySelector('.nav-header');
+        if (!header) return;
+        header.classList.toggle('bar-instant', !UserScroll.active);
+        const was = header.classList.contains('scrolled');
+        header.classList.toggle('scrolled', window.scrollY > 8);
+        if (header.classList.contains('scrolled') !== was) this.syncBarColor();
+    },
+
+    // 휴대폰 맨 윗줄(시계 자리)을 상단바와 같은 색으로 맞춘다. 내렸을 때 값은 style.css --bar-glass-on을 흰·검은 바탕에 얹은 색이다
+    syncBarColor() {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        const glass = document.querySelector('.nav-header.scrolled') && !document.querySelector('.menu-overlay.is-open');
+        const color = glass ? (dark ? '#313131' : '#ededed') : (dark ? '#1e1e1e' : '#ffffff');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && meta.content !== color) meta.content = color;
+    },
+
     // 화면 모드 단추는 머리글이 아니라 전체 메뉴 창 안에 있다(2026-12-24 사용자 지시). MenuOverlay가 창을 만든 뒤 부른다.
     // 화면 모드: 기본은 밝은 화면이고 시스템 설정을 따르지 않는다(2026-12-07 사용자 지시 「네이버 앱처럼」).
     // 단추로 고른 값만 저장하고, 각 페이지 <head> 첫 스크립트가 그려지기 전에 다시 붙인다.
@@ -282,7 +301,7 @@ const NavRenderer = {
         const sync = () => {
             const dark = root.dataset.theme === 'dark';
             btn.querySelector('.nav-theme-label').textContent = dark ? '라이트 모드' : '다크 모드';
-            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1e1e1e' : '#ffffff');
+            this.syncBarColor();
         };
         sync();
         btn.addEventListener('click', () => {
@@ -325,7 +344,7 @@ const NavRenderer = {
 
         if (header) {
             window.addEventListener('scroll', () => {
-                header.classList.toggle('scrolled', window.scrollY > 8);   // 머리글 아래 선을 켠다
+                this.syncBar();
             }, { passive: true });
         }
 
@@ -5025,6 +5044,10 @@ const App = {
         run('ReadingTools', () => ReadingTools.render(signal));
         run('HeroLine', () => HeroLine.render());
         run('PageTitle', () => PageTitle.watch(signal));
+        run('NavBar', () => {
+            NavRenderer.syncBar();
+            requestAnimationFrame(() => NavRenderer.syncBar());   // 읽던 자리로 되돌린 뒤 한 번 더
+        });
         run('HeroArrows', () => HeroArrows.render(signal));
         run('HeroPictures', () => HeroPictures.watch(signal));
         run('NewWindowNote', () => NewWindowNote.run());
@@ -6061,6 +6084,7 @@ const MenuOverlay = {
         this._used = true;
         this._overlay.classList.remove('is-ready');
         this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
+        NavRenderer.syncBarColor();
         this._overlay.setAttribute('aria-hidden', 'false');
         this._trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
@@ -6093,6 +6117,7 @@ const MenuOverlay = {
         this._overlay.classList.toggle('is-gone', gone);
         setTimeout(() => { if (this._used && !this._overlay.classList.contains('is-open')) this._reset(); }, 300);   // 사라지는 동안에는 그대로 둔다
         this._overlay.classList.remove('is-open', 'is-entering');
+        NavRenderer.syncBarColor();
         this._overlay.setAttribute('aria-hidden', 'true');
         this._trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
