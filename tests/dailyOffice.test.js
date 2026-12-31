@@ -12,6 +12,10 @@ describe('성무일과 앱(daily-office)', () => {
         expect(js).toContain('{theme:"light",fontScale:');
         expect(js).not.toContain('개인 기도용으로 만든 앱입니다');
     });
+    it('성서 본문을 내려받거나 기기에 저장하지 않는다', () => {
+        expect(read(`assets/${name}`)).not.toContain('전체 내려받기');
+        expect(read('sw.js')).not.toContain('/data/bible/');
+    });
     it('오프라인 저장 목록이 실제 파일과 맞는다', () => {
         const sw = read('sw.js');
         expect(sw).toContain(name);
