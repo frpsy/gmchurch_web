@@ -2806,20 +2806,6 @@ const UserScroll = {
    모양은 style.css .nav-page-title(휴대폰 폭만). 넓은 화면은 메뉴에 지금 쪽이 표시된다.
    손으로 스크롤할 때만 글자가 미끄러져 바뀐다. 뒤로 가기·새로고침으로 읽던 자리에 돌아오면 첫 장면부터 제목이 서 있다. */
 const PageTitle = {
-    // 쪽 안 목차가 제목 카드를 떠나 머리글 아래에 붙었는지 적는다. 붙은 뒤에만 유리 바탕을 깐다(휴대폰, style.css .tabs-stuck)
-    _watchTabs(nav, hero, signal) {
-        if (!hero) return;
-        const apply = () => {
-            if (signal.aborted) return;   // 쪽을 옮긴 뒤 늦게 온 알림이 새 쪽의 목차를 바꾸지 않게 한다
-            nav.classList.toggle('tabs-stuck', hero.getBoundingClientRect().bottom < nav.offsetHeight);
-        };
-        apply();
-        requestAnimationFrame(apply);
-        const seen = new IntersectionObserver(apply, { rootMargin: `-${nav.offsetHeight}px 0px 0px 0px` });
-        seen.observe(hero);
-        signal.addEventListener('abort', () => seen.disconnect(), { once: true });
-    },
-
     watch(signal) {
         const nav = document.getElementById('main-nav');
         const slot = nav?.querySelector('.nav-page-title');
@@ -2846,7 +2832,6 @@ const PageTitle = {
         }, { rootMargin: `-${nav.offsetHeight}px 0px 0px 0px` });
         seen.observe(heading);
         signal.addEventListener('abort', () => seen.disconnect(), { once: true });
-        this._watchTabs(nav, heading.closest?.('.page-hero'), signal);
     },
 };
 
