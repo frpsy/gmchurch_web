@@ -44,7 +44,7 @@ gmchurch_web/
 ├── favicon.svg       교회 로고 방패 네 칸(주홍·연두)
 ├── apple-touch-icon.png  180×180 (scripts/brand/icon.html에서 생성)
 ├── images/brand/og-image-v8.png  소셜 공유 OG 이미지 1200×630 (scripts/brand/og.html에서 생성)
-├── images/clergy/   성직자 초상 (원본 portrait jpg + 목록용 `-450` 썸네일, data.js `photoThumb`) · images/hero/ 페이지 상단 이미지(home.webp 포함) · images/gallery/ 갤러리 사진(영문 소문자·하이픈 파일명)
+├── images/clergy/   성직자 초상 (원본 webp(jpg는 보관) + 목록용 `-450` 썸네일, data.js `photoThumb`) · images/hero/ 페이지 상단 이미지(home.webp 포함) · images/gallery/ 갤러리 사진(영문 소문자·하이픈 파일명)
 ├── i18n-en.js       영어 화면(문장 바꾸기). i18n-en-dict.js가 사전. 영어를 고른 사람만 받는다
 ├── fonts/            본문 서체 Pretendard (로고 글자는 app.js 벡터)
 ├── robots.txt

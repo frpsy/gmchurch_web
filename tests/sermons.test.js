@@ -228,6 +228,15 @@ describe('설교 읽기 도구', () => {
     expect(bible._bibleUrl('이사 52:13-53:12')).toBe('https://viamedia.anglican.kr/isa/52/13');
   });
 
+  it('두 장에 걸친 성서 일과 구절은 장마다 따로 잇는다', () => {
+    const app = read('app.js');
+    const bible = new Function(`return {${app.slice(app.indexOf('    _bibleBooks: {'), app.indexOf('    _lectionaryCardHtml('))}};`)();
+    const hrefs = ref => [...bible._refLink(ref).matchAll(/href="([^"]+)"/g)].map(m => m[1].replace('https://viamedia.anglican.kr/', ''));
+    expect(hrefs('창세 2:15-17; 3:1-7')).toEqual(['gen/2/15-17', 'gen/3/1-7']);
+    expect(hrefs('요한 15:26-27; 16:4하-15')).toEqual(['john/15/26-27', 'john/16/4-15']);
+    expect(hrefs('마태 5:1-12')).toEqual(['matt/5/1-12']);
+  });
+
   it('글 끝에서 날짜 순서로 이전·다음 글로 이어진다', () => {
     const pages = sermonPages();
     const byDate = [...sermons.items].sort((a, b) => a.date.localeCompare(b.date));

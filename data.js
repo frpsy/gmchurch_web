@@ -431,7 +431,7 @@ const CHURCH_DATA = {
             category: "성직자",
             name: "민숙희(마가렛)",
             title: "관할사제 · 서울교구 서부교무구 총사제",
-            photo: "images/clergy/priest-portrait-clear.webp",
+            photo: "images/clergy/priest-portrait-clear-1254.webp",
             photoThumb: "images/clergy/priest-portrait-clear-450.jpg",
             ordained: "2005년 서품",
             quote: "교회는 모든 이를 위해 존재해야 하며, 그 누구도 소외되어서는 안 됩니다.",
