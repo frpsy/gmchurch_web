@@ -2054,11 +2054,9 @@ const PhotoGalleryRenderer = {
                     </button>`;
                 }).join('')}
             </div>
-            <p class="photo-count" id="photo-count-text" role="status">${photos.length}장</p>
         `;
 
         const grid    = el.querySelector('#photo-grid-items');
-        const countEl = el.querySelector('#photo-count-text');
 
         // 카테고리 필터
         el.querySelectorAll('.photo-filter-btn').forEach(btn => {
@@ -2072,13 +2070,10 @@ const PhotoGalleryRenderer = {
                 btn.classList.add('is-active');
                 btn.setAttribute('aria-pressed', 'true');
                 const filter = btn.dataset.filter;
-                let shown = 0;
                 grid.querySelectorAll('.photo-item').forEach(item => {
                     const match = filter === '전체' || item.dataset.category === filter;
                     item.style.display = match ? '' : 'none';
-                    if (match) shown++;
                 });
-                countEl.textContent = `${shown}장`;
                 if (still) return;
                 this._move(grid, before, btn.querySelector('span'), from);
             });
