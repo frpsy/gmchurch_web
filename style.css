@@ -37,8 +37,11 @@
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
-    --bar-glass-on: rgba(228, 228, 228, 0.88);   /* 화면을 내린 상단바. 흰 바탕(#fff)·회색 구역(#f5f5f5)뿐 아니라 회색 버튼(#ececec)과도 구분된다. 235일 때는 버튼과 한 덩어리로 보였다(2026-12-31) */
-    --bar-solid:    #e6e6e6;   /* 회색 구역 위에서 보이는 상단바 색. 푸터가 써서 위아래가 짝이 된다(2026-12-31 사용자 지시) */
+    --bar-glass-on: rgba(245, 245, 245, 0.88);   /* 화면을 내린 상단바. 애플 상단바와 같은 밝기(2026-12-31 사용자 지시 「애플 정도의 그레이」). 보조 단추(#dcdcdc)와는 25 차이로 구분된다 */
+    --bar-solid:    #f5f5f5;   /* 푸터. 상단바와 같은 회색으로 위아래가 짝이 된다(2026-12-31 사용자 지시) */
+    --btn-soft:     #dcdcdc;   /* 보조 단추. 카드(#f5f5f5)와 확실히 구분되고 상단바·푸터(#f5f5f5)와도 붙어 보이지 않게 진하다 */
+    --btn-soft-on:  #d0d0d0;   /* 보조 단추에 올려놓았을 때 */
+    --read-line:    #c8c8c8;   /* 읽기 진행 막대 */
     --bar-pill:     #ffffff;   /* 회색 유리 위의 지금 위치 알약 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
@@ -281,9 +284,8 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     position: fixed;
     top: 0; left: 0;
     width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 75%, white));
-    box-shadow: 0 0 10px rgba(191, 191, 184, 0.55);
+    height: 2px;
+    background: var(--read-line);
     border-radius: 0 2px 2px 0;
     z-index: 1100;
     transform: scaleX(0);
@@ -2785,7 +2787,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     gap: 0.25rem;
     font-size: var(--fs-sm);
     color: var(--theme);
-    background: var(--green-light);
+    background: var(--btn-soft);
     border-radius: var(--radius-pill);
     padding: 0.25rem 0.7rem;
     min-height: 36px;
@@ -2793,7 +2795,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     transition: background var(--dur), color var(--dur);
     word-break: keep-all;
 }
-@media (hover: hover) { .faq-ref:hover { background: var(--md-fill); color: var(--md-on-fill); border-color: var(--theme); } }
+@media (hover: hover) { .faq-ref:hover { background: var(--btn-soft-on); color: var(--md-on-fill); border-color: var(--theme); } }
 
 @media (max-width: 600px) {
     .faq-q { padding: 1rem 1.1rem; font-size: var(--fs-body); }
@@ -2965,7 +2967,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     padding: 0.6rem 1.5rem;
     font-size: var(--md-label-l);
     font-weight: 600;
-    background: var(--green-light);
+    background: var(--btn-soft);
     border: 1px solid transparent;
     color: var(--heading);
 }
@@ -3430,7 +3432,7 @@ html:not([data-theme="dark"]) .lect-track-btn.is-active .lect-track-tag { backgr
     padding: 0.38rem 0.9rem;
     border-radius: var(--radius-pill);
     border: 0;
-    background: var(--md-secondary-container);
+    background: var(--btn-soft);
     color: var(--text);
     font-size: var(--fs-md);
     font-weight: 600;
@@ -3441,7 +3443,7 @@ html:not([data-theme="dark"]) .lect-track-btn.is-active .lect-track-tag { backgr
 }
 @media (hover: hover) {
     .lect-nav-btn:hover:not(:disabled) {
-        background: var(--md-fill);
+        background: var(--btn-soft-on);
         color: var(--heading);
     }
 }
@@ -3571,6 +3573,13 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 #main-footer .footer-privacy-link { white-space: nowrap; }
 #main-footer .footer-lang { padding-inline: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 
+/* PC 푸터는 여백을 줄여 가볍게 한다(2026-12-31) */
+@media (min-width: 901px) {
+    #main-footer { padding-block: 2rem 1.25rem; }
+    #main-footer .footer-inner { margin-bottom: 0.5rem; }
+    #main-footer .footer-bottom { padding-top: 0.75rem; }
+    #main-footer :is(.footer-brand-slogan, .footer-info-link, .footer-ext-link, .footer-privacy-link) { min-height: 36px; }   /* 화면 검사의 누르는 자리 기준(35.5px)을 지킨다 */
+}
 @media (max-width: 900px) {
     #main-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 0; }
     #main-footer .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
@@ -4122,14 +4131,14 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     gap: 0.55rem;
     padding: 0.95rem 1.1rem;
     border-radius: var(--radius-pill);
-    background: var(--md-secondary-container);
+    background: var(--btn-soft);
     color: var(--heading);
     font-size: var(--fs-sm);
     font-weight: 700;
     transition: transform var(--dur-fast), box-shadow var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
     text-decoration: none;
 }
-@media (hover: hover) { .map-btn:hover { background: var(--md-fill); } }
+@media (hover: hover) { .map-btn:hover { background: var(--btn-soft-on); } }
 .map-btn-mark {
     display: inline-flex;
     align-items: center;
@@ -4137,7 +4146,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--md-fill);
+    background: var(--white);
     color: var(--md-on-fill);
     font-weight: 800;
     font-size: var(--fs-label);
@@ -4413,7 +4422,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     align-items: center;
     gap: 0.4rem;
     padding: 0.75rem 1.75rem;
-    background: var(--md-secondary-container);   /* 위의 「나머지 쇼츠」 단추와 같은 옅은 면 */
+    background: var(--btn-soft);   /* 위의 「나머지 쇼츠」 단추와 같은 옅은 면 */
     color: var(--heading);
     border-radius: var(--radius-pill);
     font-size: var(--fs-sm);
@@ -4718,6 +4727,9 @@ html[data-theme="dark"] {
     --heading:      #f3f2f2;
     --bar-glass-on: rgba(52, 52, 52, 0.88);
     --bar-solid:    #303030;
+    --btn-soft:     #3d3c3c;
+    --btn-soft-on:  #4b4b4a;
+    --read-line:    #5c5b5b;
     --bar-pill:     #4a4949;
     /* Borders */
     --border:       #373636;
@@ -5276,7 +5288,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     padding: 0 1.1rem;
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--green-light);
+    background: var(--btn-soft);
     color: var(--heading);
     font: inherit;
     font-size: var(--fs-sm);
@@ -5724,7 +5736,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     padding: 0.6rem 1rem;
     border-radius: var(--radius-pill);
     border: 0;
-    background: var(--md-secondary-container);
+    background: var(--btn-soft);
     color: var(--heading);
     font-size: var(--fs-sm); font-weight: 600; font-family: inherit;
     cursor: pointer;
@@ -5732,7 +5744,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 }
 /* 블록 맨 앞에 오는 버튼(사제 이력)은 블록 자체 여백이 있으므로 위 간격을 더하지 않음 */
 .more-toggle:first-child { margin-top: 0; }
-@media (hover: hover) { .more-toggle:hover { background: var(--md-fill); } }
+@media (hover: hover) { .more-toggle:hover { background: var(--btn-soft-on); } }
 .more-toggle:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
 .more-toggle-icon { transition: transform var(--dur) ease; flex-shrink: 0; }
 .more-toggle[aria-expanded="true"] .more-toggle-icon { transform: rotate(180deg); }
@@ -6474,10 +6486,10 @@ html[data-theme="dark"] .group-facts { background: var(--green-light); }
 .shorts-more { margin-top: 0.75rem; text-align: center; }
 .shorts-more-btn {
     min-height: 3rem; padding: 0.65rem 1.75rem; border-radius: var(--radius-pill);
-    border: 0; background: var(--md-secondary-container); color: var(--heading);
+    border: 0; background: var(--btn-soft); color: var(--heading);
     font-weight: 700; font-size: var(--fs-sm); cursor: pointer;
 }
-@media (hover: hover) { .shorts-more-btn:hover { background: var(--md-fill); } }
+@media (hover: hover) { .shorts-more-btn:hover { background: var(--btn-soft-on); } }
 .shorts-all {
     list-style: decimal inside; text-align: left; margin: 1rem 0 0; padding: 0.5rem 1rem;
     max-height: 22rem; overflow-y: auto;
@@ -6671,7 +6683,7 @@ html[data-theme="dark"] .group-facts { background: var(--green-light); }
     padding: 0.5rem;
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--md-secondary-container);
+    background: var(--btn-soft);
     color: var(--md-primary);
     font: inherit;
     font-size: var(--md-label-l);
@@ -6680,7 +6692,7 @@ html[data-theme="dark"] .group-facts { background: var(--green-light); }
     text-decoration: none;
     cursor: pointer;
 }
-@media (hover: hover) { .sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn):hover { background: var(--md-fill); } }
+@media (hover: hover) { .sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn):hover { background: var(--btn-soft-on); } }
 .sermon-actions :only-child { grid-column: 1 / -1; }
 .sermon-share-status { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-label); text-align: center; }
 /* 비었을 때도 접근성 트리에 남겨야 화면 낭독기가 「주소를 복사했습니다」를 읽는다 */
