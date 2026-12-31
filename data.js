@@ -831,7 +831,7 @@ const CHURCH_DATA = {
                 "날마다 같은 기도문을 되풀이하는 이유는 같은 말씀을 거듭 새기며 하루의 때를 거룩하게 구별하기 위해서입니다. 아래에서 오늘의 시편과 독서로 함께 기도할 수 있습니다."
             ],
             // 카타리나 선생님이 만든 성무일과 앱(daily-office/). 기도별 주소가 없어 버튼 하나로 연다(2026-12-31)
-            dailyOfficeApp: { title: "오늘의 성무일과", desc: "날짜에 맞는 시편과 독서로 네 가지 기도를 드립니다.", action: "기도 드리기", icon: "book", href: "daily-office/" },
+            dailyOfficeApp: { title: "오늘의 성무일과", desc: "날짜에 맞는 시편과 독서로 네 가지 기도를 드립니다.", action: "기도 드리기", icon: "book", href: "daily-office/", credit: "제작: 변주연 카타리나" },
             dailyOffice: [
                 {
                     icon: "sunrise",
