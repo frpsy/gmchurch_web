@@ -140,3 +140,12 @@ it('영어 화면에서도 한글 이름으로 찾는다(2026-12-31)', () => {
         expect(item.label, q).not.toMatch(/[가-힣]/);
     }
 });
+
+it('첫소리만 쳐도 찾고, 자판이 합친 겹자음도 푼다(2026-12-31)', () => {
+    overlay._buildIndex();
+    const first = q => overlay._find(q)[0]?.item.href;
+    for (const q of ['ㄹㄱ', 'ㄺ', 'ㄱㅎㄹㄱ', 'ㄱㅎ ㄹㄱ']) expect(first(q), q).toBe('about.html#logo-intro');
+    expect(first('ㅎㄱ')).toBe('giving.html');
+    for (const q of ['ㄹㄱ', 'ㄺ']) expect(overlay._highlight('교회 로고', q)).toBe('교회 <mark>로고</mark>');
+    expect(overlay._find('ㅋㅋㅋㅋ')).toHaveLength(0);
+});

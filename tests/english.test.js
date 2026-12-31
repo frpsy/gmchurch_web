@@ -56,6 +56,7 @@ describe('영어 화면', () => {
     it('전환 단추는 화면 모드 단추 옆에 있고, 원문 칸에는 영어 안내를 단다', () => {
         const app = read('app.js');
         expect(app.match(/id="nav-lang-toggle"/g)).toHaveLength(1);
+        expect(app.match(/ data-lang-toggle type="button"/g)).toHaveLength(3);   // PC 메뉴바, 전체 메뉴, 푸터
         expect(app.indexOf('id="nav-lang-toggle"')).toBeGreaterThan(app.indexOf('id="nav-theme-toggle"'));
         expect(EN_NOTES.map(([selector]) => selector)).toEqual(expect.arrayContaining(['#sermons-full', '#bulletin-full', '#press-table']));
     });
