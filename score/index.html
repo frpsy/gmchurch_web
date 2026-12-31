@@ -34,7 +34,7 @@
   #pager::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; }
   .page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; scrollbar-width: none;
     display: flex; justify-content: center;
-    padding: calc(var(--t) + 4px) calc(var(--r) + 4px) calc(var(--b) + var(--bar) + 14px) calc(var(--l) + 4px); }
+    padding: calc(var(--t) + 24px) calc(var(--r) + 4px) calc(var(--b) + var(--bar) + 14px) calc(var(--l) + 4px); }
   .page.scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .page.scroll .col { height: max-content; justify-content: flex-start; gap: 14px; padding-bottom: 24px; }
   .col { display: flex; flex-direction: column; justify-content: space-evenly; align-items: flex-start; flex: none; }
@@ -91,9 +91,11 @@
   #toast.on { opacity: 1; transform: translate(-50%, 0); }
   #toast b { margin-left: 7px; color: var(--blue); font-weight: 700; }
   .page { position: relative; }
-  .memo { position: absolute; z-index: 1; top: calc(var(--t) + 2px); left: calc(var(--l) + 8px); right: calc(var(--r) + 8px); height: 18px; line-height: 18px;
-    color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .page.noted { padding-top: calc(var(--t) + 22px); }
+  /* 곡 제목은 악보 위 가는 한 줄이다. 제목만 진하게, 성가 번호와 키는 회색, 연주 지시는 파랑으로 둔다 */
+  .name { position: absolute; z-index: 1; top: calc(var(--t) + 3px); left: calc(var(--l) + 12px); right: calc(var(--r) + 12px); height: 18px;
+    display: flex; justify-content: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; color: var(--sub); }
+  .name b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 650; color: var(--ink); }
+  .name em { font-style: normal; font-weight: 650; color: var(--blue); }
 
   dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 620px; max-height: 82%; margin: 0 auto; padding: 0; border: 0; border-radius: 26px 26px 0 0;
     background: #fff; color: var(--ink); box-shadow: 0 -10px 50px rgba(0, 0, 0, .22); overflow: hidden; }
@@ -170,6 +172,16 @@
   const memo = s => s.note || '';
   const announce = () => say(songs[cur].title, memo(songs[cur]) || (songs[cur].key ? songs[cur].key + ' 키' : ''));
 
+  // 「주님은 빛이시니 (성가 92)」는 제목과 번호로 나눠 적는다. 연주 지시가 있으면 키 대신 지시를 적는다
+  function nameLine(song) {
+    const line = document.createElement('div'), [, title, no] = song.title.match(/^(.*?)(?:\s*\(([^()]*)\))?$/);
+    const add = (tag, text) => { if (text) { const e = document.createElement(tag); e.textContent = text; line.append(e); } };
+    line.className = 'name';
+    add('b', title || song.title); add('span', no);
+    if (memo(song)) add('em', memo(song)); else add('span', song.key && song.key + ' 키');
+    return line;
+  }
+
   // 단 하나를 그대로 쓰거나(half=false) 가운데 마디 줄에서 둘로 나눈다
   function pieces(song, half) {
     const out = [];
@@ -243,7 +255,7 @@
       // 가로로 눕힌 휴대폰처럼 낮은 화면은 한 화면에 넣으면 너무 작아진다. 그때는 폭을 채우고 내려 본다
       const large = mode ? mode === 'big' : !fit || fit.k * song.width < 260;
       page.replaceChildren();
-      if (memo(song)) { const m = document.createElement('div'); m.className = 'memo'; m.textContent = memo(song); page.append(m); }
+      page.append(nameLine(song));
       page.classList.toggle('scroll', large);
       if (large) {
         const col = document.createElement('div'), half = W < 600;
@@ -446,7 +458,7 @@
       songs = songs.map(s => ({ ...book[s.id], ...s }));
       songs.forEach((s, i) => {
         const page = document.createElement('section');
-        page.className = memo(s) ? 'page noted' : 'page';
+        page.className = 'page';
         page.setAttribute('role', 'img');
         page.setAttribute('aria-label', `${s.tab} ${s.title} 악보${memo(s) ? `, ${memo(s)}` : ''}`);
         pager.append(page);
