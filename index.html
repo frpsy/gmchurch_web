@@ -24,8 +24,8 @@
     <meta name="twitter:image" content="https://frpsy.github.io/gmchurch_web/images/brand/og-image-v8.png">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <!-- 해가 떠 있으면 낮, 지면 밤 그림을 일찍 받는다. 계산은 app.js ChurchSky.isNight와 같다. link preload는 WebKit이 같은 그림을 두 번 받아서 쓰지 않는다 -->
-    <script>(()=>{const r=Math.PI/180,d=Date.now()/864e5-10957.5,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,c=Math.asin(Math.sin(e)*Math.sin(l)),a=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=(280.4606+360.9856473*d+126.82)*r-a,t=37.46*r;window.churchNight=Math.sin(t)*Math.sin(c)+Math.cos(t)*Math.cos(c)*Math.cos(h)<-.01454;const p=window.churchPic=new Image;p.fetchPriority='high';p.sizes='(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px';p.srcset=[720,960,1120,1344].map(w=>`images/hero/church-${churchNight?'night':'day'}-sign2-${w}.webp ${w}w`).join(', ')})()</script>
+    <!-- 새벽·낮·밤 가운데 지금 그림을 일찍 받는다. 계산은 app.js ChurchSky.phase와 같다. link preload는 WebKit이 같은 그림을 두 번 받아서 쓰지 않는다 -->
+    <script>(()=>{const r=Math.PI/180,d=Date.now()/864e5-10957.5,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,c=Math.asin(Math.sin(e)*Math.sin(l)),a=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=(280.4606+360.9856473*d+126.82)*r-a,t=37.46*r,u=Math.sin(t)*Math.sin(c)+Math.cos(t)*Math.cos(c)*Math.cos(h);window.churchSky=Math.sin(h)<0&&Math.abs(u)<.10453?'dawn':u<-.01454?'night':'day';const p=window.churchPic=new Image;p.fetchPriority='high';p.sizes='(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px';p.srcset=[720,960,1120,1344].map(w=>`images/hero/church-${churchSky}-sign3-${w}.webp ${w}w`).join(', ')})()</script>
     <link rel="preload" href="fonts/pretendard/pretendardvariable-dynamic-subset.css" as="style">
     <link rel="stylesheet" href="fonts/pretendard/pretendardvariable-dynamic-subset.css">
     <!-- 첫 화면 글자의 98%가 든 조각 3개(91·90·89, 78KB)를 일찍 받는다. 낮은 우선순위라 CSS·첫 그림을 늦추지 않는다 -->
@@ -96,9 +96,9 @@
                 <div class="home-hero-visit" id="hero-visit"><p class="home-hero-when"><a class="home-hero-when-link" href="worship.html#guide"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=8dedeb8#calendar"/></svg>주일 예배 오전 11:00</a></p><div class="home-actions"><a class="btn-next btn-next--tonal" id="hero-bulletin" href="bulletin.html#bulletin-2026-12-27">주보 보기</a><a class="btn-next btn-next--primary" href="visit.html">오시는 길</a></div></div><!-- /hero-visit -->
                 <div id="hero-notice"></div>
             </div>
-            <!-- 낮·밤 그림(2026-12-24): 바로 아래에서 머리 스크립트가 받아 둔 그림으로 바꿔 끼운다. loading="lazy"는 그 전에 낮 그림을 먼저 받지 않게 막는다 -->
-            <img class="hero-illustration home-hero-image" src="images/hero/church-day-sign2-720.webp"
-                 srcset="images/hero/church-day-sign2-720.webp 720w, images/hero/church-day-sign2-960.webp 960w, images/hero/church-day-sign2-1120.webp 1120w, images/hero/church-day-sign2-1344.webp 1344w"
+            <!-- 새벽·낮·밤 그림(2026-12-24): 바로 아래에서 머리 스크립트가 받아 둔 그림으로 바꿔 끼운다. loading="lazy"는 그 전에 낮 그림을 먼저 받지 않게 막는다 -->
+            <img class="hero-illustration home-hero-image" src="images/hero/church-day-sign3-720.webp"
+                 srcset="images/hero/church-day-sign3-720.webp 720w, images/hero/church-day-sign3-960.webp 960w, images/hero/church-day-sign3-1120.webp 1120w, images/hero/church-day-sign3-1344.webp 1344w"
                  sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px" width="720" height="480"
                  alt="새 성당 건물 예상 모습" loading="lazy" fetchpriority="high" decoding="sync">
             <script>(()=>{const i=document.querySelector('.home-hero-image'),p=window.churchPic;for(const{name:n,value:v}of i.attributes)if(!['src','srcset','sizes','loading','fetchpriority'].includes(n))p.setAttribute(n,v);i.replaceWith(p)})()</script>
