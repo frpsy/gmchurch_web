@@ -29,16 +29,6 @@ describe('페이지 히어로', () => {
         expect(rules.join('')).toContain('background: var(--white)');
     });
 
-    it('휴대폰 하위 쪽은 위만 둥근 흰 종이 한 장으로 끝까지 이어지고, 목차는 머리글에 붙은 뒤에만 바탕을 깐다(2026-12-31)', () => {
-        const css = read('style.css');
-        const cards = css.slice(css.indexOf('휴대폰 하위 쪽: 위만 둥근'));
-        expect(cards).toContain('@media screen and (max-width: 768px)');
-        expect(cards).toMatch(/\.page-hero::before \{[^}]*inset: var\(--nav-h\) 0 0;[^}]*border-radius: var\(--radius-card\) var\(--radius-card\) 0 0;[^}]*background: var\(--white\)/);
-        expect(cards).toMatch(/main:has\(\.page-hero\) \{[^}]*background: linear-gradient\(var\(--white\)/);
-        expect(cards).toContain('#main-nav:not(.tabs-stuck) ~ main .gc-page-nav { background: none;');
-        expect(read('app.js')).toContain("classList.toggle('tabs-stuck'");
-    });
-
     it.each(heroPages)('%s: 페이지 안 탭은 히어로 바로 아래에 있다', file => {
         const html = read(file);
         const nav = html.indexOf('<nav class="gc-page-nav"');

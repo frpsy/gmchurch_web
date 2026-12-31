@@ -2628,7 +2628,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 @media (max-width: 640px) {
     .press-group { grid-template-columns: minmax(0, 1fr); }
     .press-year { padding: var(--space-2) var(--space-3) 0; }
-    #press :is(.press-year, .press-item) { padding-inline: 0; }   /* 상자가 없는 목록이라 제목·본문과 같은 선에 세운다. 휴대폰은 파일 끝에서 카드로 바꾼다 */
+    #press :is(.press-year, .press-item) { padding-inline: 0; }   /* 상자가 없는 목록이라 제목·본문과 같은 선에 세운다 */
     .press-link { font-size: var(--fs-body); }
 }
 
@@ -6967,76 +6967,4 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .sermon-scripture-link { padding-block: 0.35rem; }
     .sermon-reading-meta div { align-items: baseline; }
     .emmaus-contact-link { padding-block: 0.65rem; }
-}
-
-/* ── 휴대폰 하위 쪽: 위만 둥근 흰 종이 한 장 ─────────────
-   제목부터 「다음 걸음」까지 흰 면 하나로 잇고 내용은 옅은 회색 카드에 담는다(2026-12-31 사용자 확정. 제목만 카드로 떼었더니 「뚝 떨어진다」). 홈은 흰 카드 그대로다.
-   설교 원고는 제목 띠(.page-hero)가 없어 읽는 모양 그대로다. 인쇄는 종이 흰색을 쓰므로 화면에만 건다. */
-@media screen and (max-width: 768px) {
-    main:has(.page-hero) {
-        --card: var(--cream);
-        background: linear-gradient(var(--white), var(--white)) no-repeat 0 calc(var(--nav-h) + var(--radius-card));   /* 상단바와 틈을 두면 회색이 이어져 상단바가 두꺼워 보인다(2026-12-31) */
-    }
-    html[data-theme="dark"] main:has(.page-hero) { --card: var(--green-light); }
-    .page-hero, .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) {
-        position: relative;
-        isolation: isolate;
-        padding: calc(var(--nav-h) + 1.5rem) 1.25rem 1.25rem;
-        background: none;
-        box-shadow: none;
-    }
-    .page-hero::before {
-        content: "";
-        position: absolute;
-        inset: var(--nav-h) 0 0;
-        z-index: -1;
-        border-radius: var(--radius-card) var(--radius-card) 0 0;
-        background: var(--white);
-    }
-    .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) { padding-bottom: 0.375rem; }
-    .gc-page-nav .container { width: auto; max-width: none; margin-inline: 1rem; padding-inline: 0.5rem; }
-    .gc-page-nav .gc-nav-link { --tab-pad: clamp(0.5rem, calc((100vw - 17.5rem) / 8), 1rem); }   /* 네 칸이 한 줄에 다 들어가는 폭 */
-    .gc-page-nav .gc-nav-link[data-about-section] { --tab-pad: clamp(0.25rem, calc((100vw - 19.4rem) / 12), 1rem); }
-    /* 머리글 아래에 붙기 전에는 바탕 없이 흰 종이 위에 얹힌다(app.js PageTitle의 tabs-stuck) */
-    #main-nav:not(.tabs-stuck) ~ main .gc-page-nav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-    #main-nav:not(.tabs-stuck) ~ main .gc-nav-link.is-active::after { background: var(--green-light); }
-    :is(.gc-page-nav, .side-nav-host) + .section,
-    .gc-page-nav + #worship-services > .section:first-child { padding-top: 1.25rem; }
-
-    /* 화살표는 제목 줄에 맞춘다 */
-    .hero-arrow { top: calc(var(--nav-h) + 1.5rem + 2.25rem * var(--lh-tight) / 2 - 22px); }
-    .hero-arrow--prev { left: 1.25rem; }
-    .hero-arrow--next { right: 1.25rem; }
-    .page-hero.is-pulling, .page-hero.is-pulling:has(+ :is(.gc-page-nav, .side-nav-host)) { box-shadow: none; }
-
-    /* 구역은 모두 같은 종이 위에 놓인다. 카드 밖 단추는 회색, 카드 안 단추와 아이콘 원은 흰색이라야 묻히지 않는다 */
-    html main:has(.page-hero) .section { --card: inherit; background: none; }
-    html main:has(.page-hero) .section :is(.history-toggle, .refs-wrap, .shorts-more, .video-channel-cta, .next-step-cta-actions, .anglican-body > .more-toggle) { --btn-soft: inherit; --btn-soft-on: inherit; }
-    html main:has(.page-hero) .section :is(.story-value, .info-card, .resource-card, .space-item, .anglican-pillar, .emmaus-stage, .bishop-card, .clergy-card)
-        :is(.more-toggle, .btn-next:not(.btn-next--primary), .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .space-icon, .emmaus-join-icon) { background: var(--white); }
-
-    /* 흰 면이던 카드는 회색 면으로, 카드 안 작은 표지와 상자는 흰 면으로 뒤집는다 */
-    html main:has(.page-hero) :is(.liturgy-season-badge, .bulletin-list), #logo-intro .container .logo-element-item, #children-full :is(.children-parents, .section) .children-service, #children-full :is(.children-service, .children-service-summary, .children-rhythm-grid article) { background: var(--card); }
-    html main:has(.page-hero) .section :is(.bio-role-tag, .bio-first, .bulletin-row-count, .emmaus-stage-num, .emmaus-badge, .group-facts, .group-card-icon, .bank-card, .hope-program-icon, .press-category, .bulletin-badge-new, .map-btn), #children-full .children-rhythm-grid .section-eyebrow { background: var(--white); }
-    main:has(.page-hero) .bank-card .map-copy-btn { background: var(--btn-soft); }
-
-    /* 구역 바탕색이 갈리지 않으니 위아래 여백이 겹쳐 넓어 보인다. 96px → 72px */
-    main:has(.page-hero) { --section-pad: 2.25rem; }
-    /* 카드 안 글은 모두 왼쪽 선에서 20px 들어온다. 쪽마다 15~36px로 달랐다(2026-12-31) */
-    html main:has(.page-hero) :is(.philosophy-intro, .church-mottoes > div, .philosophy-closing, .story-value, .space-item, .liturgy-step, .weekly-prayer, .hope-prayer, .sundays-season-hero, .sermon-card-link, .video-info, .bulletin-row, .faq-q, .faq-a, .press-item) { padding-inline: 1.25rem; }
-    html main:has(.page-hero) .links-card { padding-left: 1.25rem; }
-    /* 카드 폭과 모서리를 맞추고, 흰 바탕에서 쓰던 테두리와 그림자는 뺀다 */
-    main:has(.page-hero) .liturgy-season-badge { display: flex; padding: 0.7rem 1rem; border: 0; border-radius: var(--radius-card); box-shadow: none; }
-    #children-full .children-service-summary { width: auto; }
-    main:has(.page-hero) .faq-item[open] { box-shadow: none; }
-    #visit-full > .visit-move-link, #logo-intro .logo-element-item { border-radius: var(--radius-card); }
-    main:has(.page-hero) :is(.lit-cal, .lit-cal-hd.is-white) { border-color: transparent; background: var(--card); }
-    main:has(.page-hero) #press-table .press-item, html main:has(.page-hero) .resource-card, main:has(.page-hero) #resources .resource-card { padding-inline: 1.25rem; }
-    #press .press-list { display: grid; gap: 0.75rem; }
-    #press .press-year { padding-bottom: 0.75rem; }
-    #press .press-item, #press .press-item:last-child { padding: 1rem 1.25rem; border-radius: var(--radius-card); background: var(--card); }
-
-    #main-content:has(.page-hero) .next-step-cta { padding: 0 1rem 1.5rem; background: none; }
-    main:has(.page-hero) .next-step-cta .container { width: auto; max-width: none; padding: 1.75rem 1rem; border-radius: 28px; background: var(--card); }
-    #main-content:has(.page-hero) .next-step-cta .btn-next:not(.btn-next--primary) { --btn-soft: var(--white); }
 }
