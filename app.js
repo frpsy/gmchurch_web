@@ -2980,8 +2980,12 @@ const PageSwitch = {
         'sundays.html', 'community.html', 'media.html', 'visit.html',
         'gallery.html', 'links.html', 'videos.html', 'press.html', 'sermons.html',
         'children.html', 'emmaus.html', 'faq.html', 'greenchurch.html', 'hopecenter.html', 'smallgroup.html',
-        'gfs.html',
+        'gfs.html', 'giving.html', 'privacy.html',
     ]),
+    // 설교 읽기 쪽은 해마다 늘어나므로 이름 모양으로 가린다. <main> 밖은 다른 쪽과 같아야 한다(tests/pageLinks.test.js)
+    _has(file) {
+        return this._routes.has(file) || /^sermon-\d{4}-\d{2}-\d{2}\.html$/.test(file);
+    },
 
     _file(href) {
         return href.split('/').pop() || 'index.html';
@@ -2992,12 +2996,12 @@ const PageSwitch = {
         const base = new URL('.', window.location.href);
         const file = this._file(url.pathname);
         if (url.origin !== base.origin || new URL('.', url).pathname !== base.pathname || url.search) return null;
-        return this._routes.has(file) ? file + url.hash : null;
+        return this._has(file) ? file + url.hash : null;
     },
 
-    // 설교 읽기처럼 따로 만든 쪽에서는 쓰지 않는다. 그 쪽만의 스타일과 스크립트가 남는다
+    // 목록에 없는 쪽에서는 쓰지 않는다. 그 쪽만의 스타일과 스크립트가 남는다
     canSwitch() {
-        return this._routes.has(this._currentFile);
+        return this._has(this._currentFile);
     },
 
     preload(link) {
@@ -3086,7 +3090,7 @@ const PageSwitch = {
                 this._holdPlace(event.state);
                 return;
             }
-            if (this._routes.has(file)) {
+            if (this._has(file)) {
                 this._holdOld(file);
                 this.go(file + location.hash, false, 0, event.state);
             }
@@ -3224,7 +3228,7 @@ const PageSwitch = {
         const hash = hashIndex < 0 ? '' : target.slice(hashIndex);
         // 연속 입력이나 뒤로 가기 뒤에 늦게 도착한 응답이 화면을 덮지 않게 한다.
         this.cancel();
-        if (!this._routes.has(file)) { location.href = target; return; }
+        if (!this._has(file)) { location.href = target; return; }
         const controller = new AbortController();
         const request = { file, controller };
         this._request = request;
@@ -3264,6 +3268,7 @@ const PageSwitch = {
         }
         this._currentFile = file;
         document.body.classList.toggle('home', doc.body.classList.contains('home'));
+        document.querySelector('.nav-header')?.classList.remove('mega-open');   // PC에서 펼친 메뉴가 새 본문을 덮지 않게
         oldMain.replaceWith(document.adoptNode(newMain));   // 받은 문서는 한 번만 쓰므로 복제하지 않고 옮긴다
         document.title = doc.title;
         const canon = document.querySelector('link[rel="canonical"]');
@@ -3339,6 +3344,83 @@ const PageSwitch = {
         }
         heading.focus({ preventScroll: true });
     }
+};
+
+/* ── PageLinks — 본문·머리글·푸터의 링크도 메뉴처럼 본문만 바꿔 넘어간다(2026-12-31 사용자 지적 「버튼 누르면 너무 느리게 이동한다」) ── */
+// 카드와 단추는 누를 때마다 쪽 전체를 새로 읽어, 서버 응답이 늦으면 화면이 멈춘 채 기다렸다.
+// 화면에 보이는 링크의 쪽을 미리 받아 두고, 누르면 PageSwitch로 바꿔 끼운다.
+const PageLinks = {
+    WARM_MAX: 8,   // 한 쪽에서 미리 받는 수. PageSwitch가 들고 있는 12개를 넘기지 않아 이웃 쪽 자리를 남긴다
+
+    // 본문만 바꿔 갈 수 있는 링크면 갈 곳을, 아니면 null을 준다. 같은 쪽의 구역(#)·새 창·내려받기는 하던 대로 둔다
+    _target(a) {
+        if (!a || !PageSwitch.canSwitch() || a.closest('.menu-overlay') || a.hasAttribute('download') || (a.target && a.target !== '_self')) return null;
+        const target = PageSwitch.targetFor(a);
+        return target && target.split('#')[0] !== PageSwitch._currentFile ? target : null;
+    },
+
+    _isHere(a) {
+        if (!a || a.closest('.menu-overlay') || a.hash || a.getAttribute('href').includes('#') || a.hasAttribute('download') || (a.target && a.target !== '_self')) return false;
+        return PageSwitch.canSwitch() && PageSwitch.targetFor(a) === PageSwitch._currentFile;
+    },
+
+    init() {
+        const link = target => target.closest?.('a[href]');
+        // 손가락이 닿은 쪽부터 받는다. 떼기까지 걸리는 시간만큼 먼저 준비된다
+        document.addEventListener('pointerdown', e => {
+            const a = link(e.target);
+            if (this._target(a) && !navigator.connection?.saveData) PageSwitch.preload(a);
+        }, { passive: true });
+        // 따로 다루는 링크(preventDefault)는 건드리지 않는다
+        document.addEventListener('click', e => {
+            if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            const a = link(e.target);
+            const target = this._target(a);
+            if (target) { e.preventDefault(); this._go(target); return; }
+            // 홈에서 로고를 누를 때처럼 지금 쪽을 가리키면 새로 받지 않고 맨 위로 간다
+            if (!this._isHere(a)) return;
+            e.preventDefault();
+            PageSwitch.cancel();
+            if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        });
+    },
+
+    // 너무 늦으면 보통 이동으로 돌린다
+    async _go(target) {
+        clearTimeout(this._late);
+        const going = PageSwitch.go(target, true);
+        const request = PageSwitch._request;
+        const late = this._late = setTimeout(() => {
+            if (PageSwitch._request !== request) return;   // 그사이 뒤로 갔거나 다른 쪽을 골랐다
+            PageSwitch.cancel();
+            location.assign(target);
+        }, 4000);
+        await going;
+        clearTimeout(late);
+    },
+
+    // 지금 쪽을 다 받은 뒤, 화면에 들어온 링크의 쪽을 하나씩 미리 받는다
+    watch(signal) {
+        if (typeof IntersectionObserver !== 'function' || navigator.connection?.saveData) return;
+        const start = () => {
+            // 처음 그릴 때는 PageSwitch.init보다 먼저 불리므로 갈 수 있는 쪽인지는 여기서 본다
+            if (signal.aborted || !PageSwitch.canSwitch()) return;
+            const files = new Set();
+            const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+                if (!isIntersecting) return;
+                seen.unobserve(target);
+                const file = this._target(target)?.split('#')[0];
+                if (!file || files.has(file) || files.size >= this.WARM_MAX) return;
+                files.add(file);
+                setTimeout(() => { if (!signal.aborted) PageSwitch.preload(target); }, 300 + files.size * 60);
+            }));
+            document.querySelectorAll('main a[href]').forEach(a => seen.observe(a));
+            signal.addEventListener('abort', () => seen.disconnect(), { once: true });
+        };
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true, signal });
+    },
 };
 
 /* ── SwipeNavigation — 화면이 맨 위에 있을 때 밀어 상위 메뉴 사이를 이동 ── */
@@ -5034,6 +5116,7 @@ const App = {
         run('ChurchSky.init', () => ChurchSky.init());
         run('PageSwitch', () => PageSwitch.init());
         run('SwipeNavigation', () => SwipeNavigation.init());
+        run('PageLinks', () => PageLinks.init());
         run('BackToTop', () => BackToTop.init());
         run('PortraitLightbox', () => PortraitLightbox.init());
         run('MenuOverlay', () => MenuOverlay.init());
@@ -5101,6 +5184,7 @@ const App = {
         });
         run('HeroArrows', () => HeroArrows.render(signal));
         run('HeroPictures', () => HeroPictures.watch(signal));
+        run('PageLinks', () => PageLinks.watch(signal));
         run('NewWindowNote', () => NewWindowNote.run());
         run('Middot', () => Middot.run());   // 모든 글이 그려진 뒤 맨 마지막
     },
