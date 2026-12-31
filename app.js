@@ -3329,7 +3329,7 @@ const PageSwitch = {
     }
 };
 
-/* ── SwipeNavigation — 첫 화면(히어로)을 밀어 상위 메뉴 사이를 이동 ── */
+/* ── SwipeNavigation — 화면이 맨 위에 있을 때 밀어 상위 메뉴 사이를 이동 ── */
 const SwipeNavigation = {
     _controls: 'button, summary, input, select, textarea, label, iframe, video, audio, [contenteditable], [role="button"], [role="dialog"], .shorts-track',
 
@@ -3343,11 +3343,22 @@ const SwipeNavigation = {
         return Boolean(current) && this._fileOf(current.getAttribute('href')) === this._fileOf(window.location.pathname);
     },
 
+    // 맨 위에서는 본문 어디서나, 내려온 뒤에는 첫 화면(히어로)에서만 민다. 글을 읽다가 옆 메뉴로 넘어가지 않게 한다.
+    _atTop: () => window.scrollY <= 8,
+
+    // 옆으로 넘겨 보는 목록 안에서는 그 목록이 움직인다
+    _inScroller(target, main) {
+        for (let el = target; el && el !== main; el = el.parentElement) {
+            if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+        }
+        return false;
+    },
+
     _context(target) {
         const main = target.closest('main');
-        if (!main || !target.closest('.page-hero, .hero')) return null;
+        if (!main || !(this._atTop() || target.closest('.page-hero, .hero'))) return null;
         const nav = document.getElementById('nav-menu');
-        if (!nav || target.closest(this._controls)) return null;
+        if (!nav || target.closest(this._controls) || this._inScroller(target, main)) return null;
         const onHome = document.body.classList.contains('home');
         if (!onHome && !this._onMenuPage(nav)) return null;
         return { main, nav, onHome };

@@ -4,7 +4,7 @@ import { createContext, runInContext } from 'node:vm';
 
 const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 
-function setup({ reduced = false, hero = true, zoom = 1, home = false, targetTag, currentIndex = 0, native = false, page } = {}) {
+function setup({ reduced = false, hero = true, zoom = 1, home = false, targetTag, currentIndex = 0, native = false, page, scrollY = 0, scroller = false } = {}) {
     const listeners = new Map();
     const animation = { cancel: vi.fn() };
     const main = { isConnected: true, style: {}, animate: vi.fn(() => animation) };
@@ -28,6 +28,7 @@ function setup({ reduced = false, hero = true, zoom = 1, home = false, targetTag
         PageRevealEvent: native,
         location: new URL('https://site.test/' + (page || (home ? 'index.html' : 'menu-' + currentIndex + '.html'))),
         innerWidth: 390,
+        scrollY,
         visualViewport: { scale: zoom, addEventListener() {} },
         matchMedia: query => ({ matches: !query.includes('reduced') || reduced }),
         addEventListener: (type, fn) => listeners.set(type, fn),
@@ -51,11 +52,12 @@ function setup({ reduced = false, hero = true, zoom = 1, home = false, targetTag
     const context = createContext({
         window, document, setTimeout: vi.fn(), clearTimeout: vi.fn(),
         requestAnimationFrame, cancelAnimationFrame: () => { scheduledFrame = null; },
+        getComputedStyle: () => ({ overflowX: scroller ? 'auto' : 'visible' }),
         URL, sessionStorage: { setItem: vi.fn(), getItem: vi.fn() },
     });
     runInContext(source, context);
     runInContext('SwipeNavigation.init()', context);
-    const target = { closest: selector => {
+    const target = { scrollWidth: scroller ? 600 : 300, clientWidth: 300, closest: selector => {
         if (selector === 'main') return main;
         if (selector === '.page-hero, .hero') return hero ? target : null;
         if (targetTag && selector.split(', ').includes(targetTag)) return target;
@@ -195,8 +197,25 @@ it('wraps from the last main menu to the homepage when swiping left', () => {
     expect(links[0].click).not.toHaveBeenCalled();
 });
 
-it('ignores drags that start outside the hero', () => {
-    for (const options of [{ hero: false }, { hero: false, home: true }]) {
+it('맨 위에서는 본문 어디서나 밀어 넘긴다', () => {
+    const { links, touch } = setup({ hero: false });
+    touch('touchstart', 240);
+    expect(touch('touchmove', 120).preventDefault).toHaveBeenCalled();
+    touch('touchend', 120);
+    expect(links[1].click).toHaveBeenCalledOnce();
+});
+
+it('내려온 뒤에도 첫 화면에서는 밀어 넘긴다', () => {
+    const { links, touch } = setup({ scrollY: 100 });
+    touch('touchstart', 240);
+    touch('touchmove', 120);
+    touch('touchend', 120);
+    expect(links[1].click).toHaveBeenCalledOnce();
+});
+
+it('내려온 뒤의 본문, 단추, 지도, 옆으로 넘겨 보는 목록에서는 넘기지 않는다', () => {
+    for (const options of [{ hero: false, scrollY: 9 }, { hero: false, home: true, scrollY: 300 },
+        { hero: false, targetTag: 'button' }, { hero: false, targetTag: 'iframe' }, { hero: false, scroller: true }]) {
         const { main, links, touch, frame } = setup(options);
         touch('touchstart', 240);
         expect(touch('touchmove', 120).preventDefault).not.toHaveBeenCalled();
