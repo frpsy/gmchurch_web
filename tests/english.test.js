@@ -40,7 +40,7 @@ describe('영어 화면', () => {
     it('교회 이름은 현관 표기 Gwangmyung Church를 쓴다', () => {
         const all = Object.values(EN_DICT).join('\n');
         expect(all).not.toMatch(/Gwangmyeong Church/i);
-        expect(read('app.js')).toContain('<small>The Anglican Church of Korea</small>Gwangmyung Church');
+        expect(read('app.js')).toMatch(/isEnglish\(\)\s*\? \[[^\]]*WORDMARK_EN_NAME/);   // 머리글은 BI 영문 로고타입 도안
     });
 
     it('app.js를 쓰는 모든 페이지가 영어를 고른 사람에게만 영어 파일을 준다', () => {

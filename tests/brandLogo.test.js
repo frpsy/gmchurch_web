@@ -61,6 +61,17 @@ describe('머리글 방패의 절기 색', () => {
     });
 });
 
+describe('머리글 글자', () => {
+    it('두 한글 이름을 한 줄에 같은 크기로, 영문을 그 아래 연하게 둔다', () => {
+        const html = logo.brandLockup();
+        expect(html.match(/<svg class="brand-wordmark"/g)).toHaveLength(1);
+        // 대한성공회 도안 높이 34.9 × 배율 = 광명교회 도안 높이 58.7
+        expect(34.9 * Number(html.match(/scale\(([\d.]+)\)/)[1])).toBeCloseTo(58.7, 1);
+        expect(html).toMatch(/class="brand-wordmark-sub"[^>]*translate\(0 73\)/);
+        expect(css).toMatch(/\.brand-wordmark-sub \{ fill: var\(--text-muted\)/);
+    });
+});
+
 describe('교회 로고(BI 방패)', () => {
     it('주홍과 연두 모두 BI 원안이고, 핵심 버튼만 포인트 색이다', () => {
         expect(app).toContain("{ red: '#F14624', green: 'var(--logo-green)' }");
