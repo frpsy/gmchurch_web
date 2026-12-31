@@ -53,11 +53,11 @@ describe('그림 바꾸기', () => {
         const img = image();
         const doc = { querySelector: () => img };
         ChurchSky.apply(doc, kst('2026-12-24T20:00:00'));
-        expect(img.map.src).toBe('images/hero/church-night-sign3-720.webp');
+        expect(img.map.src).toBe('images/hero/church-night-sign4-720.webp');
         expect(img.map.srcset).not.toContain('church-day');
         expect(img.map.loading).toBeUndefined();
         ChurchSky.apply(doc, kst('2026-12-25T07:44:00'));
-        expect(img.map.src).toBe('images/hero/church-dawn-sign3-720.webp');
+        expect(img.map.src).toBe('images/hero/church-dawn-sign4-720.webp');
         expect(img.map.srcset).not.toMatch(/church-(day|night)/);
         ChurchSky.apply(doc, kst('2026-12-25T11:00:00'));
         expect([img.map.src, img.map.srcset]).toEqual([attr('src'), attr('srcset')]);

@@ -18,7 +18,7 @@ describe('페이지 히어로', () => {
     });
 
     it('홈은 새 성당 그림을 그대로 쓴다', () => {
-        expect(read('index.html')).toContain('images/hero/church-day-sign3-720.webp');
+        expect(read('index.html')).toContain('images/hero/church-day-sign4-720.webp');
         expect(read('app.js')).not.toContain('<img class="hero-illustration"');
     });
 
