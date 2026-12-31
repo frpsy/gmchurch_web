@@ -1269,8 +1269,8 @@ const CHURCH_DATA = {
         hub: {
             cards: [
                 { icon: "book", title: "설교와 강연", desc: "글로 읽는 주일 설교와 교회 강연", href: "sermons.html", action: "설교·강연 읽기" },
-                { icon: "film", title: "영상 갤러리", desc: "성공회 신앙과 예배, 광명교회 이야기를 담은 영상", href: "videos.html",  action: "영상 보기" },
-                { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간을 담은 사진",            href: "gallery.html", action: "사진 보기" },
+                { icon: "film", title: "영상 갤러리", desc: "신앙과 교회 이야기를 담은 영상", href: "videos.html",  action: "영상 보기" },
+                { icon: "camera", title: "사진 갤러리", desc: "예배와 절기의 순간을 담은 사진",            href: "gallery.html", action: "사진 보기" },
                 { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식", href: "press.html", action: "기사 보기" }
             ]
         },
