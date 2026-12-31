@@ -279,6 +279,8 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
+            // 날마다 쓰는 기능이라 맨 앞에 두 칸으로 둔다(2026-12-31)
+            { label: "오늘의 성무일과", href: "daily-office/", icon: "sunrise", featured: true },
             // 홈 위쪽에 없는 쪽만 고른다(2026-12-25 사용자 선택): 알아보기, 함께하기, 교회의 일상 순서.
             // 공동체는 희망터·엠마우스를 다시 보여 주는 쪽이라 뺐다. 영상은 전체 메뉴와 푸터 유튜브로 간다
             { label: "성공회란?", href: "about.html#what-is-anglican", icon: "church" },
@@ -826,36 +828,34 @@ const CHURCH_DATA = {
             dailyOfficeIntro: [
                 "성무일과는 정해진 시간에 드리는 교회의 공적 기도입니다. \"늘 기도하십시오\"(1데살 5:17)라는 말씀을 따라 초대교회와 수도원 전통에서 이어져 온 기도의 리듬입니다.",
                 "성공회 기도서에는 하루의 흐름을 따르는 네 가지 기도가 있습니다. 시편과 성서 봉독, 송가와 기도로 이루어집니다.",
-                "날마다 같은 기도문을 되풀이하는 이유는 같은 말씀을 거듭 새기며 하루의 때를 거룩하게 구별하기 위해서입니다. 아래 기도서를 따라 함께 기도할 수 있습니다."
+                "날마다 같은 기도문을 되풀이하는 이유는 같은 말씀을 거듭 새기며 하루의 때를 거룩하게 구별하기 위해서입니다. 아래에서 오늘의 시편과 독서로 함께 기도할 수 있습니다."
             ],
+            // 카타리나 선생님이 만든 성무일과 앱(daily-office/). 기도별 주소가 없어 버튼 하나로 연다(2026-12-31)
+            dailyOfficeApp: { title: "오늘의 성무일과", desc: "날짜에 맞는 시편과 독서로 네 가지 기도를 드립니다.", action: "기도 드리기", icon: "book", href: "daily-office/" },
             dailyOffice: [
                 {
                     icon: "sunrise",
                     title: "아침기도",
                     en: "Morning Prayer",
-                    desc: "하루를 시작하며 드리는 기도입니다.",
-                    url: "https://dulkuka12.github.io/kbcp/morning-prayer.html"
+                    desc: "하루를 시작하며 드리는 기도입니다."
                 },
                 {
                     icon: "sun",
                     title: "낮기도",
                     en: "Noonday Prayer",
-                    desc: "하루의 한가운데서 잠시 멈추어 드리는 짧은 기도입니다.",
-                    url: "https://dulkuka12.github.io/kbcp/noonday-prayer.html"
+                    desc: "하루의 한가운데서 잠시 멈추어 드리는 짧은 기도입니다."
                 },
                 {
                     icon: "sunset",
                     title: "저녁기도",
                     en: "Evening Prayer",
-                    desc: "하루를 마감하며 감사와 참회로 드리는 기도입니다. 성모마리아 송가(마그니피캇)를 드리며 빛이신 그리스도를 찬양합니다.",
-                    url: "https://dulkuka12.github.io/kbcp/evening-prayer.html"
+                    desc: "하루를 마감하며 감사와 참회로 드리는 기도입니다. 성모마리아 송가(마그니피캇)를 드리며 빛이신 그리스도를 찬양합니다."
                 },
                 {
                     icon: "moon",
                     title: "밤기도",
                     en: "Compline",
-                    desc: "수도원 전통에서 비롯된 짧고 고요한 기도입니다. 잠자리에 들기 전 하루를 마감하며 드립니다.",
-                    url: "https://dulkuka12.github.io/kbcp/compline-prayer.html"
+                    desc: "수도원 전통에서 비롯된 짧고 고요한 기도입니다. 잠자리에 들기 전 하루를 마감하며 드립니다."
                 }
             ],
             bcp: {

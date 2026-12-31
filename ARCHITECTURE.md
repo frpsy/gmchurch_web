@@ -37,6 +37,7 @@ gmchurch_web/
 ├── press.html        언론보도 목록 페이지
 ├── gallery.html      사진 갤러리 상세 페이지 (noindex)
 ├── privacy.html      개인정보 처리방침 (noindex)
+├── daily-office/     성무일과 앱 (변주연 카타리나 제작, 빌드된 파일. 직접 고치지 않고 새 판을 받으면 폴더째 바꾼다)
 ├── data.js           ★ 단일 콘텐츠 소스 — CHURCH_DATA
 ├── app.js            렌더러 모음 + App bootstrap
 ├── style.css         전체 스타일

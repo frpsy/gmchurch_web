@@ -22,7 +22,7 @@
 성수대(Holy Water) · 독서대(Ambo) · 제대(Altar) · 성막(Tabernacle, 축성된 성체 보관. '감실'로 바꾸지 않는다, 2026-12-29 확정) · 부활초(Paschal Candle).
 
 ## 성무일과(매일기도)와 자료 (출처: `worship.prayer`, `worship.resources`)
-- 네 가지 기도: **아침기도, 낮기도, 저녁기도(마그니피캇 포함), 밤기도(Compline)**. 기도서 온라인 링크가 `dulkuka12.github.io/kbcp`에 있다.
+- 네 가지 기도: **아침기도, 낮기도, 저녁기도(마그니피캇 포함), 밤기도(Compline)**. 날마다 드리는 화면은 `daily-office/`(성무일과 앱)이고, 기도서 온라인 링크는 `dulkuka12.github.io/kbcp`에 있다.
 - 자료: 성공회 기도서(BCP), 성가집(`dulkuka12.github.io/khymn`), 공동번역 성서(`viamedia.anglican.kr`), 세계성공회 중보기도 목록(Anglican Cycle of Prayer 2027–2030, 2030년 1월 31일까지).
 - 성서 인용은 **공동번역** 표기를 따른다. 책 이름 예: 루가, 필립비, 데살로니카전서, 디모테오전서, 출애굽, 레위.
 
