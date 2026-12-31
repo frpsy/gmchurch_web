@@ -432,6 +432,8 @@ const NavRenderer = {
             menu.addEventListener('mouseenter', () => setMega(true, 150));
             header.addEventListener('mouseleave', () => setMega(false, 200));
             mega.addEventListener('mouseenter', () => clearTimeout(timer));
+            // 스치듯 바로 누르면 본문만 바뀐 뒤에 예약된 메뉴가 열려 새 본문을 덮었다(2026-12-31)
+            [menu, mega].forEach(el => el.addEventListener('click', () => setMega(false)));
             [menu, mega].forEach(el => {
                 el.addEventListener('focusin', () => setMega(true));
                 el.addEventListener('focusout', (e) => {
@@ -3006,7 +3008,13 @@ const PageSwitch = {
 
     preload(link) {
         const file = this.targetFor(link)?.split('#')[0];
-        if (!file || file === this._currentFile || this._preloaded.has(file)) return;
+        if (!file || file === this._currentFile) return;
+        const kept = this._preloaded.get(file);
+        if (kept) {   // 다시 찾은 쪽은 맨 뒤로 옮긴다. 그러지 않으면 밀어서 갈 이웃 쪽이 먼저 지워진다
+            this._preloaded.delete(file);
+            this._preloaded.set(file, kept);
+            return;
+        }
         while (this._preloaded.size >= 12) this._preloaded.delete(this._preloaded.keys().next().value);
         const entry = { doc: null };
         this._preloaded.set(file, entry);
@@ -3093,6 +3101,7 @@ const PageSwitch = {
             if (this._has(file)) {
                 this._holdOld(file);
                 this.go(file + location.hash, false, 0, event.state);
+                this._limit(() => location.reload());
             }
             else location.reload();
         });
@@ -3109,6 +3118,16 @@ const PageSwitch = {
         }, { passive: true });
     },
 
+    // 응답이 너무 늦으면 보통 이동으로 돌린다. 그사이 다른 쪽을 골랐거나 이미 바뀌었으면 아무것도 하지 않는다
+    _limit(fallback) {
+        const request = this._request;
+        if (request) setTimeout(() => {
+            if (this._request !== request) return;
+            this.cancel();
+            fallback();
+        }, 4000);
+    },
+
     _landmarks() {
         return Array.from(document.querySelectorAll('main :is(h1, h2, h3, p, li, summary, img)'));
     },
@@ -3119,6 +3138,7 @@ const PageSwitch = {
 
     // 지금 기록 칸에 읽던 자리를 적는다. 돌아왔을 때 글꼴·그림 때문에 높이가 달라져도 맞출 수 있게 화면 위쪽의 글도 함께 적는다
     markPlace() {
+        if (this._file(location.pathname) !== this._currentFile) return;   // 뒤로 가는 중이라 주소만 먼저 바뀌었다. 남의 칸에 적지 않는다
         const marks = this._landmarks();
         const at = marks.findIndex(el => {
             const { top, height } = el.getBoundingClientRect();
@@ -3267,6 +3287,7 @@ const PageSwitch = {
             history.pushState({}, '', file + hash);
         }
         this._currentFile = file;
+        this._swappedAt = performance.now();
         document.body.classList.toggle('home', doc.body.classList.contains('home'));
         document.querySelector('.nav-header')?.classList.remove('mega-open');   // PC에서 펼친 메뉴가 새 본문을 덮지 않게
         oldMain.replaceWith(document.adoptNode(newMain));   // 받은 문서는 한 번만 쓰므로 복제하지 않고 옮긴다
@@ -3366,11 +3387,23 @@ const PageLinks = {
 
     init() {
         const link = target => target.closest?.('a[href]');
-        // 손가락이 닿은 쪽부터 받는다. 떼기까지 걸리는 시간만큼 먼저 준비된다
+        // 누르려는 쪽부터 받는다. 손가락은 목록을 훑을 때도 닿으므로 잠깐 머문 것만 받는다
+        let touch;
         document.addEventListener('pointerdown', e => {
+            clearTimeout(touch);
             const a = link(e.target);
-            if (this._target(a) && !navigator.connection?.saveData) PageSwitch.preload(a);
+            if (!this._target(a) || navigator.connection?.saveData) return;
+            if (e.pointerType === 'mouse') PageSwitch.preload(a);
+            else touch = setTimeout(() => PageSwitch.preload(a), 80);
         }, { passive: true });
+        document.addEventListener('pointercancel', () => clearTimeout(touch), { passive: true });
+        // 빠르게 두 번 누르면 둘째 손짓이 막 바뀐 본문의 다른 링크를 눌렀다. 바뀐 직후의 손짓은 버린다(키보드는 detail이 0)
+        document.addEventListener('click', e => {
+            clearTimeout(touch);
+            if (!e.detail || !(performance.now() - PageSwitch._swappedAt < 400) || !e.target.closest?.('main')) return;
+            e.preventDefault();
+            e.stopPropagation();
+        }, { capture: true });
         // 따로 다루는 링크(preventDefault)는 건드리지 않는다
         document.addEventListener('click', e => {
             if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -3386,18 +3419,9 @@ const PageLinks = {
         });
     },
 
-    // 너무 늦으면 보통 이동으로 돌린다
-    async _go(target) {
-        clearTimeout(this._late);
-        const going = PageSwitch.go(target, true);
-        const request = PageSwitch._request;
-        const late = this._late = setTimeout(() => {
-            if (PageSwitch._request !== request) return;   // 그사이 뒤로 갔거나 다른 쪽을 골랐다
-            PageSwitch.cancel();
-            location.assign(target);
-        }, 4000);
-        await going;
-        clearTimeout(late);
+    _go(target) {
+        PageSwitch.go(target, true);
+        PageSwitch._limit(() => location.assign(target));
     },
 
     // 지금 쪽을 다 받은 뒤, 화면에 들어온 링크의 쪽을 하나씩 미리 받는다
@@ -3724,6 +3748,8 @@ const SwipeNavigation = {
 const BackClose = {
     _close: null,
     opened(close) {
+        // 이동을 기다리는 사이 창을 열면 그 이동은 그만둔다. 새 쪽이 창 뒤로 들어와 주소와 본문이 어긋났다(2026-12-31)
+        if (PageSwitch._file(location.pathname) === PageSwitch._currentFile) PageSwitch.cancel();
         this._close = close;
         PageSwitch.markPlace();   // 메뉴에서 다른 쪽으로 갔다가 돌아오면 읽던 자리로
         history.pushState({ ...history.state, overlay: true }, '');

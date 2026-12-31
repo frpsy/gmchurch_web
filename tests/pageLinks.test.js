@@ -9,12 +9,13 @@ const cut = (from, to) => app.slice(app.indexOf(from), app.indexOf(to));
 
 // 카드와 단추가 쪽 전체를 새로 읽어 느렸다(2026-12-31)
 function setup({ page = 'media.html', go } = {}) {
-    const log = [], on = {}, timers = [];
+    const log = [], on = {}, timers = [], clock = { now: 1000 };
     const location = { href: 'https://site.test/' + page, pathname: '/' + page, search: '', hash: '', assign: to => log.push('보통 이동 ' + to) };
     const context = vm.createContext({
         URL, Map, Set, console, location, scrollBehavior: () => 'smooth', navigator: {},
         window: { location, scrollTo: ({ top }) => log.push('맨 위 ' + top) },
-        document: { addEventListener: (type, fn) => { on[type] = fn; } },
+        document: { addEventListener: (type, fn) => { (on[type] ??= []).push(fn); } },
+        performance: { now: () => clock.now },
         history: { replaceState() {} },
         setTimeout: fn => timers.push(fn), clearTimeout: id => { timers[id - 1] = null; },
     });
@@ -28,13 +29,15 @@ function setup({ page = 'media.html', go } = {}) {
         const url = new URL(href, location.href);
         const a = { href: url.href, hash: url.hash, target, getAttribute: () => href, hasAttribute: () => download,
             closest: s => s === '.menu-overlay' ? (menu ? {} : null) : a };
+        const fire = (type, e) => on[type].forEach(fn => { if (!e.gone) fn(e); });
         let stopped = false;
-        const e = { button: 0, target: a, preventDefault: () => { stopped = true; }, ...event };
-        on.pointerdown(e);
-        on.click(e);
+        const e = { button: 0, target: a, detail: 1, pointerType: 'mouse', preventDefault: () => { stopped = true; }, stopPropagation: () => { e.gone = true; }, ...event };
+        fire('pointerdown', e);
+        if (event.scrolled) { fire('pointercancel', e); return stopped; }
+        fire('click', e);
         return stopped;
     };
-    return { log, click, timers, PageSwitch };
+    return { log, click, timers, clock, PageSwitch };
 }
 
 describe('본문 링크', () => {
@@ -45,6 +48,24 @@ describe('본문 링크', () => {
         expect(click('sermon-2026-12-25.html')).toBe(true);
         expect(log).toEqual(['미리 videos.html', '본문 videos.html true', '미리 worship.html#guide', '본문 worship.html#guide true',
             '미리 sermon-2026-12-25.html', '본문 sermon-2026-12-25.html true']);
+    });
+
+    it('손가락은 잠깐 머문 것만 미리 받고, 훑고 지나가면 받지 않는다', () => {
+        const { log, click, timers } = setup();
+        click('videos.html', { pointerType: 'touch', scrolled: true });
+        timers.forEach(fn => fn?.());
+        expect(log).toEqual([]);
+    });
+
+    it('본문이 막 바뀐 뒤의 둘째 손짓은 버리고, 키보드와 그 뒤의 손짓은 받는다', () => {
+        const { log, click, clock, PageSwitch } = setup();
+        PageSwitch._swappedAt = 900;
+        expect(click('videos.html')).toBe(true);
+        expect(log).toEqual(['미리 videos.html']);
+        click('videos.html', { detail: 0 });
+        clock.now = 1400;
+        click('press.html');
+        expect(log.filter(line => line.startsWith('본문'))).toEqual(['본문 videos.html true', '본문 press.html true']);
     });
 
     it('새 창·내려받기·보조키·메뉴·이미 다룬 링크·바깥 주소·다른 앱·같은 쪽 구역은 건드리지 않는다', () => {
@@ -116,5 +137,30 @@ describe('본문만 바꿀 수 있는 쪽', () => {
     it('그려질 때마다 화면에 보이는 링크를 미리 받는다', () => {
         expect(app).toContain("run('PageLinks', () => PageLinks.init())");
         expect(app).toContain("run('PageLinks', () => PageLinks.watch(signal))");
+    });
+});
+
+describe('이동을 기다리는 동안', () => {
+    it('창을 열면 그 이동을 그만둔다. 뒤로 가는 중이면 그대로 둔다', () => {
+        let cancelled = 0;
+        const location = { pathname: '/media.html' };
+        const PageSwitch = { _currentFile: 'media.html', _file: h => h.split('/').pop(), cancel: () => { cancelled += 1; }, markPlace() {} };
+        const back = vm.runInNewContext(cut('const BackClose = {', '/* ── Portrait Lightbox') + 'BackClose', { location, PageSwitch, history: { pushState() {} } });
+        back.opened(() => {});
+        expect(cancelled).toBe(1);
+        location.pathname = '/videos.html';
+        back.opened(() => {});
+        expect(cancelled).toBe(1);
+    });
+
+    it('다시 찾은 쪽은 맨 뒤로 옮겨 이웃 쪽이 먼저 지워지지 않는다', () => {
+        const page = vm.runInNewContext(cut('const PageSwitch = {', '/* ── PageLinks') + 'PageSwitch', { URL, Map, Set });
+        page.targetFor = a => a;
+        page._load = () => new Promise(() => {});
+        for (let i = 0; i < 12; i += 1) page.preload(`p${i}.html`);
+        page.preload('p0.html');
+        page.preload('new.html');
+        expect(page._preloaded.has('p0.html')).toBe(true);
+        expect(page._preloaded.has('p1.html')).toBe(false);
     });
 });
