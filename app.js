@@ -642,7 +642,7 @@ const IndexRenderer = {
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
         if (links) links.innerHTML = CHURCH_DATA.home.endLinks.map(link => `
-            <li class="home-end-tile${link.featured ? ' home-end-tile--featured' : ''}"><a href="${link.href}">
+            <li class="home-end-tile"><a href="${link.href}">
                 <span class="home-end-icon">${icon(link.icon)}</span>
                 <span class="home-end-label">${link.label}</span>
             </a></li>
@@ -1091,7 +1091,7 @@ const WorshipRenderer = {
         `;
     },
 
-    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, communion, liturgy }) {
+    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistIntroAfter, eucharistOrder, communion, liturgy }) {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section" id="liturgy">
@@ -1100,8 +1100,9 @@ const WorshipRenderer = {
                 </div>
                 <div class="liturgy-section">
                     <h2 class="section-title">감사성찬례란?</h2>
-                    <p class="liturgy-body">${eucharistIntro}</p>
+                    ${eucharistIntro.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
+                    <p class="liturgy-body">${eucharistIntroAfter}</p>
                 </div>
                 <div class="liturgy-section" id="eucharist-order">
                     <h2 class="section-title">감사성찬례 순서</h2>
@@ -1122,6 +1123,8 @@ const WorshipRenderer = {
                 </div>
                 <div class="liturgy-section" id="communion">
                     <h2 class="section-title">${communion.title}</h2>
+                    ${communion.intro.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
+                    <blockquote class="liturgy-inner-quote">${communion.introQuote}</blockquote>
                     <div class="grid newcomer-communion">
                         ${communion.groups.map(g => `
                             <div class="info-card">
@@ -2931,7 +2934,7 @@ const HeroPictures = {
     _source(file) {
         if (file === 'index.html') return {
             sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, 800px',
-            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign4-${w}.webp ${w}w`).join(', '),
+            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign5-${w}.webp ${w}w`).join(', '),
         };
         return null;
     },

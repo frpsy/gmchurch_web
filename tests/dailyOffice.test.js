@@ -29,8 +29,8 @@ describe('성무일과 앱(daily-office)', () => {
     it('정과표의 장절이 공동번역에 있는 절이고, 고친 정과와 송가가 그대로다', () => {
         const lectionary = read('data/lectionary.json');
         const missing = [];
-        for (const [, ref] of lectionary.matchAll(/"((?:이사|즈가|미가|요나|사무상|욥기) [\d:, -]+)"/g)) {
-            const id = { 이사: 'isa', 즈가: 'zech', 미가: 'mic', 요나: 'jonah', 사무상: '1sam', 욥기: 'job' }[ref.split(' ')[0]];
+        for (const [, ref] of lectionary.matchAll(/"((?:이사|즈가|미가|요나|사무상|욥기|출애|열왕상) [\d:, -]+)"/g)) {
+            const id = { 이사: 'isa', 즈가: 'zech', 미가: 'mic', 요나: 'jonah', 사무상: '1sam', 욥기: 'job', 출애: 'exod', 열왕상: '1kgs' }[ref.split(' ')[0]];
             let chapter;
             for (const [, ch, verse] of ref.matchAll(/(?:(\d+):)?(\d+)/g)) {
                 chapter = ch ?? chapter;
@@ -39,7 +39,7 @@ describe('성무일과 앱(daily-office)', () => {
             }
         }
         expect(missing).toEqual([]);
-        for (const ref of ['미가 4:1-5, 5:1-3', '욥기 40:1, 40:25-41:3', '이사 9:7-16', '이사 9:17-10:4', '사무상 21:1-16', '사무상 24:1-23', '요나 1:1-2:1', '요나 2:2-11'])
+        for (const ref of ['미가 4:1-5, 5:1-3', '욥기 40:1, 40:25-41:3', '이사 9:7-16', '이사 9:17-10:4', '사무상 21:1-16', '사무상 24:1-23', '요나 1:1-2:1', '요나 2:2-11', '요나 2:1-11', '출애 7:25-8:15', '열왕상 5:15-6:1, 7'])
             expect(lectionary).toContain(`"${ref}"`);
         expect(lectionary.match(/"즈가 2:14-17"/g)).toHaveLength(2);
         const thursday = JSON.parse(read('data/canticles.json')).table.find(r => r.day === 'thursday' && r.office === 'morning' && r.season === 'ordinary');
