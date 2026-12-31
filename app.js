@@ -3680,8 +3680,15 @@ const PortraitLightbox = {
         let opener = null;
         const open = (el) => {
             opener = el;
-            img.src = el.dataset.full || el.src; // 목록은 작은 그림, 확대는 원본
+            // 받아 둔 작은 그림을 바로 보이고, 원본은 다 받은 뒤 바꿔 끼운다(누를 때 빈 화면이 없게)
+            img.src = el.src;
             img.alt = el.alt;
+            const full = el.dataset.full;
+            if (full) {
+                const big = new Image();
+                big.onload = () => { if (opener === el) img.src = full; };
+                big.src = full;
+            }
             overlay.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             overlay.focus();
