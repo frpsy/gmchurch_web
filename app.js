@@ -274,21 +274,18 @@ const NavRenderer = {
         this._bindEvents();
     },
 
-    // 화면을 내리면 머리글을 회색 유리로 바꾼다. 손으로 스크롤할 때만 서서히 바뀌고, 뒤로 가기·쪽 바꾸기에서는 곧바로 제 색으로 선다
+    // 쪽 안 목차가 머리글과 한 덩어리가 될 때, 손으로 스크롤하면 서서히 바뀌고 뒤로 가기·쪽 바꾸기에서는 곧바로 제 색으로 선다
     syncBar() {
         const header = document.querySelector('.nav-header');
         if (!header) return;
         header.classList.toggle('bar-instant', !UserScroll.active);
-        const was = header.classList.contains('scrolled');
-        header.classList.toggle('scrolled', window.scrollY > 8);
-        if (header.classList.contains('scrolled') !== was) this.syncBarColor();
     },
 
-    // 휴대폰 맨 윗줄(시계 자리)을 상단바와 같은 색으로 맞춘다. 내렸을 때 값은 style.css --bar-glass-on을 흰·검은 바탕에 얹은 색이다
+    // 휴대폰 맨 윗줄(시계 자리)을 상단바와 같은 색으로 맞춘다. 전체 메뉴가 열리면 그 바탕색이다. 상단바 값은 style.css --bar-glass-on을 흰·검은 바탕에 얹은 색이다
     syncBarColor() {
         const dark = document.documentElement.dataset.theme === 'dark';
-        const glass = document.querySelector('.nav-header.scrolled') && !document.querySelector('.menu-overlay.is-open');
-        const color = glass ? (dark ? '#313131' : '#ededed') : (dark ? '#1e1e1e' : '#ffffff');
+        const glass = !document.querySelector('.menu-overlay.is-open');
+        const color = glass ? (dark ? '#313131' : '#f6f6f6') : (dark ? '#1e1e1e' : '#ffffff');
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta && meta.content !== color) meta.content = color;
     },
