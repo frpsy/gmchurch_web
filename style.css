@@ -37,7 +37,7 @@
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
-    --bar-glass-on: rgba(220, 220, 220, 0.88);   /* 화면을 내린 상단바. 흰 바탕(#fff)·회색 구역(#f5f5f5)뿐 아니라 회색 버튼(#ececec)과도 구분된다. 235일 때는 버튼과 한 덩어리로 보였다(2026-12-31) */
+    --bar-glass-on: rgba(228, 228, 228, 0.88);   /* 화면을 내린 상단바. 흰 바탕(#fff)·회색 구역(#f5f5f5)뿐 아니라 회색 버튼(#ececec)과도 구분된다. 235일 때는 버튼과 한 덩어리로 보였다(2026-12-31) */
     --bar-pill:     #ffffff;   /* 회색 유리 위의 지금 위치 알약 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
