@@ -184,6 +184,8 @@ describe('LiturgicalCalendar.compute — return value shape', () => {
 
     it('defaults to current year when called with no argument', () => {
         const result = LiturgicalCalendar.compute();
-        expect(result.year).toBe(new Date().getFullYear());
+        // 한국 날짜가 기준이다. 해가 바뀌는 날 아홉 시간 동안 CI(UTC)는 아직 지난해다
+        const seoulYear = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date());
+        expect(result.year).toBe(Number(seoulYear));
     });
 });

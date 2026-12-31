@@ -2600,9 +2600,11 @@ const ScrollProgress = {
         if (window.ResizeObserver) {
             new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
         }
-        current = target();
-        paint();
-    }
+        // 쪽을 바꾼 바로 그 장면부터 맞는다. 스크롤 알림을 기다리면 앞 쪽의 막대가 한 장면 남았다
+        this.sync = () => { measure(); current = target(); paint(); };
+        this.sync();
+    },
+    sync() {},   // init 전에는 할 일이 없다
 };
 
 /* ── SwipePageTransition ────────────────────────────────── */
@@ -2980,6 +2982,7 @@ const PageSwitch = {
     _request: null,
     _currentFile: null,
     _preloaded: new Map(),
+    _sources: new Map(),   // 이번에 들른 쪽의 원문. 뒤로 갈 때 기다리지 않고 바로 다시 그린다
     _routes: new Set([
         'index.html', 'about.html', 'worship.html', 'bulletin.html',
         'sundays.html', 'community.html', 'media.html', 'visit.html',
@@ -3059,9 +3062,40 @@ const PageSwitch = {
         if (file === 'sundays.html') SundaysRenderer._loadSundays();   // 넘어가자마자 달력까지 한 번에 그리게
         const res = await fetch(file, { signal });
         if (!res.ok) throw new Error(String(res.status));
-        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const html = await res.text();
+        this._keep(file, html);
+        return this._parse(html);
+    },
+
+    _parse(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
         ChurchSky.apply(doc);
         return doc;
+    },
+
+    _keep(file, html) {
+        this._sources.delete(file);
+        this._sources.set(file, html);
+        if (this._sources.size > 40) this._sources.delete(this._sources.keys().next().value);
+    },
+
+    // 처음 연 쪽은 브라우저가 읽었으므로 원문이 없다. 받아 둔 사본(캐시)에서 꺼내 둔다
+    _keepFirst() {
+        const file = this._currentFile;
+        if (!this._has(file) || navigator.connection?.saveData) return;
+        fetch(location.pathname + location.search, { cache: 'force-cache' })
+            .then(res => (res.ok ? res.text() : null))
+            .then(html => { if (html && !this._sources.has(file)) this._keep(file, html); })
+            .catch(() => {});   // 없으면 뒤로 갈 때 새로 받는다
+    },
+
+    // 들른 쪽이면 기다리지 않고 곧바로 바꿀 수 있게 준비한다
+    _readyBack(file) {
+        if (this.isReady(file)) return true;
+        const html = this._sources.get(file);
+        if (!html) return false;
+        this._preloaded.set(file, { doc: this._parse(html) });
+        return true;
     },
 
     isReady(target) {
@@ -3086,15 +3120,14 @@ const PageSwitch = {
 
     init() {
         this._currentFile = this._file(location.pathname);
+        window.navigation?.addEventListener?.('navigate', event => this._onSwipeBack(event));
         window.addEventListener('popstate', event => {
+            if (this._swiping) return;   // _onSwipeBack이 맡았다
             if (BackClose.pop()) {
                 this._holdPlace(event.state);
                 return;
             }
-            // 뒤로 가면 열려 있던 확대창과 메뉴를 먼저 닫는다
-            document.getElementById('bulletin-lb')?.close();
-            PortraitLightbox.close?.();
-            MenuOverlay.close?.();
+            this._closeWindows();
             const file = this._file(location.pathname);
             if (file === this._currentFile) {
                 this.cancel();
@@ -3102,12 +3135,14 @@ const PageSwitch = {
                 return;
             }
             if (this._has(file)) {
-                this._holdOld(file);
+                if (!this._readyBack(file)) this._holdOld(file);
                 this.go(file + location.hash, false, 0, event.state);
                 this._limit(() => location.reload());
             }
             else location.reload();
         });
+        if (document.readyState === 'complete') this._keepFirst();
+        else window.addEventListener('load', () => this._keepFirst(), { once: true });
         // 스크롤이 멈출 때마다 적어 둔다. 떠날 때만 적으면 「뒤로」로 떠난 쪽의 자리가 남지 않아 「앞으로」 갔을 때 엉뚱한 곳에 선다
         let timer;
         this._lastScroll = window.scrollY;
@@ -3119,6 +3154,75 @@ const PageSwitch = {
                 if (!this._request && this._file(location.pathname) === this._currentFile) this.markPlace();
             }, 150);
         }, { passive: true });
+    },
+
+    // 뒤로 가면 열려 있던 확대창과 메뉴를 먼저 닫는다
+    _closeWindows() {
+        document.getElementById('bulletin-lb')?.close();
+        PortraitLightbox.close?.();
+        MenuOverlay.close?.();
+    },
+
+    // 화면 끝을 밀어 돌아오면 사파리는 저장해 둔 화면을 보여 주다가 걷어 낸다. 그런데 본문을 바꾼 뒤 0.2~0.35초는 새로 그리지 않는다.
+    // 그 사이에 스크롤이 움직이면 머리글과 ☰까지 텅 빈 장면이 끼어 번쩍였다(2026-12-31 사용자 지적, 시뮬레이터 녹화로 확인).
+    // Navigation API로 이동을 맡으면 끝낼 때까지 저장해 둔 화면이 덮고 있다. 그 아래에서 새 본문이 그려지기를 기다려
+    // 자리·사진·「맨 위로」 단추까지 다 맞춘 다음 끝낸다. 하나라도 먼저 끝내면 그것만 한두 장면 늦게 떠서 튄다.
+    // 단추로 돌아올 때는 덮는 화면이 없으므로 popstate에서 한 번에 바꾼다. 이 API가 없는 브라우저도 popstate를 쓴다
+    _swiping: null,
+    _unsettled: null,   // 스크롤이 아직 떠나온 쪽의 자리다. 이때 적으면 돌아온 쪽의 읽던 자리가 지워진다(홈 맨 위가 맨 아래로 바뀌었다)
+    _onSwipeBack(event) {
+        if (event.navigationType !== 'traverse' || !event.hasUAVisualTransition || !event.canIntercept || !event.destination.sameDocument) return;
+        const url = new URL(event.destination.url);
+        const file = this._file(url.pathname);
+        if (file === this._currentFile || !this._has(file)) return;   // 창 닫기와 같은 쪽 안의 이동은 popstate가 맡는다
+        const mine = this._swiping = this._unsettled = {};
+        const done = () => { if (this._swiping === mine) this._swiping = null; };   // 남으면 다음 뒤로 가기가 먹지 않는다
+        const root = document.documentElement;
+        const settle = () => {
+            if (this._unsettled !== mine) return;
+            this._unsettled = null;
+            root.classList.remove('is-returning');
+            if (!event.signal.aborted) this.markPlace();   // 그사이 손으로 옮긴 자리는 적히지 않았다
+        };
+        event.signal.addEventListener('abort', () => { done(); settle(); }, { once: true });
+        event.intercept({
+            focusReset: 'manual',
+            handler: async () => {
+                try {
+                    root.classList.add('is-returning');
+                    BackClose.release();
+                    this._closeWindows();
+                    this._readyBack(file);
+                    const going = this.go(file + url.hash, false, 0, 'later');
+                    this._limit(() => location.reload());
+                    await going;
+                    await this._painted(3, 700);   // 시간만 정해 기다리면(100ms) 빈 장면이 다시 끼었다. 그 전에 옮긴 스크롤은 되돌려진다
+                    if (event.signal.aborted || this._currentFile !== file) return;
+                    if (Number.isFinite(history.state?.swipeScroll)) this._returnTo(history.state);
+                    ScrollProgress.sync();   // 자리가 앞 쪽과 같으면 스크롤 알림이 오지 않는다
+                    BackToTop.sync();
+                    ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
+                    await this._showImages();
+                    await this._painted(3, 200);
+                } finally {
+                    done();
+                    setTimeout(settle, 400);   // 사파리는 끝낸 뒤 0.2초쯤에 한 번 더 자리를 맞춘다
+                }
+            },
+        });
+    },
+
+    // 지금 보이는 사진을 다 풀어 둔다. 새로 넣은 사진은 한두 장면 늦게 떠서 빈칸이 비친다
+    _showImages() {
+        const seen = [...document.querySelectorAll('main img')].filter(img => {
+            const { top, bottom, width } = img.getBoundingClientRect();
+            return width > 0 && bottom > 0 && top < window.innerHeight;
+        });
+        seen.forEach(img => { img.loading = 'eager'; img.decoding = 'sync'; });
+        return Promise.race([
+            Promise.all(seen.map(img => img.decode().catch(() => {}))),
+            new Promise(resolve => setTimeout(resolve, 400)),   // 못 받는 사진 때문에 붙들리지 않게 한다
+        ]);
     },
 
     // 응답이 너무 늦으면 보통 이동으로 돌린다. 그사이 다른 쪽을 골랐거나 이미 바뀌었으면 아무것도 하지 않는다
@@ -3141,7 +3245,7 @@ const PageSwitch = {
 
     // 지금 기록 칸에 읽던 자리를 적는다. 돌아왔을 때 글꼴·그림 때문에 높이가 달라져도 맞출 수 있게 화면 위쪽의 글도 함께 적는다
     markPlace() {
-        if (this._file(location.pathname) !== this._currentFile) return;   // 뒤로 가는 중이라 주소만 먼저 바뀌었다. 남의 칸에 적지 않는다
+        if (this._unsettled || this._file(location.pathname) !== this._currentFile) return;   // 뒤로 가는 중이라 주소만 먼저 바뀌었다. 남의 칸에 적지 않는다
         const marks = this._landmarks();
         const at = marks.findIndex(el => {
             const { top, height } = el.getBoundingClientRect();
@@ -3243,7 +3347,7 @@ const PageSwitch = {
         setTimeout(() => sized.disconnect(), 2000);
     },
 
-    // saved: 뒤로·앞으로 갈 때 그 칸에 적어 둔 읽던 자리(markPlace)
+    // saved: 뒤로·앞으로 갈 때 그 칸에 적어 둔 읽던 자리(markPlace). 'later'면 자리를 여기서 맞추지 않는다(_onSwipeBack)
     // push: true면 뒤로 가기 칸을 더하고, 'replace'면 지금 칸(메뉴가 쌓아 둔 칸)을 새 주소로 바꾼다. 본문을 바꿨으면 true를 돌려준다
     async go(target, push, travel = 0, saved, velocity = 0) {
         const hashIndex = target.indexOf('#');
@@ -3260,6 +3364,12 @@ const PageSwitch = {
             const entry = this._preloaded.get(file);
             const doc = entry?.doc || await entry?.ready || await this._load(file, controller.signal);
             this._preloaded.delete(file);
+            if (controller.signal.aborted) return;
+            if (push === true && !travel && TapFeedback.clear()) {
+                await this._painted();
+                // 그렸어도 화면에 오르기까지 한두 장면이 더 걸린다. 바로 넘어가면 지우기 전 색이 찍힐 때가 있다(세 번에 두 번)
+                await new Promise(resolve => setTimeout(resolve, 35));
+            }
             if (controller.signal.aborted) return;
             const newMain = doc.querySelector('main');
             const oldMain = document.querySelector('main');
@@ -3279,6 +3389,15 @@ const PageSwitch = {
         } finally {
             if (this._request === request) this._request = null;
         }
+    },
+
+    // 지금 모습이 화면에 올라갈 때까지 기다린다. limit(ms)은 화면이 가려져 그리지 않을 때를 위한 것이다
+    _painted(frames = 2, limit = 100) {
+        return new Promise(resolve => {
+            const next = left => requestAnimationFrame(() => (left > 1 ? next(left - 1) : resolve()));
+            next(frames);
+            setTimeout(resolve, limit);
+        });
     },
 
     _replaceMain(doc, newMain, oldMain, file, hash, push, saved) {
@@ -3302,18 +3421,25 @@ const PageSwitch = {
         const newDescription = doc.querySelector('meta[name="description"]');
         if (description && newDescription) description.content = newDescription.content;
         NavRenderer._updateActive();
+        const placeLater = saved === 'later';
         const back = Number.isFinite(saved?.swipeScroll);
-        const fromTop = !hash && !(back && saved.swipeScroll > 0) && window.matchMedia('(max-width: 599px)').matches;
+        const fromTop = !placeLater && !hash && !(back && saved.swipeScroll > 0) && window.matchMedia('(max-width: 599px)').matches;
         newMain.classList.toggle('is-building', fromTop);
         App.renderMain();
         if (tabWasFocused) document.querySelector('.page-switch [aria-current="page"]')?.focus({ preventScroll: true });
         else if (!hash) this._focusHeading();
+        if (placeLater) {
+            setTimeout(() => SwipeNavigation.warm(), 400);
+            return;
+        }
         if (back) this._returnTo(saved);
         else if (hash) {
             App._scrollToHash(hash, { focus: !tabWasFocused, instant: true });
             App._keepAtHash(hash);   // 그림이 늦게 떠 밀려도 제자리로 돌아온다
         }
         else window.scrollTo({ top: 0, behavior: 'instant' });
+        ScrollProgress.sync();
+        BackToTop.sync();
         const later = fromTop ? this._showFirst(newMain) : [];
         this._showRest(later, newMain, () => {
             ScrollReveal.init(App._page?.signal);   // 스크롤 위치를 맞춘 뒤 고른다
@@ -4985,7 +5111,7 @@ const TapFeedback = {
     HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
     SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
     KEEP: 120,   // 손을 뗀 뒤 눌린 색을 두는 시간(ms). 이동은 기다리지 않는다
-    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _clear: 0,
+    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _clear: 0, _fading: { els: [], at: -1e9 },
     _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
     _press(on) { this._els.forEach(el => el.classList.toggle('is-pressed', on)); },
     _show() {
@@ -4998,7 +5124,21 @@ const TapFeedback = {
         clearTimeout(this._clear);
         this._mark(false);
         this._press(false);
+        this._els.forEach(el => el.classList.remove('press-off'));
+        this._fading = { els: this._els, at: performance.now() };
         this._els = [];
+    },
+    // 사파리는 다른 쪽으로 넘어가는 순간의 화면을 찍어 두었다가 밀어서 돌아올 때 보여 준다. 눌린 색이 찍히면 돌아와서
+    // 회색 자국이 남았다가 툭 사라진다(2026-12-31). 넘어가기 직전에 지운다. 지울 것이 있었으면 true.
+    // 새 쪽을 받느라 늦으면 표시는 이미 뗐어도 색이 서서히 빠지는 중이다(style.css 0.28초). 그것도 지운다
+    clear() {
+        if (performance.now() - this._fading.at < 400) this._els = [...new Set([...this._els, ...this._fading.els])];
+        const shown = this._els.some(el => el.isConnected);
+        clearTimeout(this._timer);
+        clearTimeout(this._clear);
+        this._els.forEach(el => el.classList.add('no-press', 'press-off'));
+        this._press(false);
+        return shown;
     },
     _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); this._press(false); },
     init() {
@@ -5545,13 +5685,17 @@ const BackToTop = {
             const vpH = document.documentElement.clientHeight;
             const scrollable = docH - vpH;
             // 첫 화면(히어로)을 지나 스크롤하면 노출 — 바닥 근처에서야 뜨던 0.7 기준 개선
+            // 읽던 자리로 돌아온 때는 서서히 떠오르지 않고 바로 있다. 손으로 스크롤할 때만 움직인다
+            btn.classList.toggle('is-instant', !UserScroll.active);
             btn.classList.toggle('visible', scrollable > 400 && window.scrollY > vpH * 0.9);
         };
         const onScroll = () => { if (!rafId) rafId = requestAnimationFrame(check); };
 
         window.addEventListener('scroll', onScroll, { passive: true });
+        this.sync = check;   // 쪽을 바꾼 바로 그 장면부터 맞는다. 앞 쪽에서 떠 있던 단추가 한 장면 남았다
         check();
-    }
+    },
+    sync() {},   // init 전에는 할 일이 없다
 };
 
 /* ── MenuOverlay (전체 메뉴 보기 + 검색) ──────────────────────
