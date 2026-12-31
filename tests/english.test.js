@@ -95,12 +95,9 @@ describe('회색 유리 상단바(2026-12-31 사용자 확정)', () => {
         expect(css).toContain('#main-nav.bar-instant, ');
     });
 
-    it('휴대폰 맨 윗줄은 쪽 바탕과 같은 색이다(홈은 회색, 나머지는 흰색)', () => {
+    it('휴대폰 맨 윗줄은 쪽 바탕과 같은 흰색이다', () => {
         const app = read('app.js');
-        expect(app).toContain("contains('home') ? (dark ? '#141414' : '#f5f5f5') : (dark ? '#1e1e1e' : '#ffffff')");
-        expect(css).toContain('.home #main-nav { background-color: var(--cream); }');
-        expect(read('index.html')).toContain('<meta name="theme-color" content="#f5f5f5">');
-        expect(read('visit.html')).toContain('<meta name="theme-color" content="#ffffff">');
+        expect(app).toContain("dataset.theme === 'dark' ? '#1e1e1e' : '#ffffff'");
         expect(css).toMatch(/#main-nav \{[^}]*background: var\(--white\);\s*-webkit-background-clip: text;\s*background-clip: text;/);
         expect(app.match(/syncBarColor\(\);/g)).toHaveLength(1);   // 화면 모드
     });

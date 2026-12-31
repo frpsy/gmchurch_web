@@ -281,11 +281,9 @@ const NavRenderer = {
         header.classList.toggle('bar-instant', !UserScroll.active);
     },
 
-    // 휴대폰 맨 윗줄(시계 자리)은 상단바가 아니라 쪽 바탕과 같은 색이다(2026-12-31 사용자 지시, 애플 참고).
-    // 홈은 첫 화면까지 회색 바탕(style.css --cream), 나머지 쪽은 흰 바탕(--white)이다
+    // 휴대폰 맨 윗줄(시계 자리)은 상단바가 아니라 쪽 바탕(style.css --white)과 같은 색이다(2026-12-31 사용자 지시, 애플 참고)
     syncBarColor() {
-        const dark = document.documentElement.dataset.theme === 'dark';
-        const color = document.body.classList.contains('home') ? (dark ? '#141414' : '#f5f5f5') : (dark ? '#1e1e1e' : '#ffffff');
+        const color = document.documentElement.dataset.theme === 'dark' ? '#1e1e1e' : '#ffffff';
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta && meta.content !== color) meta.content = color;
     },
