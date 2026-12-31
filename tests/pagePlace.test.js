@@ -11,9 +11,10 @@ function setup({ tops = [10, 80, 300], replaceState } = {}) {
     const win = { scrollY: 1000, addEventListener() {}, scrollTo({ top }) { log.push(top); win.scrollY = top; } };
     const history = { state: { overlay: true }, replaceState: replaceState || (state => { history.state = state; }) };
     const page = vm.runInNewContext(app.slice(app.indexOf('const PageSwitch = {'), app.indexOf('/* ── SwipeNavigation')) + '\nPageSwitch;', {
-        window: win, history, App: { _page: null, _lift: () => 0 },
+        window: win, history, location: { pathname: '/about.html' }, App: { _page: null, _lift: () => 0 },
         document: { querySelectorAll: () => marks }, setTimeout: f => timers.push(f),
     });
+    page._currentFile = 'about.html';
     return { page, win, history, marks, log, timers };
 }
 
@@ -23,6 +24,13 @@ describe('읽던 자리', () => {
         page.markPlace();
         expect(history.state).toMatchObject({ overlay: true, swipeScroll: 1000 });
         expect([...history.state.swipeAt]).toEqual([1, 80]);
+    });
+
+    it('뒤로 가는 중이라 주소만 먼저 바뀌었으면 남의 칸에 적지 않는다', () => {
+        const { page, history } = setup();
+        page._currentFile = 'faq.html';
+        page.markPlace();
+        expect(history.state).toEqual({ overlay: true });
     });
 
     it('기록을 고치지 못해도 쪽 이동을 막지 않는다', () => {
