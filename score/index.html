@@ -37,7 +37,7 @@
     padding: calc(var(--t) + 24px) calc(var(--r) + 4px) calc(var(--b) + var(--bar) + 14px) calc(var(--l) + 4px); }
   .page.scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .page.scroll .col { height: max-content; justify-content: flex-start; gap: 14px; padding-bottom: 24px; }
-  .col { display: flex; flex-direction: column; justify-content: space-evenly; align-items: flex-start; flex: none; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; flex: none; }
   .page:not(.scroll) .col { height: 100%; }
   .seg { position: relative; overflow: hidden; flex: none; }
   .seg img { position: absolute; display: block; max-width: none; pointer-events: none; }
@@ -100,14 +100,15 @@
   dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 620px; max-height: 82%; margin: 0 auto; padding: 0; border: 0; border-radius: 26px 26px 0 0;
     background: #fff; color: var(--ink); box-shadow: 0 -10px 50px rgba(0, 0, 0, .22); overflow: hidden; }
   dialog[open] { display: flex; flex-direction: column; animation: rise .32s cubic-bezier(.2, .9, .3, 1); }
+  dialog:focus { outline: none; }
   dialog::backdrop { background: rgba(0, 0, 0, .3); }
   @keyframes rise { from { transform: translateY(40%); opacity: 0; } }
   .head { flex: none; display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px 18px; }
   .seg2 { flex: 1; display: flex; padding: 3px; border-radius: 999px; background: #eeeef0; }
-  .seg2 button { flex: 1; height: 38px; border: 0; border-radius: 999px; background: none; color: var(--sub); font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; }
+  .seg2 button { flex: 1; height: 38px; border: 0; border-radius: 999px; background: none; color: var(--sub); font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; }
   .seg2 button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 5px rgba(0, 0, 0, .14); }
   #close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #eeeef0; font-size: 20px; line-height: 1; color: var(--ink); cursor: pointer; }
-  #find { flex: none; margin: 0 18px 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #eeeef0; color: var(--ink); font: 500 16px/1 inherit; font-family: inherit; }
+  #find { flex: none; margin: 0 18px 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #eeeef0; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 500; }
   #find[hidden] { display: none; }
   #items { flex: 1; overflow-y: auto; padding: 0 10px calc(var(--b) + 18px); overscroll-behavior: contain; }
   #items h2 { padding: 12px 8px 4px; font-size: 13px; font-weight: 650; color: var(--sub); }
@@ -116,6 +117,10 @@
   #items a[aria-current] { background: #e8f1fc; }
   #items b { display: block; font-size: 16px; font-weight: 650; letter-spacing: -.02em; }
   #items small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--sub); word-break: keep-all; }
+  #items b span { display: inline-block; margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--sub); }
+  #items a > span { flex: 1; min-width: 0; }
+  #items em { flex: none; font-style: normal; font-size: 14px; color: var(--sub); }
+  #items em.note { font-weight: 650; color: var(--blue); }
   #items i { flex: 0 0 64px; font-style: normal; font-size: 14px; font-weight: 650; color: var(--blue); letter-spacing: -.03em; }
   #saved { flex: none; padding: 0 18px calc(var(--b) + 12px); font-size: 13px; color: var(--sub); text-align: center; }
   #saved:empty { display: none; }
@@ -129,7 +134,7 @@
   <nav aria-label="곡 고르기"><button id="list" type="button" aria-label="악보 목록 열기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><div id="tabs"><span id="lens" aria-hidden="true"></span></div><button id="big" type="button" aria-pressed="false">크게</button></nav>
   <button id="grip" type="button" aria-label="곡 고르기 막대 보이기"></button>
   <i class="edge prev" aria-hidden="true"></i><i class="edge next" aria-hidden="true"></i>
-  <dialog id="sheet" aria-label="악보 목록">
+  <dialog id="sheet" tabindex="-1" autofocus aria-label="악보 목록">
     <div class="head"><div class="seg2"><button id="byWeek" type="button" aria-pressed="true">예배별</button><button id="bySong" type="button" aria-pressed="false">모든 곡</button></div><button id="close" type="button" aria-label="닫기">✕</button></div>
     <input id="find" type="search" placeholder="곡 이름 찾기" aria-label="곡 이름 찾기" autocomplete="off" hidden>
     <div id="items"></div>
@@ -170,14 +175,14 @@
     layout();
   }
   const memo = s => s.note || '';
-  const announce = () => say(songs[cur].title, memo(songs[cur]) || (songs[cur].key ? songs[cur].key + ' 키' : ''));
 
+  const parts = full => { const m = full.match(/^(.+?)\s*\(([^()]*)\)$/); return m ? [m[1], m[2]] : [full, '']; };
   // 「주님은 빛이시니 (성가 92)」는 제목과 번호로 나눠 적는다. 연주 지시가 있으면 키 대신 지시를 적는다
   function nameLine(song) {
-    const line = document.createElement('div'), [, title, no] = song.title.match(/^(.*?)(?:\s*\(([^()]*)\))?$/);
+    const line = document.createElement('div'), [title, no] = parts(song.title);
     const add = (tag, text) => { if (text) { const e = document.createElement(tag); e.textContent = text; line.append(e); } };
     line.className = 'name';
-    add('b', title || song.title); add('span', no);
+    add('b', title); add('span', no);
     if (memo(song)) add('em', memo(song)); else add('span', song.key && song.key + ' 키');
     return line;
   }
@@ -217,7 +222,7 @@
           const k = i ? (lo + hi) / 2 : hi, c = pack(list, k, H, gap);
           if (c && c.length <= n) { lo = k; if (!i) break; } else hi = k;
         }
-        if (lo && (!win || lo > win.k * (half && !win.half ? 1.3 : 1.05))) win = { k: lo, half, cols: pack(list, lo, H, gap) };
+        if (lo && (!win || lo > win.k * (half && !win.half ? 1.2 : 1.05))) win = { k: lo, half, cols: pack(list, lo, H, gap) };
       }
     }
     // 여러 단으로 펼칠 때는 같은 배율에서 단 높이를 고르게 맞춘다
@@ -270,6 +275,9 @@
         for (const list of fit.cols) {
           const col = document.createElement('div');
           col.className = 'col';
+          // 남는 높이는 단 사이에 고르게 나누되, 짧은 곡이 제목과 멀어지거나 흩어지지 않게 36px까지만 벌린다
+          const spare = Math.max(0, H - list.reduce((h, p) => h + p.h * fit.k, 0));
+          col.style.gap = col.style.paddingTop = Math.min(36, spare / (list.length + 1)) + 'px';
           for (const p of list) col.append(seg(song, p, fit.k));
           page.append(col);
         }
@@ -296,7 +304,7 @@
     if (i === cur) return;
     cur = i;
     pager.children[i].scrollTop = 0;
-    mark(); announce();
+    mark();
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* 주소를 못 바꿔도 보는 데는 지장이 없다 */ }
   }
   function go(i) {
@@ -376,13 +384,17 @@
   // 다가오는 예배 중 가장 가까운 날, 없으면 마지막 예배
   const nearest = () => { const t = today(), all = index.weeks.map(w => w.date).sort(); return all.find(d => d >= t) || all[all.length - 1]; };
 
-  function row(href, title, small, chip, current) {
-    const a = document.createElement('a'), box = document.createElement('span'), b = document.createElement('b');
+  function row(href, full, small, chip, current, song) {
+    const a = document.createElement('a'), box = document.createElement('span'), b = document.createElement('b'), [title, no] = song ? parts(full) : [full, ''];
     a.href = href;
     if (chip) { const i = document.createElement('i'); i.textContent = chip; a.append(i); }
     b.textContent = title; box.append(b);
+    if (no) { const n = document.createElement('span'); n.textContent = no; b.append(n); }
     if (small) { const m = document.createElement('small'); m.textContent = small; box.append(m); }
     a.append(box);
+    // 키나 연주 지시는 오른쪽 끝에 맞춰 한눈에 훑게 한다
+    const side = song && (memo(song) || (song.key && song.key + ' 키'));
+    if (side) { const e = document.createElement('em'); e.textContent = side; if (memo(song)) e.className = 'note'; a.append(e); }
     if (current) a.setAttribute('aria-current', 'true');
     return a;
   }
@@ -396,7 +408,7 @@
       if (here.date) {
         out.push(head('지금 보는 예배'));
         songs.forEach((s, i) => {
-          const a = row('#' + (i + 1), s.title, memo(s), s.tab.replace('의 인사', ''), i === cur);
+          const a = row('#' + (i + 1), s.title, '', s.tab.replace('의 인사', ''), i === cur, s);
           a.addEventListener('click', e => { e.preventDefault(); $('sheet').close(); go(i); });
           out.push(a);
         });
@@ -410,14 +422,14 @@
       const hit = Object.entries(book).filter(([, s]) => s.title.replace(/\s/g, '').toLowerCase().includes(q)).sort((a, b) => a[1].title.localeCompare(b[1].title, 'ko'));
       for (const [id, s] of hit) {
         const used = index.weeks.filter(w => w.songs.includes(id)).map(w => w.date).sort().pop();
-        out.push(row(`?song=${id}`, s.title, [s.key && `${s.key} 키`, used && `최근 ${+used.slice(4, 6)}월 ${+used.slice(6)}일`].filter(Boolean).join(' · '), '', here.song === id));
+        out.push(row(`?song=${id}`, s.title, used && `최근 ${+used.slice(4, 6)}월 ${+used.slice(6)}일`, '', here.song === id, s));
       }
       if (!hit.length) { const p = document.createElement('p'); p.textContent = '찾는 곡이 없습니다.'; out.push(p); }
     }
     items.replaceChildren(...out);
     items.scrollTop = 0;
   }
-  $('list').addEventListener('click', () => { fill(); $('sheet').showModal(); });
+  $('list').addEventListener('click', () => { fill(); $('sheet').showModal(); $('sheet').focus(); $('items').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); });
   $('close').addEventListener('click', () => $('sheet').close());
   $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
   $('byWeek').addEventListener('click', () => { view = 'week'; fill(); });
