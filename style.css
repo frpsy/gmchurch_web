@@ -802,6 +802,8 @@ html.render-pending [data-hero-line] { visibility: hidden; }
 .section { padding: var(--section-pad) 0; }
 /* 본문을 바꿔 끼운 직후 아직 꺼내지 않은 덩어리(app.js PageSwitch._showRest). 그동안 바닥글이 올라와 보이지 않게 본문을 길게 둔다.
    content-visibility: hidden은 사파리에서 빨라지지 않았다 */
+/* 밀어서 돌아올 때만 켠다. 사파리가 보이던 푸터를 붙들려고 긴 쪽의 맨 아래로 옮겨 놓는다 */
+.is-returning { overflow-anchor: none; }
 main.is-building { min-height: 200vh; }
 /* 교회력: 독서 자료를 채우기 전의 달력과 그 아래(app.js SundaysRenderer._holdFor) */
 main.is-awaiting :is(#monthly, #monthly ~ *) { visibility: hidden; }
@@ -4829,6 +4831,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     pointer-events: none;
     visibility: hidden;
 }
+#back-to-top.is-instant { transition: none; }
 #back-to-top.visible { visibility: visible; }
 .reading-tools-active #back-to-top { visibility: hidden; }
 .reading-tools {
@@ -6034,6 +6037,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
    누름 표시를 새로 쓸 때는 :is(:active:where(:not(.no-press)), .is-pressed)로 적는다(tests/tapFeedback.test.js가 지킨다). */
 /* 눌린 색은 서서히 진해지지 않고 바로 뜬다. 톡 누르면 다 진해지기 전에 손을 뗀다. 손을 뗀 뒤 사라질 때만 부드럽다 */
 .is-pressed, .is-pressed::before { transition: none !important; }
+/* 다른 쪽으로 넘어가기 직전에는 눌린 색을 바로 지운다(app.js TapFeedback.clear) */
+.press-off, .press-off::before { transition: none !important; }
 /* ── 따로 정한 누름 표시가 없는 링크·버튼 ────────────────────
    누르는 동안 살짝 흐려지고 손을 떼면 부드럽게 돌아온다(2026-12-26). 면 색이 바뀌는 부품은 :not()에 적어 겹치지 않게 한다. */
 :where(a[href], button, summary, [role="button"]) { transition: opacity 0.18s linear; }
