@@ -889,6 +889,7 @@ const EN_DICT = {
     "하루를 시작하며 드리는 기도입니다.": "Prayer at the beginning of the day.",
     "날짜에 맞는 시편과 독서로 네 가지 기도를 드립니다.": "Pray the four offices with the psalms and readings for the day.",
     "기도 드리기": "Pray now",
+    "제작: 변주연 카타리나": "Made by Byun Ju-yeon (Catherine)",
     "오늘의 성무일과": "Today’s Daily Office",
     "낮기도": "Midday Prayer",
     "하루의 한가운데서 잠시 멈추어 드리는 짧은 기도입니다.": "A short prayer, pausing in the middle of the day.",

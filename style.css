@@ -3145,7 +3145,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .liturgy-body--lead    { margin-bottom: 1.5rem; }
 .office-intro          { margin-bottom: 1.5rem; }
 .office-open           { margin-bottom: 1.5rem; }
-.resource-grid.office-open { grid-template-columns: minmax(0, 1fr); }
+.resource-grid.office-open { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.office-credit         { color: var(--text-muted); font-size: var(--fs-sm); text-align: right; }
 #worship-prayer div.resource-card { box-shadow: none; }   /* 누를 수 없는 설명 카드는 올리거나 눌러도 반응하지 않는다 */
 .office-open .resource-card { background: color-mix(in srgb, var(--md-primary) 13%, var(--white)); }   /* 홈의 「오늘의 성무일과」 칸과 같은 면. 아래 설명 카드와 구분한다 */
 .resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */

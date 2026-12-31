@@ -1194,6 +1194,7 @@ const WorshipRenderer = {
                             <p class="resource-desc">${prayer.dailyOfficeApp.desc}</p>
                             <span class="resource-link">${prayer.dailyOfficeApp.action}</span>
                         </a>
+                        <p class="office-credit">${prayer.dailyOfficeApp.credit}</p>
                     </div>
                     <div class="resource-grid resource-grid--pair">
                         ${prayer.dailyOffice.map(o => `
