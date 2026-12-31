@@ -5303,7 +5303,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     font-weight: 500;
     letter-spacing: 0;
 }
-.menu-sitemap-toggle, .menu-overlay-logo { display: none; }
+.menu-sitemap-toggle, .menu-overlay-logo, .menu-overlay-rest { display: none; }
 .menu-overlay-foot { display: flex; gap: 0.5rem; flex-shrink: 0; padding: 0.75rem 1.25rem; }
 .nav-theme-toggle {
     display: inline-flex;
@@ -6479,7 +6479,7 @@ html[data-theme="dark"] .group-facts { background: var(--green-light); }
 /* ── 쇼츠 (videos.html) ── */
 .shorts { margin: 0 0 2.5rem; }
 .shorts-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; }
-.shorts-title { font-size: var(--fs-lg, 1.2rem); color: var(--heading); margin: 0; }
+.shorts-title { font-size: 1.25rem; color: var(--heading); margin: 0; }
 .shorts-nav { display: flex; gap: 0.5rem; }
 .shorts-arrow {
     width: 2.25rem; height: 2.25rem; border-radius: 50%;
@@ -6921,6 +6921,11 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
     .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
     .menu-sitemap { display: block; }
+    /* 메뉴 아래 빈 곳과 맨 아래 단추 옆을 누르면 닫힌다(2026-12-31 사용자 지시). 검색 결과를 볼 때는 두지 않는다 */
+    .menu-overlay-scroll { display: flex; flex-direction: column; }
+    .menu-overlay-scroll > * { flex-shrink: 0; }
+    .menu-overlay-rest { display: block; flex: 1 0 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .menu-results:not([hidden]) ~ .menu-overlay-rest { display: none; }
     /* 꺾쇠로 펼치면 아래 줄이 비켜나며 목록이 드러난다. 항목을 투명에서 하나씩 띄우면 누른 순간 자리가 하얗게 비어 깜박였다(2026-12-25) */
     .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; background: var(--white); }
     .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0 0 0 -0.5rem; padding: 0 0.75rem; border: 0; font-size: var(--fs-sub); font-weight: 700; letter-spacing: -0.02em; }
@@ -7013,4 +7018,20 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .links-card { padding-left: 1.25rem; }
     .resource-grid.resource-grid--hub a.resource-card { padding-right: 2.5rem; }
     .resource-grid--hub a.resource-card::after { right: 1.25rem; }
+}
+
+/* 영상 갤러리(휴대폰): 다른 쪽과 어긋난 곳을 맞춘다(2026-12-31 사용자 지시 「영상 갤러리도 일관성있게」) */
+@media screen and (max-width: 768px) {
+    /* 큰 영상도 쇼츠처럼 옆으로 미는 한 줄로 둔다. 아홉 장을 세로로 쌓으니 3,400px을 내려야 했다. 다음 장이 살짝 보여 밀 수 있음을 알린다 */
+    .video-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .video-card { position: relative; flex: 0 0 min(84%, 20rem); scroll-snap-align: start; }   /* relative: 숨긴 「(새 창)」 글자가 쪽을 넓히지 않게 */
+    .video-grid, .shorts-track { gap: 0.75rem; scrollbar-width: none; }
+    .video-grid::-webkit-scrollbar, .shorts-track::-webkit-scrollbar { display: none; }
+    /* 「더 보기」 단추는 다른 쪽(.more-toggle)과 같은 폭·굵기로 */
+    .shorts-more-btn, .video-channel-link { display: flex; justify-content: center; align-items: center; width: min(100%, 24rem); margin-inline: auto; padding: 0.6rem 1rem; font-weight: 600; }
+    .shorts-all { padding-inline: 1.25rem; border-radius: var(--radius-card); }
+}
+@media screen and (max-width: 480px) {
+    /* 옆으로 미는 줄은 화면 끝까지 잇는다. 여백 선에서 잘리면 카드가 끊겨 보인다 */
+    .video-grid, .shorts-track { margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; }
 }

@@ -1134,7 +1134,7 @@ const CHURCH_DATA = {
             emmaus:      { actions: ["sermons", "community"] },
             media:       { actions: ["bulletin", "worship"] },
             sermons:     { actions: ["videos", "bulletin"] },
-            videos:      { actions: ["gallery", "media"], quiet: true },
+            videos:      { actions: ["gallery", "media"] },
             gallery:     { actions: ["press", "media"] },
             press:       { actions: ["media", "about"] },
             bulletin:    { actions: ["calendar", "eucharist"] },
