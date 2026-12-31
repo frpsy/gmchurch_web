@@ -6968,3 +6968,58 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .sermon-reading-meta div { align-items: baseline; }
     .emmaus-contact-link { padding-block: 0.65rem; }
 }
+
+/* ── 휴대폰 하위 쪽: 제목도 구역도 회색 바탕 위 흰 카드 ─────────────
+   홈 첫 화면과 같은 모양(2026-12-31 사용자 확정). 설교 원고는 제목 띠(.page-hero)가 없어 읽는 모양 그대로다. PC는 흰 띠를 둔다.
+   인쇄는 종이 흰색을 쓰므로 화면에만 건다. */
+@media screen and (max-width: 768px) {
+    main:has(.page-hero) { --tabs-h: 49px; --tabs-gap: 0.375rem; }
+    .page-hero, .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) {
+        position: relative;
+        isolation: isolate;
+        padding: calc(var(--nav-h) + 2rem) 1.25rem 1.25rem;
+        background: none;
+        box-shadow: none;
+    }
+    .page-hero::before {
+        content: "";
+        position: absolute;
+        inset: calc(var(--nav-h) + 0.75rem) 1rem 0;
+        z-index: -1;
+        border-radius: 28px;
+        background: var(--white);
+    }
+    /* 쪽 안 목차는 제목 카드의 아랫줄이다. 카드를 목차 높이만큼 늘여 받친다 */
+    .page-hero:has(+ :is(.gc-page-nav, .side-nav-host)) { padding-bottom: 0.375rem; }
+    .page-hero:has(+ :is(.gc-page-nav, .side-nav-host))::before { bottom: calc(-1 * (var(--tabs-h) + var(--tabs-gap))); }
+    .gc-page-nav .container { width: auto; max-width: none; margin-inline: 1rem; padding-inline: 0.5rem; }
+    .gc-page-nav .gc-nav-link { --tab-pad: clamp(0.5rem, calc((100vw - 17.5rem) / 8), 1rem); }   /* 네 칸이 카드 안에 다 들어가는 폭 */
+    .gc-page-nav .gc-nav-link[data-about-section] { --tab-pad: clamp(0.25rem, calc((100vw - 19.4rem) / 12), 1rem); }
+    /* 머리글 아래에 붙기 전에는 바탕 없이 카드 위에 얹힌다(app.js PageTitle의 tabs-stuck) */
+    #main-nav:not(.tabs-stuck) ~ main .gc-page-nav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    #main-nav:not(.tabs-stuck) ~ main .gc-nav-link.is-active::after { background: var(--green-light); }
+    :is(.gc-page-nav, .side-nav-host) + .section,
+    .gc-page-nav + #worship-services > .section:first-child { padding-top: calc(1.25rem + var(--tabs-gap)); }
+
+    /* 화살표는 카드 안쪽 글 선에 맞춘다 */
+    .hero-arrow { top: calc(var(--nav-h) + 2rem + 2.25rem * var(--lh-tight) / 2 - 22px); }
+    .hero-arrow--prev { left: 1.25rem; }
+    .hero-arrow--next { right: 1.25rem; }
+    .page-hero.is-pulling, .page-hero.is-pulling:has(+ :is(.gc-page-nav, .side-nav-host)) { box-shadow: none; }
+
+    /* 흰 구역도 회색 바탕에 흰 카드로 잇는다 */
+    html main:has(.page-hero) :is(.section.gc-section-alt, .section--white) { --card: var(--white); background: none; }
+    html main:has(.page-hero) :is(.section.gc-section-alt, .section--white) :is(.story-value, .info-card, .resource-card, .space-item, .anglican-pillar, .emmaus-stage, .bishop-card, .clergy-card)
+        :is(.more-toggle, .btn-next:not(.btn-next--primary), .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .space-icon, .emmaus-join-icon) { background: var(--green-light); }
+
+    /* 카드 밖에 놓인 단추와 상자는 흰 면으로 뒤집어 회색 바탕에 묻히지 않게 한다 */
+    main:has(.page-hero) :is(.gc-section-alt, .section--white) :is(.refs-wrap, .logo-meaning, .lect-nav-row, .newcomer-actions, .children-join .next-step-cta-actions, .office-intro > .more-toggle, .liturgy-section > .more-toggle),
+    main:has(.page-hero) #special .more-toggle { --btn-soft: var(--white); --btn-soft-on: var(--green-light); }
+    #children-full .children-parents.gc-section-alt .children-service { background: var(--white); }
+
+    main:has(.page-hero) .next-step-cta { padding: 0 1rem 1.5rem; background: none; }
+    main:has(.page-hero) .next-step-cta .container { width: auto; max-width: none; padding: 1.75rem 1rem; border-radius: 28px; background: var(--white); }
+    html main:has(.page-hero) .next-step-cta .next-step-cta-actions .btn-next:not(.btn-next--primary) { --btn-soft: var(--green-light); }
+    html[data-theme="dark"] main:has(.page-hero) .next-step-cta .next-step-cta-actions .btn-next:not(.btn-next--primary) { --btn-soft: #333232; }
+}
+@media screen and (min-width: 641px) and (max-width: 768px) { main:has(.page-hero) { --tabs-h: 54px; } }
