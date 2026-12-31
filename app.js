@@ -2932,7 +2932,7 @@ const HeroPictures = {
     _source(file) {
         if (file === 'index.html') return {
             sizes: '(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, 800px',
-            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign4-${w}.webp ${w}w`).join(', '),
+            srcset: [720, 960, 1120, 1344].map(w => `images/hero/church-${ChurchSky.phase(Date.now())}-sign5-${w}.webp ${w}w`).join(', '),
         };
         return null;
     },
