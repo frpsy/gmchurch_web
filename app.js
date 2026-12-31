@@ -1089,7 +1089,7 @@ const WorshipRenderer = {
         `;
     },
 
-    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, communion, liturgy }) {
+    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistIntroAfter, eucharistOrder, communion, liturgy }) {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section" id="liturgy">
@@ -1098,8 +1098,9 @@ const WorshipRenderer = {
                 </div>
                 <div class="liturgy-section">
                     <h2 class="section-title">감사성찬례란?</h2>
-                    <p class="liturgy-body">${eucharistIntro}</p>
+                    ${eucharistIntro.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
+                    <p class="liturgy-body">${eucharistIntroAfter}</p>
                 </div>
                 <div class="liturgy-section" id="eucharist-order">
                     <h2 class="section-title">감사성찬례 순서</h2>
@@ -1120,6 +1121,8 @@ const WorshipRenderer = {
                 </div>
                 <div class="liturgy-section" id="communion">
                     <h2 class="section-title">${communion.title}</h2>
+                    ${communion.intro.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
+                    <blockquote class="liturgy-inner-quote">${communion.introQuote}</blockquote>
                     <div class="grid newcomer-communion">
                         ${communion.groups.map(g => `
                             <div class="info-card">

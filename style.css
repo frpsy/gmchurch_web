@@ -2916,7 +2916,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 }
 /* 영성체 안내 카드 글 줄간격은 같은 쪽 다른 카드 설명(1.75)에 맞춘다. 장문용 1.9는 카드 안에서 성겨 보였다(2026-12-11) */
 .newcomer-communion :is(.liturgy-body, .liturgy-list li) { line-height: var(--lh-body); }
-.newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
+.liturgy-guide .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
 /* 전례 공간 다섯 칸: 600px 이상은 2+2+1, 아랫줄은 가운데로 모은다.
    3열이면 PC에서 설명이 한 줄에 대여섯 자로 끊겨 읽기 어려워 2열로 둔다(2026-12-10) */
 @media (min-width: 600px) {
