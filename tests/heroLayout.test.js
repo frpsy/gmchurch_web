@@ -33,7 +33,7 @@ describe('페이지 히어로', () => {
         const css = read('style.css');
         const cards = css.slice(css.indexOf('휴대폰 하위 쪽: 위만 둥근'));
         expect(cards).toContain('@media screen and (max-width: 768px)');
-        expect(cards).toMatch(/\.page-hero::before \{[^}]*border-radius: 28px 28px 0 0;[^}]*background: var\(--white\)/);
+        expect(cards).toMatch(/\.page-hero::before \{[^}]*inset: var\(--nav-h\) 0 0;[^}]*border-radius: var\(--radius-card\) var\(--radius-card\) 0 0;[^}]*background: var\(--white\)/);
         expect(cards).toMatch(/main:has\(\.page-hero\) \{[^}]*background: linear-gradient\(var\(--white\)/);
         expect(cards).toContain('#main-nav:not(.tabs-stuck) ~ main .gc-page-nav { background: none;');
         expect(read('app.js')).toContain("classList.toggle('tabs-stuck'");
