@@ -37,9 +37,9 @@
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
-    --bar-glass-on: rgba(228, 228, 228, 0.88);   /* 화면을 내린 상단바. 흰 바탕(#fff)·회색 구역(#f5f5f5)뿐 아니라 회색 버튼(#ececec)과도 구분된다. 235일 때는 버튼과 한 덩어리로 보였다(2026-12-31) */
-    --bar-solid:    #e6e6e6;   /* 회색 구역 위에서 보이는 상단바 색. 푸터가 써서 위아래가 짝이 된다(2026-12-31 사용자 지시) */
-    --btn-soft:     #dcdcdc;   /* 보조 단추. 카드(#f5f5f5)와 확실히 구분되고 상단바(약 231)와도 붙어 보이지 않게 한 단계 진하다 */
+    --bar-glass-on: rgba(245, 245, 245, 0.88);   /* 화면을 내린 상단바. 애플 상단바와 같은 밝기(2026-12-31 사용자 지시 「애플 정도의 그레이」). 보조 단추(#dcdcdc)와는 25 차이로 구분된다 */
+    --bar-solid:    #f5f5f5;   /* 푸터. 상단바와 같은 회색으로 위아래가 짝이 된다(2026-12-31 사용자 지시) */
+    --btn-soft:     #dcdcdc;   /* 보조 단추. 카드(#f5f5f5)와 확실히 구분되고 상단바·푸터(#f5f5f5)와도 붙어 보이지 않게 진하다 */
     --btn-soft-on:  #d0d0d0;   /* 보조 단추에 올려놓았을 때 */
     --read-line:    #c8c8c8;   /* 읽기 진행 막대 */
     --bar-pill:     #ffffff;   /* 회색 유리 위의 지금 위치 알약 */
@@ -3573,12 +3573,12 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 #main-footer .footer-privacy-link { white-space: nowrap; }
 #main-footer .footer-lang { padding-inline: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 
-/* PC 푸터는 상단바와 같은 진한 회색이라 면적이 크면 무거워 보인다. 색은 두고 여백만 줄인다(2026-12-31) */
+/* PC 푸터는 여백을 줄여 가볍게 한다(2026-12-31) */
 @media (min-width: 901px) {
     #main-footer { padding-block: 2rem 1.25rem; }
     #main-footer .footer-inner { margin-bottom: 0.5rem; }
     #main-footer .footer-bottom { padding-top: 0.75rem; }
-    #main-footer :is(.footer-brand-slogan, .footer-info-link, .footer-ext-link, .footer-privacy-link) { min-height: 34px; }
+    #main-footer :is(.footer-brand-slogan, .footer-info-link, .footer-ext-link, .footer-privacy-link) { min-height: 36px; }   /* 화면 검사의 누르는 자리 기준(35.5px)을 지킨다 */
 }
 @media (max-width: 900px) {
     #main-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 0; }
