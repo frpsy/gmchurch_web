@@ -119,3 +119,24 @@ it('방문자가 치는 말로 답이 있는 쪽을 찾는다. 점을 빼거나 
 it('검색 발췌는 문장 속 링크와 굵은 글씨 뒤에 빈칸을 만들지 않는다', () => {
     expect(overlay._plainText('자세한 내용은 <a href="visit.html">새 성당 안내</a>에서 <strong>확인</strong>하실 수 있습니다.<br>끝')).toBe('자세한 내용은 새 성당 안내에서 확인하실 수 있습니다. 끝');
 });
+
+it('「로」만 쳐도 조사보다 「교회 로고」가 먼저 나온다(2026-12-31)', () => {
+    overlay._buildIndex();
+    for (const q of ['로', '로고', 'logo']) expect(overlay._find(q)[0].item.href, q).toBe('about.html#logo-intro');
+});
+
+it('영어 화면에서도 한글 이름으로 찾는다(2026-12-31)', () => {
+    const load = name => readFileSync(join(__dirname, '..', name), 'utf-8');
+    const en = createContext({ window: { addEventListener() {} }, CHURCH_DATA });
+    runInContext(`${load('i18n-en-dict.js')}\n${load('i18n-en.js')}`, en);
+    runInContext(load('app.js'), en);
+    en.document = { documentElement: { lang: 'en' } };   // 읽어 들인 뒤에 영어 화면으로 바꾼다
+    runInContext('GmEn.plainText = text => text', en);   // 본문 번역은 브라우저(DOMParser)가 있어야 한다. 여기서는 제목만 본다
+    const search = runInContext('MenuOverlay', en);
+    search._buildIndex();
+    for (const [q, href] of [['로', 'about.html#logo-intro'], ['로고', 'about.html#logo-intro'], ['logo', 'about.html#logo-intro'], ['헌금', 'giving.html']]) {
+        const { item } = search._find(q)[0];
+        expect(item.href, q).toBe(href);
+        expect(item.label, q).not.toMatch(/[가-힣]/);
+    }
+});

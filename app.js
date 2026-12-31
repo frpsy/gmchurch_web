@@ -5443,7 +5443,13 @@ const MenuOverlay = {
         });
         this._extractContent().forEach(addItem);
         this._index = Array.from(map.values());
-        if (isEnglish()) this._index.forEach(item => { item.label = GmEn.text(item.label); item.group = GmEn.text(item.group); });
+        // 영어 화면에서도 「로고」처럼 한글로 찾을 수 있게 한글 이름을 ko에 남기고 제목처럼 찾는다(2026-12-31)
+        if (isEnglish()) this._index.forEach(item => {
+            const label = GmEn.text(item.label);
+            if (label !== item.label) item.ko = item.label;
+            item.label = label;
+            item.group = GmEn.text(item.group);
+        });
     },
 
     // CHURCH_DATA 본문을 페이지#앵커에 매핑해 검색 항목으로 추출
@@ -5479,7 +5485,7 @@ const MenuOverlay = {
             add('교회 로고', 'about.html#logo-intro', '교회 소개',
                 join(d.logo.title, ch.name, ch.subtitle, ch.desc,
                      (ch.elements || []).map(e => join(e.label, e.desc)),
-                     (ch.colors || []).map(c => join(c.name, c.desc))));
+                     (ch.colors || []).map(c => join(c.name, c.desc))), 'logo');
         }
         (d.press || []).forEach(p => add(p.title, 'press.html', '언론보도', join(p.media, p.year)));
 
@@ -5644,7 +5650,9 @@ const MenuOverlay = {
                 const main = doc.getElementById('main-content');
                 if (!main) return;
                 const group = isEnglish() ? GmEn.text(pg.group) : pg.group;
+                const korean = new Map([...main.querySelectorAll('h1, h2, h3')].map(h => [h, h.textContent.trim()]));
                 if (isEnglish()) GmEn.translate(main);
+                const koOf = h => (h && isEnglish() ? korean.get(h) || '' : '');   // 영어 화면에서도 한글 제목으로 찾는다
                 let added = 0;
                 main.querySelectorAll('[id]').forEach(sec => {
                     if (STRUCT.has(sec.id)) return;
@@ -5653,7 +5661,7 @@ const MenuOverlay = {
                     const label = heading ? heading.textContent.trim() : '';
                     if (!label) return;
                     this._index.push({
-                        label, href: pg.url + '#' + sec.id, group,
+                        label, href: pg.url + '#' + sec.id, group, ko: koOf(heading),
                         badge: null, text: sec.textContent.replace(/\s+/g, ' ').trim()
                     });
                     added++;
@@ -5661,7 +5669,7 @@ const MenuOverlay = {
                 if (!added) {
                     const h = main.querySelector('h1');
                     this._index.push({
-                        label: (h ? h.textContent : group).trim(), href: pg.url, group,
+                        label: (h ? h.textContent : group).trim(), href: pg.url, group, ko: koOf(h),
                         badge: null, text: main.textContent.replace(/\s+/g, ' ').trim()
                     });
                 }
@@ -5987,28 +5995,34 @@ const MenuOverlay = {
         const match = (item, word) => {
             const qs = squash(word) || word;
             return {
-                inLabel: squash(item.label).includes(qs),
+                inLabel: squash(item.label).includes(qs) || !!item.ko && squash(item.ko).includes(qs),
                 inGroup: item.group.toLowerCase().includes(word),
                 // 짧은 말은 띄어쓰기를 무시하면 엉뚱한 곳(「이 사람」의 「이사」)이 걸려 세 글자부터 붙여서도 찾는다
                 inText: !!item.text && (item.text.toLowerCase().includes(word) || qs.length > 2 && squash(item.text).includes(qs)),
                 inKeys: !!item.keys && squash(item.keys).includes(qs)
             };
         };
+        // 낱말의 첫머리에서 맞는지. 「로」를 치면 「교회로」의 조사보다 「로고」가 먼저다(2026-12-31)
+        const starts = text => {
+            const t = (text || '').toLowerCase();
+            for (let i = t.indexOf(ql); i >= 0; i = t.indexOf(ql, i + 1)) if (!i || !/[\p{L}\p{N}]/u.test(t[i - 1])) return true;
+            return false;
+        };
         const any = m => m.inLabel || m.inGroup || m.inKeys || m.inText;
         const hits = [];
         this._index.forEach(item => {
             const m = match(item, ql);
             const passage = item.passages?.find(entry => entry.text.toLowerCase().includes(ql));
-            if (any(m) || passage) hits.push({ item, ...m, passage });
+            if (any(m) || passage) hits.push({ item, ...m, passage, head: starts(item.label) || starts(item.ko) ? 2 : starts(item.keys) ? 1 : 0 });
         });
         // 「교회 전화번호」처럼 이어진 말이 어디에도 없으면, 낱말이 모두 들어 있는 곳을 찾는다
         const words = ql.split(/\s+/);
         if (!hits.length && words.length > 1) this._index.forEach(item => {
             const ms = words.map(word => match(item, word));
-            if (ms.every(any)) hits.push({ item, inLabel: ms.some(m => m.inLabel), inGroup: false, inKeys: ms.some(m => m.inKeys) });
+            if (ms.every(any)) hits.push({ item, inLabel: ms.some(m => m.inLabel), inGroup: false, inKeys: ms.some(m => m.inKeys), head: 0 });
         });
-        // 라벨 일치 우선, 다음 찾는 말(keys), 그룹, 그다음 본문 일치
-        return hits.sort((a, b) => (b.inLabel - a.inLabel) || (b.inKeys - a.inKeys) || (b.inGroup - a.inGroup));
+        // 낱말 첫머리 일치(라벨, 찾는 말) 우선, 다음 라벨, 찾는 말(keys), 그룹, 그다음 본문 일치
+        return hits.sort((a, b) => (b.head - a.head) || (b.inLabel - a.inLabel) || (b.inKeys - a.inKeys) || (b.inGroup - a.inGroup));
     },
 
     _search(raw) {
