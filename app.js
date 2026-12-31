@@ -1187,14 +1187,21 @@ const WorshipRenderer = {
                     <div class="office-intro">
                         ${(prayer.dailyOfficeIntro || []).map(p => `<p class="liturgy-body">${p}</p>`).join('')}
                     </div>
+                    <div class="resource-grid office-open">
+                        <a class="resource-card" href="${prayer.dailyOfficeApp.href}">
+                            <span class="resource-icon" aria-hidden="true">${icon(prayer.dailyOfficeApp.icon)}</span>
+                            <h3 class="resource-title">${prayer.dailyOfficeApp.title}</h3>
+                            <p class="resource-desc">${prayer.dailyOfficeApp.desc}</p>
+                            <span class="resource-link">${prayer.dailyOfficeApp.action}</span>
+                        </a>
+                    </div>
                     <div class="resource-grid resource-grid--pair">
                         ${prayer.dailyOffice.map(o => `
-                            <a class="resource-card" href="${o.url}" target="_blank" rel="noopener noreferrer">
+                            <div class="resource-card">
                                 <span class="resource-icon" aria-hidden="true">${icon(o.icon)}</span>
                                 <h3 class="resource-title">${o.title}</h3>
                                 <p class="resource-desc">${o.desc}</p>
-                                <span class="resource-link">기도서 열기</span>
-                            </a>
+                            </div>
                         `).join('')}
                     </div>
                 </div>

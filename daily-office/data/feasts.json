@@ -1,0 +1,1613 @@
+{
+ "source": "대한성공회 기도서 「월별 축일」. 이름과 날짜, 등급, 색은 viamedia.anglican.kr을 따른다.",
+ "legend": {
+  "principal": "대축일",
+  "major": "주요축일",
+  "feast": "축일",
+  "memorial": "기념일",
+  "festival": "명절",
+  "sunday": "주일",
+  "ember": "사계재"
+ },
+ "feasts": [
+  {
+   "month": 1,
+   "day": 1,
+   "name": "거룩한 이름 예수",
+   "rank": "major",
+   "page": 32,
+   "order": 1.5,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 1,
+   "day": 1,
+   "name": "세계평화를 위한 기도일",
+   "rank": "feast",
+   "page": 32,
+   "order": 7
+  },
+  {
+   "month": 1,
+   "day": 2,
+   "name": "바실(주교, 379년)과 나지안조의 그레고리(주교, 389년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 1,
+   "day": 6,
+   "name": "공현대축일",
+   "rank": "principal",
+   "page": 32,
+   "order": 1,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 1,
+   "day": 8,
+   "name": "안티오키아의 루시안(사제, 순교자, 312년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 1,
+   "day": 13,
+   "name": "대한성공회 최초의 한국인 수녀 이비비 정기서약(1932년)",
+   "rank": "memorial",
+   "page": 32,
+   "order": 9
+  },
+  {
+   "month": 1,
+   "day": 14,
+   "name": "힐러리(푸아티에의 주교, 367년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 1,
+   "day": 17,
+   "name": "안토니오(이집트 은수자, 수도원장, 356년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 1,
+   "day": 18,
+   "name": "프리스카(순교자, 로마, 265년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 1,
+   "day": 20,
+   "name": "파비안(주교, 순교자, 로마, 250년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 1,
+   "day": 21,
+   "name": "아그네스(순교자, 로마, 304년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 1,
+   "day": 22,
+   "name": "빈센트(부제, 스페인 최초의 순교자, 304년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 1,
+   "day": 25,
+   "name": "사도 성 바울로의 회심",
+   "rank": "major",
+   "page": 32,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 1,
+   "day": 26,
+   "name": "성 디모테오와 디도(사도 바울로의 동역자, 1세기)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 1,
+   "day": 28,
+   "name": "토마스 아퀴나스(사제, 학자, 1274년)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 2,
+   "day": 2,
+   "name": "주의 봉헌",
+   "rank": "major",
+   "page": 32,
+   "order": 1.5,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 2,
+   "day": 5,
+   "name": "아가타(순교자, 시실리, 251년경)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 2,
+   "day": 6,
+   "name": "도로테아(순교자, 311년경)",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 2,
+   "day": 11,
+   "name": "병자를 위한 기도일",
+   "rank": "feast",
+   "page": 32,
+   "order": 7,
+   "proper": true,
+   "color": "violet",
+   "keepsColor": true
+  },
+  {
+   "month": 2,
+   "day": 14,
+   "name": "발렌틴(사제, 의사, 순교자, 로마, 269년경)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 2,
+   "day": 14,
+   "name": "키릴과 메토디우스(슬라브 선교사, 주교, 869년, 885년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 2,
+   "day": 23,
+   "name": "폴리갑(주교, 순교자, 스미르나, 156년경)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 3,
+   "day": 1,
+   "name": "데이빗(미네비아의 주교, 웨일즈 수호성인, 601년경)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 3,
+   "day": 1,
+   "name": "삼일절",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "proper": true,
+   "color": "red",
+   "keepsColor": true
+  },
+  {
+   "month": 3,
+   "day": 7,
+   "name": "페르페투아(순교자, 카르타고, 203년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 3,
+   "day": 13,
+   "name": "예루살렘의 키릴(주교, 386년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 3,
+   "day": 17,
+   "name": "패트릭(주교, 선교사, 아일랜드 수호성인, 460년경)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 3,
+   "day": 19,
+   "name": "성 요셉(성모 마리아의 남편)",
+   "rank": "major",
+   "page": 33,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 3,
+   "day": 21,
+   "name": "토마스 크랜머(캔터베리 대주교, 전례개혁자, 순교자, 1556년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 3,
+   "day": 25,
+   "name": "성모수태고지",
+   "rank": "major",
+   "page": 33,
+   "order": 3,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "altColors": [
+    "blue"
+   ],
+   "lord": true
+  },
+  {
+   "month": 4,
+   "day": 5,
+   "name": "마틴 루터 킹(목사, 미국인권운동가, 순교자, 1968년)",
+   "rank": "memorial",
+   "page": 33,
+   "order": 9
+  },
+  {
+   "month": 4,
+   "day": 9,
+   "name": "디트리히 본회퍼(독일, 학자, 순교자, 1945년)",
+   "rank": "memorial",
+   "page": 33,
+   "order": 9
+  },
+  {
+   "month": 4,
+   "day": 21,
+   "name": "안셀름(캔터베리 대주교, 1109년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 4,
+   "day": 23,
+   "name": "조오지(순교자, 영국수호성인, 304년경)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 4,
+   "day": 25,
+   "name": "성 마르코(복음사가)",
+   "rank": "major",
+   "page": 33,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 4,
+   "day": 29,
+   "name": "시에나의 카타리나(1380년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 4,
+   "day": 30,
+   "name": "성공회대학교 개교(1914년)",
+   "rank": "memorial",
+   "page": 33,
+   "order": 9
+  },
+  {
+   "month": 5,
+   "day": 1,
+   "name": "사도 성 필립보와 성 야고보",
+   "rank": "major",
+   "page": 33,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 5,
+   "day": 2,
+   "name": "아타나시오(알렉산드리아 주교, 373년)",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 3,
+   "name": "성 십자가 발견",
+   "rank": "feast",
+   "page": 33,
+   "order": 7,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 3,
+   "name": "성 프란시스 수도회(강촌, 1995년)",
+   "rank": "memorial",
+   "page": 33,
+   "order": 9
+  },
+  {
+   "month": 5,
+   "day": 6,
+   "name": "라틴 문 앞의 사도 성 요한",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 14,
+   "name": "사도 성 마티아",
+   "rank": "major",
+   "page": 34,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 5,
+   "day": 19,
+   "name": "둔스탄(캔터베리 대주교, 수도운동의 부흥가, 968년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 21,
+   "name": "헬레나(콘스탄틴 대제의 모친, 성지의 수호자, 330년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 23,
+   "name": "성 베드로 학교 개교(1974년)",
+   "rank": "memorial",
+   "page": 34,
+   "order": 9
+  },
+  {
+   "month": 5,
+   "day": 24,
+   "name": "존 웨슬리(복음전도자, 1791년)",
+   "rank": "memorial",
+   "page": 34,
+   "order": 9
+  },
+  {
+   "month": 5,
+   "day": 25,
+   "name": "베다(사제, 자로의 수사, 학자, 역사가, 735년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 26,
+   "name": "캔터베리의 어거스틴(캔터베리 초대주교, 선교사, 605년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 5,
+   "day": 27,
+   "name": "대한성공회 초대 한국인 주교 이천환 주교 서품(1965년)",
+   "rank": "memorial",
+   "page": 34,
+   "order": 9
+  },
+  {
+   "month": 5,
+   "day": 31,
+   "name": "성모 방문",
+   "rank": "major",
+   "page": 34,
+   "order": 3,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "altColors": [
+    "blue"
+   ],
+   "lord": true
+  },
+  {
+   "month": 6,
+   "day": 1,
+   "name": "저스틴(순교자, 로마, 165년경)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 6,
+   "day": 5,
+   "name": "보니파스(주교, 독일의 선교사, 순교자, 754년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 6,
+   "day": 9,
+   "name": "에프렘(부제, 에데싸, 시인, 373년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 6,
+   "day": 9,
+   "name": "콜룸바(아이오나 수도원장, 선교사, 597년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 6,
+   "day": 11,
+   "name": "사도 성 바르나바",
+   "rank": "major",
+   "page": 34,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 6,
+   "day": 16,
+   "name": "리처드(치체스터의 주교, 1253년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 6,
+   "day": 22,
+   "name": "알반(영국의 첫 순교자, 304년경)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 6,
+   "day": 23,
+   "name": "에텔드리다(엘리 수녀원장, 687년경)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 6,
+   "day": 24,
+   "name": "성 세례 요한 탄생",
+   "rank": "major",
+   "page": 34,
+   "order": 3,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 6,
+   "day": 27,
+   "name": "알렉산드리아의 키릴(주교, 444년)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 6,
+   "day": 28,
+   "name": "이레네우스(리옹의 주교, 순교자, 202년경)",
+   "rank": "feast",
+   "page": 34,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 6,
+   "day": 29,
+   "name": "사도 성 베드로와 바울로",
+   "rank": "major",
+   "page": 34,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 7,
+   "day": 3,
+   "name": "사도 성 토마",
+   "rank": "major",
+   "page": 34,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 7,
+   "day": 6,
+   "name": "토마스 모어(학자, 종교개혁 순교자, 1535년)",
+   "rank": "memorial",
+   "page": 34,
+   "order": 9
+  },
+  {
+   "month": 7,
+   "day": 11,
+   "name": "베네딕트(몬테카씨노의 수도원장, 서방수도원의 교부, 550년경)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 7,
+   "day": 15,
+   "name": "보나벤투라(알바노의 주교, 학자, 1274년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 7,
+   "day": 20,
+   "name": "마가렛(순교자, 304년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 7,
+   "day": 22,
+   "name": "성 막달라 마리아",
+   "rank": "major",
+   "page": 35,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 7,
+   "day": 25,
+   "name": "사도 성 장 야고보",
+   "rank": "major",
+   "page": 35,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 7,
+   "day": 26,
+   "name": "안나와 요아킴(성모 마리아의 양친)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 7,
+   "day": 29,
+   "name": "성 마리아와 마르타",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 7,
+   "day": 31,
+   "name": "성 아리마태아 요셉",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 1,
+   "name": "사도 성 베드로의 탈옥",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 5,
+   "name": "오스왈드(노텀부리아의 왕, 순교자, 642년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 8,
+   "day": 6,
+   "name": "주의 변모",
+   "rank": "major",
+   "page": 35,
+   "order": 1.5,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 8,
+   "day": 8,
+   "name": "도미닉(사제, 수도원 설립자, 1221년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 10,
+   "name": "로렌스(부제, 로마 순교자, 258년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 8,
+   "day": 11,
+   "name": "아씨시의 클라라(작은 자의 수녀원 설립자, 1253년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 15,
+   "name": "성모안식",
+   "rank": "major",
+   "page": 35,
+   "order": 3,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "altColors": [
+    "blue"
+   ],
+   "lord": true
+  },
+  {
+   "month": 8,
+   "day": 15,
+   "name": "광복절",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 20,
+   "name": "버나드(끌레르보의 수도원장, 1153년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 24,
+   "name": "사도 성 바르톨로메오",
+   "rank": "major",
+   "page": 35,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 8,
+   "day": 27,
+   "name": "모니카(히포의 어거스틴 어머니, 387년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 28,
+   "name": "히포의 어거스틴(주교, 430년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 8,
+   "day": 29,
+   "name": "성 세례 요한의 참수",
+   "rank": "major",
+   "page": 35,
+   "order": 4,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 8,
+   "day": 31,
+   "name": "애단(린디스판의 주교, 선교사, 651년)",
+   "rank": "feast",
+   "page": 35,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 4,
+   "name": "대 그레고리(로마의 주교, 604년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 4,
+   "name": "여성선교센터 개관(2016년)",
+   "rank": "memorial",
+   "page": 36,
+   "order": 9
+  },
+  {
+   "month": 9,
+   "day": 8,
+   "name": "성모 탄신",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "altColors": [
+    "blue"
+   ]
+  },
+  {
+   "month": 9,
+   "day": 13,
+   "name": "요한 크리소스톰(콘스탄티노플의 주교, 407년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 14,
+   "name": "성 십자가의 날",
+   "rank": "major",
+   "page": 36,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 14,
+   "name": "대한성공회 성가수도회 설립(1925년)",
+   "rank": "memorial",
+   "page": 36,
+   "order": 9
+  },
+  {
+   "month": 9,
+   "day": 15,
+   "name": "키프리안(카르타고의 주교, 순교자, 258년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 9,
+   "day": 16,
+   "name": "니니안(갈로웨이의 주교, 픽트의 선교사, 432년경)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 19,
+   "name": "탈수스의 데오도르(캔터베리 대주교, 690년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 21,
+   "name": "사도 성 마태오(복음사가)",
+   "rank": "major",
+   "page": 36,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 9,
+   "day": 26,
+   "name": "모든 한국의 순교자들",
+   "rank": "major",
+   "page": 36,
+   "order": 4,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 9,
+   "day": 29,
+   "name": "성 미카엘과 모든 천사들",
+   "rank": "major",
+   "page": 36,
+   "order": 3,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 9,
+   "day": 29,
+   "name": "대한성공회 설립기념일",
+   "rank": "major",
+   "page": 36,
+   "order": 4,
+   "moves": true,
+   "color": "white"
+  },
+  {
+   "month": 9,
+   "day": 30,
+   "name": "제롬(사제, 성서번역가, 420년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 4,
+   "name": "아씨시의 프란시스(수사, 부제, 수도원 설립자, 1226년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 6,
+   "name": "피데스(순교자, 304년경)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 9,
+   "name": "데니스(파리의 주교, 순교자, 250년경)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 10,
+   "name": "대한성공회 최초의 의료선교사 남득시(랜더스), 와일스(1890년)",
+   "rank": "memorial",
+   "page": 36,
+   "order": 9
+  },
+  {
+   "month": 10,
+   "day": 12,
+   "name": "윌프리드(리폰의 주교, 선교사, 709년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 13,
+   "name": "에드워드(영국 왕, 고백자, 1066년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 15,
+   "name": "아빌라의 데레사(1582년)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 17,
+   "name": "안티오키아의 익나시오(주교, 순교자, 107년경)",
+   "rank": "feast",
+   "page": 36,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 18,
+   "name": "성 루가(복음사가)",
+   "rank": "major",
+   "page": 36,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 23,
+   "name": "예루살렘의 성 야고보(주의 형제, 순교자, 62년경)",
+   "rank": "major",
+   "page": 36,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 25,
+   "name": "크리스핀(로마의 순교자, 287년경)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 26,
+   "name": "채드(리치필드의 주교, 선교사, 672년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 27,
+   "name": "알프레드(서 색슨의 왕, 학자, 899년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 10,
+   "day": 28,
+   "name": "사도 성 시몬과 유다",
+   "rank": "major",
+   "page": 37,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 10,
+   "day": 31,
+   "name": "마틴 루터(종교개혁자, 1546년)와 종교개혁의 순교자들",
+   "rank": "memorial",
+   "page": 37,
+   "order": 9
+  },
+  {
+   "month": 11,
+   "day": 1,
+   "name": "모든 성인의 날",
+   "rank": "principal",
+   "page": 37,
+   "order": 1,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 11,
+   "day": 1,
+   "name": "대한성공회 초대주교 고요한(존 코프) 주교서품(1889년)",
+   "rank": "memorial",
+   "page": 37,
+   "order": 9
+  },
+  {
+   "month": 11,
+   "day": 2,
+   "name": "모든 별세자의 날",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 4,
+   "name": "대한성공회 최초의 수녀선교사 노라(1892년)",
+   "rank": "memorial",
+   "page": 37,
+   "order": 9
+  },
+  {
+   "month": 11,
+   "day": 6,
+   "name": "레오나드(은수자, 6세기)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 10,
+   "name": "레오(로마의 주교, 461년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 11,
+   "name": "마틴(투르의 주교, 수사, 397년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 16,
+   "name": "마가렛(스코틀랜드 여왕, 교회개혁가, 1093년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 17,
+   "name": "휴고(수사, 링컨의 주교, 1200년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 19,
+   "name": "힐다(휘트비 수녀원장, 680년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 11,
+   "day": 22,
+   "name": "세실리아(로마의 순교자, 230년경)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 11,
+   "day": 23,
+   "name": "클레멘트(로마의 주교, 순교자, 100년경)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 11,
+   "day": 24,
+   "name": "성프란시스수녀회 설립",
+   "rank": "memorial",
+   "page": 37,
+   "order": 9
+  },
+  {
+   "month": 11,
+   "day": 25,
+   "name": "알렉산드리아의 카타리나(순교자, 4세기)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 11,
+   "day": 30,
+   "name": "사도 성 안드레아",
+   "rank": "major",
+   "page": 37,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 12,
+   "day": 3,
+   "name": "프란시스 사베리오(선교사, 동양 수호성인, 1552년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 12,
+   "day": 4,
+   "name": "바바라(수녀, 순교자, 306년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 12,
+   "day": 6,
+   "name": "성 니콜라(대한성공회 수호성인, 미라의 주교, 326년)",
+   "rank": "major",
+   "page": 37,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 12,
+   "day": 7,
+   "name": "암브로스(밀라노의 주교, 397년)",
+   "rank": "feast",
+   "page": 37,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 12,
+   "day": 8,
+   "name": "성모시태",
+   "rank": "feast",
+   "page": 38,
+   "order": 7,
+   "moves": true,
+   "proper": true,
+   "color": "white",
+   "altColors": [
+    "blue"
+   ]
+  },
+  {
+   "month": 12,
+   "day": 13,
+   "name": "루시아(시라쿠스의 순교자, 304년)",
+   "rank": "feast",
+   "page": 38,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 12,
+   "day": 21,
+   "name": "대한성공회 첫 한인 사제 김희준 서품(1915년)",
+   "rank": "memorial",
+   "page": 38,
+   "order": 9
+  },
+  {
+   "month": 12,
+   "day": 25,
+   "name": "성탄일",
+   "rank": "principal",
+   "page": 38,
+   "order": 1,
+   "proper": true,
+   "color": "white",
+   "lord": true
+  },
+  {
+   "month": 12,
+   "day": 26,
+   "name": "성 스테파노(부제, 최초의 순교자)",
+   "rank": "major",
+   "page": 38,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 12,
+   "day": 27,
+   "name": "사도 성 요한(복음사가)",
+   "rank": "major",
+   "page": 38,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "month": 12,
+   "day": 28,
+   "name": "죄 없는 아기들의 순교",
+   "rank": "major",
+   "page": 38,
+   "order": 6,
+   "moves": true,
+   "proper": true,
+   "color": "red"
+  },
+  {
+   "month": 12,
+   "day": 29,
+   "name": "토마스 베켓(캔터베리 대주교, 순교자, 1170년)",
+   "rank": "feast",
+   "page": 38,
+   "order": 7,
+   "color": "red"
+  },
+  {
+   "month": 12,
+   "day": 31,
+   "name": "실베스터(로마의 주교, 335년)",
+   "rank": "feast",
+   "page": 38,
+   "order": 7,
+   "color": "white"
+  },
+  {
+   "month": 12,
+   "day": 31,
+   "name": "위클리프(종교개혁자, 1384년)",
+   "rank": "feast",
+   "page": 38,
+   "order": 7,
+   "color": "white"
+  }
+ ],
+ "movable": [
+  {
+   "rule": "lunar:1-1",
+   "name": "설날",
+   "rank": "festival",
+   "movable": true,
+   "order": 0,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "rule": "lunar:8-15",
+   "name": "추석 명절",
+   "rank": "festival",
+   "movable": true,
+   "order": 0,
+   "proper": true,
+   "color": "white"
+  },
+  {
+   "rule": "easter:-49",
+   "name": "주의 변모 주일",
+   "rank": "sunday",
+   "movable": true,
+   "order": 9,
+   "color": "white"
+  },
+  {
+   "rule": "nthSunday:5:2",
+   "name": "가정주일",
+   "rank": "sunday",
+   "movable": true,
+   "order": 9
+  },
+  {
+   "rule": "sundayBefore:8:15",
+   "name": "평화통일주일",
+   "rank": "sunday",
+   "movable": true,
+   "order": 9
+  },
+  {
+   "rule": "nthSunday:7:1",
+   "name": "맥추감사주일",
+   "rank": "sunday",
+   "movable": true,
+   "order": 9
+  },
+  {
+   "rule": "nthSunday:11:3",
+   "name": "추수감사주일",
+   "rank": "sunday",
+   "movable": true,
+   "order": 9
+  },
+  {
+   "rule": "nthSunday:9:1",
+   "name": "여성선교주일",
+   "rank": "memorial",
+   "movable": true,
+   "order": 9
+  },
+  {
+   "rule": "ember:-42",
+   "name": "춘계재",
+   "rank": "ember",
+   "movable": true,
+   "order": 9,
+   "color": "violet"
+  },
+  {
+   "rule": "ember:49",
+   "name": "하계재",
+   "rank": "ember",
+   "movable": true,
+   "order": 9,
+   "color": "violet"
+  },
+  {
+   "rule": "ember:9:14",
+   "name": "추계재",
+   "rank": "ember",
+   "movable": true,
+   "order": 9,
+   "color": "violet"
+  },
+  {
+   "rule": "ember:12:13",
+   "name": "동계재",
+   "rank": "ember",
+   "movable": true,
+   "order": 9,
+   "color": "violet"
+  }
+ ],
+ "lunar": {
+  "2025": {
+   "1-1": "01-29",
+   "8-15": "10-06"
+  },
+  "2026": {
+   "1-1": "02-17",
+   "8-15": "09-25"
+  },
+  "2027": {
+   "1-1": "02-07",
+   "8-15": "09-15"
+  },
+  "2028": {
+   "1-1": "01-27",
+   "8-15": "10-03"
+  },
+  "2029": {
+   "1-1": "02-13",
+   "8-15": "09-22"
+  },
+  "2030": {
+   "1-1": "02-03",
+   "8-15": "09-12"
+  },
+  "2031": {
+   "1-1": "01-23",
+   "8-15": "10-01"
+  },
+  "2032": {
+   "1-1": "02-11",
+   "8-15": "09-19"
+  },
+  "2033": {
+   "1-1": "01-31",
+   "8-15": "09-08"
+  },
+  "2034": {
+   "1-1": "02-19",
+   "8-15": "09-27"
+  },
+  "2035": {
+   "1-1": "02-08",
+   "8-15": "09-16"
+  },
+  "2036": {
+   "1-1": "01-28",
+   "8-15": "10-04"
+  },
+  "2037": {
+   "1-1": "02-15",
+   "8-15": "09-24"
+  },
+  "2038": {
+   "1-1": "02-04",
+   "8-15": "09-13"
+  },
+  "2039": {
+   "1-1": "01-24",
+   "8-15": "10-02"
+  },
+  "2040": {
+   "1-1": "02-12",
+   "8-15": "09-21"
+  },
+  "2041": {
+   "1-1": "02-01",
+   "8-15": "09-10"
+  },
+  "2042": {
+   "1-1": "01-22",
+   "8-15": "09-28"
+  },
+  "2043": {
+   "1-1": "02-10",
+   "8-15": "09-17"
+  },
+  "2044": {
+   "1-1": "01-30",
+   "8-15": "10-05"
+  },
+  "2045": {
+   "1-1": "02-17",
+   "8-15": "09-25"
+  },
+  "2046": {
+   "1-1": "02-06",
+   "8-15": "09-15"
+  },
+  "2047": {
+   "1-1": "01-26",
+   "8-15": "10-04"
+  },
+  "2048": {
+   "1-1": "02-14",
+   "8-15": "09-22"
+  },
+  "2049": {
+   "1-1": "02-02",
+   "8-15": "09-11"
+  },
+  "2050": {
+   "1-1": "01-23",
+   "8-15": "09-30"
+  }
+ }
+}
