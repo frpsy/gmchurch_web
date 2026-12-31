@@ -37,7 +37,7 @@
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
-    --bar-glass-on: rgba(245, 245, 245, 0.88);   /* 화면을 내린 상단바. 애플 상단바와 같은 밝기(2026-12-31 사용자 지시 「애플 정도의 그레이」). 보조 단추(#dcdcdc)와는 25 차이로 구분된다 */
+    --bar-glass-on: rgba(245, 245, 245, 0.88);   /* 상단바. 애플 상단바와 같은 밝기(2026-12-31 사용자 지시 「애플 정도의 그레이」). 보조 단추(#dcdcdc)와는 25 차이로 구분된다 */
     --bar-solid:    #f5f5f5;   /* 푸터. 상단바와 같은 회색으로 위아래가 짝이 된다(2026-12-31 사용자 지시) */
     --btn-soft:     #dcdcdc;   /* 보조 단추. 카드(#f5f5f5)와 확실히 구분되고 상단바·푸터(#f5f5f5)와도 붙어 보이지 않게 진하다 */
     --btn-soft-on:  #d0d0d0;   /* 보조 단추에 올려놓았을 때 */
@@ -312,9 +312,6 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     border-bottom: 1px solid rgba(255,255,255,0.08);
     z-index: 1000;
     transition: box-shadow var(--dur-slow), background var(--dur-slow);
-}
-.nav-header.scrolled {
-    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
 }
 
 .nav-inner {
@@ -1632,14 +1629,13 @@ html[data-theme="dark"] .lit-current-tag {
 .section--white { background: var(--white); }
 
 #main-nav {
-    background: var(--white);
+    background: var(--bar-solid);
     border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
 }
-#main-nav.scrolled { box-shadow: none; }
 /* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
    흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    #main-nav:not(.mega-open) { background: var(--bar-glass); }   /* 색은 머리글에 직접 둔다. 아이폰 사파리가 이 색으로 맨 윗줄(시계 자리)을 칠한다 */
+    #main-nav:not(.mega-open) { background: var(--bar-glass-on); }   /* 색은 머리글에 직접 둔다. 아이폰 사파리가 이 색으로 맨 윗줄(시계 자리)을 칠한다 */
     #main-nav:not(.mega-open)::before {
         content: "";
         position: absolute;
@@ -1654,18 +1650,16 @@ html[data-theme="dark"] .lit-current-tag {
         backdrop-filter: saturate(180%) blur(18px);
     }
 }
-/* 화면을 내리면 선 없이 회색 유리로 바뀌어 본문과 나뉜다(2026-12-31 사용자 확정, 애플 상단바 참고). 맨 위에서는 흰색이다.
+/* 상단바는 맨 위에서부터 늘 회색 유리다. 선 없이 본문과 나뉘고 내려도 색이 바뀌지 않는다(2026-12-31 사용자 확정, 애플 상단바 참고).
    쪽 안 목차는 쪽 제목이 가려질 때 함께 바뀌어 머리글과 한 덩어리로 보인다 */
 #main-nav, .gc-page-nav { transition: background-color 0.3s ease; }
 #main-nav .nav-link.active { transition: color var(--dur), background-color 0.3s ease; }
 #main-nav.bar-instant, #main-nav.bar-instant .nav-link.active, #main-nav.bar-instant ~ main .gc-page-nav, #main-nav.bar-instant ~ main .gc-nav-link::after { transition: none; }
-#main-nav.scrolled:not(.mega-open),
 #main-nav.has-page-title ~ main .gc-page-nav { background-color: var(--bar-glass-on); }
-#main-nav.scrolled:not(.mega-open) .nav-link.active,
 #main-nav.has-page-title ~ main .gc-nav-link.is-active::after { background: var(--bar-pill); }
 html[data-theme="dark"] #main-nav.has-page-title ~ main .gc-nav-link:not(.is-active) { color: var(--text); }   /* 밝은 사진 위에서도 글자 대비 4.5를 지킨다 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    #main-nav.scrolled:not(.mega-open), #main-nav.has-page-title ~ main .gc-page-nav { background: var(--green-light); }
+    #main-nav.has-page-title ~ main .gc-page-nav { background: var(--bar-solid); }
 }
 #main-nav :is(.nav-link, .nav-menu-trigger, .nav-toggle) { color: var(--text); }
 #main-nav .nav-toggle span { background: currentColor; }
@@ -1674,16 +1668,16 @@ html[data-theme="dark"] #main-nav.has-page-title ~ main .gc-nav-link:not(.is-act
 }
 /* PC 머리글의 지금 쪽: 밑줄 대신 쪽 안 목차와 같은 회백 알약과 굵기(2026-12-29) */
 @media (min-width: 769px) {
-    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--green-light); font-weight: 600; }
+    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--bar-pill); font-weight: 600; }
 }
 html:not(.is-pointing) #main-nav .nav-menu-trigger:focus-visible {
     color: var(--heading);
-    background: var(--cream);
+    background: var(--bar-pill);
 }
 @media (hover: hover) {
     #main-nav .nav-menu-trigger:hover {
         color: var(--heading);
-        background: var(--cream);
+        background: var(--bar-pill);
     }
 }
 #main-nav :is(a, button):focus-visible,
@@ -6873,7 +6867,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
 /* 한·영 전환: PC는 돋보기 옆, 휴대폰은 전체 메뉴 안, 푸터에는 둘 다(2026-12-31 사용자 확정) */
 .nav-lang { min-width: 44px; height: 44px; padding: 0 0.5rem; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text-muted); font-family: inherit; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; cursor: pointer; }
 .nav-lang:focus-visible { color: var(--heading); }
-@media (hover: hover) { .nav-lang:hover { color: var(--heading); background: var(--cream); } }
+@media (hover: hover) { .nav-lang:hover { color: var(--heading); background: var(--bar-pill); } }
 /* 영어 메뉴는 글자가 길어 좌우 여백을 줄여야 돋보기가 본문 오른쪽 선 안에 든다 */
 @media (min-width: 769px) { html[lang="en"] #main-nav .nav-link { padding-inline: 0.8rem; } }
 @media (min-width: 769px) and (max-width: 1080px) { html[lang="en"] #main-nav .nav-link { padding-inline: 0.42rem; } }
@@ -6890,7 +6884,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-overlay-backdrop { background: var(--white); }
     .menu-overlay-panel { width: 100%; height: 100vh; height: 100svh; max-height: none; margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
     .menu-overlay-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0 1rem; border-bottom: 0; }
-    .menu-overlay-bar { position: sticky; top: 0; background-color: var(--white); }   /* 아이폰 사파리가 이 색으로 맨 윗줄을 칠한다. 없으면 내린 머리글의 회색이 남는다 */
+    .menu-overlay-bar { position: sticky; top: 0; background-color: var(--white); }   /* 아이폰 사파리가 이 색으로 맨 윗줄을 칠한다. 없으면 머리글의 회색이 남는다 */
     .menu-overlay-logo { display: flex; align-items: center; gap: 0.5rem; height: var(--nav-h); color: var(--heading); }
     .menu-overlay-close { margin-right: -1rem; color: var(--heading); }
     .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
