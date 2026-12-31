@@ -39,8 +39,8 @@
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
     --bar-glass-on: rgba(245, 245, 245, 0.88);   /* 상단바. 애플 상단바와 같은 밝기(2026-12-31 사용자 지시 「애플 정도의 그레이」). 보조 단추(#dcdcdc)와는 25 차이로 구분된다 */
     --bar-solid:    #f5f5f5;   /* 푸터. 상단바와 같은 회색으로 위아래가 짝이 된다(2026-12-31 사용자 지시) */
-    --btn-soft:     #dcdcdc;   /* 보조 단추. 카드(#f5f5f5)와 확실히 구분되고 상단바·푸터(#f5f5f5)와도 붙어 보이지 않게 진하다 */
-    --btn-soft-on:  #d0d0d0;   /* 보조 단추에 올려놓았을 때 */
+    --btn-soft:     var(--green-light);   /* 보조 단추. 흰 바탕에서는 지금 탭·아이콘 원과 같은 옅은 회색, 회색 바탕에서는 흰색으로 뒤집는다(아래 「회색 바탕 위 보조 단추」, 2026-12-31 사용자 지시) */
+    --btn-soft-on:  #e2e2e2;   /* 보조 단추에 올려놓았을 때 */
     --read-line:    #c8c8c8;   /* 읽기 진행 막대 */
     --bar-pill:     #ffffff;   /* 회색 유리 위의 지금 위치 알약 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
@@ -2933,7 +2933,12 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 :is(.gc-section-alt, .section--white) + .next-step-cta,
 :has(> .gc-section-alt:last-child) + .next-step-cta { background: var(--cream); }
 :is(.gc-section-alt, .section--white) + .next-step-cta .btn-next:not(.btn-next--primary),
-:has(> .gc-section-alt:last-child) + .next-step-cta .btn-next:not(.btn-next--primary) { background: var(--white); }
+:has(> .gc-section-alt:last-child) + .next-step-cta .btn-next:not(.btn-next--primary) { --btn-soft: var(--white); }
+/* 회색 바탕 위 보조 단추는 흰색으로 뒤집는다. 카드 안에서는 카드 색에 맞춘 값이 따로 있다 */
+.section:not(.gc-section-alt, .section--white, .next-step-cta) :is(.history-toggle, .refs-wrap, .shorts-more, .video-channel-cta, .next-step-cta-actions, .anglican-body > .more-toggle) {
+    --btn-soft: var(--white);
+    --btn-soft-on: var(--green-light);
+}
 /* 빈 채로 보이면 본문보다 먼저 맨 위에 떴다가 밀려난다(휴대폰 흔들림 0.1, 2026-12-09). 채워진 뒤에만 보인다 */
 .next-step-cta:empty { display: none; }
 .next-step-cta .container {
@@ -4728,8 +4733,8 @@ html[data-theme="dark"] {
     --heading:      #f3f2f2;
     --bar-glass-on: rgba(52, 52, 52, 0.88);
     --bar-solid:    #303030;
-    --btn-soft:     #3d3c3c;
-    --btn-soft-on:  #4b4b4a;
+    --btn-soft:     #333232;   /* 어두운 카드(#1e1e1e)에 묻히지 않게 한 단계 밝다 */
+    --btn-soft-on:  #3d3c3c;
     --read-line:    #5c5b5b;
     --bar-pill:     #4a4949;
     /* Borders */
