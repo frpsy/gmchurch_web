@@ -2086,7 +2086,6 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     list-style: none;
 }
 .home-end-tile { display: flex; min-width: 0; }
-.home-end-tile--featured { grid-column: span 2; }   /* 7개를 빈칸 없이 채운다: 휴대폰 2열, 넓은 화면 4열 */
 .home-end-links a {
     flex: 1;
     min-width: 0;
@@ -2118,9 +2117,6 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     height: 1.5rem;
     border-radius: 50%;
     background: color-mix(in srgb, currentColor 9%, transparent);
-}
-.home-end-tile--featured a {
-    background: color-mix(in srgb, var(--md-primary) 13%, var(--white));
 }
 .home-end-label { word-break: keep-all; overflow-wrap: anywhere; }
 .home-end-icon { display: flex; color: var(--md-primary); }
@@ -3148,7 +3144,6 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .resource-grid.office-open { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .office-credit         { color: var(--text-muted); font-size: var(--fs-sm); text-align: right; }
 #worship-prayer div.resource-card { box-shadow: none; }   /* 누를 수 없는 설명 카드는 올리거나 눌러도 반응하지 않는다 */
-.office-open .resource-card { background: color-mix(in srgb, var(--md-primary) 13%, var(--white)); }   /* 홈의 「오늘의 성무일과」 칸과 같은 면. 아래 설명 카드와 구분한다 */
 .resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */
 /* 매일 대도(세계성공회·서울교구): 휴대폰은 날짜·축일 아래에 기도를 쌓고, 넓은 화면은 주보 표처럼 날짜 칸을 왼쪽에 둔다(2026-12-30) */
 .weekly-prayer { background: var(--card); border-radius: var(--radius-card); padding: 1.25rem 1rem; }

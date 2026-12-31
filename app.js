@@ -640,7 +640,7 @@ const IndexRenderer = {
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
         if (links) links.innerHTML = CHURCH_DATA.home.endLinks.map(link => `
-            <li class="home-end-tile${link.featured ? ' home-end-tile--featured' : ''}"><a href="${link.href}">
+            <li class="home-end-tile"><a href="${link.href}">
                 <span class="home-end-icon">${icon(link.icon)}</span>
                 <span class="home-end-label">${link.label}</span>
             </a></li>
