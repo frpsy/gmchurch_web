@@ -326,11 +326,11 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     flex-shrink: 0;
     color: var(--heading);
 }
-.nav-logo-mark { width: 34px; flex-shrink: 0; }
+.nav-logo-mark { width: 30.6px; flex-shrink: 0; }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
-.brand-wordmark { display: block; width: 200px; height: auto; }
+.brand-wordmark { display: block; width: 180px; height: auto; }
 .brand-wordmark-sub { fill: var(--text-muted); }   /* 영문은 한글보다 연하게(2026-12-31 사용자 지시) */
-@media (max-width: 1099px) { .brand-wordmark { width: 176px; } }   /* 960px 영어 메뉴가 밀리지 않는 폭 */
+@media (max-width: 1099px) { .brand-wordmark { width: 158px; } }   /* 960px 영어 메뉴가 밀리지 않는 폭 */
 /* 휴대폰에서 제목이 머리글 뒤로 올라가면 교회 이름 자리에 그 쪽 제목을 보인다(app.js PageTitle, 2026-12-26 사용자 확정). 방패는 그대로 둔다 */
 .nav-page-title { display: none; }
 @media (max-width: 768px) {
@@ -338,7 +338,7 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     #main-nav .nav-page-title {
         display: block;
         position: absolute;
-        left: calc(34px + 0.7rem);   /* 방패 폭 + 사이 */
+        left: calc(30.6px + 0.7rem);   /* 방패 폭 + 사이 */
         top: 50%;
         font-size: 1.1875rem;
         font-weight: 700;
