@@ -15,7 +15,9 @@ R._applyOverrides(sundays, overrides);
 
 const card = (date, track) => {
     const html = R._lectionaryCardHtml(sundays, sundays.findIndex(s => s.date === date), track);
-    return Object.fromEntries([...html.matchAll(/lectionary-role">([^<]+)<\/span>\s*<(?:a|span)[^>]*>([^<]*)</g)].map(m => [m[1], m[2]]));
+    // 두 장에 걸친 구절은 링크가 둘이라, 칸에 보이는 글자 전체를 읽는다
+    const shown = cell => cell.replace(/<span class="sr-only">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+    return Object.fromEntries([...html.matchAll(/lectionary-role">([^<]+)<\/span>([\s\S]*?)<\/div>/g)].map(m => [m[1], shown(m[2])]));
 };
 
 describe('전례독서 카드의 성시', () => {

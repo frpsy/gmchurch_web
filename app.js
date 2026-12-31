@@ -3716,6 +3716,20 @@ const PortraitLightbox = {
             const el = e.target.closest?.(this.SELECTOR);
             if (el) open(el);
         });
+
+        // 목록 사진이 뜨면, 쪽을 다 연 뒤에 원본을 낮은 순위로 미리 받는다. 누를 때 흐린 순간이 없고 쪽 로딩은 늦지 않는다
+        const warm = el => {
+            const full = el.dataset.full;
+            if (!full || navigator.connection?.saveData) return;
+            const big = new Image();
+            big.fetchPriority = 'low';
+            big.src = full;
+        };
+        const later = el => document.readyState === 'complete'
+            ? warm(el)
+            : window.addEventListener('load', () => warm(el), { once: true });
+        document.addEventListener('load', e => { if (e.target.matches?.(this.SELECTOR)) later(e.target); }, true);
+        document.querySelectorAll(this.SELECTOR).forEach(el => { if (el.complete) later(el); });
     }
 };
 
@@ -4402,7 +4416,7 @@ const SundaysRenderer = {
     },
     _bibleUrl(ref) {
         if (!ref) return null;
-        const r = ref.trim();
+        const r = ref.trim().replace(/(\d)[상하]/g, '$1'); // 「16:4하」의 반 절 표시는 주소에 넣지 않는다
         // 가장 긴 책 이름 접두사로 매칭 (요한1서 vs 요한, 신명기 vs 신명 등 구분)
         let name = null;
         for (const key in this._bibleBooks) {
@@ -4423,7 +4437,13 @@ const SundaysRenderer = {
     _refLink(ref) {
         const url = this._bibleUrl(ref);
         if (!url) return `<span class="lectionary-ref">${ref}</span>`;
-        return `<a class="lectionary-ref lectionary-ref-link" href="${url}" target="_blank" rel="noopener noreferrer">${ref}<span class="sr-only">(새 창)</span></a>`;
+        const link = (href, text, cls) => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only">(새 창)</span></a>`;
+        const parts = ref.split('; ');
+        if (parts.length === 1) return link(url, ref, 'lectionary-ref lectionary-ref-link');
+        // 두 장에 걸친 구절(「창세 2:15-17; 3:1-7」)은 장마다 따로 잇는다
+        const book = (ref.match(/^(.*?)\s+\d/) || [])[1];
+        const links = parts.map((p, i) => link((i && !this._bibleUrl(p)) ? this._bibleUrl(`${book} ${p}`) : this._bibleUrl(p), p, 'lectionary-ref-link'));
+        return `<span class="lectionary-ref">${links.join('; ')}</span>`;
     },
 
     _lectionaryCardHtml(sundays, idx, track) {
