@@ -222,8 +222,10 @@ describe('설교 읽기 도구', () => {
     const bible = new Function(`return {${books}};`)();
     const refs = sermons.items.flatMap(s => (s.scripture || '').split(' / ').filter(Boolean));
     expect(refs.length).toBeGreaterThan(0);
-    for (const ref of refs) expect(bible._bibleUrl(ref), ref).toMatch(/^https:\/\/www\.bskorea\.or\.kr\/bible\/korbibReadpage\.php\?version=COG&book=[0-9a-z]{3}&chap=\d+/);
-    expect(bible._bibleUrl('에제 34:11-16')).toContain('book=ezk&chap=34&sec=11');
+    for (const ref of refs) expect(bible._bibleUrl(ref), ref).toMatch(/^https:\/\/viamedia\.anglican\.kr\/[0-9a-z]+\/\d+(\/[\d,-]+)?$/);
+    expect(bible._bibleUrl('에제 34:11-16')).toBe('https://viamedia.anglican.kr/ezek/34/11-16');
+    expect(bible._bibleUrl('시편 98')).toBe('https://viamedia.anglican.kr/ps/98');
+    expect(bible._bibleUrl('이사 52:13-53:12')).toBe('https://viamedia.anglican.kr/isa/52/13');
   });
 
   it('글 끝에서 날짜 순서로 이전·다음 글로 이어진다', () => {

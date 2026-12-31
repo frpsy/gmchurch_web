@@ -819,7 +819,7 @@ const CHURCH_DATA = {
                 icon: "cross",
                 title: "공동번역 성서",
                 desc: "성공회 예배에서 봉독하는 공동번역 성서를 볼 수 있습니다.",
-                url: "https://bible.anglican.kr/"
+                url: "https://viamedia.anglican.kr/"
             }
         ],
         prayer: {
