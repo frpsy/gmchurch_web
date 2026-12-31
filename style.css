@@ -37,6 +37,8 @@
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
     --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
+    --bar-glass-on: rgba(235, 235, 235, 0.88);   /* 화면을 내린 상단바. 흰 바탕(#fff)과 회색 구역(#f5f5f5) 어느 쪽과도 구분된다 */
+    --bar-pill:     #ffffff;   /* 회색 유리 위의 지금 위치 알약 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
     --nav-h:        68px;
@@ -1630,32 +1632,15 @@ html[data-theme="dark"] .lit-current-tag {
     border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
 }
 #main-nav.scrolled { box-shadow: none; }
-/* 머리글과 본문을 가르는 연회색 선. 맨 위에서는 숨기고, 내려서 글이 머리글 밑으로 지나갈 때만 나타난다
-   (2026-12-31 사용자 지시. 늘 보이는 선은 흰 바탕끼리 나눠 튀었다). 가로선을 쓰지 않는 규칙의 예외는 이 한 곳이다 */
-#main-nav::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: var(--border);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-}
-#main-nav.scrolled::after { opacity: 1; }
-/* 쪽 안 목차가 머리글에 붙는 쪽은 둘이 한 덩어리로 보이게, 제목이 가려지면 선을 목차 아래로 넘긴다 */
-#main-nav.has-page-title:has(~ main .gc-page-nav)::after { opacity: 0; }
-#main-nav.has-page-title ~ main .gc-page-nav { border-bottom-color: var(--border); }
 /* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
    흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    #main-nav:not(.mega-open) { background: transparent; }
+    #main-nav:not(.mega-open) { background: var(--bar-glass); }   /* 색은 머리글에 직접 둔다. 아이폰 사파리가 이 색으로 맨 윗줄(시계 자리)을 칠한다 */
     #main-nav:not(.mega-open)::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: var(--bar-glass);
         -webkit-backdrop-filter: saturate(180%) blur(18px);
         backdrop-filter: saturate(180%) blur(18px);
     }
@@ -1664,6 +1649,19 @@ html[data-theme="dark"] .lit-current-tag {
         -webkit-backdrop-filter: saturate(180%) blur(18px);
         backdrop-filter: saturate(180%) blur(18px);
     }
+}
+/* 화면을 내리면 선 없이 회색 유리로 바뀌어 본문과 나뉜다(2026-12-31 사용자 확정, 애플 상단바 참고). 맨 위에서는 흰색이다.
+   쪽 안 목차는 쪽 제목이 가려질 때 함께 바뀌어 머리글과 한 덩어리로 보인다 */
+#main-nav, .gc-page-nav { transition: background-color 0.3s ease; }
+#main-nav .nav-link.active { transition: color var(--dur), background-color 0.3s ease; }
+#main-nav.bar-instant, #main-nav.bar-instant .nav-link.active, #main-nav.bar-instant ~ main .gc-page-nav, #main-nav.bar-instant ~ main .gc-nav-link::after { transition: none; }
+#main-nav.scrolled:not(.mega-open),
+#main-nav.has-page-title ~ main .gc-page-nav { background-color: var(--bar-glass-on); }
+#main-nav.scrolled:not(.mega-open) .nav-link.active,
+#main-nav.has-page-title ~ main .gc-nav-link.is-active::after { background: var(--bar-pill); }
+html[data-theme="dark"] #main-nav.has-page-title ~ main .gc-nav-link:not(.is-active) { color: var(--text); }   /* 밝은 사진 위에서도 글자 대비 4.5를 지킨다 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #main-nav.scrolled:not(.mega-open), #main-nav.has-page-title ~ main .gc-page-nav { background: var(--green-light); }
 }
 #main-nav :is(.nav-link, .nav-menu-trigger, .nav-toggle) { color: var(--text); }
 #main-nav .nav-toggle span { background: currentColor; }
@@ -4722,6 +4720,8 @@ html[data-theme="dark"] {
     --text:         #dedddd;
     --text-muted:   #abaaa9;
     --heading:      #f3f2f2;
+    --bar-glass-on: rgba(52, 52, 52, 0.88);
+    --bar-pill:     #4a4949;
     /* Borders */
     --border:       #373636;
     /* Green scale — 다크 배경에서 가독성 확보
@@ -5061,9 +5061,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     position: sticky;
     top: var(--nav-h);
     z-index: 900;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
-    padding: 0;
+    padding: 0 0 1px;
 }
 .gc-page-nav .container {
     display: flex;
@@ -6875,6 +6873,7 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-overlay-backdrop { background: var(--white); }
     .menu-overlay-panel { width: 100%; height: 100vh; height: 100svh; max-height: none; margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
     .menu-overlay-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0 1rem; border-bottom: 0; }
+    .menu-overlay-bar { position: sticky; top: 0; background-color: var(--white); }   /* 아이폰 사파리가 이 색으로 맨 윗줄을 칠한다. 없으면 내린 머리글의 회색이 남는다 */
     .menu-overlay-logo { display: flex; align-items: center; gap: 0.5rem; height: var(--nav-h); color: var(--heading); }
     .menu-overlay-close { margin-right: -1rem; color: var(--heading); }
     .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
