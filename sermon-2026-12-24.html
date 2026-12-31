@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');if(location.hash.length>1)h.classList.add('to-anchor');addEventListener('load',off);setTimeout(off,5000);try{if(localStorage.getItem('gm-theme')==='dark')h.dataset.theme='dark';if(localStorage.getItem('gm-lang')==='en'){h.lang='en';h.classList.add('en-pending');setTimeout(()=>h.classList.remove('en-pending'),5000);document.write('<script src="i18n-en-dict.js?v=5c2a01a" defer><\/script><script src="i18n-en.js?v=5c2a01a" defer><\/script>')}}catch{}})();</script>
+    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');if(location.hash.length>1)h.classList.add('to-anchor');addEventListener('load',off);setTimeout(off,5000);try{if(localStorage.getItem('gm-theme')==='dark')h.dataset.theme='dark';const q=/[?&]lang=(en|ko)(?=&|$)/.exec(location.search);if(q)localStorage.setItem('gm-lang',q[1]);if(localStorage.getItem('gm-lang')==='en'){h.lang='en';h.classList.add('en-pending');setTimeout(()=>h.classList.remove('en-pending'),5000);document.write('<script src="i18n-en-dict.js?v=5c2a01a" defer><\/script><script src="i18n-en.js?v=5c2a01a" defer><\/script>')}}catch{}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>빈방 있습니까? — 대한성공회 광명교회</title>
     <meta name="description" content="이남호(사도요한) 사제의 설교 · “성서는 과학이나 역사의 눈이 아니라 믿음의 눈으로, 더불어 우리에게 주는 의미를 음미하며 읽어내야 하는 책입니다.” · 2026년 12월 24일">
