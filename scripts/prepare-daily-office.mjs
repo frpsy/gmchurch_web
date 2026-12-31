@@ -5,10 +5,11 @@
  *   ② 설정 화면의 「개인 기도용」 문구
  *   ③ 성서 본문 내려받기 빼기: 설정의 전체 내려받기 단추와, 읽은 장을 기기에 저장하던 기능(sw.js).
  *      이미 저장된 본문은 앱을 다시 열 때 지운다. 예식문·시편·성서정과는 그대로 오프라인에서 쓴다
- *   ④~⑲ 쓰면서 막히던 곳(뒤로 가기·날짜 넘김·낭독·설치 안내 등). EDITS의 설명을 본다
+ *   ④~⑳ 쓰면서 막히던 곳(뒤로 가기·날짜 넘김·낭독·설치 안내 등). EDITS의 설명을 본다
  * EDITS를 고쳤으면 이미 맞춘 파일이 아니라 원본에서 다시 만든다(지금 판의 원본은 커밋 9e61b409c):
  *   rm daily-office/assets/index-*.js
  *   git checkout 9e61b409c -- daily-office/assets daily-office/index.html daily-office/sw.js
+ * 정과표와 송가 배정표에서 고친 곳은 DATA_EDITS에 있다.
  * 자료(data/)만 고쳤을 때도 한 번 돌리면 sw.js의 지문이 맞춰진다.
  * 오프라인 저장(sw.js) 때문에 내용을 바꾸면 파일 이름과 index.html 지문도 함께 바꾼다.
  *
@@ -116,7 +117,28 @@ const EDITS = [
     ['d1().then(m=>{i(m),o(!0)})', 'd1().then(m=>{qs(m.theme),i(m),o(!0)})'],
     // ⑲ 「요엘 3:1-4:8」이 4:1부터 나오던 것. 정과표가 이미 공동번역 장절이라 3장을 4장으로 바꾸면 안 된다
     [',{fromChapter:3,toChapter:4,verseOffset:0,note:"개신교 요엘 3장은 공동번역 4장이다"}', ''],
+    // ⑳ 재의 수요일이 설날과 겹치면(2032년뿐) 다음 날로 옮긴다. 설날 본기도에 재의 수요일 정과가 섞이던 것.
+    //    기도서 지역고유축일 「설날명절」의 지시와 viamedia.anglican.kr을 따른다
+    ['x0=c=>Ot(we(c),-46)', 'x0=c=>Ot(we(c),c===2032?-45:-46)'],
 ];
+// 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
+const DATA_EDITS = {
+    'lectionary.json': [
+        ['"미가 4:1-5, 5:2-4"', '"미가 4:1-5, 5:1-3"'],
+        ['"ot": "즈가 2:10-13"', '"ot": "즈가 2:14-17"'],
+        ['"즈가 2:10-13",\n', '"즈가 2:14-17",\n'],
+        ['"욥기 40:1, 41:1-11"', '"욥기 40:1, 40:25-41:3"'],
+        ['"이사 9:8-17"', '"이사 9:7-16"'],
+        ['"이사 9:18-10:4"', '"이사 9:17-10:4"'],
+        ['"사무상 21:1-15"', '"사무상 21:1-16"'],
+        ['"사무상 24:1-22"', '"사무상 24:1-23"'],
+        ['"요나 1:1-17"', '"요나 1:1-2:1"'],
+        ['"요나 2:1-10",\n     "epistle": "사도 27:9-26"', '"요나 2:2-11",\n     "epistle": "사도 27:9-26"'],
+    ],
+    'canticles.json': [
+        ['    "모세송가"\n   ]', '    "모세송가",\n    "이사야 첫째 송가"\n   ]'],
+    ],
+};
 const HTML_EDITS = [
     ['<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />\n    <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />', '<meta name="theme-color" content="#faf8f4" />'],
     // 차례로: 아이폰은 16px보다 작은 선택 칸을 누르면 확대한다 / 본문을 누르면 나오는 단추가 화면 밖에 생기던 것 / 키보드로 옮겨 갔을 때만 보이는 단추
@@ -152,6 +174,11 @@ function apply(text, edits, where) {
     return text;
 }
 
+let dataChanged = false;
+for (const [file, edits] of Object.entries(DATA_EDITS)) {
+    const text = read(`data/${file}`), fixed = apply(text, edits, file);
+    if (fixed !== text) { fs.writeFileSync(path.join(APP, 'data', file), fixed); dataChanged = true; }
+}
 const html = read('index.html');
 const sw = read('sw.js');
 const oldName = html.match(/assets\/(index-[\w-]+\.js)/)[1];
@@ -164,7 +191,7 @@ const newHtml = apply(html, HTML_EDITS, 'index.html').replaceAll(oldName, newNam
 // 목록에 있는 파일의 지문을 모두 실제 파일로 다시 계산한다. 자료(data/)만 고쳐도 이미 쓰던 분에게 새 글이 간다
 const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replace(/\{url:"([^"]+)",revision:"[0-9a-f]{32}"\}/g,
     (_, url) => `{url:"${url}",revision:"${md5(url === 'index.html' ? newHtml : fs.readFileSync(path.join(APP, url)))}"}`);
-if (js === oldJs && newHtml === html && newSw === sw) {
+if (!dataChanged && js === oldJs && newHtml === html && newSw === sw) {
     console.log('이미 맞춰져 있습니다.');
 } else {
     if (newName !== oldName) fs.unlinkSync(path.join(APP, 'assets', oldName));
