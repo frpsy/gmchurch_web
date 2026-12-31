@@ -4552,13 +4552,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
         opacity: 0.85;
     }
 }
-.photo-count {
-    text-align: right;
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin-bottom: 0;
-}
-
 
 /* Photo Placeholder (사진 준비 중) */
 .photo-item--pending {
