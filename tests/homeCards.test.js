@@ -52,7 +52,7 @@ describe('홈 카드', () => {
         const mark = rule('.btn-next--go::after');
         expect(mark).toMatch(/--chevron-right/);
         expect(mark).not.toMatch(/border-radius|--md-cta/);
-        expect(rule('.btn-next.btn-next--go')).toMatch(/min-height: var\(--md-button-height\)/);
+        expect(rule('.btn-next.btn-next--go')).not.toMatch(/min-height|font-size/);   // 높이와 글자는 .btn-next의 공통 값을 쓴다
     });
 
     it('회백 바탕에 놓이는 「오시는 길」 이전 안내는 흰 면이라 묻히지 않는다', () => {
