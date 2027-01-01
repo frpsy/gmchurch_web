@@ -2283,7 +2283,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 }
 .logo-element-item {
     background: var(--md-secondary-container);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     padding: 1rem 1.25rem;
 }
 /* 크림 바탕 위에서는 회색 면이 묻히므로 흰 면으로 띄운다 */
@@ -2482,8 +2482,6 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
     width: 100%;
     box-sizing: border-box;
 }
-.iona-link-card--hover { background: var(--md-fill); color: var(--md-on-fill); }
-@media (hover: hover) { .iona-link-card:hover { background: var(--md-fill); color: var(--md-on-fill); } }
 .iona-link-card__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .iona-link-card__label { font-size: var(--fs-sm); font-weight: 700; }
 .iona-link-card__desc  { font-size: var(--fs-md); margin-top: 0.15rem; }
@@ -2506,7 +2504,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 
 /* Bank Card */
 .bank-card {
-    background: var(--md-secondary-container);
+    background: var(--soft);
     border-radius: var(--radius-md);
     padding: 1.6rem min(1.75rem, 7.2vw);   /* 글씨를 크게 키워도 계좌번호가 상자를 벗어나지 않게 화면 폭에 맞춘다(2026-12-29) */
     margin-bottom: 1.5rem;
@@ -6011,15 +6009,16 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
    썸네일이 있는 카드는 그림 위가 아니라 글자 영역에만 막이 보인다. */
 .resource-card, .map-btn, .links-card, .video-card, .shorts-card {
     /* opacity·transform은 스크롤 등장(.reveal)용 — 이 선언이 .reveal의 transition을 덮으므로 함께 둔다 */
-    transition: box-shadow var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard),
+    transition: background-color var(--dur) var(--md-ease-standard), box-shadow var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard),
                 opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
-    .resource-card:hover, .map-btn:hover, .links-card:hover,
-    .video-card:hover, .shorts-card:hover {
-        border-color: var(--md-outline);
-        box-shadow: var(--md-elevation-1), var(--md-layer-hover);
-    }
+    /* 누르는 카드는 어느 쪽에서나 면만 한 단계 진해진다. 그림자와 떠오름은 쓰지 않는다(2027-01-01, 홈·언론보도와 같은 방식) */
+    a.resource-card:hover, .links-card:hover, .video-card:hover, .shorts-card:hover,
+    .sermon-card-link:hover, .sermon-pager-link:hover, .iona-link-card:hover { background: var(--green-light); }
+    :is(a.resource-card, .iona-link-card):hover .resource-icon { background: var(--white); }   /* 진해진 면에 아이콘 원이 묻히지 않게 */
+    /* 어두운 화면의 흰 구역은 카드 면이 이미 --green-light라 한 단계 더 밝힌다 */
+    html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-reading) :is(a.resource-card, .links-card, .sermon-pager-link, .iona-link-card):hover { background: color-mix(in srgb, var(--card) 92%, #fff); }
 }
 .resource-card:focus-visible, .map-btn:focus-visible,
 .links-card:focus-visible, .video-card:focus-visible, .shorts-card:focus-visible {
@@ -6118,11 +6117,10 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     border-radius: var(--radius-card);
     color: inherit;
     text-decoration: none;
-    transition: border-color var(--dur), box-shadow var(--dur);
+    transition: background-color var(--dur);
 }
 .sermon-card-link:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
 @media (hover: hover) {
-    .sermon-card-link:hover { box-shadow: var(--shadow-md); }
     .sermon-card-link:hover .sermon-card-title { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 .sermon-card-title {
@@ -6158,7 +6156,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     padding: clamp(1.35rem, 4vw, 2.25rem);
 }
 @media (hover: hover) {
-    .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 4%, var(--white)); }
 }
 .sermon-card--feature .sermon-card-title { font-size: clamp(1.35rem, 3vw, 1.875rem); line-height: 1.35; }
 .sermon-card--feature .sermon-card-quote {
@@ -6769,10 +6766,9 @@ html[data-theme="dark"] .group-facts { background: var(--green-light); }
     background: var(--card);
     color: inherit;
     text-decoration: none;
-    transition: border-color var(--dur), box-shadow var(--dur);
+    transition: background-color var(--dur);
 }
 @media (hover: hover) {
-    .sermon-pager-link:hover { border-color: var(--md-primary); box-shadow: var(--shadow-md); }
     .sermon-pager-link:hover .sermon-pager-title { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 .sermon-pager-dir { color: var(--md-primary); font-size: var(--fs-label); font-weight: 700; }
@@ -7020,6 +7016,14 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .links-card { padding-left: 1.25rem; }
     .resource-grid.resource-grid--hub a.resource-card { padding-right: 2.5rem; }
     .resource-grid--hub a.resource-card::after { right: 1.25rem; }
+
+    /* 위아래 여백은 두 가지만 쓴다(2027-01-01). 글을 읽는 카드 24px, 아이콘·번호가 붙은 짧은 카드 16px */
+    .story-value, .officer-card, .liturgy-step, .weekly-prayer, .emmaus-scripture-block, .sermon-reading .sermon-reflect,
+    .sermon-card--feature .sermon-card-link, .section#resources .resource-card, .season-cards .resource-card { padding-block: 1.5rem; }
+    .links-card, .sermon-pager-link, .liturgy-guide--brand .resource-grid .resource-card,
+    #children-full .children-rhythm-grid article { padding-block: 1rem; }
+    .sermon-reading .sermon-reflect, .sermon-pager-link { padding-inline: 1.25rem; }
+    .bank-card { padding-block: 1.25rem; }   /* 카드 안 상자 */
 }
 
 /* 영상 갤러리(휴대폰): 다른 쪽과 어긋난 곳을 맞춘다(2026-12-31 사용자 지시 「영상 갤러리도 일관성있게」) */

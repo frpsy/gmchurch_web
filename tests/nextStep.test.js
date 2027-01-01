@@ -42,7 +42,7 @@ describe('다음 걸음 영역', () => {
 
     it('제목 없이 머리말 「다음 걸음」과 버튼만 쓴다(2026-11-29)', () => {
         expect(nextStep.eyebrow).toBe('다음 걸음');
-        for (const [k, p] of Object.entries(nextStep.pages)) expect(Object.keys(p).filter(key => key !== 'quiet'), k).toEqual(['actions']);
+        for (const [k, p] of Object.entries(nextStep.pages)) expect(Object.keys(p), k).toEqual(['actions']);
         const app = readFileSync(join(root, 'app.js'), 'utf-8');
         expect(app).not.toMatch(/next-step-cta-title/);
     });
@@ -61,10 +61,8 @@ describe('다음 걸음 영역', () => {
         expect(pageOf(nextStep.pages[seen.at(-1)].actions[0])).toBe('faq');
     });
 
-    it('본문 끝에 핵심 버튼이 이미 있는 페이지는 quiet로 두어 진한 버튼이 연달아 보이지 않게 한다(2026-12-09)', () => {
-        const quiet = Object.entries(nextStep.pages).filter(([, p]) => p.quiet).map(([k]) => k).sort();
-        expect(quiet).toEqual(['children', 'hopecenter']);
+    it('첫 버튼은 모든 쪽에서 핵심 버튼(파란 면)이다(2027-01-01)', () => {
         const app = readFileSync(join(root, 'app.js'), 'utf-8');
-        expect(app).toMatch(/i === 0 && !p\.quiet \? ' btn-next--primary'/);
+        expect(app).toMatch(/i === 0 \? ' btn-next--primary'/);
     });
 });
