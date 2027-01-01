@@ -35,7 +35,9 @@
   .page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; scrollbar-width: none;
     display: flex; justify-content: center;
     padding: calc(var(--t) + 24px) calc(var(--r) + 4px) calc(var(--b) + var(--bar) + 14px) calc(var(--l) + 4px); }
-  .page.scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .page.scroll { display: block; padding-top: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  /* 크게 보며 내려가도 곡 제목은 맨 위에 남는다 */
+  .page.scroll .name { position: sticky; top: 0; height: calc(var(--t) + 24px); padding-top: calc(var(--t) + 3px); background: #fff; }
   .page.scroll .col { height: max-content; justify-content: flex-start; gap: 14px; padding-bottom: 24px; }
   .col { display: flex; flex-direction: column; align-items: flex-start; flex: none; }
   .page:not(.scroll) .col { height: 100%; }
@@ -61,13 +63,15 @@
   #tabs button[aria-current] { color: #fff; font-weight: 700; }
   #lens { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--blue); transition: transform .3s cubic-bezier(.3, 1.1, .5, 1); }
   /* 보기 바꾸기는 곡 고르기와 다른 일이라 선으로 나눈다 */
-  #big { flex: 0 0 44px; margin-left: 7px; color: var(--sub); }
+  #big { flex: 0 0 44px; margin-left: 7px; }
   #list { flex: 0 0 40px; margin-right: 7px; display: grid; place-items: center; }
   #list::before { content: ''; position: absolute; right: -5px; top: 11px; bottom: 11px; width: 1px; background: rgba(0, 0, 0, .14); }
   #list svg { width: 20px; height: 20px; }
   #big::before { content: ''; position: absolute; left: -5px; top: 11px; bottom: 11px; width: 1px; background: rgba(0, 0, 0, .14); }
-  #big[aria-pressed="true"] { background: rgba(0, 0, 0, .08); color: var(--ink); }
+  #big[aria-pressed="true"] { background: rgba(0, 0, 0, .08); }
   @media (max-width: 370px) { nav button { font-size: 13px; } #tabs button { min-width: 36px; padding: 0 1px; } #big { flex-basis: 36px; } #list { flex-basis: 32px; } }
+  /* 가장 좁은 휴대폰에서도 여섯 곡 단추가 잘리지 않게 한다 */
+  @media (max-width: 340px) { nav button { font-size: 12.5px; } #tabs button { min-width: 32px; padding: 0; } #big { flex-basis: 32px; margin-left: 5px; } #big::before { left: -4px; } #list { flex-basis: 28px; margin-right: 5px; } #list::before { right: -4px; } }
   @media (min-width: 600px) { nav button { font-size: 16px; } #big { flex-basis: 72px; } }
   /* 막대를 숨겼을 때 되돌리는 자리와, 화면 양옆을 눌렀을 때의 표시 */
   #grip { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: calc(var(--b) + 30px); border: 0; background: none; display: none; cursor: pointer; }
@@ -126,6 +130,8 @@
   #saved:empty { display: none; }
   #fail { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 17px; }
   #fail[hidden] { display: none; }
+  /* 눕힌 휴대폰은 낮으니 목록을 거의 다 펼치고 머리를 줄인다 */
+  @media (max-height: 500px) { dialog { max-height: calc(100% - 8px); } .head { padding-block: 8px 6px; } .seg2 button { height: 32px; } #items a, #items p { min-height: 44px; padding-block: 4px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -253,12 +259,14 @@
     let anyBig = false;
     songs.forEach((song, i) => {
       const page = pager.children[i], keep = page.scrollHeight > page.clientHeight ? page.scrollTop / page.scrollHeight : 0;
+      // 크게 보기는 위 여백이 다르므로 풀고 잰다
+      page.classList.remove('scroll');
       const s = getComputedStyle(page);
       const W = page.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
       const H = page.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
       const fit = best(song, W, H);
       // 가로로 눕힌 휴대폰처럼 낮은 화면은 한 화면에 넣으면 너무 작아진다. 그때는 폭을 채우고 내려 본다
-      const large = mode ? mode === 'big' : !fit || fit.k * song.width < 260;
+      const large = mode ? mode === 'big' : !fit || fit.k * song.width < Math.min(260, W * .7);
       page.replaceChildren();
       page.append(nameLine(song));
       page.classList.toggle('scroll', large);
@@ -319,8 +327,9 @@
       const end = page.scrollHeight - page.clientHeight, at = page.scrollTop;
       if (dir > 0 ? at < end - 4 : at > 4) {
         const bar = document.body.classList.contains('bare') ? 8 : 66;
-        const tops = [...page.querySelectorAll('.seg')].map(s => [s.offsetTop - 6, s.offsetTop + s.offsetHeight]);
-        const view = page.clientHeight - bar;
+        const name = page.querySelector('.name').offsetHeight;
+        const tops = [...page.querySelectorAll('.seg')].map(s => [s.offsetTop - name - 6, s.offsetTop + s.offsetHeight - name]);
+        const view = page.clientHeight - bar - name;
         // 아래쪽에서 잘려 보인 첫 단이 다음 화면의 맨 위에 오게 한다
         const next = dir > 0 ? (tops.find(t => t[1] > at + view) || [end])[0] : (tops.find(t => t[0] >= at - view) || [0])[0];
         flash(dir > 0 ? 'next' : 'prev', true);
