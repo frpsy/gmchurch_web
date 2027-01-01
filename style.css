@@ -4195,7 +4195,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     letter-spacing: 0.02em;
     line-height: 1.6;
 }
-@media (hover: hover) { .map-copy-btn:hover { background: var(--md-fill); color: var(--md-on-fill); } }
+@media (hover: hover) { .map-copy-btn:hover { background: var(--btn-soft-on); } }
 
 /* Compact variant (index card) */
 

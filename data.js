@@ -1126,30 +1126,31 @@ const CHURCH_DATA = {
             press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
         // 첫 버튼은 자주 묻는 질문 → … → 교회력 → 자주 묻는 질문으로 한 바퀴 돈다(2026-12-08, 참여 안내를 예배 안내로 합친 뒤 시작점은 자주 묻는 질문). 새 페이지는 이 줄에 끼워 넣는다
-        // 첫 버튼은 어느 쪽에서나 핵심 버튼(파란 면)이다. 어린이 예배·희망터만 테두리로 두던 예외는 없앴다(2027-01-01 사용자 지시)
+        // 파란 면 버튼은 방문자에게 가장 필요한 하나다(2027-01-01 사용자 지시 「방문객 입장에서」). 기본은 첫 버튼이고, 예배에 오시거나 문의하는 길이 둘째에 있으면 lead로 그 버튼을 파랗게 한다
+        // lead: null은 바로 위 본문에 파란 문의 버튼이 있는 희망터다. 한 화면에 파란 버튼은 하나만 둔다. actions의 순서는 둘러보기 순서라 바꾸지 않는다
         // 공동체 쪽은 본문 카드가 희망터·소그룹·엠마우스를 이미 보여 주므로 버튼은 다른 쪽으로 보낸다(2026-12-22)
         // 미디어 쪽도 본문 카드가 설교·영상·사진·언론보도를 보여 주므로 버튼은 주보로 보낸다. 둘러보기는 엠마우스→설교…→언론보도→미디어→주보로 잇는다(2026-12-29)
         pages: {
             faq:         { actions: ["visit", "contact"] },
             visit:       { actions: ["worship", "faq"] },
-            worship:     { actions: ["children", "visit"] },
+            worship:     { actions: ["children", "visit"], lead: "visit" },
             children:    { actions: ["community", "worship"] },
-            about:       { actions: ["greenchurch", "worship"] },
-            greenchurch: { actions: ["links", "worship"] },
+            about:       { actions: ["greenchurch", "worship"], lead: "worship" },
+            greenchurch: { actions: ["links", "worship"], lead: "worship" },
             links:       { actions: ["hopecenter", "about"] },
             gfs:         { actions: ["links", "community"] },
-            community:   { actions: ["about", "worship"] },
-            hopecenter:  { actions: ["smallgroup", "community"] },
-            smallgroup:  { actions: ["emmaus", "contact"] },
+            community:   { actions: ["about", "worship"], lead: "worship" },
+            hopecenter:  { actions: ["smallgroup", "community"], lead: null },
+            smallgroup:  { actions: ["emmaus", "contact"], lead: "contact" },
             emmaus:      { actions: ["sermons", "community"] },
-            media:       { actions: ["bulletin", "worship"] },
+            media:       { actions: ["bulletin", "worship"], lead: "worship" },
             sermons:     { actions: ["videos", "bulletin"] },
             videos:      { actions: ["gallery", "media"] },
             gallery:     { actions: ["press", "media"] },
             press:       { actions: ["media", "about"] },
             bulletin:    { actions: ["calendar", "eucharist"] },
-            sundays:     { actions: ["faq", "worship"] },
-            giving:      { actions: ["community", "worship"] }
+            sundays:     { actions: ["faq", "worship"], lead: "worship" },
+            giving:      { actions: ["community", "worship"], lead: "worship" }
         }
     },
     sns: {
