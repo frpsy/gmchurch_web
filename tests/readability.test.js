@@ -24,11 +24,13 @@ describe('읽기와 누르기', () => {
 });
 
 describe('다음 걸음 버튼', () => {
-    it('칸을 나눠 넓게 채우고 높이를 52px 이상 둔다', () => {
+    it('칸을 나눠 넓게 채우고 높이는 큰 단추 공통 값(48px)을 쓴다', () => {
         expect(css.slice(css.indexOf('\n.next-step-cta .next-step-cta-actions,')).split('}')[0]).toMatch(/width: 100%;[\s\S]*max-width: 30rem;/);
         const button = css.slice(css.indexOf('\n.next-step-cta .btn-next,')).split('}')[0];
         expect(button).toContain('flex: 1 1 8rem');
-        expect(button).toContain('min-height: 3.25rem');
+        expect(button).not.toContain('min-height');
+        expect(css).toMatch(/--btn-height:\s*48px;/);
+        expect(css.slice(css.indexOf('\n.btn-next {')).split('}')[0]).toMatch(/min-height: var\(--btn-height\);[\s\S]*font-size: var\(--fs-body\);/);
         expect(css).not.toMatch(/\.next-step-cta \.btn-next \{ width: auto;/);
     });
 });
