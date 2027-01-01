@@ -9,6 +9,16 @@ const names = d => readdirSync(new URL(d, dir)).filter(f => f.endsWith('.json'))
 const songs = json('songs.json');
 
 describe('반주용 악보(score/)', () => {
+    it('홈 화면에서 반주 악보 전용 범위로 열리고 설치 아이콘이 있다', () => {
+        const manifest = JSON.parse(text('../score/manifest.webmanifest'));
+        expect(manifest).toMatchObject({ start_url: './', scope: './', display: 'standalone' });
+        expect(text('../score/index.html')).toContain('href="./manifest.webmanifest"');
+        for (const icon of manifest.icons) {
+            const png = readFileSync(new URL('../score/' + icon.src, import.meta.url));
+            expect(icon.sizes).toBe(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20));
+        }
+    });
+
     it('곡 목록이 src와 같고 그림이 빠짐없이 있다(아니면 scripts/score.py build)', () => {
         expect(Object.keys(songs).sort()).toEqual(names('src/'));
         for (const id of Object.keys(songs)) {

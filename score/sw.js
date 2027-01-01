@@ -5,7 +5,15 @@
 const CACHE = 'score-v1', WAIT = 3000, LIMIT = 80;
 const isImage = url => /\/data\/score\/songs\/.+\.png\?/.test(url);
 
-self.addEventListener('install', () => self.skipWaiting());
+// 아이콘을 받지 못해도 악보 저장에는 영향이 없다.
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    await self.skipWaiting();
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(['./manifest.webmanifest', '../apple-touch-icon.png',
+      '../daily-office/icons/icon-192.png', '../daily-office/icons/icon-512.png'].map(url => cache.add(url)));
+  })());
+});
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 async function answer(r) {
@@ -17,7 +25,7 @@ async function answer(r) {
   net.catch(() => {});
   let timer;
   const late = new Promise((_, no) => { timer = setTimeout(no, WAIT); });
-  try { return await Promise.race([net, late]); } catch { return hit; } finally { clearTimeout(timer); }
+  try { const response = await Promise.race([net, late]); return response.ok ? response : hit; } catch { return hit; } finally { clearTimeout(timer); }
 }
 
 self.addEventListener('fetch', e => {
