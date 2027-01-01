@@ -251,6 +251,17 @@ def build_song(sid, tmp):
     return {'width': WIDTH, 'height': y, 'lines': lines, 'v': hashlib.md5(dest.read_bytes()).hexdigest()[:8]}
 
 
+def staff_gap(path):
+    """완성 그림의 긴 가로선 간격 중앙값. 검출되지 않으면 화면에서 기본 비율을 쓴다."""
+    with Image.open(path) as image:
+        ink = np.asarray(image.convert('L')) < 175
+    rows = np.flatnonzero(ink.mean(axis=1) > .48)
+    rows = rows[np.diff(rows, prepend=-10) > 4]
+    gaps = np.diff(rows)
+    gaps = gaps[(gaps >= WIDTH * .005) & (gaps <= WIDTH * .016)]
+    return int(np.median(gaps)) if len(gaps) >= 4 else None
+
+
 def build(ids):
     path = DATA / 'songs.json'
     made = read(path) if path.exists() else {}
@@ -259,6 +270,9 @@ def build(ids):
         for src in sorted((DATA / 'src').glob('*.json')):
             sid, info = src.stem, read(src)
             size = build_song(sid, tmp) if sid in ids or sid not in made else {k: made[sid][k] for k in ('width', 'height', 'lines', 'v')}
+            gap = staff_gap(DATA / 'songs' / f'{sid}.png')
+            if gap:
+                size['staffGap'] = gap
             out[sid] = {k: info[k] for k in ('title', 'key') if k in info} | size
     # 곡마다 한 줄로 적어 곡이 늘어도 바뀐 곳이 한눈에 보이게 한다
     path.write_text('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in out.items()) + '\n}\n')

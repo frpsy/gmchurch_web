@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="반주 악보">
   <title>반주 악보 | 대한성공회 광명교회</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../fonts/pretendard/pretendardvariable-dynamic-subset.css">
@@ -61,18 +62,9 @@
   /* 악보대에 세워 둔 거리에서도 지금 곡이 바로 보이게 채운 색으로 표시한다 */
   #tabs button { flex: 1 0 auto; min-width: 44px; padding: 0 3px; }
   #tabs button[aria-current] { color: #fff; font-weight: 700; }
-  #lens { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--blue); transition: transform .3s cubic-bezier(.3, 1.1, .5, 1); }
+  #lens { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--blue);  }
   /* 보기 바꾸기는 곡 고르기와 다른 일이라 선으로 나눈다 */
-  #big { flex: 0 0 44px; margin-left: 7px; }
-  #list { flex: 0 0 40px; margin-right: 7px; display: grid; place-items: center; }
-  #list::before { content: ''; position: absolute; right: -5px; top: 11px; bottom: 11px; width: 1px; background: rgba(0, 0, 0, .14); }
-  #list svg { width: 20px; height: 20px; }
-  #big::before { content: ''; position: absolute; left: -5px; top: 11px; bottom: 11px; width: 1px; background: rgba(0, 0, 0, .14); }
-  #big[aria-pressed="true"] { background: rgba(0, 0, 0, .08); }
-  @media (max-width: 370px) { nav button { font-size: 13px; } #tabs button { min-width: 36px; padding: 0 1px; } #big { flex-basis: 36px; } #list { flex-basis: 32px; } }
-  /* 가장 좁은 휴대폰에서도 여섯 곡 단추가 잘리지 않게 한다 */
-  @media (max-width: 340px) { nav button { font-size: 12.5px; } #tabs button { min-width: 32px; padding: 0; } #big { flex-basis: 32px; margin-left: 5px; } #big::before { left: -4px; } #list { flex-basis: 28px; margin-right: 5px; } #list::before { right: -4px; } }
-  @media (min-width: 600px) { nav button { font-size: 16px; } #big { flex-basis: 72px; } }
+  #list svg { width: 21px; height: 21px; }
   /* 막대를 숨겼을 때 되돌리는 자리와, 화면 양옆을 눌렀을 때의 표시 */
   #grip { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: calc(var(--b) + 30px); border: 0; background: none; display: none; cursor: pointer; }
   #grip::after { content: ''; position: absolute; left: 50%; bottom: calc(var(--b) + 3px); width: 44px; height: 4px; margin-left: -22px; border-radius: 9px; background: rgba(0, 0, 0, .28); }
@@ -132,18 +124,91 @@
   #fail[hidden] { display: none; }
   /* 눕힌 휴대폰은 낮으니 목록을 거의 다 펼치고 머리를 줄인다 */
   @media (max-height: 500px) { dialog { max-height: calc(100% - 8px); } .head { padding-block: 8px 6px; } .seg2 button { height: 32px; } #items a, #items p { min-height: 44px; padding-block: 4px; } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* 여섯 순서와 다음 곡을 한 손으로 확인한다. */
+  :root { --bar: 54px; --cue: 21px; --rule: rgba(0,0,0,.12); --soft: #edf4fc; }
+  .page { padding-bottom: calc(var(--b) + var(--bar) + var(--cue) + 14px); }
+  .page.scroll { height: calc(100% - var(--b) - var(--bar) - var(--cue) - 14px); padding-bottom: 0; }
+  .bare .page.scroll { height: calc(100% - var(--b) - 12px); }
+  .page.scroll .name { left: auto; right: auto; }
+  .page.scroll .col { padding-bottom: 6px; }
+  #cue { background: white; border-radius: 8px; }
+  #sheet[open] { animation: none; }
+  .spread .col { position: relative; padding-top: 22px; }
+  .spread .col::before { content: attr(data-range); position: absolute; top: var(--inset); left: 0; color: var(--sub); font-size: 12px; }
+  .spread .col + .col::after { content: ''; position: absolute; left: -12px; inset-block: 0; border-left: 1px solid var(--rule); }
+  nav { width: min(calc(100% - 12px - var(--l) - var(--r)), 746px); background: rgba(250,250,252,.97);
+    box-shadow: 0 3px 14px rgba(0,0,0,.1), 0 0 0 1px var(--rule); }
+  #cue { position: absolute; bottom: 100%; left: 0; right: 0; height: var(--cue); line-height: var(--cue);
+    text-align: center; font-size: 12px; color: var(--sub); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+  #list, #big { flex: 0 0 44px; margin: 0; color: var(--blue); }
+  #list::before, #big::before { display: none; }
+  #tabs button { flex: 1 0 44px; min-width: 44px; padding: 0; line-height: 1.08; white-space: normal; word-break: keep-all; }
+  #tabs .peace { display: block; }
+
+
+  #items i { flex-basis: 70px; }
+  #items small, #items b { overflow-wrap: anywhere; }
+  #help, #start { border: none; min-height: 44px; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+  #help { background: transparent; color: var(--blue); flex: none; }
+  #guide { inset: 0; margin: auto; width: min(92%,400px); max-height: calc(100% - var(--t) - var(--b) - 22px);
+    border-radius: 24px; padding: 22px; overflow-y: auto; word-break: keep-all; }
+  #guide > * { flex: none; }
+  #guide h2 { font-size: 21px; letter-spacing: -.04em; }
+  #guide svg { display: block; width: 100%; margin: 16px auto 10px; color: var(--blue); }
+  #guide p { margin: 5px 0; line-height: 1.5; font-size: 14px; color: var(--sub); }
+  #guide strong { color: var(--ink); }
+  #start { background: var(--blue); color: white; border-radius: 14px; margin-top: 16px; }
+  #guide .install { border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 12px; }
+  @media (display-mode: standalone) { #guide .install { display: none; } }
+  @media (min-width: 600px) {
+    #list, #big { flex-basis: 62px; }
+    #tabs .peace { display: inline; }
+    #tabs .peace::before { content: "·"; }
+    #cue { font-size: 14px; }
+  }
+  @media (max-width: 379px) {
+    nav { width: calc(100% - 4px); padding-inline: 1px; gap: 0; }
+    #list, #big { flex-basis: 38px; }
+    #tabs button { flex-basis: 38px; min-width: 38px; font-size: 12px; }
+  }
+  @media (max-height: 500px) {
+    #guide { width: min(94%,680px); padding: 14px 20px; }
+    #guide[open] { display: block; }
+    #guide svg { float: left; width: 40%; margin-right: 18px; }
+    #start { width: 100%; margin-top: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <main id="pager" aria-label="악보"></main>
-  <nav aria-label="곡 고르기"><button id="list" type="button" aria-label="악보 목록 열기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><div id="tabs"><span id="lens" aria-hidden="true"></span></div><button id="big" type="button" aria-pressed="false">크게</button></nav>
+  <nav aria-label="곡 고르기"><div id="cue" aria-live="off"></div><button id="list" type="button" aria-label="악보 목록 열기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><div id="tabs"><span id="lens" aria-hidden="true"></span></div><button id="big" type="button" aria-pressed="false">크게</button></nav>
   <button id="grip" type="button" aria-label="곡 고르기 막대 보이기"></button>
   <i class="edge prev" aria-hidden="true"></i><i class="edge next" aria-hidden="true"></i>
+  <dialog id="guide" aria-labelledby="welcome">
+    <h2 id="welcome">악보 넘기는 법</h2>
+    <svg viewBox="0 0 320 132" role="img" aria-label="화면 왼쪽은 이전, 가운데는 메뉴 숨기기와 표시, 오른쪽은 다음입니다.">
+      <rect x="1" y="1" width="318" height="130" rx="15" fill="var(--soft)"/>
+      <path d="M80 1v130M240 1v130" stroke="currentColor" stroke-dasharray="3 4" opacity=".35"/>
+      <g stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M44 34l-10 10 10 10M276 34l10 10-10 10"/>
+        <rect x="140" y="37" width="40" height="14" rx="7"/><path d="M148 44h3m5 0h8m5 0h3M156 58l4 4 4-4"/>
+      </g>
+      <g fill="var(--ink)" font-size="14" font-weight="600" text-anchor="middle">
+        <text x="40" y="83">이전</text><text x="160" y="83">메뉴 숨기기</text><text x="280" y="83">다음</text>
+        <text x="160" y="106" font-size="12" fill="var(--sub)">다시 누르면 보여요</text>
+      </g>
+    </svg>
+    <p><strong>아래 메뉴</strong>에서 예배 순서를 눌러 곡을 바꾸세요. 왼쪽 목록에서 이 안내를 다시 볼 수 있어요.</p>
+    <p><strong>크게</strong>를 누른 뒤 양옆을 누르면 한 화면씩 넘어가요. 곡 끝에서 오른쪽을 누르면 다음 곡이 열려요.</p>
+    <p class="install"><strong>홈 화면에 추가</strong><br>아이폰과 아이패드는 Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜 주세요.</p>
+    <button id="start" autofocus>악보 보기</button>
+  </dialog>
   <dialog id="sheet" tabindex="-1" autofocus aria-label="악보 목록">
     <div class="head"><div class="seg2"><button id="byWeek" type="button" aria-pressed="true">예배별</button><button id="bySong" type="button" aria-pressed="false">모든 곡</button></div><button id="close" type="button" aria-label="닫기">✕</button></div>
     <input id="find" type="search" placeholder="곡 이름 찾기" aria-label="곡 이름 찾기" autocomplete="off" hidden>
     <div id="items"></div>
+    <button id="help">사용법과 홈 화면에 추가</button>
     <div id="saved" role="status"></div>
   </dialog>
   <div id="toast" role="status"></div>
@@ -182,14 +247,16 @@
   }
   const memo = s => s.note || '';
 
+  const keyLabel = s => s.key ? s.key + ' 키' : '조성 미표기';
+  const detail = s => [keyLabel(s), memo(s) === keyLabel(s) + '로' ? '' : memo(s)].filter(Boolean).join(' · ');
   const parts = full => { const m = full.match(/^(.+?)\s*\(([^()]*)\)$/); return m ? [m[1], m[2]] : [full, '']; };
-  // 「주님은 빛이시니 (성가 92)」는 제목과 번호로 나눠 적는다. 연주 지시가 있으면 키 대신 지시를 적는다
+  // 제목·번호와 조성을 나누고 추가 연주 지시를 강조한다.
   function nameLine(song) {
     const line = document.createElement('div'), [title, no] = parts(song.title);
     const add = (tag, text) => { if (text) { const e = document.createElement(tag); e.textContent = text; line.append(e); } };
     line.className = 'name';
     add('b', title); add('span', no);
-    if (memo(song)) add('em', memo(song)); else add('span', song.key && song.key + ' 키');
+    add(memo(song) ? 'em' : 'span', detail(song));
     return line;
   }
 
@@ -203,45 +270,28 @@
     return out;
   }
 
-  // 배율 k로 차례대로 세로로 채웠을 때 높이 H 안에서 필요한 단 묶음
-  function pack(list, k, H, gap) {
-    const cols = [[]]; let used = 0;
-    for (const p of list) {
-      const h = p.h * k;
-      if (h > H) return null;
-      if (used && used + gap + h > H) { cols.push([]); used = 0; }
-      used += (used ? gap : 0) + h;
-      cols[cols.length - 1].push(p);
-    }
-    return cols;
-  }
-
-  // 한 화면에 다 넣으면서 음표가 가장 크게 보이는 배치를 고른다
+  // 세로 한 열, 가로 태블릿은 왼쪽을 다 읽고 오른쪽으로 넘어간다.
+  // 원본의 오선 간격을 기준으로 짧은 곡의 과확대를 막는다.
   function best(song, W, H) {
-    let win = null;
-    for (const half of [false, true]) {
-      const list = pieces(song, half), wide = Math.max(...list.map(p => p.w));
-      for (let n = 1; n <= 3; n++) {
-        const gap = 3;
-        let lo = 0, hi = (W - (n - 1) * 16) / n / wide;
-        for (let i = 0; i < 24; i++) {
-          const k = i ? (lo + hi) / 2 : hi, c = pack(list, k, H, gap);
-          if (c && c.length <= n) { lo = k; if (!i) break; } else hi = k;
-        }
-        if (lo && (!win || lo > win.k * (half && !win.half ? 1.2 : 1.05))) win = { k: lo, half, cols: pack(list, lo, H, gap) };
+    const rows = pieces(song, false);
+    const spread = W >= 880 && H >= 460 && W > H + 80 && rows.length > 1;
+    const gap = 3, label = spread ? 22 : 0;
+    const width = spread ? (W - 24) / 2 : W;
+    const height = col => col.reduce((sum, p) => sum + p.h, 0);
+    let cols = [rows];
+    if (spread) {
+      let low = Infinity;
+      for (let n = 1; n < rows.length; n++) {
+        const pair = [rows.slice(0, n), rows.slice(n)];
+        const high = Math.max(...pair.map(height));
+        if (high < low) { low = high; cols = pair; }
       }
     }
-    // 여러 단으로 펼칠 때는 같은 배율에서 단 높이를 고르게 맞춘다
-    if (win && win.cols.length > 1) {
-      const list = win.cols.flat();
-      let lo = 0, hi = H;
-      for (let i = 0; i < 16; i++) {
-        const h = (lo + hi) / 2, c = pack(list, win.k, h, 3);
-        if (c && c.length <= win.cols.length) hi = h; else lo = h;
-      }
-      win.cols = pack(list, win.k, hi, 3) || win.cols;
-    }
-    return win;
+    // 긴 곡이 세로 공간을 다 쓸 때도 곡 사이 오선 간격 차이를 줄인다.
+    const target = Math.min(8, width * .010, Math.max(3.5, H * (spread ? .013 : .0064)));
+    const k = Math.min(width / song.width, target / (song.staffGap || song.width * .0095),
+      ...cols.map(col => (H - label - gap * (col.length - 1)) / height(col)));
+    return { k: Math.max(.001, k), cols, label };
   }
 
   function seg(song, p, k) {
@@ -256,7 +306,7 @@
 
   function layout() {
     const vw = pager.clientWidth;
-    let anyBig = false;
+
     songs.forEach((song, i) => {
       const page = pager.children[i], keep = page.scrollHeight > page.clientHeight ? page.scrollTop / page.scrollHeight : 0;
       // 크게 보기는 위 여백이 다르므로 풀고 잰다
@@ -270,36 +320,57 @@
       page.replaceChildren();
       page.append(nameLine(song));
       page.classList.toggle('scroll', large);
+      page.classList.toggle('spread', !large && !!fit.label);
       if (large) {
         const col = document.createElement('div'), half = W < 600;
         col.className = 'col';
-        const cap = W / song.width * (half ? 2.05 : 1);
-        for (const p of pieces(song, half)) col.append(seg(song, p, Math.min(cap, W / p.w)));
-        col.style.width = W + 'px';
+        const sections = pieces(song, half);
+        const cap = Math.min(W / Math.max(...sections.map(p => p.w)), 14 / (song.staffGap || 19));
+        for (const p of sections) col.append(seg(song, p, cap));
+        col.style.width = Math.min(W, cap * Math.max(...sections.map(p => p.w))) + 'px';
+        col.style.marginInline = 'auto';
         page.append(col);
         page.scrollTop = keep * page.scrollHeight;
       } else {
-        page.style.gap = '16px';
+        page.style.gap = '24px';
+        let first = 1;
         for (const list of fit.cols) {
           const col = document.createElement('div');
           col.className = 'col';
           // 남는 높이는 단 사이에 고르게 나누되, 짧은 곡이 제목과 멀어지거나 흩어지지 않게 36px까지만 벌린다
-          const spare = Math.max(0, H - list.reduce((h, p) => h + p.h * fit.k, 0));
-          col.style.gap = col.style.paddingTop = Math.min(36, spare / (list.length + 1)) + 'px';
+          const last = first + list.length - 1;
+          if (fit.label) col.dataset.range = (first === 1 ? '① ' : '② ') + (first === last ? first : first + '–' + last) + '단';
+          first = last + 1;
+          const spare = Math.max(0, H - fit.label - list.reduce((h, p) => h + p.h * fit.k, 0));
+          const gap = list.length > 1 ? Math.min(36, spare / (list.length - 1)) : 0;
+          col.style.gap = gap + 'px';
+          const inset = (spare - gap * (list.length - 1)) / 2;
+          col.style.paddingTop = fit.label + inset + 'px';
+          col.style.setProperty('--inset', inset + 'px');
           for (const p of list) col.append(seg(song, p, fit.k));
           page.append(col);
         }
       }
-      if (i === cur) anyBig = large;
+      page.onscroll = large ? () => { if (i === cur) cue(); } : null;
     });
-    big.textContent = anyBig ? '전체' : '크게';
-    big.setAttribute('aria-pressed', String(anyBig));
-    big.setAttribute('aria-label', anyBig ? '전체 보기로 돌아가기' : '크게 보기');
     pager.scrollTo({ left: cur * vw, behavior: 'instant' });
     mark();
   }
 
+  function cue() {
+    const page = pager.children[cur], next = songs[cur + 1];
+    const end = page.scrollHeight - page.clientHeight;
+    const progress = end > 1 && page.classList.contains('scroll') ? Math.round(100 * Math.max(0, Math.min(1, page.scrollTop / end))) + '%  ·  ' : '';
+    const cueText = progress + (next ? '다음  ' + parts(next.title)[0] + ' · ' + keyLabel(next) : songs.length > 1 ? '마지막 곡' : '한 곡 보기');
+    if ($('cue').textContent !== cueText) $('cue').textContent = cueText;
+  }
+
   function mark() {
+    const large = pager.children[cur].classList.contains('scroll');
+    big.textContent = large ? '전체' : '크게';
+    big.setAttribute('aria-pressed', String(large));
+    big.setAttribute('aria-label', large ? '전체 보기로 돌아가기' : '크게 보기');
+    cue();
     [...tabs.querySelectorAll('button')].forEach((b, i) => i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     // 곡이 많아 막대가 옆으로 길어져도 지금 곡이 보이게 한다
     const b = tabs.querySelectorAll('button')[cur];
@@ -326,10 +397,9 @@
     if (page.classList.contains('scroll')) {
       const end = page.scrollHeight - page.clientHeight, at = page.scrollTop;
       if (dir > 0 ? at < end - 4 : at > 4) {
-        const bar = document.body.classList.contains('bare') ? 8 : 66;
         const name = page.querySelector('.name').offsetHeight;
         const tops = [...page.querySelectorAll('.seg')].map(s => [s.offsetTop - name - 6, s.offsetTop + s.offsetHeight - name]);
-        const view = page.clientHeight - bar - name;
+        const view = page.clientHeight - name;
         // 아래쪽에서 잘려 보인 첫 단이 다음 화면의 맨 위에 오게 한다
         const next = dir > 0 ? (tops.find(t => t[1] > at + view) || [end])[0] : (tops.find(t => t[0] >= at - view) || [0])[0];
         flash(dir > 0 ? 'next' : 'prev', true);
@@ -359,7 +429,7 @@
   $('grip').addEventListener('click', () => bare(false));
   // 블루투스 페달과 키보드
   addEventListener('keydown', e => {
-    if ($('sheet').open) return;
+    if ($('sheet').open || $('guide').open) return;
     if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
     const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
     if (d) { e.preventDefault(); step(d); }
@@ -402,7 +472,7 @@
     if (small) { const m = document.createElement('small'); m.textContent = small; box.append(m); }
     a.append(box);
     // 키나 연주 지시는 오른쪽 끝에 맞춰 한눈에 훑게 한다
-    const side = song && (memo(song) || (song.key && song.key + ' 키'));
+    const side = song && detail(song);
     if (side) { const e = document.createElement('em'); e.textContent = side; if (memo(song)) e.className = 'note'; a.append(e); }
     if (current) a.setAttribute('aria-current', 'true');
     return a;
@@ -415,7 +485,7 @@
     $('find').hidden = view !== 'song';
     if (view === 'week') {
       if (here.date) {
-        out.push(head('지금 보는 예배'));
+        out.push(head(dayText(here.date) + ' · ' + here.name));
         songs.forEach((s, i) => {
           const a = row('#' + (i + 1), s.title, '', s.tab.replace('의 인사', ''), i === cur, s);
           a.addEventListener('click', e => { e.preventDefault(); $('sheet').close(); go(i); });
@@ -430,8 +500,11 @@
       const q = $('find').value.replace(/\s/g, '').toLowerCase();
       const hit = Object.entries(book).filter(([, s]) => s.title.replace(/\s/g, '').toLowerCase().includes(q)).sort((a, b) => a[1].title.localeCompare(b[1].title, 'ko'));
       for (const [id, s] of hit) {
-        const used = index.weeks.filter(w => w.songs.includes(id)).map(w => w.date).sort().pop();
-        out.push(row(`?song=${id}`, s.title, used && `최근 ${+used.slice(4, 6)}월 ${+used.slice(6)}일`, '', here.song === id, s));
+        const dates = index.weeks.filter(w => w.songs.includes(id)).map(w => w.date).sort();
+        const now = today(), upcoming = dates.find(d => d >= now), used = dates.filter(d => d < now).pop();
+        const stamp = d => (+d.slice(4, 6)) + '월 ' + (+d.slice(6)) + '일';
+        const hint = [upcoming && (upcoming === now ? '오늘' : '예정 ' + stamp(upcoming)), used && '최근 ' + stamp(used)].filter(Boolean).join(' · ');
+        out.push(row(`?song=${id}`, s.title, hint, '', here.song === id, s));
       }
       if (!hit.length) { const p = document.createElement('p'); p.textContent = '찾는 곡이 없습니다.'; out.push(p); }
     }
@@ -439,6 +512,9 @@
     items.scrollTop = 0;
   }
   $('list').addEventListener('click', () => { fill(); $('sheet').showModal(); $('sheet').focus(); $('items').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); });
+  $('help').onclick = () => { $('sheet').close(); $('guide').showModal(); };
+  $('start').onclick = () => $('guide').close();
+  $('guide').onclose = () => keepIn(always, 'guide1', '1');
   $('close').addEventListener('click', () => $('sheet').close());
   $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
   $('byWeek').addEventListener('click', () => { view = 'week'; fill(); });
@@ -457,7 +533,10 @@
       const save = ['./', ROOT + 'index.json', ROOT + 'songs.json', ...(near ? [`${ROOT}weeks/${near.date}.json`] : []),
         ...(here.date ? [`${ROOT}weeks/${here.date}.json`] : []), ...[...ids].map(id => image({ id, v: book[id].v })), ...seen];
       const { port1, port2 } = new MessageChannel();
-      port1.onmessage = e => { $('saved').textContent = e.data === 'ok' ? '이 악보는 저장되어 인터넷 없이도 볼 수 있습니다' : ''; };
+      port1.onmessage = e => {
+        $('saved').textContent = e.data === 'ok' ? '저장 완료 · 인터넷 없이 볼 수 있어요' :
+          navigator.onLine ? '저장 상태를 확인하지 못했어요' : '저장된 악보를 보고 있어요';
+      };
       sw.postMessage({ save: [...new Set(save.map(u => new URL(u, location.href).href))] }, [port2]);
     } catch (e) { /* 저장하지 못해도 인터넷이 되면 그대로 볼 수 있다 */ }
   }
@@ -473,7 +552,7 @@
       } else {
         const date = index.weeks.some(w => w.date === ask.get('date')) ? ask.get('date') : nearest();
         const week = await get(`weeks/${date}.json`);
-        here = { date };
+        here = { date, name: week.name };
         songs = week.songs;
       }
       songs = songs.map(s => ({ ...book[s.id], ...s }));
@@ -485,6 +564,11 @@
         pager.append(page);
         const b = document.createElement('button');
         b.type = 'button'; b.textContent = s.short || s.tab;
+        if (s.short === '봉헌·평화') {
+          const peace = document.createElement('span');
+          peace.className = 'peace'; peace.textContent = '평화';
+          b.replaceChildren('봉헌', peace);
+        }
         b.setAttribute('aria-label', `${s.tab}, ${s.title}`);
         b.addEventListener('click', () => go(i));
         tabs.append(b);
@@ -494,11 +578,9 @@
       mode = recall(tab, 'mode') || null;
       document.body.classList.toggle('bare', !!recall(tab, 'bare'));
       layout();
-      if (!recall(always, 'seen')) {
-        say('양옆은 앞뒤 곡, 가운데는 넓게 보기', '', 3600);
-        keepIn(always, 'seen', '1');
-      }
-      if (document.readyState === 'complete') store(); else addEventListener('load', store);
+      if (!recall(always, 'guide1') && $('guide').showModal) $('guide').showModal();
+      document.fonts.ready.then(mark);
+      store();
     } catch (e) { $('fail').hidden = false; }
   })();
   </script>
