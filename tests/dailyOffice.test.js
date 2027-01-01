@@ -12,6 +12,15 @@ describe('성무일과 앱(daily-office)', () => {
         expect(js).toContain('{theme:"light",fontScale:');
         expect(js).not.toContain('개인 기도용으로 만든 앱입니다');
     });
+    it('글꼴을 미리 받고, 다른 글꼴로 그렸다가 바꾸지 않는다', () => {
+        const cssName = html.match(/assets\/(index-[\w-]+\.css)/)[1];
+        const css = read(`assets/${cssName}`);
+        const fonts = [...css.matchAll(/url\(\.\/([^)]+\.woff2)\)/g)].map(m => m[1]);
+        expect(fonts.length).toBeGreaterThan(0);
+        for (const font of fonts) expect(html).toContain(`<link rel="preload" href="./assets/${font}" as="font" type="font/woff2" crossorigin>`);
+        expect(css).not.toContain('font-display:swap');
+        expect(read('sw.js')).toContain(cssName);
+    });
     it('성서 본문을 내려받거나 기기에 저장하지 않는다', () => {
         expect(read(`assets/${name}`)).not.toContain('전체 내려받기');
         expect(read('sw.js')).not.toContain('/data/bible/');
