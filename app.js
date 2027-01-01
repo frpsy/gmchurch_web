@@ -2334,10 +2334,7 @@ const FaqRenderer = {
 const MoreToggle = {
     _TARGETS: [
         { sel: '.clergy-card .bio-section', keep: 0, label: '주요 이력 보기' },
-        { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
-        { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
-        // 전례 공간과 감사성찬례 순서는 흐름이 끊기지 않게 접지 않고 쭉 보여 준다(상열님 요청, 2026-12-11)
-        { sel: '#worship-prayer .liturgy-section:first-child .resource-grid', items: 2, label: '성무일과 더 보기', narrow: true },
+        // 예배와 기도 쪽은 아무것도 접지 않고 쭉 보여 준다(사용자 지시 2026-12-11, 2027-01-01)
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
         // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
         { sel: '#climate .story-value-body, #vegan .story-value-body, #animals .story-value-body', keep: 3, label: '더 읽기', narrow: true },
