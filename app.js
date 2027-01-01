@@ -737,7 +737,7 @@ const IndexRenderer = {
         const home = CHURCH_DATA.home;
         const main = CHURCH_DATA.worship.main[0];
         const latest = CHURCH_DATA.bulletins.items[0];
-        // 예배 시각을 누르면 예배 안내로, 두 버튼은 공개 주보(연한 녹색)와 오시는 길(진한 녹색)이다. 진한 녹색 주 버튼은 오른쪽이라는 사이트 규칙을 따른다.
+        // 예배 시각을 누르면 예배 안내로, 두 버튼은 공개 주보(파란 테두리)와 오시는 길(파란 면)이다. 파란 면의 주 버튼은 오른쪽이라는 사이트 규칙을 따른다.
         // 주보 버튼은 등록된 가장 최근 주보를 가리킨다. 날짜는 주보 쪽에서 보인다(버튼에 날짜는 어색하다는 사용자 지적, 2026-12-09)
         el.innerHTML = `
             <p class="home-hero-when">

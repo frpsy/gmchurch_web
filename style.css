@@ -1920,11 +1920,11 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: var(--white);
     border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
 }
-/* 첫 화면 보조 버튼: 흰 바탕 + 옅은 회색 테두리. 연한 녹색 면은 배경과 섞여 들어가 보였다(2026-12-09 사용자 지적) */
+/* 첫 화면 보조 버튼: 애플 홈페이지처럼 흰 바탕에 파란 테두리와 파란 글자(2027-01-01 사용자 지시). 면을 칠하면 배경과 섞여 보였다(2026-12-09 사용자 지적) */
 .home-actions .btn-next.btn-next--tonal {
     background: var(--white);
-    border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
-    color: var(--md-primary);
+    border-color: var(--point);
+    color: var(--point);
     white-space: nowrap;
 }
 .home-more-link {
