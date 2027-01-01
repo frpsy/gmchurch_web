@@ -1213,7 +1213,7 @@ const WorshipRenderer = {
                 </div>
                 <div class="liturgy-section" id="intercession">
                     <h2 class="section-title">${prayer.weekly.title}</h2>
-                    <p class="liturgy-body liturgy-body--lead">세계성공회(Anglican Communion)는 기도 달력을 펴냅니다. 날마다 정해진 교구와 지역 교회를 함께 기억하며 기도합니다. 이 기도로 165개 이상의 나라에 있는 성공회 공동체와 하나로 이어집니다. 서울교구의 교회와 기관도 날마다 함께 기억합니다.</p>
+                    <p class="liturgy-body liturgy-body--lead">세계성공회(Anglican Communion)는 기도 달력을 펴냅니다. 달력에는 날마다 기도할 교구와 지역 교회가 정해져 있습니다. 이 기도로 165개 이상의 나라에 있는 성공회 공동체와 하나로 이어집니다. 서울교구의 교회와 기관도 날마다 함께 기억합니다.</p>
                     ${this._weeklyPrayer(prayer.weekly)}
                 </div>
             </div>
