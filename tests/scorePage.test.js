@@ -13,7 +13,15 @@ describe('반주용 악보(score/)', () => {
         const manifest = JSON.parse(text('../score/manifest.webmanifest'));
         expect(manifest).toMatchObject({ start_url: './', scope: './', display: 'standalone' });
         expect(text('../score/index.html')).toContain('href="./manifest.webmanifest"');
+        const html = text('../score/index.html'), sw = text('../score/sw.js');
+        for (const src of ['./icons/favicon.svg', './icons/favicon-32.png', './icons/score-180.png']) {
+            expect(html).toContain('href="' + src + '"');
+            expect(sw).toContain(src);
+            expect(existsSync(new URL('../score/' + src, import.meta.url))).toBe(true);
+        }
         for (const icon of manifest.icons) {
+            expect(icon.src).toMatch(/^\.\/icons\/score-/);
+            expect(sw).toContain(icon.src);
             const png = readFileSync(new URL('../score/' + icon.src, import.meta.url));
             expect(icon.sizes).toBe(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20));
         }
@@ -66,6 +74,12 @@ describe('반주용 악보(score/)', () => {
         expect(nav).toContain('id="tabs"');
         expect(nav).not.toContain('id="big"');
         expect(sheet).toContain('id="big"');
+    });
+
+    it('iPad WebKit에서 목록이 여백만 남도록 접히지 않게 내용 높이를 기준으로 줄인다', () => {
+        const items = text('../score/index.html').match(/#items\s*\{([^}]+)\}/)[1];
+        expect(items).toMatch(/flex:\s*0 1 auto;/);
+        expect(items).toMatch(/overflow-y:\s*auto;/);
     });
 
     it('검색에 나오지 않고 홈페이지에서 링크하지 않는다', () => {
