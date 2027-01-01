@@ -64,6 +64,8 @@ describe('성무일과 앱(daily-office)', () => {
             ['밤기도 둘째 기도 묶음', '/^이어서/.test(y.text)'],
             ['낮기도 끝 응답', 'y.type==="rubric"||y.type==="versicle")m()'],
             ['고친 글 바로 받기', '{cache:"no-cache"}'],
+            ['오늘 화면 날짜 줄', 'className:"day-date"'],
+            ['낮기도 설명 한 줄', 'note:"시편과 성서소구 선택"'],
         ]) expect(js, what).toContain(code);
         expect(js, '요엘 3장').not.toContain('fromChapter:3,toChapter:4');
         expect(js, '본문을 단추로 싸지 않기').not.toContain('눌러서 즐겨찾기·공유');
