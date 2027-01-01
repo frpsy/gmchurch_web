@@ -1821,7 +1821,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 @media (max-width: 799px) {
     /* 제목부터 이전 안내까지 흰 카드 하나로 묶는다. 폭과 사이는 아래 구역 카드와 같다(2026-12-31 사용자 확정 1안) */
     .home .hero { background: var(--cream); }
-    .home .hero-content { grid-template-areas: "title" "sub" "image" "note" "visit" "notice"; gap: 0; max-width: none; padding-block: 0.75rem clamp(0.5rem, 1.4vw, 0.875rem); padding-inline: clamp(1rem, 3vw, 1.5rem); }
+    /* 로고와 카드 사이를 카드끼리의 간격(16px)과 맞춘다. 상단바 안에 이미 14px이 있다(2027-01-01 사용자 지시) */
+    .home .hero-content { grid-template-areas: "title" "sub" "image" "note" "visit" "notice"; gap: 0; max-width: none; padding-block: 0.125rem clamp(0.5rem, 1.4vw, 0.875rem); padding-inline: clamp(1rem, 3vw, 1.5rem); }
     .home .hero-content::before {   /* 흰 카드. 칸마다 따로 칠하면 이음새에 가는 선이 비친다 */
         content: "";
         grid-area: 1 / 1 / 7 / 2;
