@@ -1916,17 +1916,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     text-align: center;
     word-break: keep-all;
 }
-.home-actions .btn-next:not(.btn-next--primary) {
-    background: var(--white);
-    border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
-}
-/* 첫 화면 보조 버튼: 애플 홈페이지처럼 흰 바탕에 파란 테두리와 파란 글자(2027-01-01 사용자 지시). 면을 칠하면 배경과 섞여 보였다(2026-12-09 사용자 지적) */
-.home-actions .btn-next.btn-next--tonal {
-    background: var(--white);
-    border-color: var(--point);
-    color: var(--point);
-    white-space: nowrap;
-}
+.home-actions .btn-next--tonal { white-space: nowrap; }
 .home-more-link {
     display: inline-flex;
     align-items: center;
@@ -2945,10 +2935,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 /* 선 대신 면으로 나눈다. 바로 위가 흰 구역이면 「다음 걸음」을 회백 면으로 뒤집는다(2026-12-24) */
 :is(.gc-section-alt, .section--white) + .next-step-cta,
 :has(> .gc-section-alt:last-child) + .next-step-cta { background: var(--cream); }
-:is(.gc-section-alt, .section--white) + .next-step-cta .btn-next:not(.btn-next--primary),
-:has(> .gc-section-alt:last-child) + .next-step-cta .btn-next:not(.btn-next--primary) { --btn-soft: var(--white); }
 /* 회색 바탕 위 보조 단추는 흰색으로 뒤집는다. 카드 안에서는 카드 색에 맞춘 값이 따로 있다 */
-.section:not(.gc-section-alt, .section--white, .next-step-cta) :is(.history-toggle, .refs-wrap, .shorts-more, .video-channel-cta, .next-step-cta-actions, .anglican-body > .more-toggle) {
+.section:not(.gc-section-alt, .section--white, .next-step-cta) :is(.history-toggle, .refs-wrap, .shorts-more, .anglican-body > .more-toggle) {
     --btn-soft: var(--white);
     --btn-soft-on: var(--green-light);
 }
@@ -2976,7 +2964,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     justify-content: center;
     gap: 0.8rem;
 }
-/* 보조 버튼 — 선 없는 회백 알약(2026-12-24).
+/* 보조 버튼 — 애플 홈페이지처럼 흰 바탕에 파란 테두리와 파란 글자(2027-01-01 사용자 지시, 전에는 회백 알약).
+   다른 곳으로 이동하는 단추에만 쓴다. 그 자리에서 펼치는 단추(.more-toggle 등)는 회색이다.
    상태 레이어는 위 "M3 공통 버튼 문법"에서 함께 정의한다. */
 .btn-next {
     display: inline-flex;
@@ -2986,9 +2975,9 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     padding: 0.6rem 1.5rem;
     font-size: var(--md-label-l);
     font-weight: 600;
-    background: var(--btn-soft);
-    border: 1px solid transparent;
-    color: var(--heading);
+    background: var(--white);
+    border: 1px solid var(--point);
+    color: var(--point);
 }
 /* M3 filled 버튼 — primary 면. hover는 상태 레이어만, 그림자는 쓰지 않는다 */
 .btn-next--primary {
@@ -3019,7 +3008,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 }
 /* 다른 쪽으로 넘어가는 단추: 회백 알약 끝에 꺾쇠. 새 창이면 오른쪽 위 화살표(2026-12-25, 전에는 검은 동그라미 화살표).
    앞에 아이콘이 있는 단추와 둘씩 짝지은 「다음 걸음」에는 쓰지 않는다. 폭은 글자만큼만 */
-.btn-next.btn-next--go { flex: none; width: auto; justify-self: center; align-self: center; gap: 0.5rem; min-height: var(--md-button-height); padding: 0 1.125rem 0 1.25rem; border: 0; font-size: var(--fs-body); }
+.btn-next.btn-next--go { flex: none; width: auto; justify-self: center; align-self: center; gap: 0.5rem; min-height: var(--md-button-height); padding: 0 1.125rem 0 1.25rem; font-size: var(--fs-body); }
 /* 왼쪽 정렬 카드 안에서는 글과 같은 선에 선다 */
 .info-card .btn-next--go { align-self: flex-start; }
 .info-card .newcomer-actions:has(.btn-next--go) { justify-content: flex-start; }
@@ -4154,14 +4143,15 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     gap: 0.55rem;
     padding: 0.95rem 1.1rem;
     border-radius: var(--radius-pill);
-    background: var(--btn-soft);
-    color: var(--heading);
+    border: 1px solid var(--point);
+    background: var(--white);
+    color: var(--point);
     font-size: var(--fs-sm);
     font-weight: 700;
     transition: transform var(--dur-fast), box-shadow var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
     text-decoration: none;
 }
-@media (hover: hover) { .map-btn:hover { background: var(--btn-soft-on); } }
+@media (hover: hover) { .map-btn:hover { background: var(--soft); } }
 .map-btn-mark {
     display: inline-flex;
     align-items: center;
@@ -4445,8 +4435,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     align-items: center;
     gap: 0.4rem;
     padding: 0.75rem 1.75rem;
-    background: var(--btn-soft);   /* 위의 「나머지 쇼츠」 단추와 같은 옅은 면 */
-    color: var(--heading);
+    border: 1px solid var(--point);   /* 유튜브로 이동하는 단추라 파란 테두리다. 위의 「나머지 쇼츠」는 펼치는 단추라 회색이다 */
+    background: var(--white);
+    color: var(--point);
     border-radius: var(--radius-pill);
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -6004,7 +5995,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 /* 흰 구역의 회백 카드 안에서는 버튼과 아이콘 원이 묻히지 않게 흰 면으로 뒤집는다 */
 :is(.gc-section-alt, .section--white) :is(.story-value, .info-card, .resource-card, .space-item, .anglican-pillar, .emmaus-stage, .bishop-card, .clergy-card)
-    :is(.more-toggle, .btn-next:not(.btn-next--primary), .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .space-icon, .emmaus-join-icon) { background: var(--white); }
+    :is(.more-toggle, .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .space-icon, .emmaus-join-icon) { background: var(--white); }
 
 /* ── M3 카드 상호작용 (docs/design-material-plan.md 2단계) ──────
    정보만 담은 카드(.card, .info-card, .anglican-pillar, .mission-mark, .liturgy-step)는
