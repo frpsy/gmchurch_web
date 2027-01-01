@@ -82,6 +82,20 @@ describe('반주용 악보(score/)', () => {
         expect(items).toMatch(/overflow-y:\s*auto;/);
     });
 
+    it('크게 볼 때 멈추는 자리는 빠뜨리는 단 없이 끝까지 간다', () => {
+        const src = text('../score/index.html').match(/function stops\(heights, view\) \{[\s\S]*?\n  \}/)[0];
+        const stops = new Function(src + '; return stops;')();
+        expect(stops([100, 100], 400)).toEqual([0]);
+        for (const view of [90, 250, 700]) {
+            const heights = Array(10).fill(120), list = stops(heights, view);
+            expect(list.at(-1)).toBe(10 * 134 - 8 - view);
+            list.slice(1).forEach((y, i) => {
+                expect(y).toBeGreaterThan(list[i]);
+                expect(y).toBeLessThanOrEqual(list[i] + view);
+            });
+        }
+    });
+
     it('검색에 나오지 않고 홈페이지에서 링크하지 않는다', () => {
         expect(text('../score/index.html')).toContain('noindex');
         expect(text('../scripts/robots.official.txt')).toContain('Disallow: /data/score/');
