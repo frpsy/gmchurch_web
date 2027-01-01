@@ -11,8 +11,9 @@
   <meta name="apple-mobile-web-app-title" content="반주 악보">
   <title>반주 악보 | 대한성공회 광명교회</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/score-180.png">
   <link rel="stylesheet" href="../fonts/pretendard/pretendardvariable-dynamic-subset.css">
   <style>
   /* 반주자용 화면이라 늘 밝은 바탕이다. 악보를 가장 크게 두고, 조작은 떠 있는 유리 막대 하나에 모은다 */
@@ -67,7 +68,7 @@
   }
   #list svg { width: 21px; height: 21px; }
   /* 막대를 숨겼을 때 되돌리는 자리와, 화면 양옆을 눌렀을 때의 표시 */
-  #grip { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: calc(var(--b) + 30px); border: 0; background: none; display: none; cursor: pointer; }
+  #grip { position: fixed; z-index: 2; left: 25%; width: 50%; bottom: 0; height: calc(var(--b) + 44px); border: 0; background: none; display: none; cursor: pointer; }
   #grip::after { content: ''; position: absolute; left: 50%; bottom: calc(var(--b) + 3px); width: 44px; height: 4px; margin-left: -22px; border-radius: 9px; background: rgba(0, 0, 0, .28); }
   .bare #grip { display: block; }
   .bare .page { padding-bottom: calc(var(--b) + 11px); }
@@ -107,7 +108,8 @@
   #close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #eeeef0; font-size: 20px; line-height: 1; color: var(--ink); cursor: pointer; }
   #find { flex: none; margin: 0 18px 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #eeeef0; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 500; }
   #find[hidden] { display: none; }
-  #items { flex: 1; overflow-y: auto; padding: 0 10px calc(var(--b) + 18px); overscroll-behavior: contain; }
+  /* 높이가 자동인 대화상자에서 WebKit이 목록 높이를 0으로 잡지 않도록 내용 높이부터 계산한다. */
+  #items { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 0 10px calc(var(--b) + 18px); overscroll-behavior: contain; }
   #items h2 { padding: 12px 8px 4px; font-size: 13px; font-weight: 650; color: var(--sub); }
   #items a, #items p { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px; border-radius: 14px; color: inherit; text-decoration: none; }
   #items a:active { background: #eeeef0; }
@@ -394,6 +396,7 @@
   }
   // 앞뒤로 넘기기: 크게 볼 때는 한 화면씩 내려가고, 끝에 닿으면 다음 곡으로 간다
   function step(dir) {
+    if (!songs.length) return;
     const page = pager.children[cur];
     if (page.classList.contains('scroll')) {
       const end = page.scrollHeight - page.clientHeight, at = page.scrollTop;
@@ -403,8 +406,10 @@
         const view = page.clientHeight - name;
         // 아래쪽에서 잘려 보인 첫 단이 다음 화면의 맨 위에 오게 한다
         const next = dir > 0 ? (tops.find(t => t[1] > at + view) || [end])[0] : (tops.find(t => t[0] >= at - view) || [0])[0];
+        // 한 단이 화면보다 높거나 스크롤 위치에 소수점이 남아도 반대 방향으로 가지 않는다.
+        const target = (next - at) * dir > 1 ? next : at + dir * view;
         flash(dir > 0 ? 'next' : 'prev', true);
-        page.scrollTo({ top: Math.max(0, next === at ? at + dir * view : next), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        page.scrollTo({ top: Math.max(0, target), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         return;
       }
     }
@@ -413,10 +418,13 @@
   }
 
   pager.addEventListener('scroll', () => {
+    // iPad 분할 화면에서 새 폭에 맞춰 자동으로 스크롤되는 동안은 곡을 바꾸지 않는다.
+    if (innerWidth !== lastW || innerHeight !== lastH) return;
     const w = pager.clientWidth, i = Math.round(pager.scrollLeft / w);
     if (Math.abs(pager.scrollLeft - i * w) < 3 && songs[i]) choose(i);
   }, { passive: true });
   pager.addEventListener('click', e => {
+    if (!songs.length) return;
     const x = e.clientX / innerWidth;
     if (x < .25) step(-1);
     else if (x > .75) step(1);
@@ -434,14 +442,13 @@
     if ($('sheet').open || $('guide').open) return;
     if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
     const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (d) { e.preventDefault(); step(d); }
+    if (d) { e.preventDefault(); if (!e.repeat) step(d); }
   });
   let wait = 0, lastW = 0, lastH = 0;
   addEventListener('resize', () => {
     clearTimeout(wait);
     wait = setTimeout(() => {
-      if (innerWidth === lastW && innerHeight === lastH) return;
-      if ((innerWidth > innerHeight) !== (lastW > lastH)) { mode = null; keepIn(tab, 'mode', ''); }
+      if (innerWidth === lastW && innerHeight === lastH && Math.abs(pager.scrollLeft - cur * pager.clientWidth) < 1) return;
       lastW = innerWidth; lastH = innerHeight;
       if (songs.length) layout();
     }, 80);
@@ -513,7 +520,24 @@
     items.replaceChildren(...out);
     items.scrollTop = 0;
   }
-  $('list').addEventListener('click', () => { fill(); $('sheet').showModal(); $('sheet').focus(); $('items').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); });
+  // iPad의 화면 키보드가 열린 동안 목록과 검색 결과를 보이는 영역 안에 둔다.
+  const sheet = $('sheet');
+  function fitSheet() {
+    const v = window.visualViewport;
+    if (!sheet.open || !v || v.scale !== 1) return;
+    sheet.style.bottom = Math.max(0, innerHeight - v.height - v.offsetTop) + 'px';
+    sheet.style.maxHeight = Math.min(innerHeight * (innerHeight <= 500 ? 1 : .82), v.height - 8) + 'px';
+  }
+  window.visualViewport?.addEventListener('resize', fitSheet);
+  window.visualViewport?.addEventListener('scroll', fitSheet);
+  $('list').addEventListener('click', () => {
+    if (!songs.length) return;
+    fill();
+    sheet.showModal();
+    fitSheet();
+    sheet.focus();
+    $('items').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  });
   $('help').onclick = () => { $('sheet').close(); $('guide').showModal(); };
   $('start').onclick = () => $('guide').close();
   $('guide').onclose = () => keepIn(always, 'guide1', '1');

@@ -10,8 +10,8 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     await self.skipWaiting();
     const cache = await caches.open(CACHE);
-    await Promise.allSettled(['./manifest.webmanifest', '../apple-touch-icon.png',
-      '../daily-office/icons/icon-192.png', '../daily-office/icons/icon-512.png'].map(url => cache.add(url)));
+    await Promise.allSettled(['./manifest.webmanifest', './icons/score-180.png', './icons/favicon.svg',
+      './icons/favicon-32.png', './icons/score-192.png', './icons/score-512.png'].map(url => cache.add(url)));
   })());
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
