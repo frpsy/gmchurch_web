@@ -279,12 +279,12 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            // 「오늘의 성무일과」는 다른 칸과 같은 모양으로 앱을 바로 연다. 엠마우스 칸 자리를 대신한다(2027-01-02 사용자 지시)
+            // 「성무일과」는 다른 칸과 같은 모양으로 앱을 바로 연다. 엠마우스 칸 자리를 대신한다(2027-01-02 사용자 지시)
             // 홈 위쪽에 없는 쪽만 고른다(2026-12-25 사용자 선택): 알아보기, 함께하기, 교회의 일상 순서.
             // 공동체는 희망터를 다시 보여 주는 쪽이라 뺐다. 영상은 전체 메뉴와 푸터 유튜브로 간다
             { label: "성공회란?", href: "about.html#what-is-anglican", icon: "church" },
             { label: "자주 묻는 질문", href: "faq.html", icon: "question" },
-            { label: "오늘의 성무일과", href: "daily-office/", icon: "book" },
+            { label: "성무일과", href: "daily-office/", icon: "book" },
             { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
             { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" }
