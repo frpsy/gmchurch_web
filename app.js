@@ -4335,10 +4335,12 @@ const NextStepRenderer = {
         document.querySelectorAll('[data-next-step]').forEach(el => {
             const p = d.pages[el.dataset.nextStep];
             if (!p) return;
-            // data.js의 첫 버튼이 주된 행동이다. 핵심 버튼(파랑)으로 만들고 오른쪽에 놓는다.
-            const actions = p.actions.map((key, i) => {
+            // 핵심 버튼(파랑)은 data.js의 lead이고, 없으면 첫 버튼이다. 늘 오른쪽에 놓는다.
+            const lead = p.lead === undefined ? p.actions[0] : p.lead;
+            const keys = [...p.actions].sort((a, b) => (b === lead) - (a === lead));
+            const actions = keys.map(key => {
                 const l = d.links[key];
-                return `<a href="${l.href}" class="btn-next${i === 0 ? ' btn-next--primary' : ''}">${icon(l.icon)} ${l.label}</a>`;
+                return `<a href="${l.href}" class="btn-next${key === lead ? ' btn-next--primary' : ''}">${icon(l.icon)} ${l.label}</a>`;
             }).reverse().join('');
             el.innerHTML = `
                 <div class="container">
