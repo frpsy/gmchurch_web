@@ -6,8 +6,10 @@
  *   ③ 성서 본문 내려받기 빼기: 설정의 전체 내려받기 단추와, 읽은 장을 기기에 저장하던 기능(sw.js).
  *      이미 저장된 본문은 앱을 다시 열 때 지운다. 예식문·시편·성서정과는 그대로 오프라인에서 쓴다
  *   ④~⑳ 쓰면서 막히던 곳(뒤로 가기·날짜 넘김·낭독·설치 안내 등). EDITS의 설명을 본다
+ * 명조 글꼴은 미리 받고(index.html preload), 받는 동안 다른 글꼴로 그리지 않는다(CSS_EDITS).
+ *   열 때 글자 모양이 바뀌며 튀던 것(2027-01-02)
  * EDITS를 고쳤으면 이미 맞춘 파일이 아니라 원본에서 다시 만든다(지금 판의 원본은 커밋 9e61b409c):
- *   rm daily-office/assets/index-*.js
+ *   rm daily-office/assets/index-*.{js,css}
  *   git checkout 9e61b409c -- daily-office/assets daily-office/index.html daily-office/sw.js
  * 정과표와 송가 배정표에서 고친 곳은 DATA_EDITS에 있다.
  * 자료(data/)만 고쳤을 때도 한 번 돌리면 sw.js의 지문이 맞춰진다.
@@ -165,6 +167,11 @@ const SW_EDITS = [
     // 새 판이 바로 넘겨받지 않고, 앱이 오늘 화면에서 신호를 보낼 때 바꾼다
     ['self.skipWaiting(),', 'self.addEventListener("message",t=>{t.data==="skip-waiting"&&self.skipWaiting()}),'],
 ];
+// swap은 대체 글꼴로 먼저 그렸다가 바꿔 글자가 튄다. block은 받는 동안(최대 3초) 글자를 비워 둔다
+const CSS_EDITS = [
+    ['font-weight:100 550;font-display:swap', 'font-weight:100 550;font-display:block'],
+    ['font-weight:551 900;font-display:swap', 'font-weight:551 900;font-display:block'],
+];
 const md5 = text => crypto.createHash('md5').update(text).digest('hex');
 const read = name => fs.readFileSync(path.join(APP, name), 'utf8');
 
@@ -190,16 +197,26 @@ const oldJs = read(`assets/${oldName}`);
 if (!sw.includes(oldName) || !sw.includes(md5(html))) throw new Error('sw.js에서 파일 이름이나 index.html 지문을 찾지 못했습니다');
 
 const js = apply(oldJs, EDITS, '앱');
+const oldCssName = html.match(/assets\/(index-[\w-]+\.css)/)[1];
+const oldCss = read(`assets/${oldCssName}`);
+const css = apply(oldCss, CSS_EDITS, '스타일');
+const newCssName = css === oldCss ? oldCssName : `index-${md5(css).slice(0, 8)}.css`;
+// 글꼴은 첫 글자를 그릴 때에야 요청되므로 미리 받는다. 파일 이름은 CSS에서 읽어 새 판에도 맞는다
+const preload = [...css.matchAll(/url\(\.\/([^)]+\.woff2)\)/g)]
+    .map(([, font]) => `<link rel="preload" href="./assets/${font}" as="font" type="font/woff2" crossorigin>\n    `).join('');
 const newName = js === oldJs ? oldName : `index-${md5(js).slice(0, 8)}.js`;
-const newHtml = apply(html, HTML_EDITS, 'index.html').replaceAll(oldName, newName);
+let newHtml = apply(html, HTML_EDITS, 'index.html').replaceAll(oldName, newName).replaceAll(oldCssName, newCssName);
+if (!newHtml.includes(preload)) newHtml = newHtml.replace('<title>', () => `${preload}<title>`);
 // 목록에 있는 파일의 지문을 모두 실제 파일로 다시 계산한다. 자료(data/)만 고쳐도 이미 쓰던 분에게 새 글이 간다
-const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replace(/\{url:"([^"]+)",revision:"[0-9a-f]{32}"\}/g,
+const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replaceAll(oldCssName, newCssName).replace(/\{url:"([^"]+)",revision:"[0-9a-f]{32}"\}/g,
     (_, url) => `{url:"${url}",revision:"${md5(url === 'index.html' ? newHtml : fs.readFileSync(path.join(APP, url)))}"}`);
-if (!dataChanged && js === oldJs && newHtml === html && newSw === sw) {
+if (!dataChanged && js === oldJs && css === oldCss && newHtml === html && newSw === sw) {
     console.log('이미 맞춰져 있습니다.');
 } else {
     if (newName !== oldName) fs.unlinkSync(path.join(APP, 'assets', oldName));
     fs.writeFileSync(path.join(APP, 'assets', newName), js);
+    if (newCssName !== oldCssName) fs.unlinkSync(path.join(APP, 'assets', oldCssName));
+    fs.writeFileSync(path.join(APP, 'assets', newCssName), css);
     fs.writeFileSync(path.join(APP, 'index.html'), newHtml);
     fs.writeFileSync(path.join(APP, 'sw.js'), newSw);
     console.log(`${oldName} → ${newName}`);
