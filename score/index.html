@@ -50,20 +50,21 @@
     border-radius: 999px; background: var(--glass); border: 1px solid var(--edge);
     -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
     box-shadow: 0 8px 28px rgba(0, 0, 0, .18), inset 0 1px 1px #fff, 0 0 0 .5px rgba(0, 0, 0, .08);
-    transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), opacity .25s; }
-  .bare nav { transform: translate(-50%, 90px); opacity: 0; visibility: hidden; transition: transform .3s, opacity .2s, visibility 0s .3s; }
+    transition: transform .22s cubic-bezier(.2,.8,.3,1), opacity .16s; }
+  .bare nav { transform: translate(-50%, 18px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .15s ease-in, opacity .13s, visibility 0s .15s; }
   #tabs { position: relative; flex: 1; display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
   #tabs::-webkit-scrollbar { display: none; }
   nav button { position: relative; flex: 1 1 0; min-width: 0; border: 0; border-radius: 999px; background: none; padding: 0;
     color: var(--ink); font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1; letter-spacing: -.05em; white-space: nowrap;
-    cursor: pointer; touch-action: manipulation; transition: color .2s, transform .2s; }
-  nav button:active { transform: scale(.93); }
+    cursor: pointer; touch-action: manipulation; transition: transform .12s ease-out; }
+  nav button:active { transform: scale(.97); }
   nav button:focus-visible, #items a:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
   /* 악보대에 세워 둔 거리에서도 지금 곡이 바로 보이게 채운 색으로 표시한다 */
-  #tabs button { flex: 1 0 auto; min-width: 44px; padding: 0 3px; }
-  #tabs button[aria-current] { color: #fff; font-weight: 700; }
-  #lens { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--blue);  }
-  /* 보기 바꾸기는 곡 고르기와 다른 일이라 선으로 나눈다 */
+  #tabs button[aria-current] { background: var(--blue); color: #fff; font-weight: 700; }
+  @media (prefers-reduced-motion: no-preference) {
+    #tabs button[aria-current]:not(:active) { animation: selectTab .16s ease-out; }
+    @keyframes selectTab { from { transform: scale(.96); } }
+  }
   #list svg { width: 21px; height: 21px; }
   /* 막대를 숨겼을 때 되돌리는 자리와, 화면 양옆을 눌렀을 때의 표시 */
   #grip { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: calc(var(--b) + 30px); border: 0; background: none; display: none; cursor: pointer; }
@@ -132,7 +133,8 @@
   .page.scroll .name { left: auto; right: auto; }
   .page.scroll .col { padding-bottom: 6px; }
   #cue { background: white; border-radius: 8px; }
-  #sheet[open] { animation: none; }
+  #sheet[open] { animation: openSheet .2s ease-out; }
+  @keyframes openSheet { from { transform: translateY(16px); opacity: 0; } }
   .spread .col { position: relative; padding-top: 22px; }
   .spread .col::before { content: attr(data-range); position: absolute; top: var(--inset); left: 0; color: var(--sub); font-size: 12px; }
   .spread .col + .col::after { content: ''; position: absolute; left: -12px; inset-block: 0; border-left: 1px solid var(--rule); }
@@ -140,16 +142,17 @@
     box-shadow: 0 3px 14px rgba(0,0,0,.1), 0 0 0 1px var(--rule); }
   #cue { position: absolute; bottom: 100%; left: 0; right: 0; height: var(--cue); line-height: var(--cue);
     text-align: center; font-size: 12px; color: var(--sub); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
-  #list, #big { flex: 0 0 44px; margin: 0; color: var(--blue); }
-  #list::before, #big::before { display: none; }
+  #list { flex: 0 0 44px; margin: 0; color: var(--blue); }
   #tabs button { flex: 1 0 44px; min-width: 44px; padding: 0; line-height: 1.08; white-space: normal; word-break: keep-all; }
   #tabs .peace { display: block; }
 
 
   #items i { flex-basis: 70px; }
   #items small, #items b { overflow-wrap: anywhere; }
-  #help, #start { border: none; min-height: 44px; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
-  #help { background: transparent; color: var(--blue); flex: none; }
+  #sheet footer { display: flex; flex: none; align-items: center; justify-content: space-evenly; border-top: 1px solid var(--rule); }
+  #sheet footer:has(+ #saved:empty) { padding-bottom: var(--b); }
+  #big, #help, #start { border: none; min-height: 44px; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+  #big, #help { background: transparent; color: var(--blue); flex: none; }
   #guide { inset: 0; margin: auto; width: min(92%,400px); max-height: calc(100% - var(--t) - var(--b) - 22px);
     border-radius: 24px; padding: 22px; overflow-y: auto; word-break: keep-all; }
   #guide > * { flex: none; }
@@ -161,14 +164,13 @@
   #guide .install { border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 12px; }
   @media (display-mode: standalone) { #guide .install { display: none; } }
   @media (min-width: 600px) {
-    #list, #big { flex-basis: 62px; }
+    #list { flex-basis: 62px; }
     #tabs .peace { display: inline; }
     #tabs .peace::before { content: "·"; }
     #cue { font-size: 14px; }
   }
   @media (max-width: 379px) {
     nav { width: calc(100% - 4px); padding-inline: 1px; gap: 0; }
-    #list, #big { flex-basis: 38px; }
     #tabs button { flex-basis: 38px; min-width: 38px; font-size: 12px; }
   }
   @media (max-height: 500px) {
@@ -182,7 +184,7 @@
 </head>
 <body>
   <main id="pager" aria-label="악보"></main>
-  <nav aria-label="곡 고르기"><div id="cue" aria-live="off"></div><button id="list" type="button" aria-label="악보 목록 열기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><div id="tabs"><span id="lens" aria-hidden="true"></span></div><button id="big" type="button" aria-pressed="false">크게</button></nav>
+  <nav aria-label="곡 고르기"><div id="cue" aria-live="off"></div><button id="list" type="button" aria-label="악보 목록 열기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button><div id="tabs"></div></nav>
   <button id="grip" type="button" aria-label="곡 고르기 막대 보이기"></button>
   <i class="edge prev" aria-hidden="true"></i><i class="edge next" aria-hidden="true"></i>
   <dialog id="guide" aria-labelledby="welcome">
@@ -199,8 +201,8 @@
         <text x="160" y="106" font-size="12" fill="var(--sub)">다시 누르면 보여요</text>
       </g>
     </svg>
-    <p><strong>아래 메뉴</strong>에서 예배 순서를 눌러 곡을 바꾸세요. 왼쪽 목록에서 이 안내를 다시 볼 수 있어요.</p>
-    <p><strong>크게</strong>를 누른 뒤 양옆을 누르면 한 화면씩 넘어가요. 곡 끝에서 오른쪽을 누르면 다음 곡이 열려요.</p>
+    <p><strong>아래 메뉴</strong>에서 예배 순서를 누르면 곡이 바뀌어요. 왼쪽 목록에서 이 안내를 다시 볼 수 있어요.</p>
+    <p>왼쪽 목록에서 <strong>크게 보기</strong>를 선택하면 화면 양옆을 눌러 한 화면씩 넘길 수 있어요. 곡 끝에서 오른쪽을 누르면 다음 곡이 열려요.</p>
     <p class="install"><strong>홈 화면에 추가</strong><br>아이폰과 아이패드는 Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜 주세요.</p>
     <button id="start" autofocus>악보 보기</button>
   </dialog>
@@ -208,14 +210,17 @@
     <div class="head"><div class="seg2"><button id="byWeek" type="button" aria-pressed="true">예배별</button><button id="bySong" type="button" aria-pressed="false">모든 곡</button></div><button id="close" type="button" aria-label="닫기">✕</button></div>
     <input id="find" type="search" placeholder="곡 이름 찾기" aria-label="곡 이름 찾기" autocomplete="off" hidden>
     <div id="items"></div>
-    <button id="help">사용법과 홈 화면에 추가</button>
+    <footer>
+      <button id="big" type="button">크게 보기</button>
+      <button id="help" type="button">사용법과 홈 화면에 추가</button>
+    </footer>
     <div id="saved" role="status"></div>
   </dialog>
   <div id="toast" role="status"></div>
   <p id="fail" hidden>악보를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주십시오.</p>
   <script>
   const $ = id => document.getElementById(id);
-  const pager = $('pager'), tabs = $('tabs'), lens = $('lens'), big = $('big'), toast = $('toast');
+  const pager = $('pager'), tabs = $('tabs'), big = $('big'), toast = $('toast');
   const ROOT = '../data/score/';
   let songs = [], cur = 0, mode = null, timer = 0, flashing = 0;   // mode: null이면 화면에 맞춰 자동, 'fit' 한 화면, 'big' 크게
 
@@ -367,15 +372,11 @@
 
   function mark() {
     const large = pager.children[cur].classList.contains('scroll');
-    big.textContent = large ? '전체' : '크게';
-    big.setAttribute('aria-pressed', String(large));
-    big.setAttribute('aria-label', large ? '전체 보기로 돌아가기' : '크게 보기');
+    big.textContent = large ? '전체 보기' : '크게 보기';
     cue();
     [...tabs.querySelectorAll('button')].forEach((b, i) => i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     // 곡이 많아 막대가 옆으로 길어져도 지금 곡이 보이게 한다
     const b = tabs.querySelectorAll('button')[cur];
-    lens.style.width = b.offsetWidth + 'px';
-    lens.style.transform = `translateX(${b.offsetLeft}px)`;
     tabs.scrollLeft = b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2;
   }
 
@@ -403,7 +404,7 @@
         // 아래쪽에서 잘려 보인 첫 단이 다음 화면의 맨 위에 오게 한다
         const next = dir > 0 ? (tops.find(t => t[1] > at + view) || [end])[0] : (tops.find(t => t[0] >= at - view) || [0])[0];
         flash(dir > 0 ? 'next' : 'prev', true);
-        page.scrollTo({ top: Math.max(0, next === at ? at + dir * view : next), behavior: 'smooth' });
+        page.scrollTo({ top: Math.max(0, next === at ? at + dir * view : next), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         return;
       }
     }
@@ -422,6 +423,7 @@
     else bare(!document.body.classList.contains('bare'));
   });
   big.addEventListener('click', () => {
+    $('sheet').close();
     mode = pager.children[cur].classList.contains('scroll') ? 'fit' : 'big';
     keepIn(tab, 'mode', mode);
     layout();

@@ -58,6 +58,16 @@ describe('반주용 악보(score/)', () => {
         }
     });
 
+    it('하단에는 목록과 곡 탭을 두고 보기 전환은 악보 목록에 둔다', () => {
+        const html = text('../score/index.html');
+        const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
+        const sheet = html.match(/<dialog id="sheet"[^>]*>([\s\S]*?)<\/dialog>/)[1];
+        expect(nav).toContain('id="list"');
+        expect(nav).toContain('id="tabs"');
+        expect(nav).not.toContain('id="big"');
+        expect(sheet).toContain('id="big"');
+    });
+
     it('검색에 나오지 않고 홈페이지에서 링크하지 않는다', () => {
         expect(text('../score/index.html')).toContain('noindex');
         expect(text('../scripts/robots.official.txt')).toContain('Disallow: /data/score/');
