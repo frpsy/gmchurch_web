@@ -60,6 +60,7 @@ describe('성무일과 앱(daily-office)', () => {
         for (const [what, code] of [
             ['뒤로 가기', 'addEventListener("popstate"'],
             ['기도 중 새로고침 막기', 'history.state?.view==="office"?window.setTimeout(go,1e3)'],
+            ['열 때마다 새 판 확인', 'o(),window.setInterval(o,Jp)'],
             ['낭독 중 선택 변경', 'new Event("stop-reading")'],
             ['밤기도 둘째 기도 묶음', '/^이어서/.test(y.text)'],
             ['낮기도 끝 응답', 'y.type==="rubric"||y.type==="versicle")m()'],
@@ -69,7 +70,7 @@ describe('성무일과 앱(daily-office)', () => {
         ]) expect(js, what).toContain(code);
         expect(js, '요엘 3장').not.toContain('fromChapter:3,toChapter:4');
         expect(js, '본문을 단추로 싸지 않기').not.toContain('눌러서 즐겨찾기·공유');
-        expect(read('sw.js'), '새 판은 신호를 받은 뒤 넘겨받기').toContain('t.data==="skip-waiting"&&self.skipWaiting()');
+        expect(read('sw.js'), '전에 쓰던 분도 바로 새 판 받기').toMatch(/"use strict";self\.skipWaiting\(\),/);
     });
     it('송가마다 듣기 음원이 있고, 음원 파일이 빠지거나 남지 않는다(2027-01-02)', () => {
         const js = read(`assets/${name}`);
