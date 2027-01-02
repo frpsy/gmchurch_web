@@ -21,6 +21,20 @@ describe('성무일과 앱(daily-office)', () => {
         expect(css).not.toContain('font-display:swap');
         expect(read('sw.js')).toContain(cssName);
     });
+    it('화면 디자인은 기본이 지금 디자인이고, 「교회 홈」 색은 홈페이지 색과 같다', () => {
+        const js = read(`assets/${name}`);
+        expect(js).toContain('reminders:{},skin:"office"}');
+        expect(js).toContain('title:"화면 디자인"');
+        const site = fs.readFileSync('style.css', 'utf8');
+        const skin = html.match(/html\[data-skin=church\] \{([^}]+)\}/)[1];
+        for (const [ours, theirs] of [['accent', 'md-cta'], ['paper', 'cream'], ['ink', 'heading'], ['ink-muted', 'text-muted']])
+            expect(skin, ours).toContain(`--${ours}: ${site.match(new RegExp(`--${theirs}:\\s*(#\\w+)`))[1]};`);
+        expect(html.match(/<style>/g)).toHaveLength(1);
+    });
+    it('단추에 글자 기호(▶ ■ ★)를 그대로 쓰지 않는다', () => {
+        const js = read(`assets/${name}`);
+        for (const old of ['children:"★', 'children:"⇪', 'b.startsWith("▶")']) expect(js).not.toContain(old);
+    });
     it('성서 본문을 내려받거나 기기에 저장하지 않는다', () => {
         expect(read(`assets/${name}`)).not.toContain('전체 내려받기');
         expect(read('sw.js')).not.toContain('/data/bible/');

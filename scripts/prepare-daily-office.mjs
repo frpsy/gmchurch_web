@@ -120,7 +120,7 @@ const EDITS = [
     ['et.useEffect(()=>()=>m.current?.stop(),[])', 'et.useEffect(()=>{const s=()=>m.current?.stop();return window.addEventListener("stop-reading",s),()=>{window.removeEventListener("stop-reading",s),s()}},[])'],
     ['kt=(j,Y)=>R(L=>({...L,[j]:Y}))', 'kt=(j,Y)=>{window.dispatchEvent(new Event("stop-reading")),R(L=>({...L,[j]:Y}))}'],
     ['function xp({chunks:c,rate:i,onSpeaking:r})', 'function xp({chunks:c,rate:i,onSpeaking:r,ready:rdy})'],
-    ['y=({label:b,onClick:g,primary:z=!1})=>f.jsx("button",{onClick:g,"aria-label":b,className:"tap inline-flex', 'y=({label:b,onClick:g,primary:z=!1,off:dis})=>f.jsx("button",{onClick:g,disabled:dis,"aria-label":b,className:"tap disabled:opacity-35 inline-flex'],
+    ['y=({label:b,onClick:g,primary:z=!1})=>f.jsx("button",{onClick:g,"aria-label":b,className:"tap inline-flex', 'y=({label:b,onClick:g,primary:z=!1,off:dis})=>f.jsx("button",{onClick:g,disabled:dis,className:"tap disabled:opacity-35 inline-flex'],
     ['{label:"▶ 낭독",primary:!0,', '{label:"▶ 낭독",primary:!0,off:!rdy,'],
     ['f.jsx(xp,{chunks:O,', 'f.jsx(xp,{ready:!c.lectionaryLinked||!o||D.every(j=>readTxt[j.reference]),chunks:O,'],
     // ⑨ 열자마자 화면을 가리던 설치 안내를 설정 안으로 옮김
@@ -134,7 +134,7 @@ const EDITS = [
     ['" 또는 ",f.jsx("b",{children:"「홈 화면에 추가」"}),"를 고르세요."', '" 또는 ",f.jsx("b",{children:"「홈 화면에 추가」"}),"를 고릅니다."'],
     ['children:"그냥 둘러보기"', 'children:"닫기"'],
     // ⑩ 상태 막대 색을 앱 밝기에 맞춤(기기는 어둡고 앱은 밝을 때 위쪽만 검게 보이던 것)
-    ['{document.documentElement.dataset.theme=K0(c,i)}', '{const o=document.documentElement.dataset.theme=K0(c,i);document.querySelector("meta[name=theme-color]").content=o==="dark"?"#16181a":"#faf8f4"}'],
+    ['{document.documentElement.dataset.theme=K0(c,i)}', '{const o=document.documentElement.dataset.theme=K0(c,i);document.querySelector("meta[name=theme-color]").content=document.documentElement.dataset.skin==="church"?(o==="dark"?"#141414":"#f5f5f5"):o==="dark"?"#16181a":"#faf8f4"}'],
     // ── 에이전트 검수에서 나온 것(2026-12-31) ──
     // ⑪ 예식문 묶음: 낮기도 끝 응답이 9번 기도를 고를 때만 나오던 것, 밤기도 9~11번과 12~13번이 한 상자로 합쳐져 뒤 기도가 빠지던 것
     ['else if(y.type==="rubric"&&v(b,r[r.length-1].n)){h=y;return}else if(y.type==="rubric")m();', 'else if(y.type==="rubric"&&!/^이어서/.test(y.text)&&v(b,r[r.length-1].n)){h=y;return}else if(y.type==="rubric"||y.type==="versicle")m();'],
@@ -204,6 +204,20 @@ const EDITS = [
     ['function wh({children:c}){', TOC_JS + FOLLOW_JS + 'function wh({children:c}){'],
     ['f.jsx("button",{className:"btn","aria-expanded":V,onClick:()=>{V||window.scrollTo(0,0),I(!V)},children:"인쇄 · PDF"})', 'f.jsx(Toc,{})'],
     ['children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),', 'children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),f.jsx("div",{className:"no-print mb-6 flex justify-center",children:f.jsx("button",{className:"btn",onClick:()=>{window.scrollTo(0,0),I(!0)},children:"인쇄 · PDF"})}),'],
+    // 단추 그림(2027-01-02): ▶ ■ ★ 같은 글자 기호 대신 앱의 선 그림과 같은 굵기의 그림
+    ['d:"M9.5 5.5L16 12l-6.5 6.5"}),', 'd:"M9.5 5.5L16 12l-6.5 6.5"}),pause:f.jsx("path",{d:"M9 6v12M15 6v12",strokeWidth:3}),prev:f.jsx("path",{d:"M18 6.5v11L9.5 12zM6.5 6.5v11",fill:"currentColor"}),next:f.jsx("path",{d:"M6 6.5v11l8.5-5.5zM17.5 6.5v11",fill:"currentColor"}),stop:f.jsx("rect",{x:"7",y:"7",width:"10",height:"10",rx:"1.5",fill:"currentColor"}),share:f.jsx("path",{d:"M12 14.5V3.8M8.3 7.3L12 3.6l3.7 3.7M7 11H5.5v9h13v-9H17"}),'],
+    ['function Ue({name:c,', 'function lab(b){const t=b.replace(/[▶◀■❙]/g,"").trim();return f.jsxs(f.Fragment,{children:[f.jsx(Ue,{name:{낭독:"play",이어듣기:"play",일시정지:"pause",이전:"prev",다음:"next"}[t]??"stop",size:"1.15em"}),t]})}function Ue({name:c,'],
+    ['children:b.startsWith("▶")?f.jsxs(f.Fragment,{children:[f.jsx(Ue,{name:"play",size:"1.1em"}),b.slice(1).trim()]}):b})', 'children:lab(b)})'],
+    ['children:"★ 즐겨찾기"', 'children:[f.jsx(Ue,{name:"star",size:"1.2em"}),"즐겨찾기"]'],
+    ['children:"⇪ 카드로 공유"}),f.jsx("button",{className:"tap rounded-full px-3 py-1.5",style:{color:"var(--ink-faint)"},onClick:()=>y(!1)', 'children:[f.jsx(Ue,{name:"share",size:"1.2em"}),"카드로 공유"]}),f.jsx("button",{className:"tap rounded-full px-3 py-1.5",style:{color:"var(--ink-faint)"},onClick:()=>y(!1)'],
+    ['children:"⇪ 카드로 공유"}),f.jsx("button",{className:"tap rounded-full px-3 py-1.5",style:{color:"var(--ink-faint)"},onClick:async', 'children:[f.jsx(Ue,{name:"share",size:"1.2em"}),"카드로 공유"]}),f.jsx("button",{className:"tap rounded-full px-3 py-1.5",style:{color:"var(--ink-faint)"},onClick:async'],
+    ['children:[P.slot,")",', 'children:[P.slot,'],
+    ['children:[j.slot,")",', 'children:[j.slot,'],
+    // 화면 디자인 고르기(2027-01-02 사용자 요청): 기본은 지금 디자인, 「교회 홈」은 홈페이지의 색과 글꼴
+    ['reminders:{}};let Xs', 'reminders:{},skin:"office"};let Xs'],
+    ['r&&(qs(c.theme),Sh(c.fontScale))},[c.theme,c.fontScale,r]', 'r&&(setSkin(c.skin),qs(c.theme),Sh(c.fontScale))},[c.skin,c.theme,c.fontScale,r]'],
+    ['function Sh(c){', 'function setSkin(c){document.documentElement.dataset.skin=c;try{localStorage.setItem("office-skin",c)}catch{}}function Sh(c){'],
+    ['f.jsx(Il,{title:"화면 밝기"', 'f.jsx(Il,{title:"화면 디자인",children:f.jsx("div",{className:"grid gap-2",children:[["office","기본","절기에 따라 색이 바뀝니다"],["church","교회 홈","교회 홈페이지와 같은 색과 글꼴로 보입니다"]].map(([k,t,n])=>f.jsxs("label",{className:"tap flex items-center gap-3 rounded-xl border px-4 py-3",children:[f.jsx("input",{type:"radio",name:"skin",checked:c.skin===k,onChange:()=>i({skin:k})}),f.jsxs("span",{children:[f.jsx("span",{className:"block",children:t}),f.jsx("span",{className:"block text-sm",style:{color:"var(--ink-muted)"},children:n})]})]},k))})}),f.jsx(Il,{title:"화면 밝기"'],
     // 기호 안내(2027-01-02): 기도서 지침의 글이 아니라 앱의 설명이므로 출처 줄 아래에 따로 둔다
     ['children:"「대한성공회 기도서」 「성무일과」"})]})}async function Xp', 'children:"「대한성공회 기도서」 「성무일과」"}),f.jsxs("section",{className:"card mt-8 p-5",children:[f.jsx("h2",{className:"mb-3 text-[1.05em] font-semibold",children:"기호 안내"}),f.jsx("ul",{className:"space-y-3",children:[["○","시편과 송가의 한 절을 앞뒤로 나누는 자리입니다. 여기서 잠시 쉬거나, 두 편으로 나누어 번갈아 읽으실 수 있습니다."],["◎","다 함께 바치는 부분입니다."]].map(([k,t])=>f.jsxs("li",{className:"prayer-text flex gap-3",children:[f.jsx("span",{className:"shrink-0",style:{color:"var(--accent)"},children:k}),f.jsx("span",{className:"min-w-0 flex-1",children:t})]},k))})]})]})}async function Xp'],
     // 낭독 따라가기: 시편·독서의 절과 송가 제목에 자리 이름을 붙인다
@@ -249,6 +263,7 @@ const HTML_EDITS = [
     // 차례로: 아이폰은 16px보다 작은 선택 칸을 누르면 확대한다 / 본문을 누르면 나오는 단추가 화면 밖에 생기던 것 / 키보드로 옮겨 갔을 때만 보이는 단추
     // / 큰 글자에서 안내 창 제목이 잘리던 것 / 독서 목록 날짜와 글자 크기 단추의 누르는 높이 / 흐린 글자 대비 4.5:1
     ['<title>성무일과</title>', `<title>성무일과</title>
+    <script>try{localStorage.getItem("office-skin")==="church"&&(document.documentElement.dataset.skin="church")}catch{}</script>
     <style>
       select, input[type=time] { font-size: max(16px, var(--text-sm)) !important; }
       .act-bar { position: sticky; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 5; padding: .4rem; border-radius: 1rem; background: var(--paper-raised); box-shadow: 0 2px 12px #0003; }
@@ -295,16 +310,111 @@ const HTML_EDITS = [
       .dock-name { flex: 1; min-width: 0; padding: 0 .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       body:has(.dock) .act-bar { bottom: calc(152px + env(safe-area-inset-bottom)); }
       body:has(.dock) #root > div { padding-bottom: 11rem; }
-      /* 단추 모양(2027-01-02): 모서리는 하나, 외곽선 알약 대신 옅은 바탕 */
-      .btn, button.rounded-full, .rounded-full.transition-colors, .song-btn > span { border-radius: var(--radius-xl); }
-      .btn, .read-row > button { border-color: transparent !important; }
-      .btn { background: transparent; }
-      [aria-label="글자 크기"] { border: 0; border-radius: var(--radius-xl); background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
-      [aria-label="글자 크기"] button { font-size: 16px !important; }
-      [aria-label="글자 크기"] button + span + button { font-size: 18px !important; }
-      [aria-label="글자 크기"] button span { font-size: 1em; }
-      .read-row > button { min-height: 44px; background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
-      .read-row > button[style*="color: var(--paper)"] { background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 600; }
+      /* 단추와 조작부(2027-01-02 개편). 규칙은 셋이다
+         1) 가장 중요한 단추만 절기색으로 채운다 2) 나머지는 테두리 없이 옅은 면 3) 서로 묶인 단추는 한 판에 담고 고른 것만 떠오른다 */
+      html { --soft: color-mix(in srgb, var(--ink) 6%, transparent); --soft-on: color-mix(in srgb, var(--ink) 11%, transparent); --line: color-mix(in srgb, var(--ink) 11%, transparent); --tint: color-mix(in srgb, var(--accent) 5%, var(--accent-soft)); --knob: var(--paper-raised); --knob-shadow: 0 1px 3px #0000001f, 0 0 0 .5px #0000000a; --r: 12px; }
+      html[data-theme=dark] { --soft: color-mix(in srgb, var(--ink) 9%, transparent); --soft-on: color-mix(in srgb, var(--ink) 15%, transparent); --knob: color-mix(in srgb, var(--ink) 20%, var(--paper-raised)); --tint: color-mix(in srgb, var(--accent) 8%, var(--accent-soft)); }
+      button, .btn, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      html .card { border-color: transparent; box-shadow: 0 1px 2px #322a140a, 0 6px 20px -10px #322a1424; }
+      html[data-theme=dark] .card { box-shadow: none; }
+      .btn, button.rounded-full.tap, button.rounded-xl.tap { border: 0 !important; border-radius: var(--r); background: var(--soft); color: var(--ink) !important; font-weight: 600; }
+      .btn:active, button.rounded-full.tap:active { background: var(--soft-on); }
+      .btn[aria-expanded=true] { background: var(--soft-on); }
+      button.rounded-xl.w-full.tap[style*="background: var(--accent)"] { background: var(--accent) !important; color: var(--paper) !important; }
+      button.rounded-xl.w-full.tap { min-height: 50px; }
+      button.rounded-xl.w-full.tap[style*="--paper-raised"] { background: var(--soft) !important; }
+      /* 기도를 마친 뒤: 채운 단추와 옅은 단추를 같은 폭으로 쌓는다 */
+      button.rounded-2xl.w-full { min-height: 54px; padding-block: .6rem; border: 0 !important; border-radius: 14px; font-weight: 600; }
+      button.rounded-2xl.w-full[style*="accent-soft"] { background: var(--tint) !important; }
+      .mt-12:has(> button.rounded-2xl) { margin-bottom: .6rem; }
+      .mt-12:has(> button.rounded-2xl) + .flex > .btn { flex: 1; min-height: 50px; border-radius: 14px; }
+      /* 맨 위·맨 아래 막대: 선 없이 면으로만 나눈다 */
+      .top-bar { border: 0 !important; gap: .4rem; }
+      .top-bar .toc { display: flex; }
+      .top-bar > .btn:first-child { margin: 0 auto 0 -.35rem; padding-inline: .6em; background: none; }
+      .top-bar .toc .btn { min-width: 56px; }
+      [role=group][aria-label="글자 크기"] { border: 0; border-radius: var(--r); background: var(--soft) !important; }
+      [role=group][aria-label="글자 크기"] button { min-height: 44px; font-size: 15px !important; font-weight: 600; }
+      [role=group][aria-label="글자 크기"] button + span + button { font-size: 18px !important; }
+      [role=group][aria-label="글자 크기"] button span { font-size: .9em; font-weight: 500; }
+      [role=group][aria-label="글자 크기"] .w-px { height: 18px; background: var(--line) !important; }
+      html .toc-list { border: 0; border-radius: 18px; box-shadow: 0 0 0 .5px var(--line), 0 12px 40px #0000002e; }
+      .toc-list button:active { background: var(--soft); }
+      nav.fixed { border: 0 !important; }
+      nav.fixed [aria-current=page] .rounded-full.transition-colors { background: var(--tint) !important; color: var(--accent) !important; }
+      /* 날짜 옮기기: 어제·날짜·내일을 한 판에 */
+      nav:has(> .day-date) { padding: 4px; border-radius: 16px; background: var(--soft); gap: 0; }
+      nav:has(> .day-date), nav:has(> .day-date) > .btn { font-size: min(var(--text-sm), 17px, 3.85vw); }
+      nav:has(> .day-date) > .btn { background: none; padding-inline: .7em; }
+      nav:has(> .day-date) > .btn:active { background: var(--soft-on); }
+      .day-date { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+      div:has(> h1 + .btn[aria-label="다음 달"]) > .btn { width: 44px; padding: 0; border-radius: 50%; }
+      /* 함께 묶인 선택: 한 판에 담고 고른 것만 떠오른다 */
+      div:has(> .btn[aria-pressed]), div:has(> button.flex-1.tap), .song-pick { display: flex; gap: 2px; padding: 3px; border-radius: 14px; background: var(--soft); }
+      .btn[aria-pressed], div:has(> button.flex-1.tap) > button, .song-pick button { min-height: 42px; border-radius: 11px; background: none !important; color: var(--ink-muted) !important; font-weight: 500; }
+      .btn[aria-pressed=true], div:has(> button.flex-1.tap) > button[style*="--accent-soft"], .song-pick button[aria-pressed=true] { background: var(--knob) !important; color: var(--ink) !important; font-weight: 600; box-shadow: var(--knob-shadow); }
+      div:has(> button.flex-1.tap) > button { padding-block: 0; min-height: 44px; }
+      /* 성서독서 고르기: 길이가 다른 조각 대신 같은 폭의 목록 */
+      div:has(> button.rounded-full.tap[aria-pressed]) { display: grid; gap: 0; overflow: hidden; border-radius: 16px; background: var(--paper-raised); box-shadow: 0 0 0 1px var(--line); }
+      button.rounded-full.tap[aria-pressed] { display: flex; align-items: center; min-height: 50px; padding: .4rem 1rem; border-radius: 0; background: none !important; text-align: left; font-weight: 500; }
+      button.rounded-full.tap[aria-pressed] + button { box-shadow: 0 -1px 0 var(--line); }
+      button.rounded-full.tap[aria-pressed] .ml-2 { flex: 1; margin-left: 1em; font-size: 1em; }
+      button.rounded-full.tap[aria-pressed=true] { background: var(--tint) !important; color: var(--accent) !important; font-weight: 600; }
+      button.rounded-full.tap[aria-pressed]::after, label > input[type=radio]:checked { content: ""; flex: none; width: 20px; height: 20px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.7 4.7L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.7 4.7L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+      button.rounded-full.tap[aria-pressed=true]::after { background: currentColor; }
+      /* 고르는 칸·시각 칸 */
+      select.tap, input.tap[type=time] { border-color: var(--line) !important; border-radius: var(--r); background-color: var(--paper-raised) !important; }
+      .card :is(select.tap, input.tap[type=time]) { border-color: transparent !important; background-color: var(--soft) !important; }
+      /* 설정: 상자 속 상자 대신 한 줄 목록과 체크, 켜고 끄는 것은 스위치 */
+      .grid:has(> label > input[type=radio]) { gap: 0; }
+      label:has(> input[type=radio]) { min-height: 52px; padding: .55rem 0; border: 0; border-radius: 0; line-height: 1.45; }
+      label:has(> input[type=radio]) + label { border-top: 1px solid var(--line) !important; }
+      label:has(> input[type=radio]:checked) { font-weight: 600; }
+      label:has(> input[type=radio]:checked) .text-sm { font-weight: 400; }
+      label > input[type=radio] { -webkit-appearance: none; appearance: none; flex: none; order: 2; width: 22px; height: 22px; margin-left: auto; border-radius: 50%; }
+      label > input[type=radio]:checked { width: 22px; height: 22px; background: var(--accent); border-radius: 0; }
+      label:has(> input[type=radio]:focus-visible), label:has(> input[type=checkbox]:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+      label:has(> input[type=checkbox]) { min-height: 44px; }
+      label > input[type=checkbox] { -webkit-appearance: none; appearance: none; position: relative; flex: none; order: 2; width: 50px; height: 30px; margin-left: auto; border-radius: 15px; background: color-mix(in srgb, var(--ink) 24%, transparent); transition: background-color .2s; }
+      label > input[type=checkbox]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px #0003; transition: transform .2s; }
+      label > input[type=checkbox]:checked { background: var(--accent); }
+      label > input[type=checkbox]:checked::before { transform: translateX(20px); }
+      .card button.self-start, section.card > .btn, section.card > div > .btn { width: 100%; min-height: 48px; }
+      /* 홈 아래 두 바로 가기는 카드와 같은 폭으로 나눈다 */
+      .flex:has(> a.btn[href="../"]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); gap: .6rem; }
+      .flex:has(> a.btn[href="../"]) > .btn { min-height: 50px; border-radius: 14px; }
+      /* 낭독: 쉬고 있을 때는 단추 하나, 읽는 동안은 재생 막대 */
+      .read-row > button { min-height: 46px; }
+      .read-row > button:only-child { font-size: min(var(--text-sm), 19px); padding-inline: 1.1rem 1.25rem; background: var(--tint) !important; color: var(--accent) !important; }
+      .read-row:has(> button + button) { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 2px; padding: 4px; border-radius: 16px; background: var(--soft); }
+      .read-row > button:not(:only-child) { justify-content: center; min-width: 0; padding-inline: 0; background: none !important; }
+      .read-row > button:first-child:not(:only-child) { background: var(--knob) !important; color: var(--accent) !important; box-shadow: var(--knob-shadow); }
+      .read-row.dock, .dock, .act-bar { border-radius: 18px; background: var(--paper-raised); box-shadow: 0 0 0 .5px var(--line), 0 10px 32px #00000029; }
+      .read-row.dock > button:first-child { background: var(--tint) !important; box-shadow: none; }
+      .act-bar { display: grid; grid-template-columns: 1fr 1.25fr .7fr; gap: 4px; padding: 5px; }
+      .act-bar > button, .no-print.mt-3 > button { display: inline-flex; align-items: center; justify-content: center; gap: .35em; min-width: 0; padding-inline: .4rem; white-space: nowrap; font-size: min(var(--text-sm), 17px, 4vw); }
+      .act-bar > button { background: none; }
+      .act-bar > button:first-child { background: var(--tint); color: var(--accent) !important; }
+      .act-bar > span { grid-column: 1 / -1; padding: .2rem 0 .35rem; text-align: center; }
+      .no-print.mt-3 > button.rounded-full.tap { padding-inline: 1rem; }
+      .no-print.mt-3 > button.px-3 { background: none; color: var(--ink-muted) !important; }
+      /* 송가 듣기 */
+      .song-btn > span { gap: .4em; min-height: 34px; padding: 0 .8em; border: 0; border-radius: 10px; font-weight: 600; background: var(--tint); }
+      .song-bar { padding: 4px .9rem 4px 4px; border-radius: 16px; background: var(--paper-raised); box-shadow: 0 0 0 1px var(--line); }
+      .song-bar:not(:has(.song-pick)) { padding-left: .9rem; }
+      .song-pick { padding: 2px; border-radius: 13px; }
+      .song-pick button { min-width: 44px; text-decoration: none !important; }
+      span.inline-block.mr-2.rounded-full { background: var(--season) !important; }
+      html[data-theme=dark] span.inline-block.mr-2.rounded-full { background: var(--season-dark) !important; }
+      /* 화면 디자인 「교회 홈」: 홈페이지(style.css)의 회색·흰색·저녁 하늘 파랑과 고딕체 */
+      html[data-skin=church] { --paper: #f5f5f5; --paper-raised: #fff; --ink: #1b1a1a; --ink-muted: #5d5c5b; --ink-faint: #6b6a69; --rule: #dfdfde; --bar: #f5f5f5; --control: #737271; --accent: #2b57c4; --accent-soft: #e6ecf9; --font-serif: var(--font-sans); }
+      html[data-skin=church][data-theme=dark] { --paper: #141414; --paper-raised: #1e1e1e; --ink: #f3f2f2; --ink-muted: #abaaa9; --ink-faint: #9b9a99; --rule: #373636; --bar: #303030; --control: #8e8d8c; --accent: #7e9ffc; --accent-soft: #232a3d; }
+      html[data-skin=church] .card { box-shadow: none; }
+      html[data-skin=church] .season-wash { background: none; }
+      html[data-skin=church] .prayer-text { letter-spacing: -.01em; line-height: 1.8; }
+      html[data-skin=church] .reading-block { background: var(--paper-raised); }
+      html[data-skin=church] .flex > a.btn[href="../"], html[data-skin=church] .flex:has(> a.btn[href="../"]) > .btn { border: 1px solid var(--accent) !important; border-radius: 99px; background: var(--paper-raised); color: var(--accent) !important; }
+      html[data-skin=church] button.rounded-2xl.w-full, html[data-skin=church] .mt-12:has(> button.rounded-2xl) + .flex > .btn { border-radius: 99px; }
     </style>`],
 ];
 const SW_EDITS = [
@@ -353,7 +463,9 @@ const newCssName = css === oldCss ? oldCssName : `index-${md5(css).slice(0, 8)}.
 const preload = [...css.matchAll(/url\(\.\/([^)]+\.woff2)\)/g)]
     .map(([, font]) => `<link rel="preload" href="./assets/${font}" as="font" type="font/woff2" crossorigin>\n    `).join('');
 const newName = js === oldJs ? oldName : `index-${md5(js).slice(0, 8)}.js`;
-let newHtml = apply(html, HTML_EDITS, 'index.html').replaceAll(oldName, newName).replaceAll(oldCssName, newCssName);
+// 스타일을 고치고 다시 돌려도 되게, 전에 넣은 묶음은 걷어 내고 새로 넣는다
+const bareHtml = html.replace(/(<title>성무일과<\/title>)(\s*<script>try\{localStorage[^\n]*<\/script>)?\s*<style>[\s\S]*?<\/style>/, '$1');
+let newHtml = apply(bareHtml, HTML_EDITS, 'index.html').replaceAll(oldName, newName).replaceAll(oldCssName, newCssName);
 if (!newHtml.includes(preload)) newHtml = newHtml.replace('<title>', () => `${preload}<title>`);
 // 목록에 있는 파일의 지문을 모두 실제 파일로 다시 계산한다. 자료(data/)만 고쳐도 이미 쓰던 분에게 새 글이 간다
 const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replaceAll(oldCssName, newCssName).replace(/\{url:"([^"]+)",revision:"[0-9a-f]{32}"\}/g,

@@ -12,6 +12,7 @@
     <link rel="preload" href="./assets/noto-serif-kr-500-DI20gGvd.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/noto-serif-kr-700-DhFCUhG_.woff2" as="font" type="font/woff2" crossorigin>
     <title>성무일과</title>
+    <script>try{localStorage.getItem("office-skin")==="church"&&(document.documentElement.dataset.skin="church")}catch{}</script>
     <style>
       select, input[type=time] { font-size: max(16px, var(--text-sm)) !important; }
       .act-bar { position: sticky; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 5; padding: .4rem; border-radius: 1rem; background: var(--paper-raised); box-shadow: 0 2px 12px #0003; }
@@ -58,18 +59,113 @@
       .dock-name { flex: 1; min-width: 0; padding: 0 .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       body:has(.dock) .act-bar { bottom: calc(152px + env(safe-area-inset-bottom)); }
       body:has(.dock) #root > div { padding-bottom: 11rem; }
-      /* 단추 모양(2027-01-02): 모서리는 하나, 외곽선 알약 대신 옅은 바탕 */
-      .btn, button.rounded-full, .rounded-full.transition-colors, .song-btn > span { border-radius: var(--radius-xl); }
-      .btn, .read-row > button { border-color: transparent !important; }
-      .btn { background: transparent; }
-      [aria-label="글자 크기"] { border: 0; border-radius: var(--radius-xl); background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
-      [aria-label="글자 크기"] button { font-size: 16px !important; }
-      [aria-label="글자 크기"] button + span + button { font-size: 18px !important; }
-      [aria-label="글자 크기"] button span { font-size: 1em; }
-      .read-row > button { min-height: 44px; background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
-      .read-row > button[style*="color: var(--paper)"] { background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 600; }
+      /* 단추와 조작부(2027-01-02 개편). 규칙은 셋이다
+         1) 가장 중요한 단추만 절기색으로 채운다 2) 나머지는 테두리 없이 옅은 면 3) 서로 묶인 단추는 한 판에 담고 고른 것만 떠오른다 */
+      html { --soft: color-mix(in srgb, var(--ink) 6%, transparent); --soft-on: color-mix(in srgb, var(--ink) 11%, transparent); --line: color-mix(in srgb, var(--ink) 11%, transparent); --tint: color-mix(in srgb, var(--accent) 5%, var(--accent-soft)); --knob: var(--paper-raised); --knob-shadow: 0 1px 3px #0000001f, 0 0 0 .5px #0000000a; --r: 12px; }
+      html[data-theme=dark] { --soft: color-mix(in srgb, var(--ink) 9%, transparent); --soft-on: color-mix(in srgb, var(--ink) 15%, transparent); --knob: color-mix(in srgb, var(--ink) 20%, var(--paper-raised)); --tint: color-mix(in srgb, var(--accent) 8%, var(--accent-soft)); }
+      button, .btn, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      html .card { border-color: transparent; box-shadow: 0 1px 2px #322a140a, 0 6px 20px -10px #322a1424; }
+      html[data-theme=dark] .card { box-shadow: none; }
+      .btn, button.rounded-full.tap, button.rounded-xl.tap { border: 0 !important; border-radius: var(--r); background: var(--soft); color: var(--ink) !important; font-weight: 600; }
+      .btn:active, button.rounded-full.tap:active { background: var(--soft-on); }
+      .btn[aria-expanded=true] { background: var(--soft-on); }
+      button.rounded-xl.w-full.tap[style*="background: var(--accent)"] { background: var(--accent) !important; color: var(--paper) !important; }
+      button.rounded-xl.w-full.tap { min-height: 50px; }
+      button.rounded-xl.w-full.tap[style*="--paper-raised"] { background: var(--soft) !important; }
+      /* 기도를 마친 뒤: 채운 단추와 옅은 단추를 같은 폭으로 쌓는다 */
+      button.rounded-2xl.w-full { min-height: 54px; padding-block: .6rem; border: 0 !important; border-radius: 14px; font-weight: 600; }
+      button.rounded-2xl.w-full[style*="accent-soft"] { background: var(--tint) !important; }
+      .mt-12:has(> button.rounded-2xl) { margin-bottom: .6rem; }
+      .mt-12:has(> button.rounded-2xl) + .flex > .btn { flex: 1; min-height: 50px; border-radius: 14px; }
+      /* 맨 위·맨 아래 막대: 선 없이 면으로만 나눈다 */
+      .top-bar { border: 0 !important; gap: .4rem; }
+      .top-bar .toc { display: flex; }
+      .top-bar > .btn:first-child { margin: 0 auto 0 -.35rem; padding-inline: .6em; background: none; }
+      .top-bar .toc .btn { min-width: 56px; }
+      [role=group][aria-label="글자 크기"] { border: 0; border-radius: var(--r); background: var(--soft) !important; }
+      [role=group][aria-label="글자 크기"] button { min-height: 44px; font-size: 15px !important; font-weight: 600; }
+      [role=group][aria-label="글자 크기"] button + span + button { font-size: 18px !important; }
+      [role=group][aria-label="글자 크기"] button span { font-size: .9em; font-weight: 500; }
+      [role=group][aria-label="글자 크기"] .w-px { height: 18px; background: var(--line) !important; }
+      html .toc-list { border: 0; border-radius: 18px; box-shadow: 0 0 0 .5px var(--line), 0 12px 40px #0000002e; }
+      .toc-list button:active { background: var(--soft); }
+      nav.fixed { border: 0 !important; }
+      nav.fixed [aria-current=page] .rounded-full.transition-colors { background: var(--tint) !important; color: var(--accent) !important; }
+      /* 날짜 옮기기: 어제·날짜·내일을 한 판에 */
+      nav:has(> .day-date) { padding: 4px; border-radius: 16px; background: var(--soft); gap: 0; }
+      nav:has(> .day-date), nav:has(> .day-date) > .btn { font-size: min(var(--text-sm), 17px, 3.85vw); }
+      nav:has(> .day-date) > .btn { background: none; padding-inline: .7em; }
+      nav:has(> .day-date) > .btn:active { background: var(--soft-on); }
+      .day-date { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+      div:has(> h1 + .btn[aria-label="다음 달"]) > .btn { width: 44px; padding: 0; border-radius: 50%; }
+      /* 함께 묶인 선택: 한 판에 담고 고른 것만 떠오른다 */
+      div:has(> .btn[aria-pressed]), div:has(> button.flex-1.tap), .song-pick { display: flex; gap: 2px; padding: 3px; border-radius: 14px; background: var(--soft); }
+      .btn[aria-pressed], div:has(> button.flex-1.tap) > button, .song-pick button { min-height: 42px; border-radius: 11px; background: none !important; color: var(--ink-muted) !important; font-weight: 500; }
+      .btn[aria-pressed=true], div:has(> button.flex-1.tap) > button[style*="--accent-soft"], .song-pick button[aria-pressed=true] { background: var(--knob) !important; color: var(--ink) !important; font-weight: 600; box-shadow: var(--knob-shadow); }
+      div:has(> button.flex-1.tap) > button { padding-block: 0; min-height: 44px; }
+      /* 성서독서 고르기: 길이가 다른 조각 대신 같은 폭의 목록 */
+      div:has(> button.rounded-full.tap[aria-pressed]) { display: grid; gap: 0; overflow: hidden; border-radius: 16px; background: var(--paper-raised); box-shadow: 0 0 0 1px var(--line); }
+      button.rounded-full.tap[aria-pressed] { display: flex; align-items: center; min-height: 50px; padding: .4rem 1rem; border-radius: 0; background: none !important; text-align: left; font-weight: 500; }
+      button.rounded-full.tap[aria-pressed] + button { box-shadow: 0 -1px 0 var(--line); }
+      button.rounded-full.tap[aria-pressed] .ml-2 { flex: 1; margin-left: 1em; font-size: 1em; }
+      button.rounded-full.tap[aria-pressed=true] { background: var(--tint) !important; color: var(--accent) !important; font-weight: 600; }
+      button.rounded-full.tap[aria-pressed]::after, label > input[type=radio]:checked { content: ""; flex: none; width: 20px; height: 20px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.7 4.7L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.7 4.7L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+      button.rounded-full.tap[aria-pressed=true]::after { background: currentColor; }
+      /* 고르는 칸·시각 칸 */
+      select.tap, input.tap[type=time] { border-color: var(--line) !important; border-radius: var(--r); background-color: var(--paper-raised) !important; }
+      .card :is(select.tap, input.tap[type=time]) { border-color: transparent !important; background-color: var(--soft) !important; }
+      /* 설정: 상자 속 상자 대신 한 줄 목록과 체크, 켜고 끄는 것은 스위치 */
+      .grid:has(> label > input[type=radio]) { gap: 0; }
+      label:has(> input[type=radio]) { min-height: 52px; padding: .55rem 0; border: 0; border-radius: 0; line-height: 1.45; }
+      label:has(> input[type=radio]) + label { border-top: 1px solid var(--line) !important; }
+      label:has(> input[type=radio]:checked) { font-weight: 600; }
+      label:has(> input[type=radio]:checked) .text-sm { font-weight: 400; }
+      label > input[type=radio] { -webkit-appearance: none; appearance: none; flex: none; order: 2; width: 22px; height: 22px; margin-left: auto; border-radius: 50%; }
+      label > input[type=radio]:checked { width: 22px; height: 22px; background: var(--accent); border-radius: 0; }
+      label:has(> input[type=radio]:focus-visible), label:has(> input[type=checkbox]:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+      label:has(> input[type=checkbox]) { min-height: 44px; }
+      label > input[type=checkbox] { -webkit-appearance: none; appearance: none; position: relative; flex: none; order: 2; width: 50px; height: 30px; margin-left: auto; border-radius: 15px; background: color-mix(in srgb, var(--ink) 24%, transparent); transition: background-color .2s; }
+      label > input[type=checkbox]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px #0003; transition: transform .2s; }
+      label > input[type=checkbox]:checked { background: var(--accent); }
+      label > input[type=checkbox]:checked::before { transform: translateX(20px); }
+      .card button.self-start, section.card > .btn, section.card > div > .btn { width: 100%; min-height: 48px; }
+      /* 홈 아래 두 바로 가기는 카드와 같은 폭으로 나눈다 */
+      .flex:has(> a.btn[href="../"]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); gap: .6rem; }
+      .flex:has(> a.btn[href="../"]) > .btn { min-height: 50px; border-radius: 14px; }
+      /* 낭독: 쉬고 있을 때는 단추 하나, 읽는 동안은 재생 막대 */
+      .read-row > button { min-height: 46px; }
+      .read-row > button:only-child { font-size: min(var(--text-sm), 19px); padding-inline: 1.1rem 1.25rem; background: var(--tint) !important; color: var(--accent) !important; }
+      .read-row:has(> button + button) { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 2px; padding: 4px; border-radius: 16px; background: var(--soft); }
+      .read-row > button:not(:only-child) { justify-content: center; min-width: 0; padding-inline: 0; background: none !important; }
+      .read-row > button:first-child:not(:only-child) { background: var(--knob) !important; color: var(--accent) !important; box-shadow: var(--knob-shadow); }
+      .read-row.dock, .dock, .act-bar { border-radius: 18px; background: var(--paper-raised); box-shadow: 0 0 0 .5px var(--line), 0 10px 32px #00000029; }
+      .read-row.dock > button:first-child { background: var(--tint) !important; box-shadow: none; }
+      .act-bar { display: grid; grid-template-columns: 1fr 1.25fr .7fr; gap: 4px; padding: 5px; }
+      .act-bar > button, .no-print.mt-3 > button { display: inline-flex; align-items: center; justify-content: center; gap: .35em; min-width: 0; padding-inline: .4rem; white-space: nowrap; font-size: min(var(--text-sm), 17px, 4vw); }
+      .act-bar > button { background: none; }
+      .act-bar > button:first-child { background: var(--tint); color: var(--accent) !important; }
+      .act-bar > span { grid-column: 1 / -1; padding: .2rem 0 .35rem; text-align: center; }
+      .no-print.mt-3 > button.rounded-full.tap { padding-inline: 1rem; }
+      .no-print.mt-3 > button.px-3 { background: none; color: var(--ink-muted) !important; }
+      /* 송가 듣기 */
+      .song-btn > span { gap: .4em; min-height: 34px; padding: 0 .8em; border: 0; border-radius: 10px; font-weight: 600; background: var(--tint); }
+      .song-bar { padding: 4px .9rem 4px 4px; border-radius: 16px; background: var(--paper-raised); box-shadow: 0 0 0 1px var(--line); }
+      .song-bar:not(:has(.song-pick)) { padding-left: .9rem; }
+      .song-pick { padding: 2px; border-radius: 13px; }
+      .song-pick button { min-width: 44px; text-decoration: none !important; }
+      span.inline-block.mr-2.rounded-full { background: var(--season) !important; }
+      html[data-theme=dark] span.inline-block.mr-2.rounded-full { background: var(--season-dark) !important; }
+      /* 화면 디자인 「교회 홈」: 홈페이지(style.css)의 회색·흰색·저녁 하늘 파랑과 고딕체 */
+      html[data-skin=church] { --paper: #f5f5f5; --paper-raised: #fff; --ink: #1b1a1a; --ink-muted: #5d5c5b; --ink-faint: #6b6a69; --rule: #dfdfde; --bar: #f5f5f5; --control: #737271; --accent: #2b57c4; --accent-soft: #e6ecf9; --font-serif: var(--font-sans); }
+      html[data-skin=church][data-theme=dark] { --paper: #141414; --paper-raised: #1e1e1e; --ink: #f3f2f2; --ink-muted: #abaaa9; --ink-faint: #9b9a99; --rule: #373636; --bar: #303030; --control: #8e8d8c; --accent: #7e9ffc; --accent-soft: #232a3d; }
+      html[data-skin=church] .card { box-shadow: none; }
+      html[data-skin=church] .season-wash { background: none; }
+      html[data-skin=church] .prayer-text { letter-spacing: -.01em; line-height: 1.8; }
+      html[data-skin=church] .reading-block { background: var(--paper-raised); }
+      html[data-skin=church] .flex > a.btn[href="../"], html[data-skin=church] .flex:has(> a.btn[href="../"]) > .btn { border: 1px solid var(--accent) !important; border-radius: 99px; background: var(--paper-raised); color: var(--accent) !important; }
+      html[data-skin=church] button.rounded-2xl.w-full, html[data-skin=church] .mt-12:has(> button.rounded-2xl) + .flex > .btn { border-radius: 99px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-5250aed6.js"></script>
+    <script type="module" crossorigin src="./assets/index-b6cb150d.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-c7412cfe.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
