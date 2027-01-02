@@ -12,6 +12,17 @@ describe('성무일과 앱(daily-office)', () => {
         expect(js).toContain('{theme:"light",fontScale:');
         expect(js).not.toContain('개인 기도용으로 만든 앱입니다');
     });
+    it('글꼴은 홈페이지와 같은 Pretendard이고, 늦게 받아도 다른 글꼴로 보였다가 바뀌지 않는다', () => {
+        expect(html).toContain('<link rel="stylesheet" href="./font.css">');
+        expect(html).toMatch(/html:root \{ --font-sans: "Pretendard Variable".*--font-serif: "Pretendard Variable"/);
+        const site = fs.readFileSync('fonts/pretendard/pretendardvariable-dynamic-subset.css', 'utf8').replace(/\r/g, '');
+        expect(read('font.css').replace(/\r/g, '')).toBe(site.replaceAll('font-display: swap', 'font-display: block').replaceAll('url(./woff2/', 'url(../fonts/pretendard/woff2/'));
+        expect(read(`assets/${name}`)).not.toContain('Noto Serif KR');
+        const sw = read('sw.js');
+        expect(sw).toContain('{url:"font.css",revision:"');
+        expect(sw).not.toContain('noto-serif-kr');
+        expect(sw).toContain('/fonts/pretendard/woff2/');
+    });
     it('성서 본문을 내려받거나 기기에 저장하지 않는다', () => {
         expect(read(`assets/${name}`)).not.toContain('전체 내려받기');
         expect(read('sw.js')).not.toContain('/data/bible/');

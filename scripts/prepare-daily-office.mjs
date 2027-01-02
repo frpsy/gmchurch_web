@@ -6,6 +6,7 @@
  *   ③ 성서 본문 내려받기 빼기: 설정의 전체 내려받기 단추와, 읽은 장을 기기에 저장하던 기능(sw.js).
  *      이미 저장된 본문은 앱을 다시 열 때 지운다. 예식문·시편·성서정과는 그대로 오프라인에서 쓴다
  *   ④~⑳ 쓰면서 막히던 곳(뒤로 가기·날짜 넘김·낭독·설치 안내 등). EDITS의 설명을 본다
+ *   글꼴: 홈페이지와 같은 Pretendard. 열 때 글꼴이 바뀌어 보이던 것을 막으려고 font-display를 block으로 한 font.css를 만든다
  * EDITS를 고쳤으면 이미 맞춘 파일이 아니라 원본에서 다시 만든다(지금 판의 원본은 커밋 9e61b409c):
  *   rm daily-office/assets/index-*.js
  *   git checkout 9e61b409c -- daily-office/assets daily-office/index.html daily-office/sw.js
@@ -122,6 +123,7 @@ const EDITS = [
     ['x0=c=>Ot(we(c),-46)', 'x0=c=>Ot(we(c),c===2032?-45:-46)'],
 ];
 // 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
+EDITS.push(["const vf=\"'Noto Serif KR', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif\"", "const vf=\"'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif\""]);
 const DATA_EDITS = {
     'lectionary.json': [
         ['"미가 4:1-5, 5:2-4"', '"미가 4:1-5, 5:1-3"'],
@@ -148,7 +150,9 @@ const HTML_EDITS = [
     // 차례로: 아이폰은 16px보다 작은 선택 칸을 누르면 확대한다 / 본문을 누르면 나오는 단추가 화면 밖에 생기던 것 / 키보드로 옮겨 갔을 때만 보이는 단추
     // / 큰 글자에서 안내 창 제목이 잘리던 것 / 독서 목록 날짜와 글자 크기 단추의 누르는 높이 / 흐린 글자 대비 4.5:1
     ['<title>성무일과</title>', `<title>성무일과</title>
+    <link rel="stylesheet" href="./font.css">
     <style>
+      html:root { --font-sans: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; --font-serif: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
       select, input[type=time] { font-size: max(16px, var(--text-sm)) !important; }
       .act-bar { position: sticky; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 5; padding: .4rem; border-radius: 1rem; background: var(--paper-raised); box-shadow: 0 2px 12px #0003; }
       .sr-only:focus-visible { position: static; width: auto; height: auto; margin: 0; clip-path: none; clip: auto; min-height: 44px; }
@@ -164,6 +168,11 @@ const SW_EDITS = [
      ',self.addEventListener("activate",t=>t.waitUntil(caches.delete("bible-chapters")))'],
     // 새 판이 바로 넘겨받지 않고, 앱이 오늘 화면에서 신호를 보낼 때 바꾼다
     ['self.skipWaiting(),', 'self.addEventListener("message",t=>{t.data==="skip-waiting"&&self.skipWaiting()}),'],
+    // 한 번 받은 글꼴 조각은 기기에 두어 다음부터 바로, 오프라인에서도 쓴다
+    ['e.clientsClaim(),', 'e.clientsClaim(),self.addEventListener("fetch",t=>{t.request.url.includes("/fonts/pretendard/woff2/")&&t.respondWith(caches.open("pretendard").then(c=>c.match(t.request).then(h=>h||fetch(t.request).then(n=>(n.ok&&c.put(t.request,n.clone()),n)))))}),'],
+    // 쓰지 않게 된 명조 글꼴은 미리 받지 않는다
+    ['{url:"assets/noto-serif-kr-700-DhFCUhG_.woff2",revision:null},', ''],
+    ['{url:"assets/noto-serif-kr-500-DI20gGvd.woff2",revision:null},', ''],
 ];
 const md5 = text => crypto.createHash('md5').update(text).digest('hex');
 const read = name => fs.readFileSync(path.join(APP, name), 'utf8');
@@ -183,8 +192,15 @@ for (const [file, edits] of Object.entries(DATA_EDITS)) {
     const text = read(`data/${file}`), fixed = apply(text, edits, file);
     if (fixed !== text) { fs.writeFileSync(path.join(APP, 'data', file), fixed); dataChanged = true; }
 }
+// 홈페이지의 글꼴 CSS에서 경로와 표시 방식만 바꾼다. block: 글꼴을 받는 동안 다른 글꼴로 그리지 않고 기다린다
+const fontCss = fs.readFileSync(path.join(APP, '..', 'fonts', 'pretendard', 'pretendardvariable-dynamic-subset.css'), 'utf8')
+    .replaceAll('font-display: swap', 'font-display: block').replaceAll('url(./woff2/', 'url(../fonts/pretendard/woff2/');
+const fontChanged = !fs.existsSync(path.join(APP, 'font.css')) || read('font.css') !== fontCss;
+if (fontChanged) fs.writeFileSync(path.join(APP, 'font.css'), fontCss);
 const html = read('index.html');
-const sw = read('sw.js');
+let sw = read('sw.js');
+if (!sw.includes('{url:"font.css"')) sw = sw.replace('e.precacheAndRoute([', `e.precacheAndRoute([{url:"font.css",revision:"${md5(fontCss)}"},`);
+const oldSw = read('sw.js');
 const oldName = html.match(/assets\/(index-[\w-]+\.js)/)[1];
 const oldJs = read(`assets/${oldName}`);
 if (!sw.includes(oldName) || !sw.includes(md5(html))) throw new Error('sw.js에서 파일 이름이나 index.html 지문을 찾지 못했습니다');
@@ -195,7 +211,7 @@ const newHtml = apply(html, HTML_EDITS, 'index.html').replaceAll(oldName, newNam
 // 목록에 있는 파일의 지문을 모두 실제 파일로 다시 계산한다. 자료(data/)만 고쳐도 이미 쓰던 분에게 새 글이 간다
 const newSw = apply(sw, SW_EDITS, 'sw.js').replaceAll(oldName, newName).replace(/\{url:"([^"]+)",revision:"[0-9a-f]{32}"\}/g,
     (_, url) => `{url:"${url}",revision:"${md5(url === 'index.html' ? newHtml : fs.readFileSync(path.join(APP, url)))}"}`);
-if (!dataChanged && js === oldJs && newHtml === html && newSw === sw) {
+if (!dataChanged && !fontChanged && js === oldJs && newHtml === html && newSw === oldSw) {
     console.log('이미 맞춰져 있습니다.');
 } else {
     if (newName !== oldName) fs.unlinkSync(path.join(APP, 'assets', oldName));
