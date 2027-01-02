@@ -102,6 +102,19 @@ describe('성무일과 앱(daily-office)', () => {
             .filter(t => /[가-힣]/.test(t) && !index.includes(dv.id(t)));
         expect(silent).toEqual([]);
     });
+    it('낭독하는 줄을 화면이 따라가고, 시편·독서도 줄마다 자리가 있다(2027-01-02)', () => {
+        const js = read(`assets/${name}`);
+        for (const [what, code] of [
+            ['따라가기', 'follow=useFollow(w)'],
+            ['손으로 움직이면 멈춤', '["touchmove",hand]'],
+            ['순서로 옮기면 멈춤', 'new Event("hand-scroll")'],
+            ['시편 절', 'id:`${pid(c)}-${b.k}`'],
+            ['시편 절 낭독', 'say(`${pid(q)}-${P.verses.indexOf(x)}`'],
+            ['독서 절', 'id:`rd-${c}-${q}`'],
+            ['독서 절 낭독', 'say(`rd-${rd.ref}-${n}`'],
+        ]) expect(js, what).toContain(code);
+        expect(js.split('new Event("follow-line")'), '시작·이전·다음과 이어듣기').toHaveLength(3);
+    });
     it('순서 바로 가기가 있고, 별세자를 위한 기도는 고를 때만 읽는다', () => {
         const js = read(`assets/${name}`);
         expect(js).toContain('"aria-label":"예식 순서"');

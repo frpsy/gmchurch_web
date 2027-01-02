@@ -51,7 +51,18 @@ const TOC_JS = `function Toc(){const[o,s]=et.useState(null),list=()=>[...documen
 return f.jsxs("span",{className:"toc",children:[
 f.jsx("button",{type:"button",className:"btn","aria-expanded":!!o,onClick:()=>s(o?null:list()),children:"순서"}),
 o&&f.jsx("button",{type:"button",className:"toc-back","aria-label":"순서 목록 닫기",onClick:()=>s(null)}),
-o&&f.jsx("span",{className:"toc-list",role:"group","aria-label":"예식 순서",children:o.map((x,i)=>f.jsxs("button",{type:"button",onClick:()=>{s(null),x.e.scrollIntoView({block:"start"})},children:[f.jsx("span",{className:"section-n",children:x.n}),x.t]},i))})]})}
+o&&f.jsx("span",{className:"toc-list",role:"group","aria-label":"예식 순서",children:o.map((x,i)=>f.jsxs("button",{type:"button",onClick:()=>{s(null),window.dispatchEvent(new Event("hand-scroll")),x.e.scrollIntoView({block:"start"})},children:[f.jsx("span",{className:"section-n",children:x.n}),x.t]},i))})]})}
+`;
+// 낭독 따라가기(2027-01-02): 읽는 줄을 강조하고 화면 가운데쯤으로 옮긴다. 손으로 움직이면 멈추고,
+// 3초가 지나 읽는 줄이 다시 화면에 보이면 이어서 따라간다. 이전·다음·이어듣기를 누르면 바로 따라간다
+const FOLLOW_JS = `const pid=q=>"ps-"+q.number+"-"+JSON.stringify(q.verses??"");
+function goLine(e,now){const b=e.getBoundingClientRect(),bar=(document.querySelector(".top-bar")?.offsetHeight??72)+16;window.scrollTo({top:window.scrollY+b.top-Math.max(bar,window.innerHeight*.42-b.height/2),behavior:now||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function useFollow(id){const st=et.useRef({hand:!1,at:0,el:null});
+et.useEffect(()=>{const s=st.current,hand=()=>{s.hand=!0,s.at=Date.now()},key=e=>{/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(e.key)&&hand()},back=()=>{s.hand=!1,s.el&&goLine(s.el)},vis=()=>{!document.hidden&&!s.hand&&s.el&&goLine(s.el,!0)},on=[["touchmove",hand],["wheel",hand],["keydown",key],["hand-scroll",hand],["follow-line",back]];
+on.forEach(([n,g])=>window.addEventListener(n,g,{passive:!0})),document.addEventListener("visibilitychange",vis);return()=>{on.forEach(([n,g])=>window.removeEventListener(n,g)),document.removeEventListener("visibilitychange",vis)}},[]);
+et.useEffect(()=>{const s=st.current,e=id&&document.getElementById(id);if(!e){id||(s.el=null);return}
+if(s.hand&&Date.now()-s.at>3e3){const b=(s.el??e).getBoundingClientRect();b.bottom>80&&b.top<window.innerHeight-100&&(s.hand=!1)}
+s.el=e,e.classList.add("speaking"),s.hand||goLine(e);return()=>e.classList.remove("speaking")},[id])}
 `;
 const EDITS = [
     ['{theme:"system",fontScale:', '{theme:"light",fontScale:'],
@@ -94,14 +105,14 @@ const EDITS = [
     ['stop(){this.supported&&(window.speechSynthesis.cancel(),', 'stop(){this.supported&&(this.utt=null,window.speechSynthesis.cancel(),window.speechSynthesis.resume(),'],
     ['if(c.lectionaryLinked&&b){if((v.block.title??"").includes("독서 후 송가")){if(m=!0,o){const z=hf(o.table,i,c.office,o.isFeast);for(const A of[0,1]){',
      'if(c.lectionaryLinked&&b){const sec=v.block.title??"",say=(id,t)=>{const x=ic(t??"");x&&h.push({id,text:x})};'
-     + 'if(o&&sec.includes("오늘의 시편")){say(`blk-${y}`,sec);for(const q of o.psalms){const P=o.psalter.get(q.number);if(!P)continue;say("ps",`시편 ${q.number}편`);let on="out";for(const x of P.verses)x.part||(x.n!=="¶"&&(on=H0(x.n,q.verses)),on!=="out"&&say("ps",x.text));say("ps",P.gloria)}m=!0;return}'
+     + 'if(o&&sec.includes("오늘의 시편")){say(`blk-${y}`,sec);for(const q of o.psalms){const P=o.psalter.get(q.number);if(!P)continue;say(pid(q)+"-h",`시편 ${q.number}편`);let on="out";for(const x of P.verses)x.part||(x.n!=="¶"&&(on=H0(x.n,q.verses)),on!=="out"&&say(`${pid(q)}-${P.verses.indexOf(x)}`,x.text));say(pid(q)+"-g",P.gloria)}m=!0;return}'
      + 'if(o&&sec.includes("성서독서")){say(`blk-${y}`,sec);m=!0;return}'
      + 'if(o&&sec.includes("오늘의 본기도")){say(`blk-${y}`,sec),say("collect-lead","기도합시다."),say("collect-text",o.collect);m=!0;return}'
-     + 'if(sec.includes("독서 후 송가")){if(m=!0,o){const z=hf(o.table,i,c.office,o.isFeast);for(const A of o.readings.keys()){const rd=o.readings[A];rd&&rd.verses.length&&(say("rd",`${A+1}독서는 ${rd.bookName}의 말씀입니다.`),rd.verses.forEach(x=>say("rd",x.text)),say("rd","주님의 말씀입니다."),say("rd","하느님께 감사합니다."));'],
+     + 'if(sec.includes("독서 후 송가")){if(m=!0,o){const z=hf(o.table,i,c.office,o.isFeast);for(const A of o.readings.keys()){const rd=o.readings[A];rd&&rd.verses.length&&(say(`rd-${rd.ref}-h`,`${A+1}독서는 ${rd.bookName}의 말씀입니다.`),rd.verses.forEach((x,n)=>say(`rd-${rd.ref}-${n}`,x.text)),say("rd","주님의 말씀입니다."),say("rd","하느님께 감사합니다."));'],
     ['const g=(z,A)=>{if(z.type==="title")return;', 'const g=(z,A)=>{if(z.type==="title"||z.type==="rubric")return;'],
-    ['{day:z,lectionary:A}=i,[w,H]=et.useState(null),', '{day:z,lectionary:A}=i,[w,H]=et.useState(null),[readTxt,setReadTxt]=et.useState({}),'],
+    ['{day:z,lectionary:A}=i,[w,H]=et.useState(null),', '{day:z,lectionary:A}=i,[w,H]=et.useState(null),[readTxt,setReadTxt]=et.useState({}),follow=useFollow(w),'],
     ['Z=G.readings??Rh(D.length),K=hf(r.canticleTable,z,c.office,at),',
-     'readFx=et.useEffect(()=>{if(!c.lectionaryLinked||!o)return;let on=!0;const ld=()=>Promise.all(D.map(j=>tp(j.reference).catch(()=>({verses:[]})).then(x=>[j.reference,x]))).then(x=>on&&setReadTxt(Object.fromEntries(x)));return ld(),window.addEventListener("online",ld),()=>{on=!1,window.removeEventListener("online",ld)}},[D,o,c]),Z=G.readings??Rh(D.length),K=hf(r.canticleTable,z,c.office,at),'],
+     'readFx=et.useEffect(()=>{if(!c.lectionaryLinked||!o)return;let on=!0;const ld=()=>Promise.all(D.map(j=>tp(j.reference).catch(()=>({verses:[]})).then(x=>[j.reference,{...x,ref:j.reference}]))).then(x=>on&&setReadTxt(Object.fromEntries(x)));return ld(),window.addEventListener("online",ld),()=>{on=!1,window.removeEventListener("online",ld)}},[D,o,c]),Z=G.readings??Rh(D.length),K=hf(r.canticleTable,z,c.office,at),'],
     ['{list:r.canticles,table:r.canticleTable,isFeast:at}),[c,z,G,r.canticles,r.canticleTable,at])',
      '{list:r.canticles,table:r.canticleTable,isFeast:at,psalter:r.psalter,psalms:(c.office==="evening"?A?.eveningPsalms:A?.morningPsalms)??[],readings:D.filter((j,Y)=>Z&1<<Y).map(j=>o?readTxt[j.reference]:void 0),collect:ft[Math.min(G.collect??0,ft.length-1)]?.text}),[c,z,G,r.canticles,r.canticleTable,at,readTxt,o])'],
     // 읽는 줄 강조가 다른 줄로 어긋나던 것, 낭독 중에 시편·송가를 바꾸면 옛 것을 계속 읽던 것, 본문이 오기 전에 누르면 독서를 빼던 것
@@ -181,24 +192,33 @@ const EDITS = [
     ['onClick:()=>{v.stop(),r(null)}})]})]})}', 'onClick:()=>{v.stop(),r(null)}})]})]})})}'],
     // 송가 장절이 「이사 / 12:2-6」처럼 두 줄로 갈라지던 것
     ['className:"ml-2 text-[0.85em]",style:{color:"var(--ink-faint)"},children:O.ref})', 'className:"ml-2 inline-block text-[0.85em]",style:{color:"var(--ink-faint)"},children:O.ref})'],
-    ['start(i,r,o=0){this.supported&&(', 'start(i,r,o=0){this.supported&&(window.dispatchEvent(new Event("stop-song")),'],
+    ['start(i,r,o=0){this.supported&&(', 'start(i,r,o=0){this.supported&&(window.dispatchEvent(new Event("stop-song")),window.dispatchEvent(new Event("follow-line")),'],
     // 낭독 음원: 만들어 둔 줄은 음원으로 읽는다
     ['title:"음성 낭독 속도",hint:`현재 ${c.speechRate.toFixed(2)}배`', 'title:"음성 낭독 속도",hint:`현재 ${c.speechRate.toFixed(2)}배. AI로 만든 음성과 기기에 있는 음성으로 읽습니다.`'],
     ['class lp{chunks=[];', VOICE_JS + 'class lp{chunks=[];'],
     ['const i=this.utt=new SpeechSynthesisUtterance(', 'if(dv.speak(this,this.rate/.95))return;const i=this.utt=new SpeechSynthesisUtterance('],
     ['pause(){this.supported&&(window.speechSynthesis.pause(),', 'pause(){this.supported&&(dv.stop(),window.speechSynthesis.pause(),'],
-    ['resume(){this.supported&&(window.speechSynthesis.resume(),this.onChange', 'resume(){this.supported&&(this.utt?.voice===dv&&dv.el.play().catch(()=>{}),window.speechSynthesis.resume(),this.onChange'],
+    ['resume(){this.supported&&(window.speechSynthesis.resume(),this.onChange', 'resume(){this.supported&&(window.dispatchEvent(new Event("follow-line")),this.utt?.voice===dv&&dv.el.play().catch(()=>{}),window.speechSynthesis.resume(),this.onChange'],
     ['window.speechSynthesis.resume(),this.onChange?.("idle",-1)', 'window.speechSynthesis.resume(),dv.stop(),this.onChange?.("idle",-1)'],
     // 순서 바로 가기, 인쇄 단추는 본문 끝으로
-    ['function wh({children:c}){', TOC_JS + 'function wh({children:c}){'],
+    ['function wh({children:c}){', TOC_JS + FOLLOW_JS + 'function wh({children:c}){'],
     ['f.jsx("button",{className:"btn","aria-expanded":V,onClick:()=>{V||window.scrollTo(0,0),I(!V)},children:"인쇄 · PDF"})', 'f.jsx(Toc,{})'],
     ['children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),', 'children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),f.jsx("div",{className:"no-print mb-6 flex justify-center",children:f.jsx("button",{className:"btn",onClick:()=>{window.scrollTo(0,0),I(!0)},children:"인쇄 · PDF"})}),'],
+    // 낭독 따라가기: 시편·독서의 절과 송가 제목에 자리 이름을 붙인다
+    ['m.push({...b,optional:', 'm.push({...b,k:i.verses.indexOf(b),optional:'],
+    ['f.jsxs("h4",{className:"mb-2.5 font-semibold",style:{color:"var(--accent)"},children:[h,', 'f.jsxs("h4",{id:pid(c)+"-h",className:"mb-2.5 font-semibold",style:{color:"var(--accent)"},children:[h,'],
+    ['f.jsxs("li",{className:"flex gap-1.5",', 'f.jsxs("li",{id:`${pid(c)}-${b.k}`,className:"flex gap-1.5",'],
+    ['o&&i.gloria&&f.jsxs("p",{className:', 'o&&i.gloria&&f.jsxs("p",{id:pid(c)+"-g",className:'],
+    ['f.jsxs("h4",{className:"mb-2 flex flex-wrap items-baseline gap-2"', 'f.jsxs("h4",{id:`rd-${c}-h`,className:"mb-2 flex flex-wrap items-baseline gap-2"'],
+    ['f.jsxs("span",{style:H.optional?', 'f.jsxs("span",{id:`rd-${c}-${q}`,style:H.optional?'],
+    ['f.jsxs("p",{className:"title mb-2 font-semibold",children:[O.name,', 'f.jsxs("p",{id:`${V}-h`,className:"title mb-2 font-semibold",children:[O.name,'],
+    ['f.jsxs("h4",{className:"mb-2 font-semibold",', 'f.jsxs("h4",{id:`${V}-h`,className:"mb-2 font-semibold",'],
     // 별세자를 위한 기도는 「위의 기도 대신」이라 고를 때만 읽는다
     ['let m=!1;return gf(c.blocks)', 'let m=!1,skip=!1;return gf(c.blocks)'],
     ['const b=v.kind==="block"&&v.block.type==="section";', 'const b=v.kind==="block"&&v.block.type==="section";if(v.kind==="block"&&(b||v.block.type==="rubric"))skip=!r.departed&&(v.block.text??"").includes("별세자를 위한 기도를");else if(skip)return;'],
     ['case"rubric":return f.jsx("p",{id:I,className:"my-4 rubric",children:O.text},V);', 'case"rubric":return(O.text??"").includes("별세자를 위한 기도를")?f.jsxs("div",{id:I,className:"my-4",children:[f.jsx("p",{className:"rubric",children:O.text}),f.jsxs("label",{className:"no-print tap flex items-center gap-3 text-sm",children:[f.jsx("input",{type:"checkbox",checked:!!m.departed,onChange:x=>v("departed",x.target.checked?1:0)}),f.jsx("span",{children:"낭독할 때 이 기도도 읽기"})]})]},V):f.jsx("p",{id:I,className:"my-4 rubric",children:O.text},V);'],
     // 성서소구 본문 앞의 선택지 번호(「4)」)는 뺀다
-    ['f.jsxs("p",{className:"prayer-text my-2",children:[f.jsxs("span",{className:"mr-2 text-sm tabular-nums",style:{color:"var(--ink-faint)"},children:[O.n,")"]}),O.title]})', 'f.jsx("p",{className:"prayer-text my-2",children:O.title})'],
+    ['f.jsxs("p",{className:"prayer-text my-2",children:[f.jsxs("span",{className:"mr-2 text-sm tabular-nums",style:{color:"var(--ink-faint)"},children:[O.n,")"]}),O.title]})', 'f.jsx("p",{id:`${V}-h`,className:"prayer-text my-2",children:O.title})'],
 ];
 // 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
 const DATA_EDITS = {
