@@ -40,12 +40,15 @@
   "data/hymnal-2015/unison-images/page-0198.png": [1494,1611],
   "data/hymnal-2015/unison-images/page-0204.png": [1495,1745],
   "data/hymnal-2015/unison-images/page-0206.png": [1496,1662],
+  "data/hymnal-2015/unison-images/page-0211.png": [1500,1675],
   "data/hymnal-2015/unison-images/page-0243.png": [1502,1312],
   "data/hymnal-2015/unison-images/page-0282.png": [1507,1512],
   "data/hymnal-2015/unison-images/page-0293.png": [1503,1192],
   "data/hymnal-2015/unison-images/page-0296.png": [1502,1080],
   "data/hymnal-2015/unison-images/page-0306.png": [1497,1703],
+  "data/hymnal-2015/unison-images/page-0319.png": [1494,1371],
   "data/hymnal-2015/unison-images/page-0323.png": [1500,1382],
+  "data/hymnal-2015/unison-images/page-0334.png": [1495,1789],
   "data/hymnal-2015/unison-images/page-0359.png": [1505,1716],
   "data/hymnal-2015/unison-images/page-0365.png": [1503,1800],
   "data/hymnal-2015/unison-images/page-0397.png": [1494,1528],
@@ -59,6 +62,7 @@
   "data/hymnal-2015/unison-images/page-0589.png": [1499,1508],
   "data/hymnal-2015/unison-images/page-0606.png": [1508,1535],
   "data/hymnal-2015/unison-images/page-0618.png": [1494,1491],
+  "data/hymnal-2015/unison-images/page-0635.png": [1485,1170],
   "data/worship/scores/20261025-psalm.png": [1074,294],
   "data/worship/scores/20261101-psalm.png": [1065,255],
   "data/worship/scores/20261108-psalm.png": [1112,264],
@@ -88,5 +92,6 @@
   "data/worship/scores/20261220-recessional.png": [1200,2294],
   "data/worship/scores/20261224-psalm.png": [784,215],
   "data/worship/scores/20261225-psalm.png": [790,215],
-  "data/worship/scores/20261227-psalm.png": [860,224]
+  "data/worship/scores/20261227-psalm.png": [860,224],
+  "data/worship/scores/20270103-psalm.png": [816,214]
 }
