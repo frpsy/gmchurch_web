@@ -65,6 +65,11 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain("classList.toggle('on', window.scrollY > innerHeight)");
     });
 
+    it('인쇄할 때 나타나기 효과를 꺼서 예배 순서가 백지로 찍히지 않는다', () => {
+        const print = /@media print\{[\s\S]*?\n\}/.exec(html)[0];
+        expect(print).toContain('.view{animation:none!important}');
+    });
+
     it('교회 안내 구분선은 끊기지 않고, 예배 순서 옆에는 읽는 방법을 알린다(2026-12-30)', () => {
         const kv = html.match(/^\.kv\{[^}]*\}/m)[0];
         expect(kv).not.toMatch(/gap/);
