@@ -48,3 +48,8 @@
 - LibreOffice(`hwp5odt` → PDF)는 주보 HWP의 글상자·표 배치를 깨뜨려 묵상 글 줄이 잘렸다(2026-12-19). 게시용 그림에는 쓰지 않는다.
 - 변환 뒤 확인 두 가지: ① `hwp5txt`·HTML로 뽑은 원문 글자와 `page_N.txt`를 글자 수로 대조해 빠진 글자가 0인지 본다. ② 게시 그림은 표지·순서·묵상·교회소식 순으로 `bulletins/YYYYMMDD_N.jpg`(1360×1920)에 두고, 4면 헌금 금액 칸은 가로 표 선만 남기고 숫자를 지운 뒤 확대해 본다.
 - 온 가족 예배 주에 인쇄 주보가 오면 순서·봉사자는 주보, 글은 예식문을 따른다. 예식문에 없는 순서(예: 성가 88장)는 넣고, 주보에 없는 「파송」은 축복기도 뒤에 남긴다(`tests/juboDismissal.test.js`).
+
+## 윈도우에서 순서지를 만들 때 (2027-01-02)
+- Git Bash의 `pdftotext`는 Xpdf판이라 한글이 깨지고 각주 표지(ㄱ)가 본문과 한 줄에 붙어 `extract-bible.js`가 멈춘다. `pdftotext -enc UTF-8 -layout`으로 뽑아 CR을 지우고 각주 표지를 제 줄로 나눠 `bibleText()`의 임시 캐시 파일로 두면 글자 대조까지 통과한다.
+- `core.autocrlf`로 받은 CRLF 파일에서는 `sync-bulletins.js`가 `bulletins.items`를 찾지 못한다. 작업 폴더를 LF로 바꾸고 돌린다.
+- `lectionary-overrides.json`에 미리 적어 둔 독서 구절은 주보를 받은 뒤 인쇄 구절과 다시 맞춘다(2027-01-03 복음이 마태 2:1-6으로 적혀 있었으나 인쇄는 2:1-12).
