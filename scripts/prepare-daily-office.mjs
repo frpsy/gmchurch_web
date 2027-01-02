@@ -48,7 +48,6 @@ const EDITS = [
     // ⑥ 다른 날을 보다가 오늘로 돌아올 길이 없던 것
     ['onClick:()=>g(Z.id),"aria-current"', 'onClick:()=>{Z.id==="today"&&y(m),g(Z.id)},"aria-current"'],
     ['onGuide:v,isToday:y}', 'onGuide:v,isToday:y,onToday:goToday}'],
-    ['f.jsx("span",{style:{color:"var(--accent)"},children:"다른 날 보기"})', 'f.jsx("button",{className:"btn",onClick:goToday,children:"오늘로"})'],
     ['className:"-ml-1"}),"어제"]', 'className:"-ml-1"}),y?"어제":"전날"]'],
     ['children:["내일",', 'children:[y?"내일":"다음 날",'],
     ['onClick:y,children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),"오늘"]', 'onClick:y,children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),"뒤로"]'],
@@ -122,6 +121,20 @@ const EDITS = [
     // ⑳ 재의 수요일이 설날과 겹치면(2032년뿐) 다음 날로 옮긴다. 설날 본기도에 재의 수요일 정과가 섞이던 것.
     //    기도서 지역고유축일 「설날명절」의 지시와 viamedia.anglican.kr을 따른다
     ['x0=c=>Ot(we(c),-46)', 'x0=c=>Ot(we(c),c===2032?-45:-46)'],
+    // ㉑ 오늘 화면(2027-01-02): 날짜를 「어제·내일」 줄에 두고 여백을 줄여 네 기도가 한 화면에 보이게 한다.
+    //    낮기도 설명은 한 줄로 맞추고, 전례독서를 지침·홈페이지 단추보다 먼저 보인다
+    ['f.jsxs("nav",{className:"no-print mb-5 flex items-center justify-between text-sm",children:[f.jsxs("button",{className:"btn",onClick:()=>m(-1),children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),y?"어제":"전날"]}),!y&&f.jsx("span",{style:{color:"var(--accent)"},children:"다른 날 보기"}),f.jsxs("button",{className:"btn",onClick:()=>m(1),',
+     'f.jsxs("nav",{className:"mb-4 flex items-center justify-between gap-2 text-sm",children:[f.jsxs("button",{className:"btn no-print",onClick:()=>m(-1),children:[f.jsx(Ue,{name:"left",size:"1.15em",className:"-ml-1"}),y?"어제":"전날"]}),y?f.jsx("p",{className:"day-date",children:Ah(b.date)}):f.jsxs("button",{className:"day-date",onClick:goToday,children:[f.jsx("span",{children:Ah(b.date)}),f.jsx("span",{className:"no-print",children:"오늘로"})]}),f.jsxs("button",{className:"btn no-print",onClick:()=>m(1),'],
+    ['f.jsxs("header",{className:"mb-7",children:[f.jsxs("div",{className:"flex items-center gap-2.5",children:[f.jsx("span",{"aria-hidden":!0,className:"inline-block h-2.5 w-2.5 rounded-full",style:{background:"var(--accent)"}}),f.jsx("p",{className:"text-sm",style:{color:"var(--ink-muted)"},children:Ah(c.date)})]}),f.jsx("h1",{className:"mt-2.5 text-[2em] leading-tight font-bold",children:c.name}),f.jsxs("p",{className:"mt-1.5 text-sm",style:{color:"var(--ink-muted)"},children:[c.seasonName,',
+     'f.jsxs("header",{className:"mb-5",children:[f.jsx("h1",{className:"text-[2em] leading-tight font-bold",children:c.name}),f.jsxs("p",{className:"mt-1.5 text-sm",style:{color:"var(--ink-muted)"},children:[f.jsx("span",{"aria-hidden":!0,className:"mr-2 inline-block h-2.5 w-2.5 rounded-full",style:{background:"var(--accent)"}}),c.seasonName,'],
+    ['items-center gap-4 px-4 py-3.5 text-left transition-transform',
+     'items-center gap-3 px-4 py-3 text-left transition-transform'],
+    ['note:"시편과 성서소구를 고를 수 있습니다"',
+     'note:"시편과 성서소구 선택"'],
+    ['f.jsxs("div",{className:"no-print mt-4 flex flex-wrap gap-2",children:[f.jsxs("button",{className:"btn",onClick:v,children:["성무일과 지침",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]}),f.jsxs("a",{className:"btn",href:"../",children:["교회 홈페이지",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]})]}),z&&f.jsxs("section",{className:"card mt-7 p-5",',
+     'z&&f.jsxs("section",{className:"card mt-5 p-5",'],
+    ['`]})]})]})}const _1=',
+     '`]})]}),f.jsxs("div",{className:"no-print mt-4 flex flex-wrap gap-2",children:[f.jsxs("button",{className:"btn",onClick:v,children:["성무일과 지침",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]}),f.jsxs("a",{className:"btn",href:"../",children:["교회 홈페이지",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]})]})]})}const _1='],
 ];
 // 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
 const DATA_EDITS = {
@@ -159,6 +172,9 @@ const HTML_EDITS = [
       [aria-label="글자 크기"] button { min-height: 44px; }
       button[aria-pressed] .ml-2 { opacity: 1 !important; }
       .reading-block, .season-wash header { --ink-faint: var(--ink-muted); }
+      .day-date { flex: 1; min-width: 0; text-align: center; word-break: keep-all; color: var(--ink-muted); }
+      button.day-date { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; line-height: 1.3; }
+      button.day-date .no-print { color: var(--accent); font-weight: 600; }
     </style>`],
 ];
 const SW_EDITS = [
