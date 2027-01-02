@@ -120,9 +120,10 @@ const EDITS = [
     // ── 에이전트 검수에서 나온 것(2026-12-31) ──
     // ⑪ 예식문 묶음: 낮기도 끝 응답이 9번 기도를 고를 때만 나오던 것, 밤기도 9~11번과 12~13번이 한 상자로 합쳐져 뒤 기도가 빠지던 것
     ['else if(y.type==="rubric"&&v(b,r[r.length-1].n)){h=y;return}else if(y.type==="rubric")m();', 'else if(y.type==="rubric"&&!/^이어서/.test(y.text)&&v(b,r[r.length-1].n)){h=y;return}else if(y.type==="rubric"||y.type==="versicle")m();'],
-    // ⑫ 새 판이 올라오면 기도 중에도 새로고침되던 것. 오늘 화면에 있을 때만 새 판으로 바꾼다(sw.js의 SKIP과 짝)
+    // ⑫ 새 판이 올라오면 기도 중에도 새로고침되던 것. 기도 화면이면 나갈 때까지 기다렸다가 새로고침한다
     ['()=>{!c||i||(i=!0,window.location.reload())}', '()=>{if(!c||i)return;i=!0;const go=()=>{history.state?.view==="office"?window.setTimeout(go,1e3):window.location.reload()};go()}'],
-    ['const o=()=>{r.update().catch(()=>{})};', 'const o=()=>{r.update().catch(()=>{})},w=()=>{r.waiting&&!history.state?.view&&r.waiting.postMessage("skip-waiting")};w(),window.setInterval(w,5e3);'],
+    // 여는 경로에 따라 브라우저가 새 판 확인을 건너뛰기도 해서, 앱이 열릴 때마다 직접 확인한다
+    ['window.setInterval(o,Jp)', 'o(),window.setInterval(o,Jp)'],
     // ⑬ 본문이 통째로 「단추」여서 화면 낭독기가 글을 못 읽던 것. 누르는 동작은 그대로 두고, 낭독기·키보드용 단추를 따로 둔다
     ['{role:"button",tabIndex:0,"aria-label":`${c} — 눌러서 즐겨찾기·공유`,onClick:()=>y(A=>!A),onKeyDown:A=>{(A.key==="Enter"||A.key===" ")&&(A.preventDefault(),y(w=>!w))},', '{onClick:()=>y(A=>!A),'],
     ['children:h}),v&&f.jsxs("div",{className:"no-print mt-1 flex', 'children:h}),f.jsx("button",{className:"no-print sr-only","aria-expanded":v,onClick:()=>y(A=>!A),children:`${c} 즐겨찾기·공유`}),v&&f.jsxs("div",{className:"no-print act-bar mt-1 flex'],
@@ -260,8 +261,8 @@ const HTML_EDITS = [
 const SW_EDITS = [
     [",e.registerRoute(({url:e})=>e.pathname.includes(\"/data/bible/\"),new e.StaleWhileRevalidate({cacheName:\"bible-chapters\",plugins:[new e.ExpirationPlugin({maxEntries:1400,maxAgeSeconds:31536e3}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),\"GET\")",
      ',self.addEventListener("activate",t=>t.waitUntil(caches.delete("bible-chapters")))'],
-    // 새 판이 바로 넘겨받지 않고, 앱이 오늘 화면에서 신호를 보낼 때 바꾼다
-    ['self.skipWaiting(),', 'self.addEventListener("message",t=>{t.data==="skip-waiting"&&self.skipWaiting()}),'],
+    // self.skipWaiting()은 그대로 둔다. 새 판이 곧바로 넘겨받아야 전에 쓰던 분도 다음에 열 때 반드시 새 판을 본다.
+    // 앱의 신호를 기다리게 했더니, 바로 기도로 들어가는 분은 계속 옛 판을 봤다(2027-01-02)
 ];
 // swap은 대체 글꼴로 먼저 그렸다가 바꿔 글자가 튄다. block은 받는 동안(최대 3초) 글자를 비워 둔다
 const CSS_EDITS = [
