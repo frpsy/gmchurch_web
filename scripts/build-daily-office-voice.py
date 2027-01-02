@@ -85,6 +85,7 @@ def have():
 
 
 def write_index():
+    os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'index.json'), 'w') as f:
         json.dump(sorted(have()), f, separators=(',', ':'))
 
