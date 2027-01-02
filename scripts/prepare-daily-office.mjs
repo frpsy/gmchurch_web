@@ -214,6 +214,7 @@ const HTML_EDITS = [
       :is(p, h4):has(> .song) { position: relative; padding-right: calc(5.4 * min(var(--text-sm), 19px)); }
       :is(p, h4) > .song .song-btn { position: absolute; top: calc(.5lh - 22px); right: 0; margin: 0; padding: 0; }
       :is(p, h4) > .song .song-bar { margin-right: calc(-5.4 * min(var(--text-sm), 19px)); }
+      p.prayer-text:has(> .song) { margin-top: 1.75rem; margin-bottom: .5rem; font-weight: 700; text-align: left; }
       .section-head .song-btn { margin-left: auto; padding: 0; }
       .section-head:has(.song) { flex-wrap: wrap; }
       .section-head .song { display: contents; }
