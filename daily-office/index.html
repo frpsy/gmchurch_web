@@ -58,6 +58,16 @@
       .dock-name { flex: 1; min-width: 0; padding: 0 .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       body:has(.dock) .act-bar { bottom: calc(152px + env(safe-area-inset-bottom)); }
       body:has(.dock) #root > div { padding-bottom: 11rem; }
+      /* 단추 모양(2027-01-02): 모서리는 하나, 외곽선 알약 대신 옅은 바탕 */
+      .btn, button.rounded-full, .rounded-full.transition-colors, .song-btn > span { border-radius: var(--radius-xl); }
+      .btn, .read-row > button { border-color: transparent !important; }
+      .btn { background: transparent; }
+      [aria-label="글자 크기"] { border: 0; border-radius: var(--radius-xl); background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
+      [aria-label="글자 크기"] button { font-size: 16px !important; }
+      [aria-label="글자 크기"] button + span + button { font-size: 18px !important; }
+      [aria-label="글자 크기"] button span { font-size: 1em; }
+      .read-row > button { min-height: 44px; background: color-mix(in srgb, var(--ink) 6%, transparent) !important; }
+      .read-row > button[style*="color: var(--paper)"] { background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 600; }
     </style>
     <script type="module" crossorigin src="./assets/index-5250aed6.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-c7412cfe.css">
