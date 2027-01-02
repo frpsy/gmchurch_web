@@ -204,6 +204,8 @@ const EDITS = [
     ['function wh({children:c}){', TOC_JS + FOLLOW_JS + 'function wh({children:c}){'],
     ['f.jsx("button",{className:"btn","aria-expanded":V,onClick:()=>{V||window.scrollTo(0,0),I(!V)},children:"인쇄 · PDF"})', 'f.jsx(Toc,{})'],
     ['children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),', 'children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),f.jsx("div",{className:"no-print mb-6 flex justify-center",children:f.jsx("button",{className:"btn",onClick:()=>{window.scrollTo(0,0),I(!0)},children:"인쇄 · PDF"})}),'],
+    // 기호 안내(2027-01-02): 기도서 지침의 글이 아니라 앱의 설명이므로 출처 줄 아래에 따로 둔다
+    ['children:"「대한성공회 기도서」 「성무일과」"})]})}async function Xp', 'children:"「대한성공회 기도서」 「성무일과」"}),f.jsxs("section",{className:"card mt-8 p-5",children:[f.jsx("h2",{className:"mb-3 text-[1.05em] font-semibold",children:"기호 안내"}),f.jsx("ul",{className:"space-y-3",children:[["○","시편과 송가의 한 절을 앞뒤로 나누는 자리입니다. 여기서 잠시 쉬거나, 두 편으로 나누어 번갈아 읽으실 수 있습니다."],["◎","다 함께 바치는 부분입니다."]].map(([k,t])=>f.jsxs("li",{className:"prayer-text flex gap-3",children:[f.jsx("span",{className:"shrink-0",style:{color:"var(--accent)"},children:k}),f.jsx("span",{className:"min-w-0 flex-1",children:t})]},k))})]})]})}async function Xp'],
     // 낭독 따라가기: 시편·독서의 절과 송가 제목에 자리 이름을 붙인다
     ['m.push({...b,optional:', 'm.push({...b,k:i.verses.indexOf(b),optional:'],
     ['f.jsxs("h4",{className:"mb-2.5 font-semibold",style:{color:"var(--accent)"},children:[h,', 'f.jsxs("h4",{id:pid(c)+"-h",className:"mb-2.5 font-semibold",style:{color:"var(--accent)"},children:[h,'],

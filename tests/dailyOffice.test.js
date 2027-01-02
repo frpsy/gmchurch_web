@@ -119,6 +119,7 @@ describe('성무일과 앱(daily-office)', () => {
         const js = read(`assets/${name}`);
         expect(js).toContain('"aria-label":"예식 순서"');
         expect(js).toContain('skip=!r.departed');
+        expect(js, '지침 쪽 기호 안내').toContain('children:"기호 안내"');
         expect(js).not.toContain('children:[O.n,")"]}),O.title]');
     });
 });
