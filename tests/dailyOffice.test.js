@@ -71,4 +71,17 @@ describe('성무일과 앱(daily-office)', () => {
         expect(js, '본문을 단추로 싸지 않기').not.toContain('눌러서 즐겨찾기·공유');
         expect(read('sw.js'), '새 판은 신호를 받은 뒤 넘겨받기').toContain('t.data==="skip-waiting"&&self.skipWaiting()');
     });
+    it('송가마다 듣기 음원이 있고, 음원 파일이 빠지거나 남지 않는다(2027-01-02)', () => {
+        const js = read(`assets/${name}`);
+        const songs = JSON.parse(js.match(/const SONGS=(\[\[.*?\]\]);/)[1]);
+        const files = songs.flatMap(([, id, takes]) => [...takes].map(k => `${id}-${k}.m4a`));
+        expect(fs.readdirSync('daily-office/audio').sort()).toEqual(files.sort());
+        const has = title => songs.filter(([key]) => title.replace(/\s/g, '').startsWith(key)).length;
+        for (const c of JSON.parse(read('data/canticles.json')).canticles) expect(has(c.name), c.name).toBe(1);
+        for (const title of ['시편 95:1-7(Venite)', '시편 100편(Jubilate)', '부활송가(Pascha nostrum)', '은혜로운 빛이여(Phos Hilaron)', '시므온송가'])
+            expect(has(title), title).toBe(1);
+        expect(has('시편 119:105-112')).toBe(0);
+        // 음원은 누를 때만 받는다. 오프라인 저장 목록에 넣으면 앱을 열 때 50MB를 받게 된다
+        expect(read('sw.js')).not.toContain('.m4a');
+    });
 });

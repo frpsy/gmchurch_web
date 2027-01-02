@@ -22,6 +22,21 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'daily-office');
+// 송가 듣기 부품. 압축된 앱 안에 그대로 들어간다(et = React, f = jsx)
+const SONG_JS = `const SONGS=[["시편95","psalm95","ab"],["시편100","psalm100","ab"],["부활송가","pascha","ab"],["은혜로운빛이여","phos","ab"],["즈가리야송가","zechariah","ab"],["성모마리아송가","mary","ab"],["시므온송가","simeon","ab"],["모세송가","moses","ab"],["당신은하느님","tedeum","abc"],["창조송가","creation","abc"],["이사야첫째송가","isaiah1","ab"],["이사야둘째송가","isaiah2","ab"],["이사야셋째송가","isaiah3","ab"],["참회송가","penitence","abc"],["어린양송가","lamb","ab"],["구원송가","salvation","abc"],["찬양송가","praise","ab"]];
+function Song({title:c}){const s=SONGS.find(x=>c.replace(/\\s/g,"").startsWith(x[0])),[v,setV]=et.useState(""),[on,setOn]=et.useState(!1),[t,setT]=et.useState(0),[d,setD]=et.useState(0),[err,setErr]=et.useState(!1),a=et.useRef(null);
+et.useEffect(()=>{const A=a.current,q=e=>{e.detail!==A&&A?.pause()};window.addEventListener("stop-song",q);return()=>{window.removeEventListener("stop-song",q),A?.pause()}},[]);
+if(!s)return null;
+const play=()=>{window.dispatchEvent(new Event("stop-reading")),window.dispatchEvent(new CustomEvent("stop-song",{detail:a.current})),a.current.play().catch(e=>{e.name!=="AbortError"&&setErr(!0)})},
+pick=k=>{const A=a.current;if(k===v&&!err){A.paused?play():A.pause();return}setErr(!1),setT(0),setD(0),setV(k),A.src="./audio/"+s[1]+"-"+k+".m4a",play()},
+mm=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"),name=c.replace(/\\(.*/,"").trim();
+return f.jsxs("span",{className:"song no-print",children:[
+f.jsx("button",{type:"button",className:"song-btn","aria-label":name+(on?" 멈추기":" 듣기"),onClick:()=>pick(v||"a"),children:f.jsxs("span",{children:[f.jsx("svg",{viewBox:"0 0 12 12","aria-hidden":!0,children:f.jsx("path",{d:on?"M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z":"M3 1.2v9.6L10.8 6z"})}),on?"멈춤":"듣기"]})}),
+f.jsx("audio",{ref:a,preload:"none",onPlay:()=>setOn(!0),onPause:()=>setOn(!1),onEnded:()=>{setOn(!1),setT(0),a.current.currentTime=0},onTimeUpdate:e=>setT(e.target.currentTime),onLoadedMetadata:e=>setD(e.target.duration),onError:()=>{a.current.getAttribute("src")&&(setOn(!1),setErr(!0))}}),
+v&&f.jsxs("span",{className:"song-bar",children:[
+f.jsx("span",{className:"song-pick",role:"group","aria-label":"송가 음원 고르기",children:[...s[2]].map(k=>f.jsx("button",{type:"button","aria-pressed":k===v,"aria-label":"음원 "+k.toUpperCase(),onClick:()=>k!==v&&pick(k),children:k.toUpperCase()},k))}),
+err?f.jsx("span",{className:"song-msg",role:"status",children:"인터넷에 연결되면 들으실 수 있습니다."}):f.jsxs(f.Fragment,{children:[f.jsx("input",{type:"range",min:0,max:d||1,step:"any",value:t,disabled:!d,"aria-label":"재생 위치","aria-valuetext":mm(t),onChange:e=>{a.current.currentTime=+e.target.value,setT(+e.target.value)}}),f.jsx("span",{className:"song-time",children:mm(d?d-t:0)})]})]})]})}
+`;
 const EDITS = [
     ['{theme:"system",fontScale:', '{theme:"light",fontScale:'],
     ['개인 기도용으로 만든 앱입니다.', '광명교회 홈페이지에서 함께 쓰는 기도 앱입니다.'],
@@ -135,6 +150,14 @@ const EDITS = [
      'z&&f.jsxs("section",{className:"card mt-5 p-5",'],
     ['`]})]})]})}const _1=',
      '`]})]}),f.jsxs("div",{className:"no-print mt-4 flex flex-wrap gap-2",children:[f.jsxs("button",{className:"btn",onClick:v,children:["성무일과 지침",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]}),f.jsxs("a",{className:"btn",href:"../",children:["교회 홈페이지",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]})]})]})}const _1='],
+    // ㉒ 송가 듣기(2027-01-02 여정훈 사도요한 님 요청): 송가 제목 옆 「듣기」를 누르면 아래에 재생 줄이 열린다.
+    //    음원은 audio/에 있고 이름은 SONGS의 이름-판(a·b·c)이다. 한 번에 한 곡만 나오고, 낭독과 겹치지 않으며, 화면을 옮기면 멈춘다
+    ['function Ga({reference:c,text:i,type:r,color:o,children:h,className:m=""})', `${SONG_JS}function Ga({reference:c,text:i,type:r,color:o,children:h,className:m=""})`],
+    ['children:O.ref})]}),O.rubric&&', 'children:O.ref}),f.jsx(Song,{title:O.name},O.name)]}),O.rubric&&'],
+    ['children:[O.n,") ",O.title]}),O.blocks.some(', 'children:[O.n,") ",O.title,f.jsx(Song,{title:O.title},O.title)]}),O.blocks.some('],
+    ['children:O.n}),O.title]},V);case"heading"', 'children:O.n}),O.title,O.title==="시므온송가"&&f.jsx(Song,{title:O.title})]},V);case"heading"'],
+    ['${J?"speaking":""}`,children:O.text},V)}}}', '${J?"speaking":""}`,children:[O.text,/^은혜로운 빛이여\\(/.test(O.text??"")&&f.jsx(Song,{title:O.text})]},V)}}}'],
+    ['start(i,r,o=0){this.supported&&(', 'start(i,r,o=0){this.supported&&(window.dispatchEvent(new Event("stop-song")),'],
 ];
 // 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
 const DATA_EDITS = {
@@ -175,6 +198,20 @@ const HTML_EDITS = [
       .day-date { flex: 1; min-width: 0; text-align: center; word-break: keep-all; color: var(--ink-muted); }
       button.day-date { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; line-height: 1.3; }
       button.day-date .no-print { color: var(--accent); font-weight: 600; }
+      .song { font-family: var(--font-sans, sans-serif); font-style: normal; font-weight: 500; letter-spacing: 0; color: var(--ink); }
+      .song-btn { min-height: 44px; margin: -10px 0; padding: 0 .3em 0 .5em; vertical-align: middle; }
+      .song-btn > span { display: inline-flex; align-items: center; gap: .35em; padding: .3em .8em; border: 1px solid var(--accent); border-radius: 99px; font-size: min(var(--text-sm), 19px); line-height: 1.3; white-space: nowrap; color: var(--accent); background: var(--paper-raised); }
+      .song-btn svg { width: .75em; height: .75em; fill: currentColor; }
+      .song-bar { display: flex; align-items: center; gap: .75rem; margin: .6rem 0 .8rem; padding: .15rem .9rem .15rem .3rem; border-radius: 1rem; font-size: min(var(--text-sm), 19px); background: var(--paper-raised); }
+      .song-pick { display: flex; }
+      .song-pick button { min-width: 40px; min-height: 44px; color: var(--ink-muted); }
+      .song-pick button[aria-pressed=true] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+      .song-bar input { flex: 1; min-width: 0; height: 44px; accent-color: var(--accent); }
+      .song-time { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+      .song-msg { flex: 1; color: var(--ink-muted); }
+      .section-head:has(.song) { flex-wrap: wrap; }
+      .section-head .song { display: contents; }
+      .section-head .song-bar { width: 100%; margin: 0; }
     </style>`],
 ];
 const SW_EDITS = [
