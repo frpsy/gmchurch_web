@@ -102,4 +102,10 @@ describe('성무일과 앱(daily-office)', () => {
             .filter(t => /[가-힣]/.test(t) && !index.includes(dv.id(t)));
         expect(silent).toEqual([]);
     });
+    it('순서 바로 가기가 있고, 별세자를 위한 기도는 고를 때만 읽는다', () => {
+        const js = read(`assets/${name}`);
+        expect(js).toContain('"aria-label":"예식 순서"');
+        expect(js).toContain('skip=!r.departed');
+        expect(js).not.toContain('children:[O.n,")"]}),O.title]');
+    });
 });

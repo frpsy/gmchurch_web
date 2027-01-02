@@ -46,6 +46,13 @@ err?f.jsx("span",{className:"song-msg",role:"status",children:"인터넷에 연�
 // 낭독 음원(2027-01-02): voice/index.json에 있는 줄은 만들어 둔 AI 음성(Supertonic)으로, 없는 줄은 기기 목소리로 읽는다.
 // 음원은 scripts/build-daily-office-voice.py가 만든다. 아이폰은 누른 순간에 한 번 틀어야 다음 줄도 소리가 난다(SILENT)
 const VOICE_JS = `const dv={set:new Set,bad:new Set,id(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761),b=Math.imul(b^c,1597334677)}return a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909),b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909),(4294967296*(2097151&b)+(a>>>0)).toString(16)},el:typeof Audio<"u"?new Audio:null,ready:!1,speak(P,L){const a=dv.el;if(!a)return!1;const f=dv.id(P.chunks[P.cursor].text);if(!dv.set.has(f)||dv.bad.has(f)){dv.ready||(dv.ready=!0,a.onended=a.onerror=null,a.src="SILENT_WAV",a.play().catch(()=>{}));return!1}dv.ready=!0;const t=P.utt={voice:dv},fb=()=>{P.utt===t&&(dv.bad.add(f),P.speakCurrent())};return a.onended=()=>{P.utt===t&&(P.cursor++,P.speakCurrent())},a.onerror=fb,a.src="voice/"+f+".m4a",a.defaultPlaybackRate=a.playbackRate=L,a.play().catch(e=>{e.name!=="AbortError"&&fb()}),P.onChange?.("speaking",P.cursor),!0},stop(){dv.el?.pause()}};typeof fetch<"u"&&fetch("voice/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(m=>dv.set=new Set(m)).catch(()=>{});`.replace('SILENT_WAV', 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA');
+// 예식 순서 바로 가기(2027-01-02): 긴 기도에서 원하는 순서로 바로 간다. 「인쇄 · PDF」는 본문 끝으로 옮겼다
+const TOC_JS = `function Toc(){const[o,s]=et.useState(null),list=()=>[...document.querySelectorAll("article .section-head")].map(e=>({e,n:e.querySelector(".section-n")?.textContent??"",t:[...e.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("")}));
+return f.jsxs("span",{className:"toc",children:[
+f.jsx("button",{type:"button",className:"btn","aria-expanded":!!o,onClick:()=>s(o?null:list()),children:"순서"}),
+o&&f.jsx("button",{type:"button",className:"toc-back","aria-label":"순서 목록 닫기",onClick:()=>s(null)}),
+o&&f.jsx("span",{className:"toc-list",role:"group","aria-label":"예식 순서",children:o.map((x,i)=>f.jsxs("button",{type:"button",onClick:()=>{s(null),x.e.scrollIntoView({block:"start"})},children:[f.jsx("span",{className:"section-n",children:x.n}),x.t]},i))})]})}
+`;
 const EDITS = [
     ['{theme:"system",fontScale:', '{theme:"light",fontScale:'],
     ['개인 기도용으로 만든 앱입니다.', '광명교회 홈페이지에서 함께 쓰는 기도 앱입니다.'],
@@ -182,6 +189,16 @@ const EDITS = [
     ['pause(){this.supported&&(window.speechSynthesis.pause(),', 'pause(){this.supported&&(dv.stop(),window.speechSynthesis.pause(),'],
     ['resume(){this.supported&&(window.speechSynthesis.resume(),this.onChange', 'resume(){this.supported&&(this.utt?.voice===dv&&dv.el.play().catch(()=>{}),window.speechSynthesis.resume(),this.onChange'],
     ['window.speechSynthesis.resume(),this.onChange?.("idle",-1)', 'window.speechSynthesis.resume(),dv.stop(),this.onChange?.("idle",-1)'],
+    // 순서 바로 가기, 인쇄 단추는 본문 끝으로
+    ['function wh({children:c}){', TOC_JS + 'function wh({children:c}){'],
+    ['f.jsx("button",{className:"btn","aria-expanded":V,onClick:()=>{V||window.scrollTo(0,0),I(!V)},children:"인쇄 · PDF"})', 'f.jsx(Toc,{})'],
+    ['children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),', 'children:m?"✓ 마친 기도입니다 (누르면 취소)":"기도를 마쳤습니다"})}),f.jsx("div",{className:"no-print mb-6 flex justify-center",children:f.jsx("button",{className:"btn",onClick:()=>{window.scrollTo(0,0),I(!0)},children:"인쇄 · PDF"})}),'],
+    // 별세자를 위한 기도는 「위의 기도 대신」이라 고를 때만 읽는다
+    ['let m=!1;return gf(c.blocks)', 'let m=!1,skip=!1;return gf(c.blocks)'],
+    ['const b=v.kind==="block"&&v.block.type==="section";', 'const b=v.kind==="block"&&v.block.type==="section";if(v.kind==="block"&&(b||v.block.type==="rubric"))skip=!r.departed&&(v.block.text??"").includes("별세자를 위한 기도를");else if(skip)return;'],
+    ['case"rubric":return f.jsx("p",{id:I,className:"my-4 rubric",children:O.text},V);', 'case"rubric":return(O.text??"").includes("별세자를 위한 기도를")?f.jsxs("div",{id:I,className:"my-4",children:[f.jsx("p",{className:"rubric",children:O.text}),f.jsxs("label",{className:"no-print tap flex items-center gap-3 text-sm",children:[f.jsx("input",{type:"checkbox",checked:!!m.departed,onChange:x=>v("departed",x.target.checked?1:0)}),f.jsx("span",{children:"낭독할 때 이 기도도 읽기"})]})]},V):f.jsx("p",{id:I,className:"my-4 rubric",children:O.text},V);'],
+    // 성서소구 본문 앞의 선택지 번호(「4)」)는 뺀다
+    ['f.jsxs("p",{className:"prayer-text my-2",children:[f.jsxs("span",{className:"mr-2 text-sm tabular-nums",style:{color:"var(--ink-faint)"},children:[O.n,")"]}),O.title]})', 'f.jsx("p",{className:"prayer-text my-2",children:O.title})'],
 ];
 // 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
 const DATA_EDITS = {
@@ -268,6 +285,8 @@ const SW_EDITS = [
 const CSS_EDITS = [
     ['font-weight:100 550;font-display:swap', 'font-weight:100 550;font-display:block'],
     ['font-weight:551 900;font-display:swap', 'font-weight:551 900;font-display:block'],
+    // 고르는 칸: 사파리는 기본 모양이면 높이(48px)가 안 먹는다. 순서 목록
+    ['select,select.text-sm{white-space:nowrap}', 'select,select.text-sm{white-space:nowrap}select{-webkit-appearance:none;appearance:none;padding-right:2.4rem!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 12 8\'%3E%3Cpath d=\'M1 1.5l5 5 5-5\' fill=\'none\' stroke=\'%23888275\' stroke-width=\'1.6\'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right .9rem center!important;background-size:12px 8px!important}.toc-back{position:fixed;inset:0;cursor:default}.toc-list{position:absolute;right:.75rem;top:calc(100% + 4px);display:flex;flex-direction:column;min-width:14rem;max-height:70vh;overflow:auto;overscroll-behavior:contain;background:var(--paper-raised);border:1px solid var(--control);border-radius:16px;padding:6px;box-shadow:0 8px 24px #0003}.toc-list button{display:flex;align-items:center;gap:.7rem;min-height:44px;flex:none;padding:0 .7rem;border-radius:10px;text-align:left;font-size:var(--text-sm)}.section-head{scroll-margin-top:calc(env(safe-area-inset-top) + 72px)}'],
 ];
 const md5 = text => crypto.createHash('md5').update(text).digest('hex');
 const read = name => fs.readFileSync(path.join(APP, name), 'utf8');
