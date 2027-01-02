@@ -42,7 +42,7 @@ import hashlib,sys
 p,tree=sys.argv[1],sys.argv[2]
 for i in range(10**7):
     body=('tree %s\nauthor t <t@t> 0 +0000\ncommitter t <t@t> 0 +0000\n\nfake %d\n'%(tree,i)).encode()
-    if hashlib.sha1(b'commit %d\0'%len(body)+body).hexdigest().startswith(p): sys.stdout.write(body.decode()); break
+    if hashlib.sha1(b'commit %d\0'%len(body)+body).hexdigest().startswith(p): sys.stdout.buffer.write(body); break
 " "$P4" "$TREE")"
 printf '%s\n' "$FAKE" | git hash-object -t commit -w --stdin >/dev/null
 setv "$P4"; commit "chore: cache-bust 4자리" >/dev/null
