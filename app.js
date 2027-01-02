@@ -89,7 +89,7 @@ function headerWordmarkSVG() {
     const [height, name] = isEnglish()
         ? [61, `<path d="${WORDMARK_EN_NAME}" transform="translate(0 30.5)"/>`]
         : [94, `<path d="${WORDMARK_DENOMINATION}" transform="translate(0 33) scale(1.682)"/><path d="${WORDMARK_NAME}" transform="translate(281.7 33)"/>`];
-    return `<svg class="brand-wordmark" viewBox="0 0 491 ${height}" fill="currentColor" aria-hidden="true" focusable="false">${name}<path class="brand-wordmark-sub" d="${WORDMARK_EN_DENOMINATION}"/></svg>`;
+    return `<svg class="brand-wordmark" width="167" height="${Math.round(167 * height / 491)}" viewBox="0 0 491 ${height}" fill="currentColor" aria-hidden="true" focusable="false">${name}<path class="brand-wordmark-sub" d="${WORDMARK_EN_DENOMINATION}"/></svg>`;
 }
 
 function brandLockup() {
