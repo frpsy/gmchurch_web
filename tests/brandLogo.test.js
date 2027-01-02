@@ -111,3 +111,17 @@ describe('교회 로고(BI 방패)', () => {
         }
     });
 });
+
+describe('옛 app.js와 새 style.css가 섞일 때', () => {
+    it.each(['brand-denomination', 'brand-name'])('머리글 %s에 폭이 있어 화면을 덮지 않는다', name => {
+        expect(css).toMatch(new RegExp(`:is\\(\\.nav-logo, \\.menu-overlay-logo\\) \\.${name} \\{ width: \\d+px; \\}`));
+    });
+
+    it('머리글 글자 칸에 크기 상한이 있다', () => {
+        expect(css).toMatch(/:is\(\.nav-logo, \.menu-overlay-logo\) \.nav-logo-text \{[^}]*max-width: \d+px; max-height: \d+px; clip-path:/);
+    });
+
+    it('머리글 글자 SVG는 style.css가 없어도 제 크기로 선다', () => {
+        expect(logo.brandLockup()).toMatch(/class="brand-wordmark" width="\d+" height="\d+"/);
+    });
+});

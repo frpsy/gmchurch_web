@@ -330,11 +330,17 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     color: var(--heading);
 }
 .nav-logo-mark { width: 30px; flex-shrink: 0; }
+/* 상한: app.js와 style.css 판이 어긋나도 로고가 화면을 덮지 않는다(2027-01-02) */
+:is(.nav-logo, .menu-overlay-logo) .nav-logo-text { display: block; max-width: 200px; max-height: 40px; clip-path: inset(-2px); }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
 .brand-wordmark { display: block; width: 167px; height: auto; overflow: visible; }   /* 글자 간격은 BI 도안 그대로 두고 한글과 영문을 함께 줄인다(2026-12-31 사용자 지시) */
 html[lang="en"] .brand-wordmark { width: 180px; }
 .brand-wordmark-sub { fill: var(--text-muted); }   /* 영문은 한글보다 연하게(2026-12-31 사용자 지시) */
 @media (max-width: 1099px) { .brand-wordmark { width: 147px; } html[lang="en"] .brand-wordmark { width: 158px; } .nav-logo-mark { width: 26px; } }   /* 960px 영어 메뉴가 밀리지 않는 폭 */
+/* 지우지 말 것: 기기에 남은 옛 app.js(두 장짜리 글자)가 새 style.css를 만나면 폭이 없어 이름이 화면을 덮는다(2027-01-02) */
+.nav-logo-text:has(.brand-name) { display: flex; flex-direction: column; gap: 4px; }
+:is(.nav-logo, .menu-overlay-logo) .brand-denomination { width: 45px; }
+:is(.nav-logo, .menu-overlay-logo) .brand-name { width: 74px; }
 /* 휴대폰에서 제목이 머리글 뒤로 올라가면 교회 이름 자리에 그 쪽 제목을 보인다(app.js PageTitle, 2026-12-26 사용자 확정). 방패는 그대로 둔다 */
 .nav-page-title { display: none; }
 @media (max-width: 768px) {
