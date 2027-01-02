@@ -117,15 +117,9 @@ describe('순서지 새 디자인', () => {
         expect(html).toContain("'#app img[data-miss]').forEach(again)");
     });
 
-    it('첫 화면 단추의 테두리 빛은 자리만 옮기고 늘 같은 속도로 돈다', () => {
-        const fn = /const runLight = \(\) => \{[\s\S]*?\n    \};/.exec(html)[0];
-        expect(fn).toContain('prefers-reduced-motion:reduce');
-        // 걸린 길이만큼 때를 나누고, 한 바퀴 시간은 길이를 속도로 나눠 정한다
-        expect(fn).toContain('at[n] / len');
-        expect(fn).toContain('len / SPEED * 1000');
-        // 그림자·크기를 움직이면 화면을 매번 다시 칠한다
-        expect(fn).not.toMatch(/boxShadow|box-shadow|width:|height:|scale/);
-        expect(css).not.toMatch(/@keyframes (ring|around|nudge)/);
+    // 2027-01-02 사용자 요청 「테두리 움직이는 거 제거」
+    it('첫 화면 단추에는 움직이는 테두리 빛을 두지 않는다', () => {
+        expect(html).not.toMatch(/runLight|--glow|\.cta \.main i/);
     });
 
     it('악보를 더 크게 볼 때 보던 줄을 지키고 가로 화면에서 지나치게 커지지 않는다', () => {
