@@ -29,12 +29,13 @@ et.useEffect(()=>{const A=a.current,q=e=>{e.detail!==A&&A?.pause()};window.addEv
 if(!s)return null;
 const play=()=>{window.dispatchEvent(new Event("stop-reading")),window.dispatchEvent(new CustomEvent("stop-song",{detail:a.current})),a.current.play().catch(e=>{e.name!=="AbortError"&&setErr(!0)})},
 pick=k=>{const A=a.current;if(k===v&&!err){A.paused?play():A.pause();return}setErr(!1),setT(0),setD(0),setV(k),A.src="./audio/"+s[1]+"-"+k+".m4a",play()},
-mm=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"),name=c.replace(/\\(.*/,"").trim();
+mm=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"),name=c.replace(/\\(.*/,"").trim(),
+last=()=>{try{const k=localStorage.getItem("song-take");return k&&s[2].includes(k)?k:"a"}catch{return"a"}};
 return f.jsxs("span",{className:"song no-print",children:[
-f.jsx("button",{type:"button",className:"song-btn","aria-label":name+(on?" 멈추기":" 듣기"),onClick:()=>pick(v||"a"),children:f.jsxs("span",{children:[f.jsx("svg",{viewBox:"0 0 12 12","aria-hidden":!0,children:f.jsx("path",{d:on?"M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z":"M3 1.2v9.6L10.8 6z"})}),on?"멈춤":"듣기"]})}),
-f.jsx("audio",{ref:a,preload:"none",onPlay:()=>setOn(!0),onPause:()=>setOn(!1),onEnded:()=>{setOn(!1),setT(0),a.current.currentTime=0},onTimeUpdate:e=>setT(e.target.currentTime),onLoadedMetadata:e=>setD(e.target.duration),onError:()=>{a.current.getAttribute("src")&&(setOn(!1),setErr(!0))}}),
+f.jsx("button",{type:"button",className:"song-btn","aria-label":name+(on?" 멈추기":" 듣기"),onClick:()=>pick(v||last()),children:f.jsxs("span",{children:[f.jsx("svg",{viewBox:"0 0 12 12","aria-hidden":!0,children:f.jsx("path",{d:on?"M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z":"M3 1.2v9.6L10.8 6z"})}),on?"멈춤":"듣기"]})}),
+f.jsx("audio",{ref:a,preload:"none",onPlay:()=>{setOn(!0),"mediaSession"in navigator&&(navigator.mediaSession.metadata=new MediaMetadata({title:name,artist:"성무일과 송가"}))},onPause:()=>setOn(!1),onEnded:()=>{setOn(!1),setT(0),a.current.currentTime=0},onTimeUpdate:e=>setT(e.target.currentTime),onLoadedMetadata:e=>setD(e.target.duration),onError:()=>{a.current.getAttribute("src")&&(setOn(!1),setErr(!0))}}),
 v&&f.jsxs("span",{className:"song-bar",children:[
-f.jsx("span",{className:"song-pick",role:"group","aria-label":"송가 음원 고르기",children:[...s[2]].map(k=>f.jsx("button",{type:"button","aria-pressed":k===v,"aria-label":"음원 "+k.toUpperCase(),onClick:()=>k!==v&&pick(k),children:k.toUpperCase()},k))}),
+f.jsx("span",{className:"song-pick",role:"group","aria-label":"송가 음원 고르기",children:[...s[2]].map(k=>f.jsx("button",{type:"button","aria-pressed":k===v,"aria-label":"음원 "+k.toUpperCase(),onClick:()=>{if(k===v)return;try{localStorage.setItem("song-take",k)}catch{}pick(k)},children:k.toUpperCase()},k))}),
 err?f.jsx("span",{className:"song-msg",role:"status",children:"인터넷에 연결되면 들으실 수 있습니다."}):f.jsxs(f.Fragment,{children:[f.jsx("input",{type:"range",min:0,max:d||1,step:"any",value:t,disabled:!d,"aria-label":"재생 위치","aria-valuetext":mm(t),onChange:e=>{a.current.currentTime=+e.target.value,setT(+e.target.value)}}),f.jsx("span",{className:"song-time",children:mm(d?d-t:0)})]})]})]})}
 `;
 const EDITS = [
@@ -151,7 +152,8 @@ const EDITS = [
     ['`]})]})]})}const _1=',
      '`]})]}),f.jsxs("div",{className:"no-print mt-4 flex flex-wrap gap-2",children:[f.jsxs("button",{className:"btn",onClick:v,children:["성무일과 지침",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]}),f.jsxs("a",{className:"btn",href:"../",children:["교회 홈페이지",f.jsx(Ue,{name:"right",size:"1.1em",className:"-mr-1"})]})]})]})}const _1='],
     // ㉒ 송가 듣기(2027-01-02 여정훈 사도요한 님 요청): 송가 제목 옆 「듣기」를 누르면 아래에 재생 줄이 열린다.
-    //    음원은 audio/에 있고 이름은 SONGS의 이름-판(a·b·c)이다. 한 번에 한 곡만 나오고, 낭독과 겹치지 않으며, 화면을 옮기면 멈춘다
+    //    음원은 audio/에 있고 이름은 SONGS의 이름-판(a·b·c)이다. 한 번에 한 곡만 나오고, 낭독과 겹치지 않으며, 화면을 옮기면 멈춘다.
+    //    고른 판은 기억해 다음 송가도 그 판으로 시작한다. 단추는 제목 길이와 상관없이 오른쪽 끝에 둔다(index.html의 .song)
     ['function Ga({reference:c,text:i,type:r,color:o,children:h,className:m=""})', `${SONG_JS}function Ga({reference:c,text:i,type:r,color:o,children:h,className:m=""})`],
     ['children:O.ref})]}),O.rubric&&', 'children:O.ref}),f.jsx(Song,{title:O.name},O.name)]}),O.rubric&&'],
     ['children:[O.n,") ",O.title]}),O.blocks.some(', 'children:[O.n,") ",O.title,f.jsx(Song,{title:O.title},O.title)]}),O.blocks.some('],
@@ -209,6 +211,10 @@ const HTML_EDITS = [
       .song-bar input { flex: 1; min-width: 0; height: 44px; accent-color: var(--accent); }
       .song-time { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
       .song-msg { flex: 1; color: var(--ink-muted); }
+      :is(p, h4):has(> .song) { position: relative; padding-right: calc(5.4 * min(var(--text-sm), 19px)); }
+      :is(p, h4) > .song .song-btn { position: absolute; top: calc(.5lh - 22px); right: 0; margin: 0; padding: 0; }
+      :is(p, h4) > .song .song-bar { margin-right: calc(-5.4 * min(var(--text-sm), 19px)); }
+      .section-head .song-btn { margin-left: auto; padding: 0; }
       .section-head:has(.song) { flex-wrap: wrap; }
       .section-head .song { display: contents; }
       .section-head .song-bar { width: 100%; margin: 0; }
