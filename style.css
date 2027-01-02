@@ -2990,6 +2990,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     color: var(--md-on-cta);
     transition: background-color var(--dur) var(--md-ease-standard);
 }
+/* 글 속 링크 색(.어디 a)이 채운 단추의 글자색을 덮지 못하게 한 단계 높여 둔다(2027-01-02 파란 바탕에 파란 글자) */
+a.btn-next.btn-next--primary:any-link { color: var(--md-on-cta); }
 .next-step-cta a:focus-visible { outline-color: var(--point); }
 
 /* 마무리 버튼(「다음 걸음」·「참여 안내」·「함께하기」)은 두 개가 칸을 나눠 넓게 채운다. */
@@ -6272,7 +6274,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .news-post-list { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .news-post-list li { line-height: 1.8; color: var(--text); }
 .news-post-list li::marker { color: var(--text-muted); }
-.news-post a { color: var(--point); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+.news-post a:not(.btn-next) { color: var(--point); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
 .news-post-meta { margin: 0.5rem 0 0; display: grid; gap: 0.3rem; }
 .news-post-meta div { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; line-height: 1.7; }
 .news-post-meta dt { font-weight: 600; color: var(--text-muted); }
