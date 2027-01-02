@@ -84,4 +84,21 @@ describe('성무일과 앱(daily-office)', () => {
         // 음원은 누를 때만 받는다. 오프라인 저장 목록에 넣으면 앱을 열 때 50MB를 받게 된다
         expect(read('sw.js')).not.toContain('.m4a');
     });
+    it('낭독 음원 목록과 파일이 맞고, 앱이 음원을 먼저 튼다(2027-01-02)', () => {
+        const index = JSON.parse(read('voice/index.json'));
+        const files = fs.readdirSync('daily-office/voice').filter(f => f.endsWith('.m4a'));
+        expect(files.map(f => f.slice(0, -4)).sort()).toEqual(index);
+        expect(files.length).toBeGreaterThan(0);
+        const js = read(`assets/${name}`);
+        expect(js).toContain('if(dv.speak(this,this.rate/.95))return;');
+        expect(js).toContain('fetch("voice/index.json"');
+        expect(js, '라이선스에 따른 AI 음성 표시').toContain('AI로 만든 음성');
+        // 밤기도는 날마다 같은 글이라 모든 줄에 음원이 있어야 한다. 본문을 고쳤으면 scripts/build-daily-office-voice.py를 다시 돌린다
+        const dv = new Function(js.match(/const dv=[\s\S]*?stop\(\)\{dv\.el\?\.pause\(\)\}\};/)[0] + 'return dv')();
+        const ic = s => s.replace(/[○●◎†‡¶✛✠]/g, ', ').replace(/\s{2,}/g, ' ').replace(/,\s*,/g, ',').trim();
+        const night = JSON.parse(read('data/offices.json')).offices.find(o => o.office === 'night');
+        const silent = night.blocks.filter(b => !['title', 'rubric'].includes(b.type)).map(b => ic(b.text ?? b.title ?? ''))
+            .filter(t => /[가-힣]/.test(t) && !index.includes(dv.id(t)));
+        expect(silent).toEqual([]);
+    });
 });

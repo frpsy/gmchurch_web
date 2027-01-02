@@ -43,6 +43,9 @@ v&&f.jsxs("span",{className:"song-bar",children:[
 f.jsx("span",{className:"song-pick",role:"group","aria-label":"송가 음원 고르기",children:[...s[2]].map(k=>f.jsx("button",{type:"button","aria-pressed":k===v,"aria-label":"음원 "+k.toUpperCase(),onClick:()=>{if(k===v)return;try{localStorage.setItem("song-take",k)}catch{}pick(k)},children:k.toUpperCase()},k))}),
 err?f.jsx("span",{className:"song-msg",role:"status",children:"인터넷에 연결되면 들으실 수 있습니다."}):f.jsxs(f.Fragment,{children:[f.jsx("input",{type:"range",min:0,max:d||1,step:"any",value:t,disabled:!d,"aria-label":"재생 위치","aria-valuetext":mm(t),onChange:e=>{a.current.currentTime=+e.target.value,setT(+e.target.value)}}),f.jsx("span",{className:"song-time",children:mm(d?d-t:0)})]})]})]})}
 `;
+// 낭독 음원(2027-01-02): voice/index.json에 있는 줄은 만들어 둔 AI 음성(Supertonic)으로, 없는 줄은 기기 목소리로 읽는다.
+// 음원은 scripts/build-daily-office-voice.py가 만든다. 아이폰은 누른 순간에 한 번 틀어야 다음 줄도 소리가 난다(SILENT)
+const VOICE_JS = `const dv={set:new Set,bad:new Set,id(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761),b=Math.imul(b^c,1597334677)}return a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909),b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909),(4294967296*(2097151&b)+(a>>>0)).toString(16)},el:typeof Audio<"u"?new Audio:null,ready:!1,speak(P,L){const a=dv.el;if(!a)return!1;const f=dv.id(P.chunks[P.cursor].text);if(!dv.set.has(f)||dv.bad.has(f)){dv.ready||(dv.ready=!0,a.onended=a.onerror=null,a.src="SILENT_WAV",a.play().catch(()=>{}));return!1}dv.ready=!0;const t=P.utt={voice:dv},fb=()=>{P.utt===t&&(dv.bad.add(f),P.speakCurrent())};return a.onended=()=>{P.utt===t&&(P.cursor++,P.speakCurrent())},a.onerror=fb,a.src="voice/"+f+".m4a",a.defaultPlaybackRate=a.playbackRate=L,a.play().catch(e=>{e.name!=="AbortError"&&fb()}),P.onChange?.("speaking",P.cursor),!0},stop(){dv.el?.pause()}};typeof fetch<"u"&&fetch("voice/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(m=>dv.set=new Set(m)).catch(()=>{});`.replace('SILENT_WAV', 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA');
 const EDITS = [
     ['{theme:"system",fontScale:', '{theme:"light",fontScale:'],
     ['개인 기도용으로 만든 앱입니다.', '광명교회 홈페이지에서 함께 쓰는 기도 앱입니다.'],
@@ -171,6 +174,13 @@ const EDITS = [
     // 송가 장절이 「이사 / 12:2-6」처럼 두 줄로 갈라지던 것
     ['className:"ml-2 text-[0.85em]",style:{color:"var(--ink-faint)"},children:O.ref})', 'className:"ml-2 inline-block text-[0.85em]",style:{color:"var(--ink-faint)"},children:O.ref})'],
     ['start(i,r,o=0){this.supported&&(', 'start(i,r,o=0){this.supported&&(window.dispatchEvent(new Event("stop-song")),'],
+    // 낭독 음원: 만들어 둔 줄은 음원으로 읽는다
+    ['title:"음성 낭독 속도",hint:`현재 ${c.speechRate.toFixed(2)}배`', 'title:"음성 낭독 속도",hint:`현재 ${c.speechRate.toFixed(2)}배. AI로 만든 음성과 기기에 있는 음성으로 읽습니다.`'],
+    ['class lp{chunks=[];', VOICE_JS + 'class lp{chunks=[];'],
+    ['const i=this.utt=new SpeechSynthesisUtterance(', 'if(dv.speak(this,this.rate/.95))return;const i=this.utt=new SpeechSynthesisUtterance('],
+    ['pause(){this.supported&&(window.speechSynthesis.pause(),', 'pause(){this.supported&&(dv.stop(),window.speechSynthesis.pause(),'],
+    ['resume(){this.supported&&(window.speechSynthesis.resume(),this.onChange', 'resume(){this.supported&&(this.utt?.voice===dv&&dv.el.play().catch(()=>{}),window.speechSynthesis.resume(),this.onChange'],
+    ['window.speechSynthesis.resume(),this.onChange?.("idle",-1)', 'window.speechSynthesis.resume(),dv.stop(),this.onChange?.("idle",-1)'],
 ];
 // 정과표의 개신교 장절을 공동번역 장절로 바꾼다(같은 대목). 송가는 배정표가 비운 자리에 아침기도 예식문의 둘째 송가를 넣는다
 const DATA_EDITS = {
