@@ -5242,6 +5242,27 @@ const DayWatch = {
     },
 };
 
+/* 휴대폰(특히 카톡 안 브라우저)이 며칠 전 화면을 다시 띄우면 옛 app.js가 새 style.css를 만나 화면이 깨진다(2027-01-02).
+   공식 서버는 ?v=를 구분하지 않고 지금 파일을 주므로, 서버의 HTML과 판이 다르면 한 번 새로고침한다 */
+const FreshPage = {
+    _key: 'fresh-page-reload',
+    _version: text => text.match(/app\.js\?v=([\w-]+)/)?.[1] || '',
+    async check() {
+        const mine = this._version(document.querySelector('script[src*="app.js?v="]')?.getAttribute('src') || '');
+        if (!mine) return;
+        try {
+            const res = await fetch(location.pathname, { cache: 'no-cache' });
+            if (!res.ok) return;
+            const latest = this._version(await res.text());
+            // 서버 파일이 바뀌는 중이어도 되풀이하지 않는다
+            if (!latest || latest === mine || Date.now() - Number(sessionStorage.getItem(this._key)) < 600000) return;
+            if (navigator.userActivation?.hasBeenActive) return;   // 느린 망에서 이미 누르고 있으면 화면을 뒤엎지 않는다
+            sessionStorage.setItem(this._key, String(Date.now()));
+            location.reload();
+        } catch { /* 인터넷이나 저장소가 없으면 보던 화면을 둔다 */ }
+    },
+};
+
 const App = {
     _page: null,
 
@@ -5658,6 +5679,7 @@ const ReadingTools = {
 
 window.addEventListener('DOMContentLoaded', () => {
     App.init();
+    FreshPage.check();
     // Handle same-page hash navigation (dropdown clicks while already on the page)
     // 읽던 자리가 적힌 칸이면 뒤로·앞으로 온 것이다. 구역 처음으로 옮기지 않고 읽던 자리에 둔다
     window.addEventListener('hashchange', () => {
