@@ -403,6 +403,13 @@ details.past[open] > summary .go{transform:rotate(-90deg)}
 .foot{margin:24px 6px 0;color:var(--ink-3);font-size:.86rem}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--mute)}
 
+/* 맨 위로: 한 화면 넘게 내려가면 오른쪽 아래에 작게 나온다. 아래에 큰 단추가 있는 화면에서는 숨긴다(2027-01-02 사용자 요청) */
+#toTop{position:fixed;right:max(calc(16px + var(--safe-r)),calc(50vw - 264px));bottom:calc(18px + var(--safe-b));z-index:20;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--ink-2);box-shadow:0 0 0 1px var(--seg),0 4px 14px rgba(0,0,0,.1);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#toTop.on{opacity:1;visibility:visible}
+#toTop:active{background:var(--seg)}
+#toTop svg{width:20px;height:20px}
+.cta:not([hidden]) ~ #toTop{display:none}
+
 /* 화면 계속 켜 두기: 휴대폰이 아직 허락하지 않았을 때만 나온다. 아래에 큰 단추가 있으면 그것을 눌러도 켜지므로 숨긴다 */
 #awake{position:fixed;left:50%;bottom:calc(16px + var(--safe-b));z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;background:var(--card);color:var(--tc);font-size:1rem;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px var(--seg),0 8px 24px rgba(0,0,0,.14)}
 #awake .ic{width:20px;height:20px}
@@ -487,11 +494,11 @@ html:not([data-view]) .viewbtn{visibility:hidden}
 @media print{
   /* 인쇄는 다크모드 기기에서도 밝은 종이 색으로, 어느 화면에서 눌러도 주보 전체가 본문까지 나온다 */
   :root:root{--bg:#fff;--card:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--mute:#999;--seg:#ccc;--fill:#173a2e;--tc:#173a2e;--tint:#f2f2f2;color-scheme:light}
-  .nav,.tabs,.links,.quick,.guide,.news-in,.cta,#awake,.viewbtn,.go,.jmp,.cpy,.zm,#readings,#newsRow,#item{display:none!important}
+  .nav,.tabs,.links,.quick,.guide,.news-in,.cta,#awake,#toTop,.viewbtn,.go,.jmp,.cpy,.zm,#readings,#newsRow,#item{display:none!important}
   #home,#order,#tail,.appbar{display:block!important}
   .item > .body{display:block;padding:0 20px 14px}
   .item > .news-in{display:none}
-  .score{break-inside:avoid}
+  .score img{break-inside:avoid}
 }
   </style>
 </head>
@@ -518,6 +525,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     <button type="button" class="main" id="ctaMain"></button>
   </div></div>
   <button type="button" id="awake" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>화면 계속 켜 두기</button>
+  <button type="button" id="toTop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5.5M6 11.5l6-6 6 6"/></svg></button>
   <div id="toast" role="status" aria-live="polite"></div>
   <!-- 설정 창: 글자 크기 세 칸(원하는 크기를 바로 누른다)과 링크 보내기 -->
   <dialog id="sheet" aria-labelledby="sheetTitle">
@@ -681,15 +689,16 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     const g = c.getContext('2d', { willReadFrequently: true });
     g.fillStyle = '#fff'; g.fillRect(0, 0, SEAM_W, h); g.drawImage(img, 0, 0, SEAM_W, h);
     const px = g.getImageData(0, 0, SEAM_W, h).data;
-    const staff = []; let first = -1, last = -1, lineY = -99;
+    const staff = [], ends = [[], []]; let first = -1, last = -1, lineY = -99, left = SEAM_W, right = 0;
     for (let y = 0; y < h; y++) {
-      let dark = 0;
-      for (let x = 0; x < SEAM_W; x++) if (px[(y * SEAM_W + x) * 4] < 170) dark++;
-      if (dark > 1) { if (first < 0) first = y; last = y; }
+      let dark = 0, a = -1, b = -1;
+      for (let x = 0; x < SEAM_W; x++) if (px[(y * SEAM_W + x) * 4] < 170) { dark++; if (a < 0) a = x; b = x; }
+      if (dark > 1) { if (first < 0) first = y; last = y; left = Math.min(left, a); right = Math.max(right, b); }
       // 가로로 긴 줄 = 오선. 붙어 있는 줄들은 한 단으로 묶고 맨 윗줄 위치를 쓴다
-      if (dark > SEAM_W * .45) { if (y - lineY > 14) staff.push(y); lineY = y; }
+      if (dark > SEAM_W * .45) { if (y - lineY > 14) staff.push(y); lineY = y; ends[0].push(a); ends[1].push(b); }
     }
-    return { h, first, last, staff };
+    const mid = v => v.sort((x, y) => x - y)[v.length >> 1];
+    return { h, first, last, staff, left, right, line: staff.length ? ends.map(mid) : null };
   };
   // 악보 그림을 놓치면 2초, 4초 뒤에 다시 받는다. 그래도 안 되면 빈칸 대신 알리고, 누르거나 인터넷이 돌아오면 또 받는다(2026-12-25)
   // 사파리는 같은 주소면 다시 받지 않아 번호를 붙인다
@@ -739,34 +748,30 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     const imgs = [...card.querySelectorAll('img')];
     await Promise.all(imgs.map(i => (i.complete && i.naturalWidth) || new Promise(done => i.addEventListener('load', done, { once: true }))));
     const pages = imgs.map(scanScore);
+    // 쪽마다 스캔 자리가 달라 오선 양 끝이 어긋난다. 첫 쪽 오선에 맞춰 조금 키우거나 옮긴다. 차이가 크거나 글자가 잘리면 그대로 둔다(2027-01-02)
+    const base = pages[0];
+    const fit = pages.map((p, i) => {
+      if (!i || !base.line || !p.line) return null;
+      const k = (base.line[1] - base.line[0]) / (p.line[1] - p.line[0]), x = base.line[0] - p.line[0] * k;
+      if (Math.abs(k - 1) > .06 || x + p.left * k < 2 || x + p.right * k > SEAM_W - 2) return null;
+      p.h *= k; p.first *= k; p.last *= k; p.staff = p.staff.map(y => y * k);
+      return { k, x };
+    });
     const gaps = pages.flatMap(p => p.staff.slice(1).map((y, i) => y - p.staff[i])).sort((a, b) => a - b);
     const pitch = gaps[gaps.length >> 1];
-    // 쪽 경계마다 당길 수 있는 길이(SEAM_W 기준)
-    const cuts = pages.map((p, i) => {
-      const prev = pages[i - 1];
-      if (!pitch || !prev || !prev.staff.length || !p.staff.length) return 0;
+    const pct = v => `${(v / SEAM_W * 100).toFixed(3)}%`;
+    // 쪽수나 화면 높이와 상관없이 한 순서의 악보는 카드 하나로 잇는다(2027-01-02 사용자 지시). 전에는 한 화면을 넘으면 나눴다
+    await steady(card, () => imgs.forEach((img, i) => {
+      const p = pages[i], prev = pages[i - 1];
+      if (fit[i]) { img.style.width = pct(SEAM_W * fit[i].k); img.style.maxWidth = 'none'; img.style.marginLeft = pct(fit[i].x); }
+      // 쪽 경계에서 당길 수 있는 길이(SEAM_W 기준)
+      if (!pitch || !prev || !prev.staff.length || !p.staff.length) return;
       const now = prev.h - prev.staff[prev.staff.length - 1] + p.staff[0];
       // 글자·음표끼리는 닿지 않게, 실제 빈 여백 안에서만 당긴다
       const blank = prev.h - 1 - prev.last + p.first;
-      return Math.max(0, Math.min(now - pitch, blank - 4));
-    });
-    // 휴대폰 한 화면(머리와 아래 단추 제외)에 들어오는 만큼만 한 카드에 잇고, 넘치면 쪽 경계에서 나눈다(2026-12-06)
-    const scale = (card.clientWidth || document.documentElement.clientWidth) / SEAM_W;
-    const room = window.innerHeight - 150;
-    let box = card, used = pages[0].h * scale;
-    await steady(card, () => imgs.slice(1).forEach((img, k) => {
-      const i = k + 1, add = (pages[i].h - cuts[i]) * scale;
-      if (used + add <= room) {
-        used += add;
-        if (cuts[i]) img.style.marginTop = `-${(cuts[i] / SEAM_W * 100).toFixed(3)}%`;
-        if (box !== card) box.insertBefore(img, box.querySelector('.zm'));
-        return;
-      }
-      const next = box.cloneNode(false);
-      img.alt = card.dataset.title;
-      next.append(img, card.querySelector('.zm').cloneNode(true));
-      box.after(next);
-      box = next; used = pages[i].h * scale;
+      // 첫 오선 위에 제목이 있으면 새 곡이다. 앞 곡 가사에 붙지 않게 띄운다
+      const cut = p.staff[0] - p.first > 50 ? blank - 36 : Math.max(0, Math.min(now - pitch, blank - 4));
+      if (cut) img.style.marginTop = pct(-cut);
     }));
   }
 
@@ -1042,7 +1047,9 @@ html:not([data-view]) .viewbtn{visibility:hidden}
       document.getElementById('viewerTitle').textContent = b.dataset.title.replace(/ 악보/, '');
       setZoom(false); openDialog(viewer);
       vBody.scrollTo(0, 0);
-      const k = run.indexOf(b), el = vPages.children[k];
+      // 이어 붙인 악보는 누른 쪽이 맨 위에 온다
+      const n = Math.max(0, [...b.querySelectorAll('img')].indexOf(e.target));
+      const k = run.indexOf(b) + n, el = n ? vPages.children[run.indexOf(b)].children[n] : vPages.children[k];
       // 짧은 끝 악보를 눌러도 맨 위까지 올라오게 아래를 비워 둔다
       vPages.style.paddingBottom = k ? `${Math.max(0, vBody.clientHeight - (vPages.lastChild.getBoundingClientRect().bottom - el.getBoundingClientRect().top))}px` : '';
       if (k) vGo({ el, at: 0 });
@@ -1359,6 +1366,14 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     // 글자 크기를 바꾸거나 휴대폰을 돌려 단추 크기가 달라지면 길을 다시 잰다
     if (window.ResizeObserver) new ResizeObserver(() => { if (view === 'home' && lit !== `${main.offsetWidth}x${main.offsetHeight}`) runLight(); }).observe(main);
     window.addEventListener('scroll', () => { if (view === 'all' && !cta.hidden && window.scrollY > 40) cta.hidden = true; }, { passive: true });
+    const toTop = $('toTop'), far = () => toTop.classList.toggle('on', window.scrollY > innerHeight);
+    window.addEventListener('scroll', far, { passive: true });
+    far();
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      // 단추가 사라져도 화면 읽어주기와 키보드가 맨 위에서 이어진다
+      (view === 'all' ? $('ttl') : $('navTitle')).focus({ preventScroll: true, focusVisible: false });
+    });
     // 화면 읽어주기(VoiceOver)가 옮겨 간 곳부터 읽게 한다. 전에는 목록이 「뒤로」부터 읽혔다(2026-12-26). 눈에 보이는 테두리는 없다
     const say = el => {
       const t = el.matches('section') ? el.querySelector('h2') || el : el;

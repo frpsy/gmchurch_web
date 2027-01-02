@@ -23,11 +23,13 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('<dialog id="viewer"');
     });
 
-    it('여러 쪽 악보는 합치되 한 화면을 넘으면 나눈다', () => {
+    // 2027-01-02 사용자 지시 「이어 붙이는 걸로」로, 한 화면을 넘으면 나누던 규칙(2026-12-06)을 바꿨다
+    it('여러 쪽 악보는 길어도 나누지 않고 카드 하나로 잇는다', () => {
         expect(html).toContain('scoreHtml(scores,');
         expect(html).not.toContain('scores.forEach');
         expect(html).toContain('joinScore(c)');
-        expect(html).toContain('window.innerHeight');
+        const join = /async function joinScore[\s\S]*?\n {2}\}\n/.exec(html)[0];
+        expect(join).not.toMatch(/innerHeight|cloneNode|\.after\(/);
         expect(html).toContain('mix-blend-mode:darken');
     });
 
@@ -55,8 +57,12 @@ describe('순서지 화면 규칙', () => {
         expect(html).toContain('<dialog id="sheet"');
     });
 
-    it('떠 있는 맨 위로 버튼은 두지 않는다', () => {
-        expect(html).not.toMatch(/맨 위로|totop/);
+    // 2027-01-02 사용자 요청으로 다시 둔다
+    it('맨 위로 단추는 내려갔을 때만 작게 나오고, 아래 큰 단추와 겹치지 않는다', () => {
+        expect(html.match(/<button type="button" id="toTop" aria-label="맨 위로">/g)).toHaveLength(1);
+        expect(html).toMatch(/#toTop\{[^}]*width:44px;height:44px[^}]*visibility:hidden/);
+        expect(html).toContain('.cta:not([hidden]) ~ #toTop{display:none}');
+        expect(html).toContain("classList.toggle('on', window.scrollY > innerHeight)");
     });
 
     it('교회 안내 구분선은 끊기지 않고, 예배 순서 옆에는 읽는 방법을 알린다(2026-12-30)', () => {
