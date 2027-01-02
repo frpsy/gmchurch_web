@@ -3860,6 +3860,10 @@ const SwipeNavigation = {
                 ? this._destination(origin, dx)
                 : null;
 
+            // 톡 누른 것은 되돌릴 것이 없다. 여기서 마무리하면 옅어진 제목 화살표가 다시 켜지고, 아이폰은 손을 떼자마자
+            // 화면이 바뀌면 마우스를 올린 것으로 보고 click을 주지 않아 버튼이 안 넘어갔다(2027-01-02).
+            if (!origin.horizontal && !intentional) return;
+
             // 링크 위에서 시작해도 가로 드래그가 끝날 때 클릭이 따라오지 않게 한다.
             if ((origin.horizontal || intentional) && event.cancelable) event.preventDefault();
             origin.velocity = velocity;
@@ -5110,7 +5114,7 @@ const TapFeedback = {
     HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
     SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
     KEEP: 120,   // 손을 뗀 뒤 눌린 색을 두는 시간(ms). 이동은 기다리지 않는다
-    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _clear: 0, _fading: { els: [], at: -1e9 },
+    _quiet: false, _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _clear: 0, _fading: { els: [], at: -1e9 },
     _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
     _press(on) { this._els.forEach(el => el.classList.toggle('is-pressed', on)); },
     _show() {
@@ -5132,15 +5136,24 @@ const TapFeedback = {
     // 새 쪽을 받느라 늦으면 표시는 이미 뗐어도 색이 서서히 빠지는 중이다(style.css 0.28초). 그것도 지운다
     clear() {
         if (performance.now() - this._fading.at < 400) this._els = [...new Set([...this._els, ...this._fading.els])];
-        const shown = this._els.some(el => el.isConnected);
+        const shown = !this._quiet && this._els.some(el => el.isConnected);
         clearTimeout(this._timer);
         clearTimeout(this._clear);
         this._els.forEach(el => el.classList.add('no-press', 'press-off'));
         this._press(false);
         return shown;
     },
+    // 다른 쪽으로 가는 링크는 칠하지 않는다. 넘어가기 전에 지워야 해서(clear) 회색이 번쩍하고 사라졌다(2027-01-02).
+    // 바뀌는 화면이 곧 누름 표시다. 새 창·내려받기·같은 쪽 구역은 화면이 남으므로 그대로 칠한다.
+    _leaves(target) {
+        const a = target.closest?.('a[href]');
+        if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self') || !/^https?:$/.test(a.protocol)) return false;
+        return a.pathname + a.search !== location.pathname + location.search;
+    },
     _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); this._press(false); },
     init() {
+        // 터치 화면에서는 CSS :active를 쓰지 않는다. 사파리가 아래 touchstart보다 먼저 칠해서, .no-press를 붙여도 회색이 한 장면 비쳤다(2027-01-02).
+        document.documentElement.classList.toggle('is-touch', matchMedia('(hover: none)').matches);
         const on = (type, fn) => document.addEventListener(type, fn, { capture: true, passive: true });
         on('touchstart', event => {
             this._reset();
@@ -5152,8 +5165,9 @@ const TapFeedback = {
             this._y = touch.clientY;
             // 흐르던 화면을 세우려고 댄 손가락은 누른 것이 아니다
             this._moved = event.touches.length > 1 || performance.now() - this._scrolledAt < 150;
+            this._quiet = this._leaves(event.target);
             this._mark(true);
-            if (!this._moved) this._timer = setTimeout(() => this._show(), this.HOLD);
+            if (!this._moved && !this._quiet) this._timer = setTimeout(() => this._show(), this.HOLD);
         });
         on('touchmove', event => {
             if (this._moved) return;
@@ -5164,7 +5178,7 @@ const TapFeedback = {
         on('touchcancel', () => this._hide());
         // 짧게 누르고 뗀 때는 곧바로 보여 준다
         on('touchend', () => {
-            if (this._moved || !this._els.length) return;
+            if (this._moved || this._quiet || !this._els.length) return;
             this._show();
             this._clear = setTimeout(() => this._reset(), this.KEEP);
         });
